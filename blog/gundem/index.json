@@ -1,5 +1,87 @@
 [
  {
+  "date": "2026-11-29",
+  "title": "GPT‑6.2 Astra ve Sol Tanıtıldı: Daha İyi Kod ve Bilgisayar Kullanımı",
+  "note": "Yeni GPT‑6.2 serisi, daha düşük maliyetle profesyonel çıktı ve kodlama yeteneklerini artırıyor",
+  "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+  "source": "openai.com",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "llamaindex/OCRia-nano-1 Görüntü‑Metin Modeli Popüler",
+  "note": "Küçük boyutlu OCR modeli, yüksek indirme ve beğeni sayısıyla görüntü‑metin görevlerinde dikkat çekiyor",
+  "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "GGUF LLM Modellerinde Gizli Malware Tespiti 2400 Kurban",
+  "note": "Gizli zararlı kod içeren modellerin yayılması, model dağıtım güvenliğine dikkat çekiyor",
+  "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Multi‑Agent Sistemleri İçin Eğitim ve Değerlendirme Kılavuzu",
+  "note": "Çok ajanlı AI sistemlerinin inşası ve ölçümü için kapsamlı bir rehber",
+  "url": "https://huggingface.co/blog/training-swarms",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Sumitomo Life, ChatGPT Enterprise ile Sigorta Analizinde Hız Kazandı",
+  "note": "Kurumsal ChatGPT, finansal veri analizi ve teklif hazırlama süreçlerini hızlandırıyor",
+  "url": "https://openai.com/business/customer-stories/sumitomo-life",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Inkling-2-Mini-Strata Görüntü‑Metin Modeli Yayınlandı",
+  "note": "İki‑yönlü görüntü‑metin yeteneği, çoklu modal uygulamalarda yeni olanaklar sunuyor",
+  "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Fine‑Tuning İşleri Neden FLOP’dan Daha Uzun Sürüyor?",
+  "note": "İnce ayar sürecindeki verim kayıplarını açıklayan teknik analiz",
+  "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+  "source": "huggingface.co",
+  "tags": [
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "title": "Açık ASR Lider Tablosuna Mısır ve Nijerya İngilizcesi Katıldı",
+  "note": "Düşük‑kaynaklı dillerin ses tanıma sistemlerine entegrasyonu, kapsayıcılığı artırıyor",
+  "url": "https://huggingface.co/blog/open-asr-leaderboard-liva",
+  "source": "huggingface.co",
+  "tags": [
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-11-28",
   "title": "Google DeepCrossAttention: Model kalitesinde %300'e kadar hız artışı",
   "note": "Aynı model kalitesini üç kat daha hızlı sunarak büyük ölçekli eğitim ve çıkarım maliyetlerini düşürüyor.",
