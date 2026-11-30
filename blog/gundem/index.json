@@ -1,5 +1,137 @@
 [
  {
+  "date": "2026-11-30",
+  "title": "Gemini 4 Ağırlıklarını Kod Olarak Yazan LLM",
+  "note": "Ağırlıkların %97'si kodla temsil edilerek model dağıtımı ve ince ayar maliyetleri azalıyor.",
+  "url": "https://weights-as-code.pages.dev/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "AliceAI‑Foundation‑80B‑A3B‑Base: MoE Dil Modeli",
+  "note": "80 B parametreli karışık uzman model, aktif parametre sayısını azaltarak verimli büyük‑model sunuyor.",
+  "url": "https://huggingface.co/papers/2611.34529",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Granite Docling V2: Belgeleri Görüntü-Dil Modelleriyle Dönüştürme",
+  "note": "Kompakt model, belge işleme maliyetlerini düşürerek end‑to‑end dönüşümü hızlandırıyor.",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "MAGI‑2‑preview: Görüntü‑Metin‑Video Üretim Modeli",
+  "note": "Tek bir modelle görsel, metin ve video üretimini birleştirerek multimodal yaratımı kolaylaştırıyor.",
+  "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Daybreak Red: Güvenli Soruşturma İçin Referans Mimarisi",
+  "note": "Güvenlik araştırmalarında LLM kullanımını izleme ve kontrol mekanizmalarıyla birleştiriyor.",
+  "url": "https://openai.com/business/learn/deploying-daybreak-red",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Nvdriver: Rust‑Tabanlı Açık Kaynak Nvidia Sürücüsü",
+  "note": "Güvenli ve bakımı kolay bir Linux çekirdek sürücüsü, GPU sürücüsü ekosistemine yeni bir seçenek getiriyor.",
+  "url": "https://github.com/QuixiAI/nvdriver",
+  "source": "Hacker News",
+  "tags": [
+   "donanım",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "FantasyEvo: Fiziksel Olaylara Uyumlu Video Üretimi",
+  "note": "Video diffusion modellerini akıl yürütme ajanlarıyla birleştirerek fizik kurallarına saygılı sahneler üretiyor.",
+  "url": "https://huggingface.co/papers/2611.37090",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Edge AI in Wonderland: Sınırda Yapay Zeka Çözümleri",
+  "note": "Düşük güç tüketimli cihazlarda LLM çalıştırma tekniklerini gösteren bir demo seti.",
+  "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Ling‑3.2‑air: InclusionAI’nin Açık‑Kaynak Dil Modeli",
+  "note": "Hafif ve çok dilli model, düşük kaynaklı ortamlarda yüksek performans sunuyor.",
+  "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "source": "HF trend model",
+  "tags": [
+   "açık-model",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "iFood’un 15 000 Depoda Kodlama Ajanı Ölçeği",
+  "note": "Devasa kod tabanında LLM‑tabanlı ajanlar, hata bulma ve refaktörleme sürecini otomatikleştiriyor.",
+  "url": "https://openai.com/business/customer-stories/ifood",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Google Antigravity ACP: Özel‑Ajan Kullanımı Token‑Başına 4× Maliyet",
+  "note": "Özel‑ağ ajanları, token tüketimini dramatik şekilde artırarak maliyet ve ölçekleme sorunları yaratıyor.",
+  "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Iris Content Guard: Konuşma İncelemesi İçin Ölçeklenebilir Sınıflandırıcı",
+  "note": "Politika ihlallerini yüksek doğrulukla tespit edip insan denetçilerini gereksiz uyarılardan koruyor.",
+  "url": "https://huggingface.co/papers/2611.36611",
+  "source": "HF günün makalesi",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ]
+ },
+ {
   "date": "2026-11-29",
   "title": "GPT‑6.2 Astra ve Sol Tanıtıldı: Daha İyi Kod ve Bilgisayar Kullanımı",
   "note": "Yeni GPT‑6.2 serisi, daha düşük maliyetle profesyonel çıktı ve kodlama yeteneklerini artırıyor",
