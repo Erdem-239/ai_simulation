@@ -1,5 +1,136 @@
 [
  {
+  "date": "2026-12-01",
+  "title": "DeepMind CellGemma: Hücre‑İlaç Tepkisi Tahmini İçin Açık Model",
+  "note": "560M hücre profiliyle eğitilen model, biyomedikal araştırmalarda hızlı ilaç taramasını mümkün kılıyor.",
+  "url": "https://x.com/askalphaxiv/status/2127864510333739165",
+  "source": "@askalphaxiv",
+  "tags": [
+   "bilim",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "OpenAI ve AWS Ortaklığı Genişletildi: Kurumsal Güvenlik ve Üretim AI’ı",
+  "note": "Büyük şirketler için siber güvenlik ve AI üretim entegrasyonu, sektördeki benimsenmeyi hızlandıracak.",
+  "url": "https://openai.com/index/openai-aws-reinvent-2026",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Amazon Ergo: Hızlı ve Maliyet Etkin Açık Ağırlıklı Model",
+  "note": "Açık ağırlıklı model, düşük maliyetle yüksek performans sunarak topluluk kullanımını artırıyor.",
+  "url": "https://www.aboutamazon.com/amazon-ergo",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Kandinsky-ImageSR-2.0: Görüntü‑Üzerine‑Görüntü Süper Çözünürlük Modeli",
+  "note": "Görsel iyileştirme alanında yüksek indirme sayısı, pratik uygulamalarda büyük ilgi görüyor.",
+  "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Memryoshka: Akış VLM’ler İçin Uyarlanabilir Bellek Sistemi",
+  "note": "Uzun video akışlarında bellek verimliliği sağlayarak VLM performansını yükseltiyor.",
+  "url": "https://huggingface.co/papers/2611.35456",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Phonon TTS: Yüksek Kaliteli Cihaz‑İçi Konuşma Sentezi",
+  "note": "Cihaz‑içi TTS, düşük gecikme ve yüksek kaliteyle ses‑görüntü uygulamalarını güçlendiriyor.",
+  "url": "https://huggingface.co/blog/phonon-tts",
+  "source": "huggingface.co",
+  "tags": [
+   "ses-görüntü",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "The Silent Consensus: AI’nın Toplum Üzerindeki Potansiyel Etkileri",
+  "note": "Gelecekteki AI gelişmelerinin sosyal kontrol ve kurumlar üzerindeki etkileri üzerine stratejik bakış.",
+  "url": "https://openai.com/index/the-silent-consensus",
+  "source": "openai.com",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Anthropic Lattice Kriptografi Bulgularının İlk Değerlendirmesi",
+  "note": "Kuantum‑güvenli kriptografi üzerine yeni bulgular, AI‑güvenlik araştırmalarına yön veriyor.",
+  "url": "https://cirg.org/statements/1/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Trend Model: baidu/Unlimited-SVG Görsel‑Metin‑Metin Dönüştürücü",
+  "note": "SVG tabanlı görsel‑metin üretiminde yeni bir standart oluşturuyor, tasarım otomasyonunu güçlendiriyor.",
+  "url": "https://huggingface.co/baidu/Unlimited-SVG",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Will It Render?: Nesne Varlığı İçin Öğrenilmiş Dikkat Yönlendirme",
+  "note": "Metinden videoya modellerde nesne tutarlılığını artırarak görsel kaliteyi iyileştiriyor.",
+  "url": "https://huggingface.co/papers/2611.40949",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Hugging Face Açık Kaynak Durumu: Sonbahar 2026 Raporu",
+  "note": "Açık kaynak ekosistemi büyüyor; yeni modeller ve araçlar topluluk katkısını artırıyor.",
+  "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "NL2Repo-Pro: Çok Dilli Üretim‑Ölçeğinde Kütüphane Geliştirme Benchmarkı",
+  "note": "Kod ajanlarının gerçek repo sorunlarını çözme yeteneği, yazılım geliştirme otomasyonunu ilerletiyor.",
+  "url": "https://huggingface.co/papers/2611.38050",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
   "date": "2026-11-30",
   "title": "Gemini 4 Ağırlıklarını Kod Olarak Yazan LLM",
   "note": "Ağırlıkların %97'si kodla temsil edilerek model dağıtımı ve ince ayar maliyetleri azalıyor.",
