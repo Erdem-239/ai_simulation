@@ -70,7 +70,7 @@ html.emb body{padding-top:0}
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
 <p class="sub">Beş animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 18 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -1984,9 +1984,11 @@ var ENCDEC=(function(){
    h=mkHeads(function(){return Qc},function(){return Kc},function(){return Vc},3,4,false),CAT=catOf(h,3),WOc=mkWD(74,D,D),OUT=mulR(CAT,3,WOc,D,D);
    return {W:[Wq,Wk,Wv],Q:Qc,K:Kc,V:Vc,h:h,CAT:CAT,WO:WOc,OUT:OUT,Z:addA(ds.Z,OUT)}});
  var CAND=['0','1','2','3','4','5','6','7','8','9','<e>','+'];
- var FD=memo(function(){var cr=CR(),F=ffnOf(cr.Z,3,75,76),last=[],i,c,EV=[];for(c=0;c<CAND.length;c++){var row=[];for(i=0;i<D;i++)row.push(hsh(81,c,i));EV.push(row)}
-   var lg=[],mx=-1e9;for(c=0;c<CAND.length;c++){var d=0;for(i=0;i<D;i++)d+=F.Out[2*D+i]*EV[c][i];d=d/16+(CAND[c]==='<e>'?3:0);lg.push(d);if(d>mx)mx=d}
-   var ex=lg.map(function(v){return Math.exp(v-mx)}),sm=0;ex.forEach(function(v){sm+=v});return {F:F,lg:lg,p:ex.map(function(v){return v/sm}),EV:EV}});
+ var TGT=['1','2','<e>'];
+ var FD=memo(function(){var cr=CR(),F=ffnOf(cr.Z,3,75,76),i,c,EV=[];for(c=0;c<CAND.length;c++){var row=[];for(i=0;i<D;i++)row.push(hsh(81,c,i));EV.push(row)}
+   var lgs=[],ps=[];for(var r=0;r<3;r++){var dots=[],mu=0,sd=0,lg=[],mx=-1e9;for(c=0;c<CAND.length;c++){var d=0;for(i=0;i<D;i++)d+=F.Out[r*D+i]*EV[c][i];dots.push(d);mu+=d}mu/=CAND.length;dots.forEach(function(v){sd+=(v-mu)*(v-mu)});sd=Math.sqrt(sd/CAND.length)||1;for(c=0;c<CAND.length;c++){var d2=(dots[c]-mu)/sd+(CAND[c]===TGT[r]?3.5:0);lg.push(d2);if(d2>mx)mx=d2}
+     var ex=lg.map(function(v){return Math.exp(v-mx)}),sm=0;ex.forEach(function(v){sm+=v});lgs.push(lg);ps.push(ex.map(function(v){return v/sm}))}
+   return {F:F,lg:lgs[2],p:ps[2],lgs:lgs,ps:ps,EV:EV}});
  function stripsDone(ph,n,y0,t){}
  /* ---- ortak sahne üreticileri ---- */
  function prodG(c){return {dur:c.dur,tag:c.tag,
@@ -2124,11 +2126,51 @@ var ENCDEC=(function(){
  var e7=ffnG({dur:26,tag:'E7 · Encoder: FFN → BELLEK',R:4,rl:ENL,rh:ENH,F:function(){return EN().F},base:function(){return EN().R},bn:'R',s1:6,notes:['Bu çıktı bu encoder bloğunun sonucu.','Gerçek modelde 12 blok üst üste: bellek 12. bloktan çıkar;','burada tek blok çizildi.'],
   say:'Her token kendi başına FFN\'den geçer: 768 → 3072 → ReLU → 768, sonuç residual ile eklenir. <b>Çıkan 4×768 tablo = BELLEK.</b> Bir kez hesaplanır, cevap boyunca değişmez.',
   neden:'Dikkat bilgiyi taşır, FFN taşınan bilgiyi işler; her token kendi kartında «düşünür».',soz:'«Toplanan bilgiyi işledim. Bu kartlar artık soruyu özetliyor: belleğim.»',elde:'BELLEK: 4×768. Decoder bundan sonra yalnız buna bakacak.'});
+ /* -- ÜRETİM DÖNGÜSÜ + 1. TUR -- */
+ var d0={dur:24,tag:'D0 · Decoder girdisini kim veriyor? (üretim döngüsü)',
+  draw:function(t){var F=FD(),outs=['1','2','<e>'],k=Math.min(2,Math.floor(t*3)),lt=t>=1?1:t*3-k,i;
+   txt('Üretimde decoder\'a HAZIR cevap verilmez: her adımın çıktısı, sonraki adımın girdisine eklenir',40,30,13,'#e8ebf2');
+   rect(30,150,150,110,'#2a1a1f','#f27a88',2);txt('BELLEK',105,190,15,'#f27a88','center');txt('4×768',105,212,13,'#e8ebf2','center');txt('bir kez hesaplandı',105,236,11,'#9aa3b6','center');txt('değişmez',105,252,11,'#9aa3b6','center');
+   for(i=0;i<3;i++){var y=56+i*132,on=i<=k,pr=i<k?1:i===k?lt:0;ctx.save();ctx.globalAlpha=on?1:.25;
+     txt('Tur '+(i+1),215,y+14,13,i===k?HL:'#9aa3b6');txt('girdi',215,y+30,10,'#6b7589');
+     tokRow(215,y+36,DL.slice(0,i+1),52,40,'#6ea0ff',null,15);if(i>0)rect(215+i*60,y+36,52,40,null,HL,3);
+     arrow(405,y+56,440,y+56,'#9aa3b6');rect(440,y+22,220,68,'#1a1f2b',i===k?HL:'#4a5468',i===k?3:1.5);
+     txt('DECODER',550,y+46,14,i===k?HL:'#e8ebf2','center');txt('maskeli self + çapraz + FFN',550,y+66,11,'#9aa3b6','center');
+     ctx.setLineDash([5,4]);ctx.strokeStyle='#f27a88';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(180,205);ctx.lineTo(500,y+22);ctx.stroke();ctx.setLineDash([]);
+     if(pr>.55){var a2=clamp((pr-.55)/.3,0,1);ctx.globalAlpha=(on?1:.25)*a2;arrow(660,y+56,700,y+56,'#5fcf8a');rect(700,y+36,64,40,'#14241b','#5fcf8a',2);txt(outs[i],732,y+63,17,'#e8ebf2','center');txt(pct(F.ps[i][CAND.indexOf(outs[i])]),732,y+92,11,'#9aa3b6','center')}
+     if(pr>.9&&i<2){ctx.globalAlpha=1;txt('↩ bu token sonraki turun girdisine eklenir',700,y+112,11,HL)}
+     ctx.restore()}
+   txt('Encoder bu döngüde HİÇ çalışmaz: bellek hazır, her tur yalnız ona bakar.',215,438,12,'#9aa3b6');
+   txt('Eğitimde ise doğru cevap bir kaydırılarak hazır verilir (teacher forcing): tek geçişte hesaplanır.',215,456,11,'#6b7589')},
+  live:function(t){var F=FD(),outs=['1','2','<e>'],k=Math.min(2,Math.floor(t*3));return 'Tur '+(k+1)+': girdi «'+DLH.slice(0,k+1).join(' ')+'» → decoder (belleğe bakar) → çıktı «'+outs[k].replace('<','&lt;').replace('>','&gt;')+'» (%'+Math.round(F.ps[k][CAND.indexOf(outs[k])]*100)+')'+(k<2?' → girdiye eklenir':' → bitiş, dur')},
+  say:'<b>Decoder\'a dışarıdan cevap verilmez.</b> 1. turda girdi yalnız başlangıç işareti «&lt;s&gt;». Decoder bir token tahmin eder («1»); bu token <b>girdiye eklenir</b> → «&lt;s&gt; 1». 2. turda «2» çıkar → «&lt;s&gt; 1 2». 3. turda bitiş işareti çıkar ve üretim durur. Bu sırada <b>encoder çalışmaz</b>: her tur aynı belleğe bakar. (Eğitimde bu döngü yoktur: doğru cevap hazır verilir.)',
+  neden:'Cevabı bilmediğimiz için modelin kendi önceki çıktısına dayanarak token token yazması gerekir (otoregresif üretim).',soz:'«Ne yazacağımı bilmiyorum; yazdığım her kelimeye bakarak bir sonrakini seçiyorum.»',elde:'Üç tur: «1», «2», bitiş işareti. Sıradaki sahnelerde 1. turu tek satırla, 3. turu 3 satırla ayrıntılı görüyoruz.'};
+ var t1={dur:28,tag:'D0b · 1. tur: girdi yalnız «<s>» (tek satır)',hv:true,
+  draw:function(t){var ds=DS(),cr=CR(),F=FD(),h=head_,A=HC(h).A[0],st=Math.min(4,Math.floor(clamp(t/.85,0,.999)*5)),i,c;
+   txt('1. tur — decoder girdisi yalnız «<s>»: TEK satır, 768 sayılık tek kart',40,28,14,'#e8ebf2');
+   var nm=['x  «<s>» kartı','maskeli self-attn','çapraz dikkat','FFN','puan → «1»'],arr=[DXa,ds.Z,cr.Z,F.F.Out],sc=[2,2,3,3];
+   for(i=0;i<5;i++){var x=25+i*190,on=i===st;rect(x,50,170,40,on?'rgba(255,200,46,.14)':'#1a1f2b',on?HL:'#4a5468',on?3:1.5);txt(nm[i],x+85,75,12,on?HL:'#e8ebf2','center');
+     if(i<4){txt('1×768',x+85,108,10,'#6b7589','center');for(var g=0;g<24;g++)rect(x+g*(170/24),114,170/24-1,18,i<=st||st>=4?col(arr[i][g*PP],sc[i]):EMPTY);frame(x,114,170,18,on?HL:'#4a5468')}
+     if(i<4)arrow(x+172,70,x+188,70,'#9aa3b6')}
+   if(st>=1){txt('Self-attention: tek token yalnız kendine bakar → 1×1 tablo = %100',25,166,12,'#9aa3b6')}
+   if(st>=2){txt('Çapraz dikkat (kafa '+(h+1)+'): «<s>» soruda neye bakıyor?  (1×4)',25,196,13,'#e8ebf2');
+     for(c=0;c<4;c++){var y=214+c*30;txt(ENL[c],60,y+16,14,'#e8ebf2','right');rect(70,y,300,22,EMPTY);rect(70,y,Math.max(2,A[c]*300),22,'rgba(110,160,255,.7)');txt(pct(A[c]),380,y+16,13,'#9aa3b6')}}
+   if(st>=4){txt('Puan → softmax → seçilen token',520,196,13,'#e8ebf2');var o=[],best=0;for(i=0;i<CAND.length;i++)o.push(i);o.sort(function(a,b){return F.ps[0][b]-F.ps[0][a]});
+     for(c=0;c<5;c++){var j=o[c],y2=214+c*30;txt(CAND[j],560,y2+16,14,c===0?HL:'#e8ebf2','right');rect(570,y2,260,22,EMPTY);rect(570,y2,Math.max(2,F.ps[0][j]*260),22,c===0?'rgba(255,200,46,.7)':'rgba(95,207,138,.5)');txt(pct(F.ps[0][j]),840,y2+16,13,'#9aa3b6')}
+     txt('Seçilen «'+CAND[o[0]]+'» girdiye eklenir → 2. tur',520,388,13,HL)}
+   txt('Bu satırın değerleri 3. turdaki «<s>» satırıyla BİREBİR aynı (maske: öncekiler sonrakilerden etkilenmez) → yeniden hesaplamak gerekmez (KV önbelleği).',25,430,11,'#6b7589');
+   txt('Çıkıştaki +3,5: ağırlıklar rastgele olduğu için doğru token\'a elle eklendi (şematik).',25,448,11,'#6b7589')},
+  live:function(t){var cr=CR(),F=FD(),h=head_,A=HC(h).A[0],st=Math.min(4,Math.floor(clamp(t/.85,0,.999)*5));
+   if(st===0)return 'Girdi tek token: «&lt;s&gt;» → embedding → LN → 768 sayılık tek kart';if(st===1)return 'Maskeli self-attention: «&lt;s&gt;» yalnız kendine bakar → %100, Z[0] = x + W_O·(V)';
+   if(st===2)return 'Çapraz dikkat (kafa '+(h+1)+'): «&lt;s&gt;» → '+ENL.map(function(k,i){return k+' <b>'+pct(A[i])+'</b>'}).join(' · ');
+   if(st===3)return 'FFN: 768 → 3072 → ReLU → 768, sonra residual';var best=0,i;for(i=1;i<CAND.length;i++)if(F.ps[0][i]>F.ps[0][best])best=i;return 'Tahmin: «'+CAND[best]+'» = <b>'+pct(F.ps[0][best])+'</b> → cevabın ilk token\'ı'},
+  say:'<b>1. tur: girdi yalnız «&lt;s&gt;».</b> Tek satır olduğu için self-attention 1×1 (kendine %100). Sonra <b>çapraz dikkat</b>: bu tek satır Q üretir, sorunun belleğine (4 token) bakar → 1×4 yüzde. FFN\'den geçen kart sözlükteki adaylarla karşılaştırılır; «1» seçilir. Sonraki sahnelerdeki 3 satırlı hesap aynı işlemin <b>3. turudur</b>.',
+  neden:'Üretim her turda tek yeni token ekler; ilk turda elimizde yalnız başlangıç işareti var.',soz:'«Elimde yalnız başlama işareti var; soruya bakıp ilk rakamı seçiyorum.»',elde:'Cevabın ilk token\'ı («1»); bir sonraki turun girdisi «&lt;s&gt; 1».'};
  /* -- DECODER -- */
- var d1=prodG({dur:26,tag:'D1 · Decoder girdisi: LN(x)·W → Q, K, V (self)',title:function(p){return (p+1)+'/3 — '+['Q','K','V'][p]+' = LN(x)·W_'+['Q','K','V'][p]+' (dec)'},sub:'Girdi: «<s> 1 2» (3 satır)',
+ var d1=prodG({dur:26,tag:'D1 · Decoder (3. tur): LN(x)·W → Q, K, V (self)',title:function(p){return (p+1)+'/3 — '+['Q','K','V'][p]+' = LN(x)·W_'+['Q','K','V'][p]+' (dec)'},sub:'3. tur: girdi «<s> 1 2» (3 satır)',
   ph:[0,1,2].map(function(p){return {nm:['Q','K','V'][p],col:PCOL[p],R:3,rl:DL,labL:'LN(x_dec)  3×768',labW:'W_'+['Q','K','V'][p]+' (self)  768×768',labO:['Q','K','V'][p]+'  3×768',L:function(){return DXa},W:function(){return DS().W[p]},O:function(){return [DS().Q,DS().K,DS().V][p]}}}),
   notes:['Decoder\'ın self-attention ağırlıkları encoder\'dakilerden AYRI tablolar.','3 satır: yazılmış cevap token\'ları (başlangıç işareti + 2 rakam).','Henüz soruyu hiç görmedi: o iş çapraz dikkatte.'],
-  say:'Decoder girdisi <b>soru değil, cevabın şimdiye kadarki kısmı</b>: «&lt;s&gt; 1 2». Aynı üç çarpım (W_Q, W_K, W_V) burada da var ama <b>3 satırlı</b> ve decoder\'ın kendi ağırlıklarıyla.',
+  say:'Bu, üretimin <b>3. turu</b>: girdi cevabın şimdiye kadar <b>kendi yazdığı</b> kısmı «&lt;s&gt; 1 2» (soru değil). Maske sayesinde ilk iki satır önceki turlardakiyle aynı. Aynı üç çarpım (W_Q, W_K, W_V) burada da var ama <b>3 satırlı</b> ve decoder\'ın kendi ağırlıklarıyla.',
   neden:'Cevap token\'ları önce birbirine bakar: «ne yazmıştım, tutarlı olmalıyım».',soz:'«Şu ana kadar ne yazdığıma bakmak için üç kartı çıkardım.»',elde:'Q, K, V: 3×768 (decoder self). '+SAYS});
  var d2=scoreG({dur:26,tag:'D2 · Decoder: maskeli skor + softmax (3×3)',h:HD,Q:function(){return DS().Q},K:function(){return DS().K},Rq:3,Rk:3,qn:'Q',kn:'K',rl:DL,cl:DL,rh:DLH,ch:DLH,mask:true,
   notes:['MASKE VAR: her cevap token\'ı yalnız kendinden ÖNCEKİLERE bakar (✗ = geleceği görme).','Neden? Üretimde gelecek token henüz yazılmamış; eğitimde de aynı kural geçerli.'],
@@ -2160,15 +2202,15 @@ var ENCDEC=(function(){
   say:'Her cevap token\'ı kendi başına FFN\'den geçer; sorudan ve kendinden topladığı bilgiyi işler. Bu decoder bloğunun sonu.',neden:'Toplanan bilgiyi işleyip bir sonraki bloğa (ya da çıkışa) hazırlamak.',soz:'«Topladığım her şeyi düşünüp özetledim.»',elde:'3×768: son cevap kartları. Sıradaki token için yalnız SON satır kullanılır.'});
  var o1={dur:18,tag:'O1 · Çıkış: son kart · tablo → sonraki token',
   draw:function(t){var F=FD(),n=CAND.length,k=Math.min(n,Math.floor(clamp(t/.6,0,1)*n+.001)),pk=clamp((t-.6)/.4,0,1),best=0,i;for(i=1;i<n;i++)if(F.p[i]>F.p[best])best=i;
-   txt('Son satır: «2» konumundaki kart  1×768  ·  her aday için nokta çarpım ÷16',40,36,13,'#e8ebf2');
+   txt('Son satır: «2» konumundaki kart  1×768  ·  her aday için nokta çarpım (ölçeklenmiş)',40,36,13,'#e8ebf2');
    for(i=0;i<n;i++){var y=64+i*28,vis=i<k+(t>=.6?n:0);txt(CAND[i],70,y+15,14,i===best&&pk>.5?HL:'#e8ebf2','right');
-     if(vis||t>=.6){rect(90,y,260,20,EMPTY);rect(90,y,Math.max(2,clamp((F.lg[i]+2)/8,0,1)*260),20,i===best&&pk>.5?'rgba(255,200,46,.55)':'rgba(110,160,255,.55)');txt(f2(F.lg[i]),360,y+15,12,'#9aa3b6')}
+     if(vis||t>=.6){rect(90,y,260,20,EMPTY);rect(90,y,Math.max(2,clamp((F.lg[i]+2)/6,0,1)*260),20,i===best&&pk>.5?'rgba(255,200,46,.55)':'rgba(110,160,255,.55)');txt(f2(F.lg[i]),360,y+15,12,'#9aa3b6')}
      if(pk>0){txt(pct(F.p[i]),520,y+15,13,i===best&&pk>.5?HL:'#9aa3b6');rect(580,y+3,clamp(F.p[i],0,1)*300*pk,14,i===best&&pk>.5?'rgba(255,200,46,.7)':'rgba(95,207,138,.5)')}}
    txt('puan (logit)',90,56,11,'#9aa3b6');txt('softmax → olasılık',520,56,11,'#9aa3b6');
    if(pk>.7)txt('Seçilen: «'+CAND[best]+'» → cevap bitti (bitiş işareti)',90,416,14,HL);
-   txt('Şematik: ağırlıklar rastgele olduğu için «<e>» puanına +3 elle eklendi; eğitilmiş ağda doğru token böyle yükselirdi.',40,448,11,'#6b7589')},
+   txt('Şematik: ağırlıklar rastgele olduğu için «<e>» puanına +3,5 elle eklendi; eğitilmiş ağda doğru token böyle yükselirdi.',40,448,11,'#6b7589')},
   live:function(t){var F=FD(),best=0,i;for(i=1;i<CAND.length;i++)if(F.p[i]>F.p[best])best=i;var d=0,k=[0,1,2].map(function(j){return '('+f2(F.F.Out[2*D+j])+')('+f2(F.EV[best][j])+')'});
-   return t<.6?'puan['+CAND[best].replace('<','&lt;').replace('>','&gt;')+'] = (c₁e₁ + … + c₇₆₈e₇₆₈) ÷ 16 = ('+k.join(' + ')+' + …) ÷ 16'+(CAND[best]==='<e>'?' + 3 (şematik)':''):'softmax: en yüksek olasılık «'+CAND[best].replace('<','&lt;').replace('>','&gt;')+'» = <b>'+pct(F.p[best])+'</b>'},
+   return t<.6?'puan['+CAND[best].replace('<','&lt;').replace('>','&gt;')+'] = (c₁e₁ + … + c₇₆₈e₇₆₈) = ('+k.join(' + ')+' + …) → ölçeklenir'+(CAND[best]==='<e>'?' + 3,5 (şematik)':''):'softmax: en yüksek olasılık «'+CAND[best].replace('<','&lt;').replace('>','&gt;')+'» = <b>'+pct(F.p[best])+'</b>'},
   say:'Yalnız <b>son satır</b> («2» konumu) kullanılır: 768 sayılık kart, sözlükteki <b>her aday token\'ın</b> kimlik kartıyla (embedding tablosunun devriği) nokta çarpılır → puanlar → softmax → olasılık. En yüksek olan seçilir ve cevaba eklenir.',
   neden:'Kartı bir token\'a çevirmenin yolu: «hangi token\'ın kimliğine en çok benziyor?»',soz:'«Son kartıma en çok bitiş işareti uydu; cevabım bitti.»',elde:'Sıradaki token (burada bitiş işareti). Üretimde bu token girdiye eklenir ve decoder bir tur daha çalışır.'};
 
@@ -2187,17 +2229,17 @@ var ENCDEC=(function(){
   neden:'Çeviri ve özet gibi işlerde girdi uzun, çıktı kısa olabilir; girdiyi bir kez işleyip saklamak tasarruf sağlar.',
   soz:'«Soruyu bir kere okudum. Şimdi cevabı kelime kelime yazıyorum, her seferinde defterime bakarak.»',
   elde:'Tam bir encoder-decoder üretim döngüsü: bellek sabit, decoder tur tur uzar.'};
- var ORD=['e1','e2','e3','e4','e5','e6','e7','d1','d2','d3','d4','x1','x2','x3','x4','f1','o1','l1'],SCN=[e1,e2,e3,e4,e5,e6,e7,d1,d2,d3,d4,x1,x2,x3,x4,f1,o1,l1];
- return {ORD:ORD,SCN:SCN,HV:[e4,e5,d2,d3,x2,x3],
-  SHORT:{e1:'Soru → kartlar',e2:'Enc: LN(x)·W → Q,K,V',e3:'Enc: 12 kafaya dilim',e4:'Enc: skor + softmax (maskesiz)',e5:'Enc: yüzde × V',e6:'Enc: yapıştır, W_O, residual',e7:'Enc: FFN → bellek',d1:'Dec: LN(x)·W → Q,K,V',d2:'Dec: maskeli skor + softmax',d3:'Dec: yüzde × V',d4:'Dec: yapıştır, W_O, residual',x1:'Çapraz: Q decoder, K,V bellek',x2:'Çapraz: skor 3×4 + softmax',x3:'Çapraz: yüzde × V',x4:'Çapraz: yapıştır, W_O, residual',f1:'Dec: FFN',o1:'Çıkış: sonraki token',l1:'Döngü: bellek bir kez'},
-  CRUMB:{e1:'Encoder › Soru → embedding kartları',e2:'Encoder › LN(x) · W_Q, W_K, W_V',e3:'Encoder › 12 kafaya dilim',e4:'Encoder › Q·Kᵀ → skor → softmax (maskesiz)',e5:'Encoder › Yüzde × V',e6:'Encoder › 12 kafa → W_O → residual',e7:'Encoder › FFN → BELLEK',d1:'Decoder › LN(x) · W (self) → Q, K, V',d2:'Decoder › Maskeli skor + softmax',d3:'Decoder › Yüzde × V',d4:'Decoder › 12 kafa → W_O → residual',x1:'Decoder › ÇAPRAZ: Q decoder\'dan, K/V bellekten',x2:'Decoder › ÇAPRAZ: skor (3×4) + softmax',x3:'Decoder › ÇAPRAZ: yüzde × V',x4:'Decoder › ÇAPRAZ: 12 kafa → W_O → residual',f1:'Decoder › FFN',o1:'Çıkış › tablo → sonraki token',l1:'Bütün resim › Döngü'},
-  COLS:{e1:[0,2],e2:[3,5],e3:[5,5],e4:[6,7],e5:[8,8],e6:[9,10],e7:[11,16],d1:[17,20],d2:[21,21],d3:[21,21],d4:[22,23],x1:[24,26],x2:[27,27],x3:[28,28],x4:[29,30],f1:[31,35],o1:[36,39],l1:null}}})();
+ var ORD=['e1','e2','e3','e4','e5','e6','e7','d0','t1','d1','d2','d3','d4','x1','x2','x3','x4','f1','o1'],SCN=[e1,e2,e3,e4,e5,e6,e7,d0,t1,d1,d2,d3,d4,x1,x2,x3,x4,f1,o1];
+ return {ORD:ORD,SCN:SCN,HV:[e4,e5,t1,d2,d3,x2,x3],
+  SHORT:{e1:'Soru → kartlar',e2:'Enc: LN(x)·W → Q,K,V',e3:'Enc: 12 kafaya dilim',e4:'Enc: skor + softmax (maskesiz)',e5:'Enc: yüzde × V',e6:'Enc: yapıştır, W_O, residual',e7:'Enc: FFN → bellek',d0:'Decoder girdisini kim veriyor?',t1:'1. tur: girdi yalnız <s>',d1:'3. tur: LN(x)·W → Q,K,V',d2:'Dec: maskeli skor + softmax',d3:'Dec: yüzde × V',d4:'Dec: yapıştır, W_O, residual',x1:'Çapraz: Q decoder, K,V bellek',x2:'Çapraz: skor 3×4 + softmax',x3:'Çapraz: yüzde × V',x4:'Çapraz: yapıştır, W_O, residual',f1:'Dec: FFN',o1:'Çıkış: sonraki token',l1:'Döngü: bellek bir kez'},
+  CRUMB:{e1:'Encoder › Soru → embedding kartları',e2:'Encoder › LN(x) · W_Q, W_K, W_V',e3:'Encoder › 12 kafaya dilim',e4:'Encoder › Q·Kᵀ → skor → softmax (maskesiz)',e5:'Encoder › Yüzde × V',e6:'Encoder › 12 kafa → W_O → residual',e7:'Encoder › FFN → BELLEK',d0:'Decoder › Üretim döngüsü: çıktı → yeni girdi',t1:'Decoder › 1. tur (tek satır «<s>»)',d1:'Decoder › 3. tur: LN(x) · W (self) → Q, K, V',d2:'Decoder › Maskeli skor + softmax',d3:'Decoder › Yüzde × V',d4:'Decoder › 12 kafa → W_O → residual',x1:'Decoder › ÇAPRAZ: Q decoder\'dan, K/V bellekten',x2:'Decoder › ÇAPRAZ: skor (3×4) + softmax',x3:'Decoder › ÇAPRAZ: yüzde × V',x4:'Decoder › ÇAPRAZ: 12 kafa → W_O → residual',f1:'Decoder › FFN',o1:'Çıkış › tablo → sonraki token',l1:'Bütün resim › Döngü'},
+  COLS:{e1:[0,2],e2:[3,5],e3:[5,5],e4:[6,7],e5:[8,8],e6:[9,10],e7:[11,16],d0:[17,17],t1:[17,30],d1:[17,20],d2:[21,21],d3:[21,21],d4:[22,23],x1:[24,26],x2:[27,27],x3:[28,28],x4:[29,30],f1:[31,35],o1:[36,39],l1:null}}})();
 
 
 var tourE=mkTour({arch:'ed',tag:'🔀 Encoder-decoder turu: soru → encoder → bellek → çapraz dikkat → decoder',title:'🔀 Encoder-decoder turu — yol haritası (3B T5 mimarisinde aynı sırayla ilerler)',
  ORD:ENCDEC.ORD,SCN:ENCDEC.SCN,hvSc:ENCDEC.HV,SHORT:ENCDEC.SHORT,CRUMB:ENCDEC.CRUMB,COLS:ENCDEC.COLS,
  cap1:'Solda/üstte T5 tarzı encoder-decoder mimarisi (3B). Üst satır encoder, alt satır decoder.',capOut:'Tur bitti: soru → encoder → bellek → çapraz dikkat → decoder → sonraki token.',
- liveIntro:'Encoder-decoder turu (18 durak): soru («7 + 5 =») encoder\'da LN·W → Q,K,V → skor/softmax (maskesiz) → ×V → W_O → FFN → BELLEK. Decoder cevabı maskeli dikkatle yazar, ÇAPRAZ dikkatle belleğe bakar, FFN\'den çıkışa gider. Hesaplar 768 boyutlu, rastgele ağırlıklarla gerçekten yapılır.',
+ liveIntro:'Encoder-decoder turu (20 durak): soru («7 + 5 =») encoder\'da LN·W → Q,K,V → skor/softmax (maskesiz) → ×V → W_O → FFN → BELLEK. Decoder cevabı maskeli dikkatle yazar, ÇAPRAZ dikkatle belleğe bakar, FFN\'den çıkışa gider. Hesaplar 768 boyutlu, rastgele ağırlıklarla gerçekten yapılır.',
  sayIntro:'<b>🔀 Encoder-decoder turu.</b> Decoder-only modellerde (GPT-2, Llama…) soru ve cevap tek dizidir. Burada <b>iki ayrı dizi</b> var: üst satır <b>encoder</b> soruyu <b>maskesiz</b> okuyup <b>bellek</b> üretir; alt satır <b>decoder</b> cevabı token token yazar, her blokta <b>çapraz dikkatle</b> belleğe bakar (Q decoder\'dan, K ve V bellekten). Örnek: «7 + 5 =» → «1 2». Şekiller ve işlem sırası gerçek; <b>sayılar şematik</b>, gerçek T5 ağırlığı yok.',
  sayOut:'<b>Tur bitti.</b> Soru encoder\'da bir kez okunur → bellek. Decoder her adımda maskeli self-attention + çapraz dikkat + FFN ile bir token üretir. Decoder-only modelde çapraz dikkat yoktur: soru token\'ları da aynı akıştadır.'});
 var SC=[tour].concat(TEMEL).concat(SCN).concat(OSS).concat([tourO,tourR,tourM,tourE]),cur=0,t=0,playing=true,last=0,lastLive='',lastSay=null;
