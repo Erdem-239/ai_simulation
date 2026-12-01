@@ -70,7 +70,7 @@ html.emb body{padding-top:0}
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
 <p class="sub">Beş animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 8 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 18 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -81,7 +81,7 @@ html.emb body{padding-top:0}
 </div>
 <div class="bar"><input type="range" id="scrub" min="0" max="1000" value="0"></div>
 <div class="stage"><button id="stFull" title="Animasyonu ve 3B mimariyi tam ekran yap (Esc ile çık)">⛶ Tam ekran</button><div id="arch3d"><button id="f3dBtn" title="3B görünümü elle gezmek için etkinleştir">🖱️ 3B'yi elle gez</button></div><div class="cv"><canvas id="cv"></canvas></div></div>
-<div id="fsBar"><button id="fsPrev">◀ Geri</button><button id="fsPlay">⏯ Oynat/Duraklat</button><button id="fsNext">İleri ▶</button><button id="fsX">✕ Kapat (Esc)</button></div><div class="box live" id="live"></div>
+<div id="fsBar"><button id="fsPrev">◀ Geri</button><button id="fsPlay">⏯ Oynat/Duraklat</button><button id="fsNext">İleri ▶</button><input type="range" id="fsScrub" min="0" max="1000" value="0" style="width:260px"><button id="fsX">✕ Kapat (Esc)</button></div><div class="box live" id="live"></div>
 <div class="box say" id="say"></div>
 <p class="note">Dürüst not: x (LayerNorm çıkışı), W_Q/W_K/W_V tohumlu rastgele sayılardır — gerçek GPT-2'nin ağırlıkları değil. Ama şekiller, çarpmalar, ÷√64, maske, softmax, A·V ve yapıştırma <b>gerçekten hesaplanıyor</b>: Q, K, V tabloları 768 terimli toplamlarla sayfa açılırken üretildi, ekrandaki her sayı bu tablolardan okunuyor. Gerçek GPT-2'de ne öğrendiklerini ölçmedik.</p>
 <p class="note">T0–T7: Q ve K'nın sayıları elle seçilmiş küçük bir örnek (öğrenilmiş değil); kurallar gerçek modelle aynı, ÷√d sadelik için atlandı. ①–⑮: yukarıdaki dürüst nottaki gibi tohumlu rastgele ağırlıklar.</p>
@@ -1957,90 +1957,220 @@ var ENCDEC=(function(){
   soz:'«Soruyu parçalara böldüm, her parçanın kimlik kartını aldım. Kartlar henüz birbirini bilmiyor.»',
   elde:'x_enc: 4 × 768. Her satır bir token\'ın bağlamsız kimliği.'};
 
- var e2={dur:16,tag:'E2 · Encoder: maskesiz self-attention',
-  draw:function(t){var rev=clamp(t/.8,0,1)*4;
-   txt('Encoder self-attention (4 × 4 = T_enc × T_enc): satır = bakan, sütun = bakılan',40,40,14,'#e8ebf2');
-   table(330,110,AE,E,E,100,62,rev,null,3);
-   txt('MASKE YOK: her token hem soluna',40,150,13,'#5fcf8a');txt('hem sağına bakabilir.',40,168,13,'#5fcf8a');
-   txt('GPT\'de (decoder-only) üst üçgen',40,214,12,'#9aa3b6');txt('kapalı olurdu (✗).',40,230,12,'#9aa3b6');
-   if(rev>3)txt('«=» satırı: 5\'e %35, 7\'ye %25 bakıyor (şematik).',330,408,13,HL);
-   tagTxt(SAY0)},
-  live:function(t){var r=Math.min(3,Math.floor(clamp(t/.8,0,.999)*4));return 'Satır «'+E[r]+'»: '+E.map(function(k,i){return k+' '+pct(AE[r][i])}).join(' · ')+' (toplam %100)'},
-  say:'<b>Maskesiz dikkat.</b> Encoder soruyu <b>bir bütün</b> olarak okur: her token, 4 tokenın hepsine (kendisi dahil) yüzdeyle bakar. Bu, soruyu <b>anlamak</b> için iyi: «=» hem soldaki 7\'ye hem 5\'e bakıp işlemin ne olduğunu çıkarabilir. Aynı tablo GPT\'de üst üçgeni kapalı olurdu; çünkü orada token yalnız öncekilere bakabilir.',
-  neden:'Cevap yazılmadan önce soruyu eksiksiz anlamak gerekir; geleceğe bakmanın yasak olduğu bir neden yok, soru zaten elimizde.',
-  soz:'«Her kelimeye sordum: bu cümlede kim kimle ilgili? Sağdakilere de baktım.»',
-  elde:'Her token artık yalnız kendisini değil, soruda ilgili olduğu diğer token\'ları da içeren bir kart (T_enc × 768).'};
-
- var e3={dur:14,tag:'E3 · Encoder FFN → bellek',
-  draw:function(t){var k=Math.min(5,Math.floor(clamp(t,0,.999)*6));
-   var B=[['x\n4×768'],['×W_i\n768×3072'],['ReLU\n4×3072'],['×W_o\n3072×768'],['⊕ artık\n4×768'],['BELLEK\n4×768']];
-   var xs=[40,200,360,520,680,840];
-   for(var i=0;i<6;i++){var on=i===k,s=B[i][0].split('\n');rect(xs[i],150,120,80,i===5?'rgba(242,122,136,.15)':on?'rgba(255,200,46,.14)':'#1a1f2b',i===5?'#f27a88':on?HL:'#4a5468',on?3:1.5);
-     txt(s[0],xs[i]+60,185,13,on?HL:'#e8ebf2','center');txt(s[1],xs[i]+60,205,11,'#9aa3b6','center');if(i<5)arrow(xs[i]+120,190,xs[i+1],190,k>i?'#5fcf8a':'#4a5468')}
-   txt('Bu blok 12 kez üst üste (self-attention + FFN); son çıktı BELLEK olur.',40,280,13,'#e8ebf2');
-   txt('BELLEK bir kez hesaplanır ve saklanır: decoder her adımda ona bakacak.',40,304,13,'#f27a88');
-   txt('Şekil değişmez: 4 × 768 girer, 4 × 768 çıkar (ara adımda 4 × 3072).',40,340,12,'#9aa3b6');tagTxt(SAY0)},
-  live:function(t){var k=Math.min(5,Math.floor(clamp(t,0,.999)*6));return ['x: 4 × 768','W_i ile 768 → 3072 genişler','ReLU: negatifler sıfırlanır','W_o ile 3072 → 768 geri toplanır','eski x ile toplanır (artık)','12 blok sonra: BELLEK (4 × 768)'][k]},
-  say:'<b>Encoder FFN ve bellek.</b> Her token\'ın kartı ayrı ayrı genişletilir (768 → 3072), ReLU ile süzülür, 768\'e geri toplanır ve eski kartla toplanır. 12 blok sonra çıkan <b>4 × 768\'lik tablo bellektir</b>: sorunun bağlamlı kartları. Bellek <b>bir kez</b> hesaplanır.',
-  neden:'Cevabı yazarken soruyu tekrar tekrar okumak yerine, bir kez işleyip saklamak daha ucuz.',
-  soz:'«Soruyu iyice anladım, özetini cebime koydum. Cevabı yazarken oraya bakacağım.»',
-  elde:'BELLEK: T_enc × 768. Decoder\'ın çapraz dikkatinin K ve V\'si bundan üretilecek.'};
-
- var d1={dur:14,tag:'D1 · Decoder girdisi + maskeli self-attention',
-  draw:function(t){var n=Math.ceil(clamp(t/.4,0,1)*3),rev=clamp((t-.4)/.5,0,1)*3;
-   txt('Decoder girdisi: şimdiye kadar yazılan cevap',40,40,14,'#e8ebf2');tokRow(40,56,DT,90,52,'#f0d35a',n,18);
-   txt('(başta yalnız «<s>»; her adımda üretilen token eklenir)',40,128,12,'#9aa3b6');
-   txt('Maskeli self-attention (3 × 3):',40,190,14,'#e8ebf2');
-   table(150,226,AD,DT,DT,90,52,rev,function(r,c){return c>r},-1);
-   txt('Decoder yalnız ÖNCEKİ token\'lara bakar:',560,250,13,'#f27a88');txt('✗ = geleceği göremez.',560,270,13,'#f27a88');
-   txt('Neden? Üretimde gelecek henüz yazılmadı.',560,300,12,'#9aa3b6');tagTxt(SAY0)},
-  live:function(t){var r=Math.min(2,Math.floor(clamp((t-.4)/.5,0,.999)*3));return t<.4?'Decoder girdisi: '+DH.slice(0,Math.ceil(clamp(t/.4,0,1)*3)).join(' '):'Satır «'+DH[r]+'»: yalnız '+DH.slice(0,r+1).join(', ')+' tokenlarına bakıyor'},
-  say:'<b>Decoder girişi ve maskeli dikkat.</b> Decoder\'ın girdisi, <b>şimdiye kadar yazılan cevaptır</b> («&lt;s&gt; 1 2»). İlk işi, kendi yazdıkları arasında maskeli self-attention yapmak: her token yalnız kendisine ve öncekilere bakar. Bu aşamada <b>sorudan haberi yok</b>; soruyu bir sonraki adım olan çapraz dikkatte görecek.',
-  neden:'Cevap soldan sağa yazılır; bir token gelecekteki token\'ı bilemez, bu yüzden eğitimde de üretimde de gelecek maskelenir.',
-  soz:'«Şu ana kadar ne yazdığıma baktım: &lt;s&gt;, 1, 2. Önümdeki kelimelerle tutarlı olmalıyım.»',
-  elde:'Decoder kartları: yazılmış cevap token\'larının birbirinden haberdar hâli (T_dec × 768).'};
-
- var x1={dur:18,tag:'X1 · Çapraz dikkat: decoder soruya bakar',
-  draw:function(t){var rev=clamp(t/.8,0,1)*3,hl=Math.min(2,Math.floor(clamp(t/.8,0,.999)*3));
-   txt('ÇAPRAZ DİKKAT: Q decoder\'dan, K ve V BELLEKTEN',40,34,14,'#e8ebf2');
-   rect(330,52,396,28,'rgba(242,122,136,.12)','#f27a88',1.5);txt('BELLEK (encoder çıktısı: K ve V buradan üretilir)',528,71,12,'#f27a88','center');
-   ctx.setLineDash([5,4]);ctx.strokeStyle='#e8a94d';ctx.lineWidth=2;for(var j=0;j<4;j++){ctx.beginPath();ctx.moveTo(330+j*100+49,80);ctx.lineTo(330+j*100+49,112);ctx.stroke()}ctx.setLineDash([]);
-   table(330,130,AX,DT,E,100,62,rev,null,hl);
-   txt('Q = decoder',40,170,13,'#f0d35a');txt('(satır: bakan)',40,188,12,'#9aa3b6');
-   txt('Tablo: T_dec × T_enc',40,230,13,'#e8ebf2');txt('(3 × 4, DİKDÖRTGEN)',40,248,12,'#9aa3b6');txt('maske yok',40,266,12,'#5fcf8a');
-   if(rev>0.5)txt('«<s>» satırı: 7\'ye %45, 5\'e %45 bakıyor → toplama işleminin sayılarını buluyor.',330,350,13,HL);tagTxt(SAY0)},
-  live:function(t){var r=Math.min(2,Math.floor(clamp(t/.8,0,.999)*3));return 'Decoder token «'+DT[r]+'» → sorunun token\'larına: '+E.map(function(k,i){return k+' '+pct(AX[r][i])}).join(' · ')},
-  say:'<b>Çapraz dikkat.</b> Encoder ile decoder burada <b>buluşuyor</b>: Q decoder\'ın kartlarından, <b>K ve V encoder belleğinden</b> gelir. Her yazılan token, sorunun her token\'ına yüzdeyle bakar. Tablo kare değil, <b>T_dec × T_enc</b> (burada 3 × 4) ve maskesizdir: soru zaten tamamen okunmuş.',
-  neden:'Cevabı üretirken sorunun hangi kısmına bakılacağını bu mekanizma belirler; çeviride «bu kelimeyi karşılayan kaynak kelime» eşleşmesi budur.',
-  soz:'«Şimdi yazacağım rakamı bulmak için soruya geri baktım: 7 ve 5 önemli, + ve = pek değil.»',
-  elde:'Her decoder token\'ı için soru üzerinde bir yüzde dağılımı (3 × 4 tablo).'};
-
- var x2={dur:16,tag:'X2 · Yüzde × V → soruyla zenginleşen decoder kartı',
-  draw:function(t){var k=Math.min(4,Math.floor(clamp(t/.8,0,.9999)*5)),a=AX[0];
-   txt('«<s>» satırı için: yüzdeler × V (bellekten gelen içerikler), V burada 2 boyutlu şematik',40,36,13,'#e8ebf2');
-   var sx=0,sy=0;for(var j=0;j<4;j++){var on=j<=k&&k<4;var x=60+j*220;rect(x,70,200,110,on||k>=4?'rgba(63,199,193,.12)':'#1a1f2b',on&&j===k?HL:'#4a5468',on&&j===k?3:1.5);
-     txt('«'+E[j]+'»',x+100,92,15,'#e8ebf2','center');txt('V = ('+f2(VM[j][0])+' ; '+f2(VM[j][1])+')',x+100,120,12,'#9aa3b6','center');txt('yüzde '+pct(a[j]),x+100,146,13,'#5fcf8a','center');
-     if(j<=k||k>=4){txt('→ '+f2(a[j]*VM[j][0])+' ; '+f2(a[j]*VM[j][1]),x+100,170,12,'#ffc82e','center');sx+=a[j]*VM[j][0];sy+=a[j]*VM[j][1]}}
-   if(k>=4){rect(60,230,860,70,'rgba(255,200,46,.12)',HL,2);txt('Toplam (ağırlıklı karışım) = ('+f2(sx)+' ; '+f2(sy)+')',490,262,16,HL,'center');txt('çıktı: «<s>» kartı artık sorunun 7 ve 5\'inden gelen bilgiyi taşıyor',490,288,12,'#e8ebf2','center')}
-   txt('Sonra: W_O ile birleştirilir, ⊕ artık, Norm; ardından decoder FFN.',60,340,12,'#9aa3b6');tagTxt(SAY0)},
-  live:function(t){var k=Math.min(3,Math.floor(clamp(t/.8,0,.9999)*5));return t<.8?'«'+E[k]+'»: yüzde '+pct(AX[0][k])+' × V → '+f2(AX[0][k]*VM[k][0])+' ; '+f2(AX[0][k]*VM[k][1]):'Dört katkı toplanır: karışım (0,84 ; 0,03)'},
-  say:'<b>Yüzde × V.</b> Çapraz dikkat tablosunun yüzdeleri, <b>belleğin V\'si</b> ile ağırlıklı toplanır. Örnekte «&lt;s&gt;» sorunun 7 ve 5\'inden %45\'er pay alır; sonuç, decoder\'ın kartına <b>sorudan taşınan bilgi</b> olarak girer. Q ve K burada yalnız yüzdeleri üretmek içindi.',
-  neden:'Skor yalnız «kime bakılacağı»nı söyler; asıl taşınan şey V\'dir.',
-  soz:'«Soruda baktığım yerlerden aldığım bilgiyi kendi kartıma kattım.»',
-  elde:'Decoder kartı: yazılmış cevap + sorudan taşınan bilgi (artıkla toplanır).'};
-
- var o1={dur:14,tag:'O1 · Decoder FFN → çıkış → sonraki token',
-  draw:function(t){var a=clamp(t/.3,0,1),b=clamp((t-.3)/.4,0,1),c=clamp((t-.7)/.3,0,1);
-   var P=[['1',.62],['2',.14],['0',.10],['3',.08],['<e>',.06]];
-   box(40,60,130,60,'FFN 768→3072→768','#4a5468',t<.3);ctx.fillStyle='#9aa3b6';arrow(170,90,215,90);box(215,60,130,60,'son Norm','#4a5468',t>=.3&&t<.45);arrow(345,90,390,90);box(390,60,150,60,'logits: son satır × ≈32.128 †','#4a5468',t>=.45&&t<.7);arrow(540,90,585,90);box(585,60,150,60,'softmax → seçim','#4a5468',t>=.7);
-   ctx.save();ctx.globalAlpha=0.3+0.7*b;txt('Sonraki token için olasılıklar (şematik, ilk 5 aday):',40,170,13,'#e8ebf2');
-   for(var i=0;i<5;i++){var y=190+i*34,w=P[i][1]*520;rect(120,y,w,24,i===0?'rgba(255,200,46,.5)':'rgba(63,199,193,.45)');txt('«'+P[i][0]+'»',110,y+17,13,'#e8ebf2','right');txt(pct(P[i][1]),130+w,y+17,12,'#e8ebf2')}ctx.restore();
-   ctx.save();ctx.globalAlpha=c;txt('Seçilen «1» decoder girdisine eklenir: «<s> 1» → döngü yeniden başlar',40,400,13,HL);ctx.restore();tagTxt(SAY0+' Olasılıklar gerçek ağdan değil.')},
-  live:function(t){return t<.3?'Decoder FFN: her kart ayrı ayrı genişler ve daralır':t<.7?'Yalnız SON satır kullanılır: sözlükteki her token için puan':'Seçim: «1» (%62, şematik) → diziye eklenir'},
-  say:'<b>Decoder çıkışı.</b> FFN ve son normalizasyondan sonra <b>yalnız son satır</b> sözlükteki her token\'la karşılaştırılır (logits), softmax ile yüzdeye çevrilir ve bir token seçilir. Seçilen token <b>decoder girdisine eklenir</b>; bir sonraki adımda aynı yol baştan yürünür.',
-  neden:'Model her adımda yalnız tek bir token üretir; cevabın uzunluğu kadar tur döner.',
-  soz:'«Şimdi en olası rakam hangisi? 1. Yazdım, sırada bir sonraki.»',
-  elde:'Bir sonraki token (örnek: «1»), decoder girdisine eklenmiş hâli.'};
+ /* ===== Gerçek boyutlu (768, 12 kafa) hesaplar: encoder, decoder, çapraz dikkat ===== */
+ var GG=24,PP=32,PCOL=['#6ea0ff','#5fcf8a','#e8a94d'],DL=['<s>','1','2'],DLH=['&lt;s&gt;','1','2'],D3=3072;
+ function mulR(A,R,W,di,dout){var O=new Float32Array(R*dout);for(var r=0;r<R;r++)for(var k=0;k<di;k++){var a=A[r*di+k];if(a===0)continue;var wo=k*dout,oo=r*dout;for(var j=0;j<dout;j++)O[oo+j]+=a*W[wo+j]}return O}
+ function mkWD(seed,di,dout){var W=new Float32Array(di*dout);for(var k=0;k<di;k++)for(var j=0;j<dout;j++)W[k*dout+j]=0.05*hsh(seed,k,j);return W}
+ function addA(a,b){var o=new Float32Array(a.length);for(var i=0;i<a.length;i++)o[i]=a[i]+b[i];return o}
+ function lnRows(A,R){var o=new Float32Array(R*D);for(var r=0;r<R;r++){var m=0,v=0,j;for(j=0;j<D;j++)m+=A[r*D+j];m/=D;for(j=0;j<D;j++)v+=(A[r*D+j]-m)*(A[r*D+j]-m);v=Math.sqrt(v/D+1e-5);for(j=0;j<D;j++)o[r*D+j]=(A[r*D+j]-m)/v}return o}
+ function memo(f){var v=null;return function(){return v||(v=f())}}
+ function mkHeads(gQ,gK,gV,Rq,Rk,mask){var cache={};return function(h){if(cache[h])return cache[h];var Q_=gQ(),K_=gK(),V_=gV(),S=[],A=[],O=[],r,c,k,j;
+   for(r=0;r<Rq;r++){S.push([]);for(c=0;c<Rk;c++){var s=0;for(k=0;k<DK;k++)s+=Q_[r*D+h*DK+k]*K_[c*D+h*DK+k];S[r].push(s/8)}}
+   for(r=0;r<Rq;r++){var e=[],sum=0;for(c=0;c<Rk;c++){var ev=(mask&&c>r)?0:Math.exp(S[r][c]);e.push(ev);sum+=ev}A.push(e.map(function(v){return v/sum}));A[r].e=e;A[r].sum=sum}
+   for(r=0;r<Rq;r++){O.push([]);for(j=0;j<DK;j++){var o=0;for(c=0;c<Rk;c++)o+=A[r][c]*V_[c*D+h*DK+j];O[r].push(o)}}
+   return cache[h]={S:S,A:A,O:O}}}
+ function catOf(hf,R){var C=new Float32Array(R*D);for(var h=0;h<H;h++){var o=hf(h).O;for(var r=0;r<R;r++)for(var j=0;j<DK;j++)C[r*D+h*DK+j]=o[r][j]}return C}
+ function ffnOf(Rm,R,s1,s2){var N=lnRows(Rm,R),Hp=mulR(N,R,mkWD(s1,D,D3),D,D3),Hr=new Float32Array(Hp.length),z=0,i;for(i=0;i<Hp.length;i++){Hr[i]=Hp[i]>0?Hp[i]:0;if(Hp[i]<=0)z++}
+   var W2=mkWD(s2,D3,D),O2=mulR(Hr,R,W2,D3,D);return {N:N,Hp:Hp,Hr:Hr,O2:O2,Out:addA(Rm,O2),zero:z/Hp.length,W1:null}}
+ /* ---- encoder (girdi: sayfanın X, Q, K, V'si — «7 + 5 =») ---- */
+ var EN=memo(function(){var h=mkHeads(function(){return Q},function(){return K},function(){return V},4,4,false),CAT=catOf(h,4),WOe=mkWD(5,D,D),OUT=mulR(CAT,4,WOe,D,D),Rm=addA(X,OUT),F=ffnOf(Rm,4,6,7);return {h:h,CAT:CAT,WO:WOe,OUT:OUT,R:Rm,F:F,M:F.Out}});
+ /* ---- decoder self-attention («<s> 1 2», maskeli) ---- */
+ var DXa=new Float32Array(3*D);for(var rr=0;rr<3;rr++)for(var kk=0;kk<D;kk++)DXa[rr*D+kk]=1.7*hsh(51,rr,kk);
+ var DS=memo(function(){var W1=mkWD(61,D,D),W2=mkWD(62,D,D),W3=mkWD(63,D,D),Qd=mulR(DXa,3,W1,D,D),Kd=mulR(DXa,3,W2,D,D),Vd=mulR(DXa,3,W3,D,D),
+   h=mkHeads(function(){return Qd},function(){return Kd},function(){return Vd},3,3,true),CAT=catOf(h,3),WOd=mkWD(64,D,D),OUT=mulR(CAT,3,WOd,D,D);
+   return {W:[W1,W2,W3],Q:Qd,K:Kd,V:Vd,h:h,CAT:CAT,WO:WOd,OUT:OUT,Z:addA(DXa,OUT)}});
+ /* ---- çapraz dikkat: Q decoder'dan, K ve V encoder belleğinden ---- */
+ var CR=memo(function(){var ds=DS(),en=EN(),Wq=mkWD(71,D,D),Wk=mkWD(72,D,D),Wv=mkWD(73,D,D),Qc=mulR(ds.Z,3,Wq,D,D),Kc=mulR(en.M,4,Wk,D,D),Vc=mulR(en.M,4,Wv,D,D),
+   h=mkHeads(function(){return Qc},function(){return Kc},function(){return Vc},3,4,false),CAT=catOf(h,3),WOc=mkWD(74,D,D),OUT=mulR(CAT,3,WOc,D,D);
+   return {W:[Wq,Wk,Wv],Q:Qc,K:Kc,V:Vc,h:h,CAT:CAT,WO:WOc,OUT:OUT,Z:addA(ds.Z,OUT)}});
+ var CAND=['0','1','2','3','4','5','6','7','8','9','<e>','+'];
+ var FD=memo(function(){var cr=CR(),F=ffnOf(cr.Z,3,75,76),last=[],i,c,EV=[];for(c=0;c<CAND.length;c++){var row=[];for(i=0;i<D;i++)row.push(hsh(81,c,i));EV.push(row)}
+   var lg=[],mx=-1e9;for(c=0;c<CAND.length;c++){var d=0;for(i=0;i<D;i++)d+=F.Out[2*D+i]*EV[c][i];d=d/16+(CAND[c]==='<e>'?3:0);lg.push(d);if(d>mx)mx=d}
+   var ex=lg.map(function(v){return Math.exp(v-mx)}),sm=0;ex.forEach(function(v){sm+=v});return {F:F,lg:lg,p:ex.map(function(v){return v/sm}),EV:EV}});
+ function stripsDone(ph,n,y0,t){}
+ /* ---- ortak sahne üreticileri ---- */
+ function prodG(c){return {dur:c.dur,tag:c.tag,
+  draw:function(t){var n=c.ph.length,ph=Math.min(n-1,Math.floor(t*n)),lt=t>=1?1:t*n-ph,p=c.ph[ph],R=p.R,L=p.L(),W=p.W(),O=p.O();
+   var X0={x:30,y:150,w:250,h:R*24},W0={x:330,y:50,w:240,h:240},O0={x:640,y:150,w:250,h:R*24};
+   var tot=R*GG,cur=lt*tot,idx=Math.min(tot-1,Math.floor(cur)),sub=cur-idx;if(lt>=1){idx=tot;sub=0}
+   var ar=Math.floor(idx/GG),ag=idx%GG,cw=X0.w/GG,wc=W0.w/GG,r,g,a,b;
+   txt(c.title(ph),30,40,14,p.col);if(c.sub)txt(c.sub,30,62,12,'#9aa3b6');
+   txt(p.labL,X0.x,X0.y-14,13,'#e8ebf2');txt(p.labW,W0.x,W0.y-14,13,p.col);txt(p.labO,O0.x,O0.y-14,13,p.col);
+   txt('×',300,205,30,'#e8ebf2','center');txt('=',605,205,30,'#e8ebf2','center');
+   for(r=0;r<R;r++){txt(p.rl[r],X0.x-8,X0.y+r*24+16,12,'#9aa3b6','right');
+     for(g=0;g<GG;g++){rect(X0.x+g*cw,X0.y+r*24,cw-1,23,col(L[r*D+g*PP],2));var done=r*GG+g<idx,isC=r*GG+g===idx&&idx<tot;
+       rect(O0.x+g*cw,O0.y+r*24,cw-1,23,done?col(O[r*D+g*PP],3):isC?col(O[r*D+g*PP],3,sub):EMPTY)}}
+   for(a=0;a<GG;a++)for(b=0;b<GG;b++)rect(W0.x+b*wc,W0.y+a*wc,wc-1,wc-1,col(W[a*PP*D+b*PP]*14,2));
+   frame(X0.x,X0.y,X0.w,X0.h);frame(W0.x,W0.y,W0.w,W0.h,p.col);frame(O0.x,O0.y,O0.w,O0.h,p.col);
+   if(idx<tot){rect(X0.x-1,X0.y+ar*24-1,X0.w+2,24,null,HL,2);rect(W0.x+ag*wc-1,W0.y-1,wc+1,W0.h+2,null,HL,2);rect(O0.x+ag*cw-1,O0.y+ar*24-1,cw+1,24,null,HL,2);
+     ctx.fillStyle=HL;ctx.beginPath();ctx.arc(X0.x+sub*X0.w,X0.y+ar*24+12,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(W0.x+ag*wc+wc/2,W0.y+sub*W0.h,4,0,7);ctx.fill()}
+   (c.notes||[]).forEach(function(s,i){txt(s,30,326+i*19,12,'#9aa3b6')});
+   for(var m=0;m<n;m++){var pm=c.ph[m],fin=m<ph||(m===ph&&lt>=1),mx=30+m*300;txt((fin?'✔ ':'')+pm.nm+'  (bitti)',mx,394,12,fin?pm.col:'#4a5468');
+     for(var rr2=0;rr2<pm.R;rr2++)for(var gg=0;gg<GG;gg++)rect(mx+gg*8,400+rr2*10,7,9,fin?col(pm.O()[rr2*D+gg*PP],3):EMPTY);frame(mx,400,GG*8-1,pm.R*10-1,fin?pm.col:'#323a4a')}},
+  live:function(t){var n=c.ph.length,ph=Math.min(n-1,Math.floor(t*n)),lt=t>=1?1:t*n-ph,p=c.ph[ph],R=p.R,L=p.L(),W=p.W(),O=p.O();
+   var idx=Math.min(R*GG-1,Math.floor(lt*R*GG)),r=Math.floor(idx/GG),j=(idx%GG)*PP;
+   var pr=[0,1,2].map(function(k){return '('+f2(L[r*D+k])+')·('+f2(W[k*D+j])+')'});
+   return p.nm+'['+p.rl[r]+']['+(j+1)+'] = x₁·W₁ + x₂·W₂ + … + x₇₆₈·W₇₆₈<br>= '+pr.join(' + ')+' + … (768 çarpım) = <b>'+f2(O[r*D+j])+'</b>'},
+  say:c.say,neden:c.neden,soz:c.soz,elde:c.elde}}
+ function scoreG(c){return {dur:c.dur,tag:c.tag,hv:true,
+  draw:function(t){var h=head_,d=c.h(h),Q_=c.Q(),K_=c.K(),Rq=c.Rq,Rk=c.Rk,tot=Rq*Rk,Qr={x:30,y:130,w:160,h:Rq*22},Kt={x:235,y:60,w:Rk*22,h:160},Sx={x:380,y:110,c:44},Ax={x:650,y:110,c:44},r,m,cc;
+   var p1=clamp(t/.55,0,1),cur=p1*tot,idx=Math.min(tot-1,Math.floor(cur)),sub=cur-idx;if(p1>=1){idx=tot;sub=0}
+   var ar=Math.floor(idx/Rk),ac=idx%Rk,pr=clamp((t-.6)/.4,0,1)*Rq;
+   txt(c.qn+(h+1)+'  '+Rq+'×64',Qr.x,Qr.y-14,13,'#e8ebf2');txt(c.kn+(h+1)+'ᵀ  64×'+Rk,Kt.x,Kt.y-14,13,'#e8ebf2');txt('skor ÷8  '+Rq+'×'+Rk,Sx.x,Sx.y-30,13,'#e8ebf2');txt((c.mask?'maske + softmax':'softmax (maske YOK)')+' → yüzde',Ax.x,Ax.y-30,13,'#e8ebf2');
+   txt('×',205,150,26,'#e8ebf2','center');txt('=',358,150,26,'#e8ebf2','center');txt('→',628,150,26,'#e8ebf2','center');
+   for(r=0;r<Rq;r++){txt(c.rl[r],Qr.x-8,Qr.y+r*22+15,12,'#9aa3b6','right');for(m=0;m<16;m++)rect(Qr.x+m*10,Qr.y+r*22,9,21,col(Q_[r*D+h*DK+m*4],3))}
+   for(cc=0;cc<Rk;cc++){txt(c.cl[cc],Kt.x+cc*22+10,Kt.y+Kt.h+14,12,'#9aa3b6','center');for(m=0;m<16;m++)rect(Kt.x+cc*22,Kt.y+m*10,21,9,col(K_[cc*D+h*DK+m*4],3))}
+   frame(Qr.x,Qr.y,Qr.w,Qr.h);frame(Kt.x,Kt.y,Kt.w,Kt.h);
+   for(cc=0;cc<Rk;cc++){txt(c.cl[cc],Sx.x+cc*Sx.c+Sx.c/2-1,Sx.y-6,12,'#9aa3b6','center');txt(c.cl[cc],Ax.x+cc*Ax.c+Ax.c/2-1,Ax.y-6,12,'#9aa3b6','center')}
+   for(r=0;r<Rq;r++){txt(c.rl[r],Sx.x-8,Sx.y+r*Sx.c+Sx.c/2+4,12,'#9aa3b6','right');txt(c.rl[r],Ax.x-8,Ax.y+r*Ax.c+Ax.c/2+4,12,'#9aa3b6','right');
+     for(cc=0;cc<Rk;cc++){var id=r*Rk+cc,x=Sx.x+cc*Sx.c,y=Sx.y+r*Sx.c,val=null;
+       if(id<idx)val=d.S[r][cc];else if(id===idx&&idx<tot){var n=Math.floor(sub*DK),ps=0;for(m=0;m<n;m++)ps+=Q_[r*D+h*DK+m]*K_[cc*D+h*DK+m];val=ps/8}
+       rect(x,y,Sx.c-2,Sx.c-2,val==null?EMPTY:col(val,2.5));if(val!=null)txt(f2(val),x+Sx.c/2-1,y+Sx.c/2+4,12,'#fff','center');
+       var ax=Ax.x+cc*Ax.c,done=r<Math.floor(pr),isC=r===Math.floor(pr)&&pr<Rq,vis=done||isC,msk=c.mask&&cc>r;
+       rect(ax,y,Ax.c-2,Ax.c-2,!vis?EMPTY:msk?'#10131b':col(d.A[r][cc]*2.5,1.2,done?1:pr-r));
+       if(vis)txt(msk?'✗':pct(d.A[r][cc]),ax+Ax.c/2-1,y+Ax.c/2+4,12,msk?'#6b7589':'#fff','center')}}
+   frame(Sx.x,Sx.y,Sx.c*Rk-2,Sx.c*Rq-2);frame(Ax.x,Ax.y,Ax.c*Rk-2,Ax.c*Rq-2);
+   if(idx<tot){rect(Qr.x-1,Qr.y+ar*22-1,Qr.w+2,23,null,HL,2);rect(Kt.x+ac*22-1,Kt.y-1,23,Kt.h+2,null,HL,2);rect(Sx.x+ac*Sx.c-1,Sx.y+ar*Sx.c-1,Sx.c,Sx.c,null,HL,2)}
+   else if(pr<Rq)rect(Ax.x-2,Ax.y+Math.floor(pr)*Ax.c-2,Ax.c*Rk,Ax.c,null,HL,2);
+   (c.notes||[]).forEach(function(s,i){txt(s,30,330+i*19,12,'#9aa3b6')});
+   txt('Her kutu 4 gerçek sütun (64 → 16 kutu). Satır = soran, sütun = bakılan.',30,420,11,'#6b7589')},
+  live:function(t){var h=head_,d=c.h(h),Q_=c.Q(),K_=c.K(),Rq=c.Rq,Rk=c.Rk,tot=Rq*Rk;
+   if(t<.58){var p1=clamp(t/.55,0,1),idx=Math.min(tot-1,Math.floor(p1*tot)),sub=p1*tot-idx,r=Math.floor(idx/Rk),cc=idx%Rk;if(p1>=1){idx=tot-1;sub=1;r=Rq-1;cc=Rk-1}
+     var n=Math.max(1,Math.floor(sub*DK)),ps=0,i;for(i=0;i<n;i++)ps+=Q_[r*D+h*DK+i]*K_[cc*D+h*DK+i];
+     var pp=[0,1,2].map(function(k){return '('+f2(Q_[r*D+h*DK+k])+')('+f2(K_[cc*D+h*DK+k])+')'});
+     return 'skor['+c.rh[r]+'→'+c.ch[cc]+'] = (q₁k₁ + … + q₆₄k₆₄) ÷ 8 = ('+pp.join(' + ')+' + …) ÷ 8<br>şu ana kadar '+n+' çarpım: <b>'+f2(ps)+'</b> ÷ 8 = <b>'+f2(ps/8)+'</b>'+(n>=DK?' ✔':'')}
+   var rr=Math.min(Rq-1,Math.floor(clamp((t-.6)/.4,0,.999)*Rq)),row=d.A[rr],ex=[];for(var k=0;k<Rk;k++)if(!(c.mask&&k>rr))ex.push('e<sup>'+f2(d.S[rr][k])+'</sup>='+f2(row.e[k]));
+   return 'satır '+(rr+1)+' ('+c.rh[rr]+'): '+ex.join(' · ')+'<br>toplam = '+f2(row.sum)+' → '+row.map(function(v,i){return (c.mask&&i>rr)?null:c.ch[i]+': <b>'+pct(v)+'</b>'}).filter(Boolean).join(' · ')},
+  say:c.say,neden:c.neden,soz:c.soz,elde:c.elde}}
+ function avG(c){return {dur:c.dur,tag:c.tag,hv:true,
+  draw:function(t){var h=head_,d=c.h(h),V_=c.V(),Rq=c.Rq,Rk=c.Rk,C=44,Ax={x:50,y:110},Vx={x:290,y:110,w:256,h:Rk*C},Ox={x:640,y:110,w:256,h:Rq*C},r,cc,m;
+   var tot=Rq*16,cur=t*tot,idx=Math.min(tot-1,Math.floor(cur)),sub=cur-idx;if(t>=1){idx=tot;sub=0}var ar=Math.floor(idx/16),aj=idx%16,cw=Vx.w/16;
+   txt('A  '+Rq+'×'+Rk+' (yüzdeler)',Ax.x,Ax.y-30,13,'#e8ebf2');for(cc=0;cc<Rk;cc++)txt(c.cl[cc],Ax.x+cc*C+C/2-1,Ax.y-6,12,'#9aa3b6','center');
+   txt(c.vn+(h+1)+'  '+Rk+'×64',Vx.x,Vx.y-14,13,'#e8ebf2');txt('çıktı O'+(h+1)+'  '+Rq+'×64',Ox.x,Ox.y-14,13,'#e8ebf2');txt('×',265,200,28,'#e8ebf2','center');txt('=',600,200,28,'#e8ebf2','center');
+   for(r=0;r<Rq;r++){txt(c.rl[r],Ax.x-8,Ax.y+r*C+C/2+4,12,'#9aa3b6','right');txt(c.rl[r],Ox.x-8,Ox.y+r*C+C/2+4,12,'#9aa3b6','right');
+     for(cc=0;cc<Rk;cc++){rect(Ax.x+cc*C,Ax.y+r*C,C-2,C-2,d.A[r][cc]>0?col(d.A[r][cc]*2.5,1.2):EMPTY);txt((c.mask&&cc>r)?'0':pct(d.A[r][cc]),Ax.x+cc*C+C/2-1,Ax.y+r*C+C/2+4,11,'#fff','center')}
+     for(m=0;m<16;m++){var done=r*16+m<idx,isC=r*16+m===idx&&idx<tot,o=d.O[r][m*4];rect(Ox.x+m*cw,Ox.y+r*C,cw-1,C-2,done?col(o,3):isC?col(o,3,sub):EMPTY)}}
+   for(cc=0;cc<Rk;cc++){txt(c.cl[cc],Vx.x-8,Vx.y+cc*C+C/2+4,12,'#9aa3b6','right');for(m=0;m<16;m++)rect(Vx.x+m*cw,Vx.y+cc*C,cw-1,C-2,col(V_[cc*D+h*DK+m*4],3))}
+   frame(Ax.x,Ax.y,C*Rk-2,C*Rq-2);frame(Vx.x,Vx.y,Vx.w,Vx.h);frame(Ox.x,Ox.y,Ox.w,Ox.h);
+   if(idx<tot)rect(Ax.x-1,Ax.y+ar*C-1,C*Rk,C,null,HL,2),rect(Vx.x+aj*cw-1,Vx.y-1,cw+1,Vx.h+2,null,HL,2),rect(Ox.x+aj*cw-1,Ox.y+ar*C-1,cw+1,C,null,HL,2);
+   (c.notes||[]).forEach(function(s,i){txt(s,50,Math.max(Vx.y+Vx.h,Ox.y+Ox.h)+30+i*19,12,'#9aa3b6')})},
+  live:function(t){var h=head_,d=c.h(h),V_=c.V(),Rq=c.Rq,Rk=c.Rk,idx=Math.min(Rq*16-1,Math.floor(t*Rq*16)),r=Math.floor(idx/16),j=(idx%16)*4,parts=[];
+   for(var k=0;k<Rk;k++)if(!(c.mask&&k>r))parts.push(pct(d.A[r][k])+'·('+f2(V_[k*D+h*DK+j])+')');
+   return 'O['+c.rh[r]+']['+(j+1)+'] = '+parts.join(' + ')+' = <b>'+f2(d.O[r][j])+'</b>'},
+  say:c.say,neden:c.neden,soz:c.soz,elde:c.elde}}
+ function woG(c){return {dur:c.dur,tag:c.tag,
+  draw:function(t){var R=c.R,CAT=c.CAT(),WO=c.WO(),OUT=c.OUT(),B=c.base(),Cx={x:30,y:150,w:250,h:R*24},Wx={x:330,y:50,w:240,h:240},Ox={x:640,y:150,w:250,h:R*24},Rx={x:640,y:330,w:250,h:R*24},r,g,a,b;
+   var p1=clamp(t/.7,0,1),tot=R*GG,cur=p1*tot,idx=Math.min(tot-1,Math.floor(cur)),sub=cur-idx;if(p1>=1){idx=tot;sub=0}var ar=Math.floor(idx/GG),ag=idx%GG,pr=clamp((t-.72)/.28,0,1),cw=Cx.w/GG,wc=Wx.w/GG;
+   txt('12 kafa yapışık  '+R+'×768',Cx.x,Cx.y-14,13,'#e8ebf2');txt(c.wn+'  768×768',Wx.x,Wx.y-14,13,'#e8ebf2');txt('çarpım  '+R+'×768',Ox.x,Ox.y-14,13,'#e8ebf2');
+   txt('×',300,205,30,'#e8ebf2','center');txt('=',605,205,30,'#e8ebf2','center');
+   for(r=0;r<R;r++){txt(c.rl[r],Cx.x-8,Cx.y+r*24+16,12,'#9aa3b6','right');txt(c.rl[r],Ox.x-8,Ox.y+r*24+16,12,'#9aa3b6','right');
+     for(g=0;g<GG;g++){rect(Cx.x+g*cw,Cx.y+r*24,cw-1,23,col(CAT[r*D+g*PP],2));var done=r*GG+g<idx,isC=r*GG+g===idx&&idx<tot;rect(Ox.x+g*cw,Ox.y+r*24,cw-1,23,done?col(OUT[r*D+g*PP],1.2):isC?col(OUT[r*D+g*PP],1.2,sub):EMPTY)}}
+   for(a=0;a<GG;a++)for(b=0;b<GG;b++)rect(Wx.x+b*wc,Wx.y+a*wc,wc-1,wc-1,col(WO[a*PP*D+b*PP]*20,2));
+   for(var k2=0;k2<H;k2++){ctx.strokeStyle='hsl('+(k2*30)+',70%,62%)';ctx.lineWidth=1.5;ctx.strokeRect(Cx.x+k2*2*cw,Cx.y,2*cw-1,Cx.h)}
+   frame(Wx.x,Wx.y,Wx.w,Wx.h);frame(Ox.x,Ox.y,Ox.w,Ox.h);
+   if(idx<tot){rect(Cx.x-1,Cx.y+ar*24-1,Cx.w+2,24,null,HL,2);rect(Wx.x+ag*wc-1,Wx.y-1,wc+1,Wx.h+2,null,HL,2);rect(Ox.x+ag*cw-1,Ox.y+ar*24-1,cw+1,24,null,HL,2);
+     ctx.fillStyle=HL;ctx.beginPath();ctx.arc(Cx.x+sub*Cx.w,Cx.y+ar*24+12,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(Wx.x+ag*wc+wc/2,Wx.y+sub*Wx.h,4,0,7);ctx.fill()}
+   txt('Renkli çerçeveler: hangi 64 sütun hangi kafadan. Her kutu 32 gerçek sütun.',30,300,11,'#9aa3b6');
+   if(pr>0){ctx.globalAlpha=pr;txt('+  '+c.bn,330,340,14,'#ffc82e');txt('= residual sonrası  '+R+'×768',Rx.x,Rx.y-14,13,'#e8ebf2');
+     for(r=0;r<R;r++){txt(c.rl[r],Rx.x-8,Rx.y+r*24+16,12,'#9aa3b6','right');for(g=0;g<GG;g++)rect(Rx.x+g*cw,Rx.y+r*24,cw-1,23,col(B[r*D+g*PP]+OUT[r*D+g*PP],2))}
+     frame(Rx.x,Rx.y,Rx.w,Rx.h);ctx.globalAlpha=1}},
+  live:function(t){var R=c.R,CAT=c.CAT(),WO=c.WO(),OUT=c.OUT(),B=c.base(),p1=clamp(t/.7,0,1),idx=Math.min(R*GG-1,Math.floor(p1*R*GG)),r=Math.floor(idx/GG),j=(idx%GG)*PP;
+   var pr=[0,1,2].map(function(k){return '('+f2(CAT[r*D+k])+')('+f2(WO[k*D+j])+')'});
+   var s='çarpım['+c.rh[r]+']['+(j+1)+'] = c₁·W₁ + … + c₇₆₈·W₇₆₈ = '+pr.join(' + ')+' + … = <b>'+f2(OUT[r*D+j])+'</b>';
+   if(t>.72)s+='<br>residual: '+c.bn.split(' ')[0]+' + çarpım = '+f2(B[r*D+j])+' + ('+f2(OUT[r*D+j])+') = <b>'+f2(B[r*D+j]+OUT[r*D+j])+'</b>';return s},
+  say:c.say,neden:c.neden,soz:c.soz,elde:c.elde}}
+ function ffnG(c){return {dur:c.dur,tag:c.tag,
+  draw:function(t){var F=c.F(),R=c.R,B=c.base(),ys=[48,150,252,354],hh=R*16,sg=Math.min(3,Math.floor(t*4)),lt=t>=1?1:t*4-sg,r,g,nm=['LN('+c.bn+')  '+R+'×768','H = ReLU(N·W₁)  '+R+'×3072','F = H·W₂  '+R+'×768',c.bn+' + F  '+R+'×768'],arr=[F.N,F.Hr,F.O2,F.Out],bx=[24,48,24,24],st=[32,64,32,32],sc=[2,3,1.5,2];
+   for(var s=0;s<4;s++){var vis=s<sg?R:s===sg?lt*R:0;txt(nm[s],30,ys[s]-6,12,s===sg?HL:'#e8ebf2');
+     for(r=0;r<R;r++){txt(c.rl[r],24,ys[s]+r*16+12,11,'#9aa3b6','right');for(g=0;g<bx[s];g++){var on=r<vis,v=arr[s][r*(s===1?D3:D)+g*st[s]],z=(s===1&&v===0);rect(30+g*(480/bx[s]),ys[s]+r*16,480/bx[s]-1,15,on?(z?'#10131b':col(v,sc[s])):EMPTY)}}
+     frame(30,ys[s],480,hh-1,s===sg?HL:'#4a5468')}
+   txt('× W₁ (768×3072)',530,ys[0]+hh+22,12,'#9aa3b6');txt('ReLU: negatifleri 0 yapar',530,ys[1]+8,12,'#9aa3b6');txt('× W₂ (3072×768)',530,ys[1]+hh+22,12,'#9aa3b6');txt('+ residual',530,ys[2]+hh+22,12,'#9aa3b6');
+   txt('3072 = 4 × 768: ortada geniş çalışma alanı',530,ys[0]+hh+40,11,'#6b7589');txt('ReLU sonrası sayıların %'+Math.round(F.zero*100)+'\'i sıfır (koyu)',530,ys[1]+26,12,HL);
+   (c.notes||[]).forEach(function(s,i){txt(s,530,ys[2]+8+i*17,11,'#9aa3b6')})},
+  live:function(t){var F=c.F(),R=c.R,B=c.base(),sg=Math.min(3,Math.floor(t*4)),r=R-1,p=[0,1,2].map(function(k){return '('+f2(F.N[r*D+k])+')('+f2(0.05*hsh(c.s1,k,0))+')'});
+   if(sg===0)return 'N = LN('+c.bn+'): her satır 0 ortalama, 1 varyans. «'+c.rh[r]+'» satırı ilk üç sayı: '+[0,1,2].map(function(k){return f2(F.N[r*D+k])}).join(', ');
+   if(sg===1)return 'H['+c.rh[r]+'][1] = n₁·W₁ + … + n₇₆₈·W₇₆₈ = '+p.join(' + ')+' + … = '+f2(F.Hp[r*D3])+' → ReLU → <b>'+f2(F.Hr[r*D3])+'</b>';
+   if(sg===2)return 'F['+c.rh[r]+'][1] = h₁·W₁ + … + h₃₀₇₂·W₃₀₇₂ (3072 çarpım) = <b>'+f2(F.O2[r*D])+'</b>';
+   return 'residual: '+c.bn.split(' ')[0]+' + F = '+f2(B[r*D])+' + ('+f2(F.O2[r*D])+') = <b>'+f2(F.Out[r*D])+'</b>'},
+  say:c.say,neden:c.neden,soz:c.soz,elde:c.elde}}
+ var HE=function(h){return EN().h(h)},HD=function(h){return DS().h(h)},HC=function(h){return CR().h(h)};
+ var ENL=['7','+','5','='],ENH=ENL;
+ var SAYS='Sayılar rastgele ağırlıklardan gerçekten hesaplanır (768 boyut, 12 kafa); gerçek bir T5\'in öğrenilmiş ağırlığı değil.';
+ /* -- ENCODER -- */
+ var e2=prodG({dur:30,tag:'E2 · Encoder: LN(x)·W → Q, K, V',title:function(p){return (p+1)+'/3 — '+['Q','K','V'][p]+' = LN(x)·W_'+['Q','K','V'][p]+' (enc)'},sub:'Sıra: Q → K → V',
+  ph:[0,1,2].map(function(p){return {nm:['Q','K','V'][p],col:PCOL[p],R:4,rl:ENL,labL:'LN(x_enc)  4×768',labW:'W_'+['Q','K','V'][p]+'  768×768',labO:['Q','K','V'][p]+'  4×768',L:function(){return X},W:function(){return [WQ,WK,WV][p]},O:function(){return [Q,K,V][p]}}}),
+  notes:['Her kutu 32 gerçek sütunu temsil ediyor (768 sütun 24 kutuya sıkıştırıldı).','Encoder\'ın KENDİ W_Q, W_K, W_V tabloları var (decoder\'ınkilerden ayrı).','Aynı W dört soru satırı için de kullanılır; satırlar birbirine karışmaz.'],
+  say:'Encoder soruyu okurken her token için <b>üç ayrı</b> hesap yapar: LN(x) sırayla W_Q, W_K, W_V ile çarpılır. Her hücre = x\'in bir satırı ile W\'nin bir sütununun nokta çarpımı (768 çarpım). Bu işlem GPT\'deki ile <b>aynı</b>; fark sonraki adımlarda (maske yok).',
+  neden:'Her soru token\'ı ayrı bir «soru» (Q), «etiket» (K) ve «içerik» (V) kartına ihtiyaç duyar; dikkat bunlarla işler.',soz:'«Her kelime için üç kart çıkardım: ne arıyorum, ben neyim, ne taşıyorum.»',elde:'Q, K, V: her biri 4×768. '+SAYS});
+ var e3={dur:12,tag:'E3 · Encoder: 12 kafaya dilimle',
+  draw:function(t){var gap=ease((t-.12)/.45)*10,sw=828/H,nm=['Q  4×768','K  4×768','V  4×768'],arrs=[Q,K,V],hi=t>.7?Math.min(H-1,Math.floor((t-.7)/.3*H)):-1;
+   for(var s=0;s<3;s++){var y=40+s*115;txt(nm[s],30,y-8,13,'#e8ebf2');for(var i=0;i<H;i++){var x=30+i*sw+i*gap,vc=8,cw=sw/vc,ch=62/4;
+     for(var r=0;r<4;r++)for(var m=0;m<vc;m++)rect(x+m*cw,y+r*ch,cw-.5,ch-.5,col(arrs[s][r*D+i*DK+m*8],3));frame(x,y,sw-1,62,'hsl('+(i*30)+',70%,62%)');if(i===hi)rect(x-2,y-2,sw+3,66,null,HL,2)}}
+   if(t>.45)for(var i2=0;i2<H;i2++)txt(String(i2+1),30+i2*sw+i2*gap+sw/2,376,11,'hsl('+(i2*30)+',70%,70%)','center');if(t>.45)txt('kafa',4,376,11,'#9aa3b6','left');
+   if(hi>=0)txt('Kafa '+(hi+1)+' = Q, K, V\'nin '+(hi+1)+'. dilimleri (her biri 4×64)',500,22,13,HL,'center')},
+  live:function(t){return 'Her tablo: 4×768 → 12 × (4×64). <b>Hiç hesap yok</b>, sütunlardan kesme. Toplam 3 × 12 = <b>36 küçük tablo</b>.'},
+  say:'Q, K, V\'nin 768 sütunu 12 dilime (64\'er sütun) bölünür; dilim N üçü bir araya gelince <b>kafa N</b> olur. 12 kafa bağımsız çalışır, her biri farklı bir ilişkiye bakabilir.',
+  neden:'Tek büyük dikkat yerine 12 küçük dikkat: her kafa soruda başka bir ilişkiyi (ör. «= → sayılar», «+ → işlem») yakalayabilir.',soz:'«Kartları 12 küçük bakış açısına böldüm.»',elde:'12 kafa × (Q, K, V: 4×64).'};
+ var e4=scoreG({dur:30,tag:'E4 · Encoder: Q·Kᵀ → skor → softmax (MASKESİZ)',h:HE,Q:function(){return Q},K:function(){return K},Rq:4,Rk:4,qn:'Q',kn:'K',rl:ENL,cl:ENL,rh:ENH,ch:ENH,mask:false,
+  notes:['MASKE YOK: 4×4 tablonun HER hücresi yüzdeyle dolar; token sağındakine de bakar.','GPT\'de (decoder-only) sağ üst üçgen ✗ olurdu.'],
+  say:'Kafa N: Q<sub>N</sub> (4×64) ile K<sub>N</sub>ᵀ (64×4) çarpılır → 4×4 skor; ÷8 (=√64). <b>Maske uygulanmaz</b>: soru baştan bilinen bir metin, bu yüzden «=» sağdaki/soldaki her token\'a bakabilir. Her satır softmax\'tan geçip yüzde olur. Kafa seçiciyle farklı kafalara bak.',
+  neden:'Soruyu bir bütün olarak anlamak için her token\'ın tüm soruya bakması gerekir; gelecek yasağının (maske) bir sebebi yok.',soz:'«Her kelimeye sordum: bu soruda kim kimle ilgili? Sağdakilere de baktım.»',elde:'Her kafa için 4×4 yüzde tablosu, tamamı dolu (hiç ✗ yok).'});
+ var e5=avG({dur:22,tag:'E5 · Encoder: yüzde × V → çıktı',h:HE,V:function(){return V},Rq:4,Rk:4,vn:'V',rl:ENL,cl:ENL,rh:ENH,ch:ENH,mask:false,notes:['Çıktının her satırı = V satırlarının yüzdelerle karışımı; maske olmadığı için 4 satırın HEPSİ 4 token\'dan bilgi alır.'],
+  say:'Yüzde tablosu (4×4) ile V dilimi (4×64) çarpılır. Her çıktı satırı, V satırlarının yüzdelerle <b>ağırlıklı toplamı</b>. Maskesiz olduğu için «7» bile «5» ve «=»\'in bilgisini alır.',
+  neden:'Yüzdeler «kime bak» der, V «ne al» der; ikisi çarpılınca token başka token\'lardan bilgi toplar.',soz:'«Baktığım kelimelerin bilgisini, ne kadar baktıysam o oranda topladım.»',elde:'Kafa başına 4×64 çıktı; her satır soruyu bağlamıyla taşıyor.'});
+ var e6=woG({dur:22,tag:'E6 · Encoder: 12 kafayı yapıştır → ×W_O → residual',R:4,rl:ENL,rh:ENH,CAT:function(){return EN().CAT},WO:function(){return EN().WO},OUT:function(){return EN().OUT},base:function(){return X},bn:'x (asıl x, residual)',wn:'W_O',
+  say:'12 kafanın 4×64\'lük çıktıları <b>yan yana yapıştırılır</b> (toplanmaz) → 4×768; W_O ile bir kez çarpılıp kafalar harmanlanır ve sonuç kısayoldan bekleyen x\'e eklenir (residual).',
+  neden:'Kafaların bulgularını tek bir 768\'lik karta toplamak ve ilk bilgiyi (x) kaybetmemek.',soz:'«12 bakış açısını tek kartta birleştirdim, eskisini de üstüne ekledim.»',elde:'4×768: soru token\'ları artık birbirini tanıyan kartlar.'});
+ var e7=ffnG({dur:26,tag:'E7 · Encoder: FFN → BELLEK',R:4,rl:ENL,rh:ENH,F:function(){return EN().F},base:function(){return EN().R},bn:'R',s1:6,notes:['Bu çıktı bu encoder bloğunun sonucu.','Gerçek modelde 12 blok üst üste: bellek 12. bloktan çıkar;','burada tek blok çizildi.'],
+  say:'Her token kendi başına FFN\'den geçer: 768 → 3072 → ReLU → 768, sonuç residual ile eklenir. <b>Çıkan 4×768 tablo = BELLEK.</b> Bir kez hesaplanır, cevap boyunca değişmez.',
+  neden:'Dikkat bilgiyi taşır, FFN taşınan bilgiyi işler; her token kendi kartında «düşünür».',soz:'«Toplanan bilgiyi işledim. Bu kartlar artık soruyu özetliyor: belleğim.»',elde:'BELLEK: 4×768. Decoder bundan sonra yalnız buna bakacak.'});
+ /* -- DECODER -- */
+ var d1=prodG({dur:26,tag:'D1 · Decoder girdisi: LN(x)·W → Q, K, V (self)',title:function(p){return (p+1)+'/3 — '+['Q','K','V'][p]+' = LN(x)·W_'+['Q','K','V'][p]+' (dec)'},sub:'Girdi: «<s> 1 2» (3 satır)',
+  ph:[0,1,2].map(function(p){return {nm:['Q','K','V'][p],col:PCOL[p],R:3,rl:DL,labL:'LN(x_dec)  3×768',labW:'W_'+['Q','K','V'][p]+' (self)  768×768',labO:['Q','K','V'][p]+'  3×768',L:function(){return DXa},W:function(){return DS().W[p]},O:function(){return [DS().Q,DS().K,DS().V][p]}}}),
+  notes:['Decoder\'ın self-attention ağırlıkları encoder\'dakilerden AYRI tablolar.','3 satır: yazılmış cevap token\'ları (başlangıç işareti + 2 rakam).','Henüz soruyu hiç görmedi: o iş çapraz dikkatte.'],
+  say:'Decoder girdisi <b>soru değil, cevabın şimdiye kadarki kısmı</b>: «&lt;s&gt; 1 2». Aynı üç çarpım (W_Q, W_K, W_V) burada da var ama <b>3 satırlı</b> ve decoder\'ın kendi ağırlıklarıyla.',
+  neden:'Cevap token\'ları önce birbirine bakar: «ne yazmıştım, tutarlı olmalıyım».',soz:'«Şu ana kadar ne yazdığıma bakmak için üç kartı çıkardım.»',elde:'Q, K, V: 3×768 (decoder self). '+SAYS});
+ var d2=scoreG({dur:26,tag:'D2 · Decoder: maskeli skor + softmax (3×3)',h:HD,Q:function(){return DS().Q},K:function(){return DS().K},Rq:3,Rk:3,qn:'Q',kn:'K',rl:DL,cl:DL,rh:DLH,ch:DLH,mask:true,
+  notes:['MASKE VAR: her cevap token\'ı yalnız kendinden ÖNCEKİLERE bakar (✗ = geleceği görme).','Neden? Üretimde gelecek token henüz yazılmamış; eğitimde de aynı kural geçerli.'],
+  say:'GPT\'deki dikkatin aynısı: 3×3 skor, <b>üst üçgen ✗ (maske)</b>, sonra satır softmax. «1» yalnız «&lt;s&gt;» ve kendine, «2» ise üçüne de bakar.',
+  neden:'Üretirken sağdaki token yok; eğitimde de modele cevabı «hile» ile göstermemek için aynı kural.',soz:'«Yalnız şimdiye kadar yazdıklarıma baktım; henüz yazmadıklarımı göremem.»',elde:'3×3 maskeli yüzde tablosu (alt üçgen).'});
+ var d3=avG({dur:20,tag:'D3 · Decoder: yüzde × V',h:HD,V:function(){return DS().V},Rq:3,Rk:3,vn:'V',rl:DL,cl:DL,rh:DLH,ch:DLH,mask:true,notes:['«<s>» satırı yalnız kendi V\'sinin %100\'ünü alır (başka kimseye bakamaz).'],
+  say:'Maskeli yüzdeler V ile çarpılır: her cevap token\'ı yalnız <b>önceki</b> cevap token\'larının bilgisini karıştırır.',neden:'Cevabın kendi içinde tutarlı olması: «2»\'yi yazarken «1»\'i bilmek.',soz:'«Önceki kelimelerimden bilgi topladım.»',elde:'3×64 çıktı / kafa.'});
+ var d4=woG({dur:20,tag:'D4 · Decoder: yapıştır → ×W_O → residual',R:3,rl:DL,rh:DLH,CAT:function(){return DS().CAT},WO:function(){return DS().WO},OUT:function(){return DS().OUT},base:function(){return DXa},bn:'x (residual)',wn:'W_O (self)',
+  say:'Decoder self-attention\'ın 12 kafası yapıştırılır, W_O ile harmanlanır, x\'e eklenir → <b>Z</b> (3×768). Z, cevabın kendi içinde birleşmiş hâli ama <b>soruyu hâlâ görmedi</b>.',
+  neden:'Kafaları tek karta toplamak.',soz:'«Yazdıklarımı birleştirdim; şimdi soruya bakma sırası.»',elde:'Z: 3×768 (çapraz dikkatin Q kaynağı).'});
+ /* -- ÇAPRAZ DİKKAT -- */
+ var x1=prodG({dur:34,tag:'X1 · ÇAPRAZ: Q = Z·W_Q (decoder), K,V = BELLEK·W (encoder)',title:function(p){return (p+1)+'/3 — '+['Q','K','V'][p]+(p===0?' ← DECODER (Z)':' ← ENCODER (bellek)')},sub:'Çapraz dikkat: kaynaklar farklı',
+  ph:[{nm:'Q',col:PCOL[0],R:3,rl:DL,labL:'Z (decoder)  3×768',labW:'W_Q (çapraz)  768×768',labO:'Q  3×768',L:function(){return DS().Z},W:function(){return CR().W[0]},O:function(){return CR().Q}},
+      {nm:'K',col:PCOL[1],R:4,rl:ENL,labL:'BELLEK (encoder)  4×768',labW:'W_K (çapraz)  768×768',labO:'K  4×768',L:function(){return EN().M},W:function(){return CR().W[1]},O:function(){return CR().K}},
+      {nm:'V',col:PCOL[2],R:4,rl:ENL,labL:'BELLEK (encoder)  4×768',labW:'W_V (çapraz)  768×768',labO:'V  4×768',L:function(){return EN().M},W:function(){return CR().W[2]},O:function(){return CR().V}}],
+  notes:['Q: cevap token\'larından (3 satır). K ve V: sorunun belleğinden (4 satır).','Satır sayıları farklı: 3 ve 4. Bu yüzden skor tablosu KARE DEĞİL (3×4).','Bellek hep aynı: K ve V bir kez hesaplanıp saklanabilir.'],
+  say:'<b>Çapraz dikkatin tek farkı:</b> Q, <b>decoder\'ın</b> Z kartlarından (3 satır) çıkar; K ve V ise <b>encoder belleğinden</b> (4 satır) çıkar. Çarpım mekaniği aynı: bir satır × bir sütun. Üç ayrı W (çapraz) tablosu var.',
+  neden:'Cevap token\'ı «soruda neye bakayım?» diye sorar (Q); soru token\'ları kendi etiketini (K) ve içeriğini (V) sunar.',soz:'«Sorum benden geldi; ama aradığım bilgi sorunun belleğinde duruyor.»',elde:'Q 3×768 · K 4×768 · V 4×768. '+SAYS});
+ var x2=scoreG({dur:28,tag:'X2 · ÇAPRAZ: Q·Kᵀ → skor → softmax (3×4)',h:HC,Q:function(){return CR().Q},K:function(){return CR().K},Rq:3,Rk:4,qn:'Q',kn:'K',rl:DL,cl:ENL,rh:DLH,ch:ENH,mask:false,
+  notes:['Tablo DİKDÖRTGEN: satır = cevap token\'ı (3), sütun = SORU token\'ı (4).','MASKE YOK: soru zaten bilinen geçmiş; her cevap token\'ı sorunun HER token\'ına bakabilir.'],
+  say:'3×4 skor: «bu cevap token\'ı, sorunun şu token\'ına ne kadar bakıyor?» Satır softmax ile yüzde olur. Maske yok. Kafa seçiciyle her kafanın soruda başka bir yere baktığını görebilirsin.',
+  neden:'Cevabı yazarken soruda hangi sayıların işe yarayacağını bulmak: «1»i yazarken «7» ve «5»e bak.',soz:'«Sorunun hangi kelimesi şimdi işime yarıyor?»',elde:'Kafa başına 3×4 yüzde tablosu: cevap token\'ı → soru token\'ı.'});
+ var x3=avG({dur:22,tag:'X3 · ÇAPRAZ: yüzde × V (soruyu cevaba taşı)',h:HC,V:function(){return CR().V},Rq:3,Rk:4,vn:'V',rl:DL,cl:ENL,rh:DLH,ch:ENH,mask:false,notes:['V (4×64) SORU token\'larının içeriği; çıktı (3×64) CEVAP token\'larına gidiyor.'],
+  say:'Yüzdeler (3×4) ile V (4×64) çarpılır: her <b>cevap</b> token\'ı, <b>sorunun</b> token\'larından yüzdelerle bilgi toplar. Soru ile cevap burada birleşiyor.',neden:'Cevap, sorudan alınan bilgiyle üretilir: toplama sonucu için 7 ve 5\'in içeriği gerekir.',soz:'«Baktığım yerlerden bilgi aldım, kartıma ekledim.»',elde:'Her cevap token\'ı için sorudan toplanmış 3×64 / kafa.'});
+ var x4=woG({dur:20,tag:'X4 · ÇAPRAZ: yapıştır → ×W_O → residual',R:3,rl:DL,rh:DLH,CAT:function(){return CR().CAT},WO:function(){return CR().WO},OUT:function(){return CR().OUT},base:function(){return DS().Z},bn:'Z (residual)',wn:'W_O (çapraz)',
+  say:'Çapraz dikkatin 12 kafası yapıştırılır, W_O ile harmanlanır, <b>Z\'ye eklenir</b>. Cevap token\'larının kartı artık hem yazdıklarını hem <b>sorudan topladığı bilgiyi</b> taşıyor.',
+  neden:'Sorudan gelen bilgiyi cevabın kartına katmak (residual: kendi bilgin kaybolmasın).',soz:'«Soruyu da kartıma kattım.»',elde:'Z′: 3×768, soruyla zenginleşmiş decoder kartları.'});
+ var f1=ffnG({dur:26,tag:'F1 · Decoder FFN: 768 → 3072 → 768',R:3,rl:DL,rh:DLH,F:function(){return FD().F},base:function(){return CR().Z},bn:'Z′',s1:75,notes:['Gerçek modelde bu blok (self + çapraz + FFN) 12 kez üst üste.'],
+  say:'Her cevap token\'ı kendi başına FFN\'den geçer; sorudan ve kendinden topladığı bilgiyi işler. Bu decoder bloğunun sonu.',neden:'Toplanan bilgiyi işleyip bir sonraki bloğa (ya da çıkışa) hazırlamak.',soz:'«Topladığım her şeyi düşünüp özetledim.»',elde:'3×768: son cevap kartları. Sıradaki token için yalnız SON satır kullanılır.'});
+ var o1={dur:18,tag:'O1 · Çıkış: son kart · tablo → sonraki token',
+  draw:function(t){var F=FD(),n=CAND.length,k=Math.min(n,Math.floor(clamp(t/.6,0,1)*n+.001)),pk=clamp((t-.6)/.4,0,1),best=0,i;for(i=1;i<n;i++)if(F.p[i]>F.p[best])best=i;
+   txt('Son satır: «2» konumundaki kart  1×768  ·  her aday için nokta çarpım ÷16',40,36,13,'#e8ebf2');
+   for(i=0;i<n;i++){var y=64+i*28,vis=i<k+(t>=.6?n:0);txt(CAND[i],70,y+15,14,i===best&&pk>.5?HL:'#e8ebf2','right');
+     if(vis||t>=.6){rect(90,y,260,20,EMPTY);rect(90,y,Math.max(2,clamp((F.lg[i]+2)/8,0,1)*260),20,i===best&&pk>.5?'rgba(255,200,46,.55)':'rgba(110,160,255,.55)');txt(f2(F.lg[i]),360,y+15,12,'#9aa3b6')}
+     if(pk>0){txt(pct(F.p[i]),520,y+15,13,i===best&&pk>.5?HL:'#9aa3b6');rect(580,y+3,clamp(F.p[i],0,1)*300*pk,14,i===best&&pk>.5?'rgba(255,200,46,.7)':'rgba(95,207,138,.5)')}}
+   txt('puan (logit)',90,56,11,'#9aa3b6');txt('softmax → olasılık',520,56,11,'#9aa3b6');
+   if(pk>.7)txt('Seçilen: «'+CAND[best]+'» → cevap bitti (bitiş işareti)',90,416,14,HL);
+   txt('Şematik: ağırlıklar rastgele olduğu için «<e>» puanına +3 elle eklendi; eğitilmiş ağda doğru token böyle yükselirdi.',40,448,11,'#6b7589')},
+  live:function(t){var F=FD(),best=0,i;for(i=1;i<CAND.length;i++)if(F.p[i]>F.p[best])best=i;var d=0,k=[0,1,2].map(function(j){return '('+f2(F.F.Out[2*D+j])+')('+f2(F.EV[best][j])+')'});
+   return t<.6?'puan['+CAND[best].replace('<','&lt;').replace('>','&gt;')+'] = (c₁e₁ + … + c₇₆₈e₇₆₈) ÷ 16 = ('+k.join(' + ')+' + …) ÷ 16'+(CAND[best]==='<e>'?' + 3 (şematik)':''):'softmax: en yüksek olasılık «'+CAND[best].replace('<','&lt;').replace('>','&gt;')+'» = <b>'+pct(F.p[best])+'</b>'},
+  say:'Yalnız <b>son satır</b> («2» konumu) kullanılır: 768 sayılık kart, sözlükteki <b>her aday token\'ın</b> kimlik kartıyla (embedding tablosunun devriği) nokta çarpılır → puanlar → softmax → olasılık. En yüksek olan seçilir ve cevaba eklenir.',
+  neden:'Kartı bir token\'a çevirmenin yolu: «hangi token\'ın kimliğine en çok benziyor?»',soz:'«Son kartıma en çok bitiş işareti uydu; cevabım bitti.»',elde:'Sıradaki token (burada bitiş işareti). Üretimde bu token girdiye eklenir ve decoder bir tur daha çalışır.'};
 
  var l1={dur:16,tag:'L1 · Döngü: bellek bir kez, decoder her adımda',
   draw:function(t){var k=Math.min(3,Math.floor(clamp(t,0,.999)*4));var out=['1','2','<e>'];
@@ -2057,18 +2187,17 @@ var ENCDEC=(function(){
   neden:'Çeviri ve özet gibi işlerde girdi uzun, çıktı kısa olabilir; girdiyi bir kez işleyip saklamak tasarruf sağlar.',
   soz:'«Soruyu bir kere okudum. Şimdi cevabı kelime kelime yazıyorum, her seferinde defterime bakarak.»',
   elde:'Tam bir encoder-decoder üretim döngüsü: bellek sabit, decoder tur tur uzar.'};
- var ORD=['e1','e2','e3','d1','x1','x2','o1','l1'],SCN=[e1,e2,e3,d1,x1,x2,o1,l1];
- SCN.forEach(function(s){});
- return {ORD:ORD,SCN:SCN,
-  SHORT:{e1:'Soru → kartlar',e2:'Encoder: maskesiz dikkat',e3:'FFN → bellek',d1:'Decoder girdisi + maskeli',x1:'Çapraz dikkat: soruya bakış',x2:'Yüzde × V karışım',o1:'FFN → sonraki token',l1:'Döngü: bellek bir kez'},
-  CRUMB:{e1:'Encoder › Soru → embedding kartları',e2:'Encoder › Maskesiz self-attention',e3:'Encoder › FFN → BELLEK',d1:'Decoder › Girdi + maskeli self-attention',x1:'Decoder › ÇAPRAZ dikkat (Q decoder, K/V bellek)',x2:'Decoder › Yüzde × V',o1:'Decoder › FFN → logits → sonraki token',l1:'Bütün resim › Döngü'},
-  COLS:{e1:[0,2],e2:[3,10],e3:[11,16],d1:[17,23],x1:[24,28],x2:[28,30],o1:[31,39],l1:null}}})();
+ var ORD=['e1','e2','e3','e4','e5','e6','e7','d1','d2','d3','d4','x1','x2','x3','x4','f1','o1','l1'],SCN=[e1,e2,e3,e4,e5,e6,e7,d1,d2,d3,d4,x1,x2,x3,x4,f1,o1,l1];
+ return {ORD:ORD,SCN:SCN,HV:[e4,e5,d2,d3,x2,x3],
+  SHORT:{e1:'Soru → kartlar',e2:'Enc: LN(x)·W → Q,K,V',e3:'Enc: 12 kafaya dilim',e4:'Enc: skor + softmax (maskesiz)',e5:'Enc: yüzde × V',e6:'Enc: yapıştır, W_O, residual',e7:'Enc: FFN → bellek',d1:'Dec: LN(x)·W → Q,K,V',d2:'Dec: maskeli skor + softmax',d3:'Dec: yüzde × V',d4:'Dec: yapıştır, W_O, residual',x1:'Çapraz: Q decoder, K,V bellek',x2:'Çapraz: skor 3×4 + softmax',x3:'Çapraz: yüzde × V',x4:'Çapraz: yapıştır, W_O, residual',f1:'Dec: FFN',o1:'Çıkış: sonraki token',l1:'Döngü: bellek bir kez'},
+  CRUMB:{e1:'Encoder › Soru → embedding kartları',e2:'Encoder › LN(x) · W_Q, W_K, W_V',e3:'Encoder › 12 kafaya dilim',e4:'Encoder › Q·Kᵀ → skor → softmax (maskesiz)',e5:'Encoder › Yüzde × V',e6:'Encoder › 12 kafa → W_O → residual',e7:'Encoder › FFN → BELLEK',d1:'Decoder › LN(x) · W (self) → Q, K, V',d2:'Decoder › Maskeli skor + softmax',d3:'Decoder › Yüzde × V',d4:'Decoder › 12 kafa → W_O → residual',x1:'Decoder › ÇAPRAZ: Q decoder\'dan, K/V bellekten',x2:'Decoder › ÇAPRAZ: skor (3×4) + softmax',x3:'Decoder › ÇAPRAZ: yüzde × V',x4:'Decoder › ÇAPRAZ: 12 kafa → W_O → residual',f1:'Decoder › FFN',o1:'Çıkış › tablo → sonraki token',l1:'Bütün resim › Döngü'},
+  COLS:{e1:[0,2],e2:[3,5],e3:[5,5],e4:[6,7],e5:[8,8],e6:[9,10],e7:[11,16],d1:[17,20],d2:[21,21],d3:[21,21],d4:[22,23],x1:[24,26],x2:[27,27],x3:[28,28],x4:[29,30],f1:[31,35],o1:[36,39],l1:null}}})();
 
 
 var tourE=mkTour({arch:'ed',tag:'🔀 Encoder-decoder turu: soru → encoder → bellek → çapraz dikkat → decoder',title:'🔀 Encoder-decoder turu — yol haritası (3B T5 mimarisinde aynı sırayla ilerler)',
- ORD:ENCDEC.ORD,SCN:ENCDEC.SCN,hvSc:[],SHORT:ENCDEC.SHORT,CRUMB:ENCDEC.CRUMB,COLS:ENCDEC.COLS,
+ ORD:ENCDEC.ORD,SCN:ENCDEC.SCN,hvSc:ENCDEC.HV,SHORT:ENCDEC.SHORT,CRUMB:ENCDEC.CRUMB,COLS:ENCDEC.COLS,
  cap1:'Solda/üstte T5 tarzı encoder-decoder mimarisi (3B). Üst satır encoder, alt satır decoder.',capOut:'Tur bitti: soru → encoder → bellek → çapraz dikkat → decoder → sonraki token.',
- liveIntro:'Encoder-decoder turu: soru («7 + 5 =») encoder\'a girer, maskesiz dikkatle okunur, FFN\'den geçip BELLEK olur. Decoder cevabı («1 2») maskeli dikkatle yazar, çapraz dikkatle belleğe bakar. Sayılar şematik örnek.',
+ liveIntro:'Encoder-decoder turu (18 durak): soru («7 + 5 =») encoder\'da LN·W → Q,K,V → skor/softmax (maskesiz) → ×V → W_O → FFN → BELLEK. Decoder cevabı maskeli dikkatle yazar, ÇAPRAZ dikkatle belleğe bakar, FFN\'den çıkışa gider. Hesaplar 768 boyutlu, rastgele ağırlıklarla gerçekten yapılır.',
  sayIntro:'<b>🔀 Encoder-decoder turu.</b> Decoder-only modellerde (GPT-2, Llama…) soru ve cevap tek dizidir. Burada <b>iki ayrı dizi</b> var: üst satır <b>encoder</b> soruyu <b>maskesiz</b> okuyup <b>bellek</b> üretir; alt satır <b>decoder</b> cevabı token token yazar, her blokta <b>çapraz dikkatle</b> belleğe bakar (Q decoder\'dan, K ve V bellekten). Örnek: «7 + 5 =» → «1 2». Şekiller ve işlem sırası gerçek; <b>sayılar şematik</b>, gerçek T5 ağırlığı yok.',
  sayOut:'<b>Tur bitti.</b> Soru encoder\'da bir kez okunur → bellek. Decoder her adımda maskeli self-attention + çapraz dikkat + FFN ile bir token üretir. Decoder-only modelde çapraz dikkat yoktur: soru token\'ları da aynı akıştadır.'});
 var SC=[tour].concat(TEMEL).concat(SCN).concat(OSS).concat([tourO,tourR,tourM,tourE]),cur=0,t=0,playing=true,last=0,lastLive='',lastSay=null;
@@ -2112,6 +2241,7 @@ document.getElementById('bPlay').onclick=function(){playing=!playing;if(playing&
 document.getElementById('bRe').onclick=function(){t=0;playing=true;document.getElementById('bPlay').textContent='⏸ Duraklat'};
 (function(){var b=document.body,f=document.getElementById('stFull');function set(v){b.classList.toggle('stfull',v);f.textContent=v?'✕ Kapat':'⛶ Tam ekran';window.dispatchEvent(new Event('resize'))}
 f.onclick=function(){set(!b.classList.contains('stfull'))};
+var fsS=document.getElementById('fsScrub'),mS=document.getElementById('scrub');fsS.oninput=function(){mS.value=fsS.value;mS.dispatchEvent(new Event('input'))};setInterval(function(){if(document.body.classList.contains('stfull')&&document.activeElement!==fsS)fsS.value=mS.value},200);
 document.getElementById('fsX').onclick=function(){set(false)};
 document.getElementById('fsPrev').onclick=function(){document.getElementById('bPrev').click()};
 document.getElementById('fsNext').onclick=function(){document.getElementById('bNext').click()};
