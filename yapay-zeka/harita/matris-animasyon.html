@@ -20,6 +20,17 @@ body.tourmode #arch3d{display:block}
 #arch3d.live iframe{pointer-events:auto}
 #f3dBtn{position:absolute;right:8px;bottom:8px;font-size:12px;padding:4px 8px;opacity:.85}
 @media(min-width:1280px){body.tourmode .wrap{max-width:1560px}body.tourmode .stage{flex-direction:row;align-items:stretch}body.tourmode #arch3d{flex:0 0 44%;height:auto;min-height:420px}body.tourmode .cv{flex:1 1 0;min-width:0}}
+.stage{position:relative}
+#stFull{position:absolute;right:8px;top:8px;z-index:5;font-size:12px;padding:4px 9px;opacity:.9}
+#fsBar{display:none}
+body.stfull{overflow:hidden}
+body.stfull .stage{position:fixed;inset:0;z-index:9000;background:#07090f;padding:10px 10px 56px;flex-direction:row;align-items:stretch;gap:10px}
+body.stfull #arch3d{flex:0 0 46%;height:auto;min-height:0}
+body.stfull .cv{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center}
+body.stfull canvas{width:100%;height:auto;max-height:100%;object-fit:contain}
+body.stfull #stFull{top:14px;right:14px}
+body.stfull #fsBar{display:flex;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:9100;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(14,17,24,.92)}
+@media(max-width:900px){body.stfull .stage{flex-direction:column}body.stfull #arch3d{flex:0 0 40%}}
 .tgrp{margin:12px 0 4px}
 #tabsBox{margin:10px 0}
 #tabsBox>summary{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px;color:var(--ink)}
@@ -69,8 +80,8 @@ html.emb body{padding-top:0}
   <label id="autoLab"><input type="checkbox" id="auto"> bitince sonrakine geç</label>
 </div>
 <div class="bar"><input type="range" id="scrub" min="0" max="1000" value="0"></div>
-<div class="stage"><div id="arch3d"><button id="f3dBtn" title="3B görünümü elle gezmek için etkinleştir">🖱️ 3B'yi elle gez</button></div><div class="cv"><canvas id="cv"></canvas></div></div>
-<div class="box live" id="live"></div>
+<div class="stage"><button id="stFull" title="Animasyonu ve 3B mimariyi tam ekran yap (Esc ile çık)">⛶ Tam ekran</button><div id="arch3d"><button id="f3dBtn" title="3B görünümü elle gezmek için etkinleştir">🖱️ 3B'yi elle gez</button></div><div class="cv"><canvas id="cv"></canvas></div></div>
+<div id="fsBar"><button id="fsPrev">◀ Geri</button><button id="fsPlay">⏯ Oynat/Duraklat</button><button id="fsNext">İleri ▶</button><button id="fsX">✕ Kapat (Esc)</button></div><div class="box live" id="live"></div>
 <div class="box say" id="say"></div>
 <p class="note">Dürüst not: x (LayerNorm çıkışı), W_Q/W_K/W_V tohumlu rastgele sayılardır — gerçek GPT-2'nin ağırlıkları değil. Ama şekiller, çarpmalar, ÷√64, maske, softmax, A·V ve yapıştırma <b>gerçekten hesaplanıyor</b>: Q, K, V tabloları 768 terimli toplamlarla sayfa açılırken üretildi, ekrandaki her sayı bu tablolardan okunuyor. Gerçek GPT-2'de ne öğrendiklerini ölçmedik.</p>
 <p class="note">T0–T7: Q ve K'nın sayıları elle seçilmiş küçük bir örnek (öğrenilmiş değil); kurallar gerçek modelle aynı, ÷√d sadelik için atlandı. ①–⑮: yukarıdaki dürüst nottaki gibi tohumlu rastgele ağırlıklar.</p>
@@ -2099,6 +2110,13 @@ function draw(force){
 }
 document.getElementById('bPlay').onclick=function(){playing=!playing;if(playing&&t>=1)t=0;this.textContent=playing?'⏸ Duraklat':'▶ Oynat'};
 document.getElementById('bRe').onclick=function(){t=0;playing=true;document.getElementById('bPlay').textContent='⏸ Duraklat'};
+(function(){var b=document.body,f=document.getElementById('stFull');function set(v){b.classList.toggle('stfull',v);f.textContent=v?'✕ Kapat':'⛶ Tam ekran';window.dispatchEvent(new Event('resize'))}
+f.onclick=function(){set(!b.classList.contains('stfull'))};
+document.getElementById('fsX').onclick=function(){set(false)};
+document.getElementById('fsPrev').onclick=function(){document.getElementById('bPrev').click()};
+document.getElementById('fsNext').onclick=function(){document.getElementById('bNext').click()};
+document.getElementById('fsPlay').onclick=function(){document.getElementById('bPlay').click()};
+addEventListener('keydown',function(e){if(!b.classList.contains('stfull'))return;if(e.key==='Escape')set(false);else if(e.key==='ArrowRight')document.getElementById('bNext').click();else if(e.key==='ArrowLeft')document.getElementById('bPrev').click();else if(e.key===' '){e.preventDefault();document.getElementById('bPlay').click()}})})();
 document.getElementById('f3dBtn').onclick=function(){var d=document.getElementById('arch3d');d.classList.toggle('live');this.textContent=d.classList.contains('live')?'🔒 3B\'yi kilitle':'🖱️ 3B\'yi elle gez'};
 document.getElementById('tPrev').onclick=function(){tourSeek(-1)};document.getElementById('tNext').onclick=function(){tourSeek(1)};
 document.getElementById('bPrev').onclick=function(){if(SC[cur].tour){tourSeek(-1);return}var r=grpRange(cur);if(cur>r[0])go(cur-1)};
