@@ -338,7 +338,7 @@ var s7={dur:18,tag:'⑦ ×W_O ve residual',
   var s='çarpım['+TOK[r]+']['+(j+1)+'] = c₁·W₁ + c₂·W₂ + … + c₇₆₈·W₇₆₈ = '+pr.join(' + ')+' + … = <b>'+f2(OUT[r*D+j])+'</b>';
   if(t>0.72)s+='<br>residual: x + çarpım = '+f2(X[r*D+j])+' + ('+f2(OUT[r*D+j])+') = <b>'+f2(X[r*D+j]+OUT[r*D+j])+'</b>';
   return s},
- say:'Yapıştırılmış <b>tek</b> 4×768 tablo W_O (768×768) ile bir kez çarpılır, sonuç yine <b>tek</b> bir 4×768 olur (kafa başına ayrı tablo yok). W_O, 12 kafanın bulgularını her satırın <b>içinde</b> birbirine karıştırır; satırlar (token\'lar) birbirine karışmaz. Sonra kısayolda bekleyen asıl x eklenir (residual).'};
+ say:'Yapıştırılmış <b>tek</b> 4×768 tablo W_O (768×768) ile bir kez çarpılır, sonuç yine <b>tek</b> bir 4×768 olur (kafa başına ayrı tablo yok). W_O, 12 kafanın bulgularını her satırın <b>içinde</b> birbirine karıştırır; <b>satırları</b> birbirine karıştırmaz. Ama bu satırlar W_O\'dan önce zaten <b>diğer token\'ların bilgisini taşıyor</b> (bir önceki adımda A·V ile toplandı): maskeli GPT\'de «7» satırı yalnız kendini (ilk token), «=» satırı dördünü içerir. Sonra kısayolda bekleyen asıl x eklenir (residual).'};
 
 /* ---------- FFN verisi ---------- */
 var FF=null,D3=3072;
@@ -2121,7 +2121,7 @@ var ENCDEC=(function(){
   say:'Yüzde tablosu (4×4) ile V dilimi (4×64) çarpılır. Her çıktı satırı, V satırlarının yüzdelerle <b>ağırlıklı toplamı</b>. Maskesiz olduğu için «7» bile «5» ve «=»\'in bilgisini alır.',
   neden:'Yüzdeler «kime bak» der, V «ne al» der; ikisi çarpılınca token başka token\'lardan bilgi toplar.',soz:'«Baktığım kelimelerin bilgisini, ne kadar baktıysam o oranda topladım.»',elde:'Kafa başına 4×64 çıktı; her satır soruyu bağlamıyla taşıyor.'});
  var e6=woG({dur:22,tag:'E6 · Encoder: 12 kafayı yapıştır → ×W_O → residual',R:4,rl:ENL,rh:ENH,CAT:function(){return EN().CAT},WO:function(){return EN().WO},OUT:function(){return EN().OUT},base:function(){return X},bn:'x (asıl x, residual)',wn:'W_O',
-  say:'12 kafanın 4×64\'lük çıktıları <b>yan yana yapıştırılır</b> (toplanmaz) → 4×768; W_O ile bir kez çarpılıp kafalar harmanlanır ve sonuç kısayoldan bekleyen x\'e eklenir (residual).',
+  say:'12 kafanın 4×64\'lük çıktıları <b>yan yana yapıştırılır</b> (toplanmaz) → 4×768. Her satır zaten <b>maskesiz</b> dikkatle diğer 3 token\'ın bilgisini de almış (ör. «7» satırında 7, +, 5, = karışımı); W_O satırları karıştırmaz, her satırın içinde kafaları harmanlar ve sonuç kısayoldan bekleyen x\'e eklenir (residual).',
   neden:'Kafaların bulgularını tek bir 768\'lik karta toplamak ve ilk bilgiyi (x) kaybetmemek.',soz:'«12 bakış açısını tek kartta birleştirdim, eskisini de üstüne ekledim.»',elde:'4×768: soru token\'ları artık birbirini tanıyan kartlar.'});
  var e7=ffnG({dur:26,tag:'E7 · Encoder: FFN → BELLEK',R:4,rl:ENL,rh:ENH,F:function(){return EN().F},base:function(){return EN().R},bn:'R',s1:6,notes:['Bu çıktı bu encoder bloğunun sonucu.','Gerçek modelde 12 blok üst üste: bellek 12. bloktan çıkar;','burada tek blok çizildi.'],
   say:'Her token kendi başına FFN\'den geçer: 768 → 3072 → ReLU → 768, sonuç residual ile eklenir. <b>Çıkan 4×768 tablo = BELLEK.</b> Bir kez hesaplanır, cevap boyunca değişmez.',
