@@ -1,5 +1,113 @@
 [
  {
+  "date": "2026-12-03",
+  "title": "Nvidia, SpaceX ile Ortaklık Kurarak Uzayda Veri Merkezleri Kuracak",
+  "note": "Uzay ortamında yüksek performanslı AI hesaplamaları, altyapı maliyetlerini ve gecikmeyi azaltabilir",
+  "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+  "source": "Hacker News",
+  "tags": [
+   "donanım",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Google CellGemma‑E4B: Yeni Nesil Metin‑Üretim Modeli",
+  "note": "Düşük parametreli ama yüksek verimlilik sunan model, büyük ölçekli dağıtımlarda maliyet avantajı sağlıyor",
+  "url": "https://huggingface.co/google/cellgemma-e4b",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "MolmoWeb 2: Açık Görsel Web Ajanları için RL ile İlerleme",
+  "note": "Reinforcement learning ile görsel web ajanlarını güçlendirerek yeni nesil çok-modelli uygulamalara zemin hazırlıyor",
+  "url": "https://huggingface.co/blog/allenai/molmoweb2",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "OpenAI‑Salesforce Ortaklığı: ChatGPT ile İş Akışı Entegrasyonu",
+  "note": "ChatGPT’nin satış ve pazarlama süreçlerine entegrasyonu, kurumsal AI kullanımını genişletecek",
+  "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "LLM’lerde Gizli Akıl Dinamikleri: Latent Reasoning Analizi",
+  "note": "Model içi akıl süreçlerinin anlaşılması, daha tutarlı ve açıklanabilir AI sistemleri geliştirecek",
+  "url": "https://huggingface.co/papers/2612.02425",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "CellGemma: Kanser Tedavisi Keşfinde Hızlandırıcı Model",
+  "note": "Kanser araştırmalarında yeni bir model, biyomedikal AI’nın klinik etkisini artırabilir",
+  "url": "https://deepmind.google/models/gemma/cellgemma/",
+  "source": "Hacker News",
+  "tags": [
+   "bilim",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Voice Code Bench Open ASR Lider Tablosuna Katıldı",
+  "note": "Ses kodlama ve transkripsiyon kalitesinde yeni bir benchmark, ses‑görüntü alanındaki rekabeti kızıştırıyor",
+  "url": "https://huggingface.co/blog/voice-code-bench",
+  "source": "huggingface.co",
+  "tags": [
+   "ses-görüntü",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "OpenAI Economic Research: Frontier Intelligence Kullanımının Artışı",
+  "note": "İş dünyasında sınır aşan akıl modellerinin benimsenmesi, rol ve yetenek dağılımını gösteriyor",
+  "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Anthropic ve OpenAI Gizli İç Modellerini Açmalı",
+  "note": "Şeffaflık talebi, model güvenliği ve rekabeti etkileyerek araştırma topluluğunu yönlendirebilir",
+  "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Google Cloud ile Hugging Face Hub Ödeme Entegrasyonu",
+  "note": "Bulut altyapısında doğrudan ödeme seçeneği, AI projelerinin ölçeklenmesini kolaylaştırıyor",
+  "url": "https://huggingface.co/blog/hub-gcp-marketplace",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "araç"
+  ]
+ },
+ {
   "date": "2026-12-01",
   "title": "DeepMind CellGemma: Hücre‑İlaç Tepkisi Tahmini İçin Açık Model",
   "note": "560M hücre profiliyle eğitilen model, biyomedikal araştırmalarda hızlı ilaç taramasını mümkün kılıyor.",
