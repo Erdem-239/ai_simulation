@@ -1,5 +1,122 @@
 [
  {
+  "date": "2026-12-04",
+  "title": "DeepSeek‑v4.1‑Flash 748B Model Tek RTX 4090’da Çalıştı",
+  "note": "Devasa parametreli modelin tek kartta çalıştırılması, erişilebilirliği artırıyor",
+  "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "OpenAI Alignment Ölçüm Yöntemleri Açıklandı",
+  "note": "Model güvenliği ve etik davranışı izlemek için yeni değerlendirme çerçevesi",
+  "url": "https://openai.com/index/how-we-measure-alignment",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Seoul World Model 2: Gerçek Şehir Simülasyonu",
+  "note": "Şehir ölçeğinde ajan‑tabanlı senaryolar, politika ve planlama araştırmalarını destekliyor",
+  "url": "https://huggingface.co/papers/2612.05086",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Amazon-FMR/Ergo: Yeni Metin Üretim Trend Modeli",
+  "note": "Yüksek indirme ve beğeni sayısı, üretken AI’da yeni bir referans",
+  "url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "MiniMax‑M4: Açık‑Ağırlıklı Çok Modlu MoE Model",
+  "note": "Mixture‑of‑Experts mimarisi, ölçeklenebilir çoklu modalite sunuyor",
+  "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "ChatGPT Plus’da Dots Özelliği Küresel Olarak Yaygınlaştı",
+  "note": "Kullanıcıların günlük görevlerini otomatikleştiren yeni asistan entegrasyonu",
+  "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "GameStation: Uzun‑Horizon Multimodal Ajan Benchmark’ı",
+  "note": "Oyun ortamlarında ajanların çok modal yeteneklerini ölçen yeni test seti",
+  "url": "https://huggingface.co/papers/2612.05164",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Qwen4‑35B‑A3B: Görüntü‑Metin‑Metin Modeli Trend",
+  "note": "Multimodal yetenekleriyle çoklu görevlerde yüksek performans gösteriyor",
+  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Post‑Kuantum WireGuard v2 ve AI Keşifleri Duyuruldu",
+  "note": "Güvenli ağ protokolleri ve AI araştırmalarındaki son gelişmeler bir arada",
+  "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Intentful Dots ile Büyüme İçin Zaman Kazanma",
+  "note": "Küçük işletmelerde görev otomasyonu ve öneri sistemi olarak kullanılabilir",
+  "url": "https://openai.com/business/customer-stories/intentful-dots",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "title": "Mistral‑Multimodal‑Embed‑1B: Özellik Çıkarımı Trend Modeli",
+  "note": "Küçük boyutta yüksek kaliteli çok modal gömme vektörleri üretiyor",
+  "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-12-03",
   "title": "Nvidia, SpaceX ile Ortaklık Kurarak Uzayda Veri Merkezleri Kuracak",
   "note": "Uzay ortamında yüksek performanslı AI hesaplamaları, altyapı maliyetlerini ve gecikmeyi azaltabilir",
