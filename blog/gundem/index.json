@@ -1,5 +1,115 @@
 [
  {
+  "date": "2026-12-05",
+  "title": "unsloth/Qwen4-35B-A3B-GGUF: Görüntü‑Metin‑Metin Modeli",
+  "note": "Açık‑kaynakta 35B parametreli model, çoklu modalite görevlerinde yeni bir çıta koyuyor.",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Sierra, Codex ile 3 Ayı 2 Günde Tamamladı",
+  "note": "Kod üretim platformu, şirket içi verimliliği dramatik şekilde artırdı.",
+  "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "AI’nın 2015’teki Kriptografik Saldırıyı Yeniden Keşfi",
+  "note": "Yapay zekâ, eski güvenlik açıklarını otomatik keşfederek siber savunmayı yeniden şekillendiriyor.",
+  "url": "https://an.dywa.ng/ecc.html",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "llama.cpp Benchmark Dashboard AMD Ryzen ve Radeon İçin",
+  "note": "AMD donanımında LLM performans ölçümü, açık kaynak topluluğu için kritik bir referans sunuyor.",
+  "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Seedance 2.5 ile 20 Saniyelik Hiper‑Gerçekçi Komedi Üretimi",
+  "note": "Düşük maliyetli yüksek kalite video üretimi, içerik yaratımını demokratikleştiriyor.",
+  "url": "https://x.com/DeepTechTR/status/2129094949408788819",
+  "source": "@DeepTechTR",
+  "tags": [
+   "ses-görüntü",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Qwen4-35B-A3B-FP8: FP8 Desteğiyle Verimlilik Artışı",
+  "note": "FP8 quantization, büyük modellerin daha düşük maliyetle çalışmasını sağlıyor.",
+  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Netomi: Kurumsal Dijital Deneyim İçin Agentic Web",
+  "note": "OpenAI’nin en yeni modelleriyle müşteri etkileşimini gerçek zamanlı kişiselleştiriyor.",
+  "url": "https://openai.com/business/customer-stories/netomi-2026",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "VisionPsy2: 1B Altı Parametreli Cihaz‑İçi VLM",
+  "note": "Küçük parametreli ama güçlü görsel‑dil modeli, mobil ve IoT cihazlarında AI kullanımını genişletiyor.",
+  "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+  "note": "Sansürsüz sürüm, araştırmacıların özgür veri setleriyle deneme yapmasına imkan tanıyor.",
+  "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "EVA‑Bench Çok Dilli Değerlendirme: İngilizce Skorları Yetersiz Kaldı",
+  "note": "Model performansını çok dilli ölçütlerle test etmek, küresel uygulamalarda adil kıyaslama sağlıyor.",
+  "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
   "date": "2026-12-04",
   "title": "DeepSeek‑v4.1‑Flash 748B Model Tek RTX 4090’da Çalıştı",
   "note": "Devasa parametreli modelin tek kartta çalıştırılması, erişilebilirliği artırıyor",
