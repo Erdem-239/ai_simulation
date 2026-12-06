@@ -1,5 +1,113 @@
 [
  {
+  "date": "2026-12-06",
+  "title": "Ash: Edge‑Optimized Physical AI Model",
+  "note": "Küçük cihazlarda gerçek‑zaman fiziksel simülasyonları mümkün kılıyor, AI‑yığınlarını genişletiyor",
+  "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "OpenAI‑Anthropic Ortak Açıklaması: Kuantum‑Dirençli Kriptografi",
+  "note": "Post‑quantum kriptografi standartlarının hızlandırılması, AI güvenliğini güçlendirecek",
+  "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "MiniCPM5‑15B‑A2.5B: Yüksek Beğeni Alan Metin Üretim Modeli",
+  "note": "15 B parametreli büyük model, yüksek beğeni ve indirme sayısıyla toplulukta öne çıkıyor",
+  "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Mistral Vibe: Büyük Kod Tabanları İçin Kodlama Ajanı",
+  "note": "Karmaşık projelerde otomatik kod tamamlama ve hata bulma yeteneği, geliştirici verimliliğini yükseltiyor",
+  "url": "https://mistral.ai/products/vibe/",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Qwen 4: On‑Device Cutting‑Edge Intelligence",
+  "note": "Mobil ve uç cihazlarda büyük dil modellerinin çalışmasını sağlayarak AI erişimini demokratikleştiriyor",
+  "url": "https://huggingface.co/blog/qwen4",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Post‑Quantum Kriptografi Geçişi İçin Ortak Açıklama",
+  "note": "Büyük teknoloji firmalarının NIST post‑quantum standartlarını desteklemesi, sektörel güvenliği artırıyor",
+  "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Qwen4‑35B‑A3B‑Strata: Strata‑Optimized Text Generation",
+  "note": "35 B parametreli model, Strata mimarisiyle verimlilik ve performans artışı sağlıyor",
+  "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Claude’a 100 $ Drone Verildi, Sonuçlar Şaşırtıcı",
+  "note": "Fiziksel robotik ortamda LLM kontrolü, gerçek‑dünya uygulamaları için yeni bir gösterge",
+  "url": "https://oleksgorpynich.com/blog/claude-drone",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "IBM‑Granite/Granite‑Docling‑v2‑2B: Görüntü‑Metin‑Metin Modeli",
+  "note": "Metin‑görsel entegrasyonu için hafif ama güçlü bir model, geniş çapta indirme ve beğeni almış",
+  "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "title": "OpenAI Dot Kendi Kendine Keşif Yaptı",
+  "note": "Kendi kendine öğrenen AI sistemlerinin beklenmedik bulgular üretme potansiyeli",
+  "url": "https://echo.ls/dots-cwc/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
   "date": "2026-12-05",
   "title": "unsloth/Qwen4-35B-A3B-GGUF: Görüntü‑Metin‑Metin Modeli",
   "note": "Açık‑kaynakta 35B parametreli model, çoklu modalite görevlerinde yeni bir çıta koyuyor.",
