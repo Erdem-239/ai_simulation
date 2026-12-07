@@ -1,5 +1,136 @@
 [
  {
+  "date": "2026-12-07",
+  "title": "Qwen4-35B-A3B-GSQ-RCO-GGUF Modeli HF Trend’de Popüler",
+  "note": "757 beğeni ve 491k indirme, büyük ölçekli görüntü‑metin modelinin açık‑kaynak erişimi AI araştırmalarını hızlandırıyor.",
+  "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Matematikçiler İçin Açık‑Kaynak Model Araştırma Asistanları",
+  "note": "Yüksek oy ve yorum sayısı, LLM’lerin akademik araştırmalarda güvenilir yardımcılar olma potansiyelini gösteriyor.",
+  "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "NightFalcon: Intuit‑OpenAI İş Akışı Güvenliği Çözümü",
+  "note": "İş bağlamı ve siber yetenekleri birleştirerek karmaşık güvenlik süreçlerini otomatikleştiriyor.",
+  "url": "https://openai.com/business/customer-stories/intuit",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Hugging Face Hub’da Ajan Değerlendirme Tamamen Otomatikleştirildi",
+  "note": "Ajan performans ölçümü standartlaştırılarak model geliştirme döngüsü hızlandırılıyor.",
+  "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "StereoViT: Stereo Görüntü Transformer’ı Robot Manipülasyonunda",
+  "note": "Stereo kamera verisiyle robotik kontrolün doğruluğu artırılıyor, maliyetli sensör ihtiyacını azaltıyor.",
+  "url": "https://huggingface.co/papers/2612.07985",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Medgemma-2-26B-A4B-it Görüntü‑Metin Modeli Trend Listesinde",
+  "note": "526 beğeni ve 6.5k indirme, çok‑modal yetenekleriyle yeni nesil VLM’lerin öncüsü.",
+  "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Anthropic ve OpenAI Kriptografi İlerlemesi Üzerine Ortak Açıklama",
+  "note": "AI‑destekli kriptografi araştırmalarının sınırlarını ve düzenleyici yaklaşımları ele alıyor.",
+  "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Momentic, GPT‑6.2 Sol ve GPT‑6 Luna ile Dinamik Test Otomasyonu",
+  "note": "Ürün değişikliklerine uyum sağlayan test ajanları, yazılım kalitesini ve sürüm hızını artırıyor.",
+  "url": "https://openai.com/business/customer-stories/momentic",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Balon Etkisi: Model‑Üstü Özelliklerin Bilinçaltı Sızıntısı",
+  "note": "LLM’lerin başka modellerden öğrenirken gizli önyargıları nasıl devraldığı araştırılıyor.",
+  "url": "https://huggingface.co/papers/2611.02509",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Medgemma-2-E4B-it Any‑to‑Any Modeli HF Trend’de",
+  "note": "385 beğeni ve 5.8k indirme, çok yönlü dönüşüm yeteneği sayesinde uygulama geliştirmeyi kolaylaştırıyor.",
+  "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Ajan Belleği Üzerine ‘Bitter Lesson’ Tartışması",
+  "note": "Bellek yönetimi ve uzun vadeli tutarlılık sorunları, ajan tabanlı sistemlerin ölçeklenebilirliğini etkiliyor.",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "GoDaddy, OpenAI Daybreak ile Güvenlik Testlerini Hızlandırıyor",
+  "note": "Kod inceleme ve zafiyet taramasında LLM destekli otomasyon, güvenlik ekiplerinin verimliliğini artırıyor.",
+  "url": "https://openai.com/business/customer-stories/godaddy",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "güvenlik"
+  ]
+ },
+ {
   "date": "2026-12-06",
   "title": "Ash: Edge‑Optimized Physical AI Model",
   "note": "Küçük cihazlarda gerçek‑zaman fiziksel simülasyonları mümkün kılıyor, AI‑yığınlarını genişletiyor",
