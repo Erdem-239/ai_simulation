@@ -2251,7 +2251,10 @@ var INKT=(function(){
  /* ziyaret dizisi: Prelude 0-5, çekirdek 6-17 ×3, Coda 18-23 */
  var VL=[],VP=[],v;for(v=0;v<48;v++){if(v<6){VL.push(v);VP.push(0)}else if(v<42){VL.push(6+((v-6)%12));VP.push(1+Math.floor((v-6)/12))}else{VL.push(18+(v-42));VP.push(4)}}
  var PC=['#6ea0ff','#ffc66e','#ff9f45','#e8743b','#5fcf8a'],PN=['Prelude (bir kez)','döngü 1. geçiş','döngü 2. geçiş','döngü 3. geçiş','Coda (bir kez)'];
- var k1L=-1,k1T=0;
+ var k1L=-1,k1T=0,XCa=null;
+ function xcards(){if(XCa)return XCa;XCa=[];var prev=[],r,g,v,cur;for(r=0;r<4;r++){prev.push([]);for(g=0;g<12;g++)prev[r].push(1.7*hsh(161,r,g*2))}
+  for(v=0;v<48;v++){cur=[];for(r=0;r<4;r++){cur.push([]);for(g=0;g<12;g++)cur[r].push(.62*prev[r][g]+.9*hsh(171+VL[v],r,g))}XCa.push(cur);prev=cur}return XCa}
+ function loopArc(x1,x2,cy,lab,c,ly){ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,56);ctx.quadraticCurveTo((x1+x2)/2,cy,x2,56);ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,57);ctx.lineTo(x2-5,47);ctx.lineTo(x2+5,47);ctx.closePath();ctx.fill();txt(lab,(x1+x2)/2,ly,11,c,'center')}
  var k1={dur:26,tag:'K1 · 24 saklı katman → 48 ziyaret',
   draw:function(t){var cur=Math.min(47,Math.floor(t*48)),i,cnt=[];for(i=0;i<24;i++)cnt.push(0);for(i=0;i<=cur;i++)cnt[VL[i]]++;
    var nw=Date.now();if((cur!==k1L||nw-k1T>500)&&f3&&f3ok&&f3arch==='ik'){k1L=cur;k1T=nw;f3.contentWindow.postMessage({type:'stack',cnt:cnt.slice(),cur:VL[cur],pass:VP[cur]},'*')}
@@ -2261,12 +2264,16 @@ var INKT=(function(){
    txt('Bir token\'ın gerçek yolu: 48 katman ziyareti',40,170,14,'#e8ebf2');
    for(v=0;v<48;v++){var x2=40+v*19.2;rect(x2,190,17,30,v<=cur?PC[VP[v]]:EMPTY,v===cur?HL:null,2)}
    txt('Prelude',40,240,11,PC[0]);txt('geçiş 1',160,240,11,PC[1]);txt('geçiş 2',390,240,11,PC[2]);txt('geçiş 3',620,240,11,PC[3]);txt('Coda',830,240,11,PC[4]);
-   txt('Ziyaret '+(cur+1)+' / 48   →   katman '+VL[cur]+'   ('+PN[VP[cur]]+')',40,290,15,HL);
+   txt('Ziyaret '+(cur+1)+' / 48   →   katman '+VL[cur]+'   ('+PN[VP[cur]]+')',40,308,15,HL);
+   var xv=40+cur*19.2+8,X=xcards()[cur],cx=Math.min(880,Math.max(40,xv-48)),cy=250,rr,gg;
+   ctx.strokeStyle=HL;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(xv,222);ctx.lineTo(xv,cy);ctx.stroke();
+   for(rr=0;rr<4;rr++)for(gg=0;gg<12;gg++)rect(cx+gg*8,cy+rr*7,7,6,col(X[rr][gg],2));frame(cx,cy,96,28,HL);if(cx>780)txt('x  (4×2304)',cx-6,cy+19,11,HL,'right');else txt('x  (4×2304)',cx+102,cy+19,11,HL);
+   if(cur>=18)loopArc(703,285,22,'↩ 1. dönüş: katman 17 çıktısı → tekrar katman 6',PC[1],30);if(cur>=30)loopArc(707,281,4,'↩ 2. dönüş',PC[2],10);
    txt('Ağırlık: 24 katman bir kez saklanır (bellekte ≈20 GB)',40,336,13,'#9aa3b6');txt('Hesap: her token 48 katman ziyareti yapar (ortadaki blok 3×)',40,358,13,'#9aa3b6');
    rect(40,380,24*10,16,'#6ea0ff');txt('saklanan 24',290,393,11,'#9aa3b6');rect(40,402,48*10,16,'#ffc66e');txt('çalışan 48',530,415,11,'#9aa3b6');
    txt(NOTE,40,452,11,'#6b7589')},
   live:function(t){var c=Math.min(47,Math.floor(t*48));return 'Ziyaret '+(c+1)+'/48: katman '+VL[c]+' — '+PN[VP[c]]+(VP[c]>=1&&VP[c]<=3?' (bu katman daha önce '+VP[c]+'. kez çalışıyor)':'')},
-  say:'<b>Model fiziksel olarak 24 katman.</b> Ama bir token bu yığından <b>48 kez</b> bir katmana uğrar: önce 6 katman (Prelude, bir kez), sonra ortadaki 12 katman <b>aynı ağırlıklarla üç kez</b>, en sonda 6 katman (Coda, bir kez). 6 + 12×3 + 6 = 48. Sonuç: ağırlığın yarısı kadar yer, iki kat derinlik.',
+  say:'<b>Model fiziksel olarak 24 katman.</b> Önceki sahnede oluşan <b>x₀ (4 × 2304)</b> tablosu bu yığına girer; her katman girdi olarak 4×2304\'lük tabloyu alır, yine 4×2304\'lük tablo verir (alttaki küçük kart, tablonun yolculuğu: şekil sabit, sayılar her ziyarette güncellenir). Bir token bu yığından <b>48 kez</b> bir katmana uğrar: önce 6 katman (Prelude, bir kez), sonra ortadaki 12 katman <b>aynı ağırlıklarla üç kez</b>, en sonda 6 katman (Coda, bir kez). 6 + 12×3 + 6 = 48. Döngü bitince katman 17\'nin çıktısı <b>tekrar katman 6\'nın girdisi</b> olur (yukarıdaki ok). Sonuç: ağırlığın yarısı kadar yer, iki kat derinlik.',
   neden:'Bellek pahalıdır, hesap göreli ucuzdur. Aynı katmanları tekrar çalıştırmak, daha çok ağırlık saklamadan daha derin düşünme sağlar.',soz:'«Aynı on iki katmanı üç kez dolaşıyorum; her turda biraz daha derin düşünüyorum.»',elde:'24 saklı katman, 48 ziyaret. Ortadaki blok üç geçiş.'};
  var k2={dur:30,tag:'K2 · Geçişler arası mesaj kapısı',
   draw:function(t){var i,n=Math.min(8,Math.floor(clamp((t-.25)/.7,0,.999)*8+(t>=1?1:0)));
