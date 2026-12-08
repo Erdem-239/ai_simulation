@@ -69,8 +69,8 @@ html.emb body{padding-top:0}
 </style></head><body><script>if(/[?&](embed|snap)=1/.test(location.search))document.documentElement.classList.add("emb")</script><div class="wrap">
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
-<p class="sub">Beş animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<p class="sub">Altı animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, 5 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -2242,19 +2242,106 @@ var tourE=mkTour({arch:'ed',tag:'🔀 Encoder-decoder turu: soru → encoder →
  liveIntro:'Encoder-decoder turu (20 durak): soru («7 + 5 =») encoder\'da LN·W → Q,K,V → skor/softmax (maskesiz) → ×V → W_O → FFN → BELLEK. Decoder cevabı maskeli dikkatle yazar, ÇAPRAZ dikkatle belleğe bakar, FFN\'den çıkışa gider. Hesaplar 768 boyutlu, rastgele ağırlıklarla gerçekten yapılır.',
  sayIntro:'<b>🔀 Encoder-decoder turu.</b> Decoder-only modellerde (GPT-2, Llama…) soru ve cevap tek dizidir. Burada <b>iki ayrı dizi</b> var: üst satır <b>encoder</b> soruyu <b>maskesiz</b> okuyup <b>bellek</b> üretir; alt satır <b>decoder</b> cevabı token token yazar, her blokta <b>çapraz dikkatle</b> belleğe bakar (Q decoder\'dan, K ve V bellekten). Örnek: «7 + 5 =» → «1 2». Şekiller ve işlem sırası gerçek; <b>sayılar şematik</b>, gerçek T5 ağırlığı yok.',
  sayOut:'<b>Tur bitti.</b> Soru encoder\'da bir kez okunur → bellek. Decoder her adımda maskeli self-attention + çapraz dikkat + FFN ile bir token üretir. Decoder-only modelde çapraz dikkat yoktur: soru token\'ları da aynı akıştadır.'});
-var SC=[tour].concat(TEMEL).concat(SCN).concat(OSS).concat([tourO,tourR,tourM,tourE]),cur=0,t=0,playing=true,last=0,lastLive='',lastSay=null;
+/* ===== Inkling 2 Mini turu (1. dilim): döngü, mesaj kapısı, derinlik karışımı, maliyet ===== */
+var INKT=(function(){
+ var NOTE='Şekiller ve sayım gerçek (yayımlanan şemadan); sayısal örnekler şematik. † = doğrulanmadı.';
+ function arw(x1,y1,x2,y2,c){ctx.strokeStyle=c||'#9aa3b6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var a=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-9*Math.cos(a-.4),y2-9*Math.sin(a-.4));ctx.lineTo(x2-9*Math.cos(a+.4),y2-9*Math.sin(a+.4));ctx.closePath();ctx.fillStyle=c||'#9aa3b6';ctx.fill()}
+ function strip(x,y,w,h,vals,n,sc,c){for(var i=0;i<n;i++)rect(x+i*(w/n),y,w/n-1,h,col(vals[i],sc||2));frame(x,y,w,h,c||'#4a5468')}
+ function sm(z){var m=-1e9,s=0,e;z.forEach(function(v){if(v>m)m=v});e=z.map(function(v){return Math.exp(v-m)});e.forEach(function(v){s+=v});return e.map(function(v){return v/s})}
+ /* ziyaret dizisi: Prelude 0-5, çekirdek 6-17 ×3, Coda 18-23 */
+ var VL=[],VP=[],v;for(v=0;v<48;v++){if(v<6){VL.push(v);VP.push(0)}else if(v<42){VL.push(6+((v-6)%12));VP.push(1+Math.floor((v-6)/12))}else{VL.push(18+(v-42));VP.push(4)}}
+ var PC=['#6ea0ff','#ffc66e','#ff9f45','#e8743b','#5fcf8a'],PN=['Prelude (bir kez)','döngü 1. geçiş','döngü 2. geçiş','döngü 3. geçiş','Coda (bir kez)'];
+ var k1={dur:26,tag:'K1 · 24 saklı katman → 48 ziyaret',
+  draw:function(t){var cur=Math.min(47,Math.floor(t*48)),i,cnt=[];for(i=0;i<24;i++)cnt.push(0);for(i=0;i<=cur;i++)cnt[VL[i]]++;
+   txt('Saklanan ağırlık: 24 katman',40,34,14,'#e8ebf2');
+   for(i=0;i<24;i++){var g=i<6?0:i<18?1:4,x=40+i*38,on=VL[cur]===i;rect(x,56,34,46,cnt[i]?'#1d2536':EMPTY,on?HL:PC[g],on?3:1.5);txt(String(i),x+17,76,11,on?HL:'#e8ebf2','center');if(cnt[i])txt('×'+cnt[i],x+17,94,11,PC[g],'center')}
+   txt('Prelude 0–5',40,122,11,PC[0]);txt('döngü çekirdeği 6–17  (aynı 12 katman üç kez)',270,122,11,PC[2]);txt('Coda 18–23',780,122,11,PC[4]);
+   txt('Bir token\'ın gerçek yolu: 48 katman ziyareti',40,170,14,'#e8ebf2');
+   for(v=0;v<48;v++){var x2=40+v*19.2;rect(x2,190,17,30,v<=cur?PC[VP[v]]:EMPTY,v===cur?HL:null,2)}
+   txt('Prelude',40,240,11,PC[0]);txt('geçiş 1',160,240,11,PC[1]);txt('geçiş 2',390,240,11,PC[2]);txt('geçiş 3',620,240,11,PC[3]);txt('Coda',830,240,11,PC[4]);
+   txt('Ziyaret '+(cur+1)+' / 48   →   katman '+VL[cur]+'   ('+PN[VP[cur]]+')',40,290,15,HL);
+   txt('Ağırlık: 24 katman bir kez saklanır (bellekte ≈20 GB)',40,336,13,'#9aa3b6');txt('Hesap: her token 48 katman ziyareti yapar (ortadaki blok 3×)',40,358,13,'#9aa3b6');
+   rect(40,380,24*10,16,'#6ea0ff');txt('saklanan 24',290,393,11,'#9aa3b6');rect(40,402,48*10,16,'#ffc66e');txt('çalışan 48',530,415,11,'#9aa3b6');
+   txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){var c=Math.min(47,Math.floor(t*48));return 'Ziyaret '+(c+1)+'/48: katman '+VL[c]+' — '+PN[VP[c]]+(VP[c]>=1&&VP[c]<=3?' (bu katman daha önce '+VP[c]+'. kez çalışıyor)':'')},
+  say:'<b>Model fiziksel olarak 24 katman.</b> Ama bir token bu yığından <b>48 kez</b> bir katmana uğrar: önce 6 katman (Prelude, bir kez), sonra ortadaki 12 katman <b>aynı ağırlıklarla üç kez</b>, en sonda 6 katman (Coda, bir kez). 6 + 12×3 + 6 = 48. Sonuç: ağırlığın yarısı kadar yer, iki kat derinlik.',
+  neden:'Bellek pahalıdır, hesap göreli ucuzdur. Aynı katmanları tekrar çalıştırmak, daha çok ağırlık saklamadan daha derin düşünme sağlar.',soz:'«Aynı on iki katmanı üç kez dolaşıyorum; her turda biraz daha derin düşünüyorum.»',elde:'24 saklı katman, 48 ziyaret. Ortadaki blok üç geçiş.'};
+ var k2={dur:30,tag:'K2 · Geçişler arası mesaj kapısı',
+  draw:function(t){var i,n=Math.min(8,Math.floor(clamp((t-.25)/.7,0,.999)*8+(t>=1?1:0)));
+   var px=[40,330,620];txt('Üç geçiş aynı 12 katmandır; ama 2. ve 3. geçiş, bir öncekinin bulduğunu okur',40,30,13,'#e8ebf2');
+   for(i=0;i<3;i++){rect(px[i],46,250,44,'#1a1f2b',i===0?'#6ea0ff':'#ffc66e',2);txt('Geçiş '+(i+1)+(i===0?'  (kapı yok)':'  (mesaj kapısı ✦)'),px[i]+125,73,12,'#e8ebf2','center');if(i<2){arw(px[i]+252,68,px[i+1]-2,68,'#ffc66e');txt('blok toplamları',px[i]+257,60,10,'#9aa3b6')}}
+   txt('önceki geçişin Blok 2 ve Blok 3 toplamları  →  «mesaj» m',40,118,12,'#ffc66e');
+   txt('çıkış  =  (1 − f) · x  +  g · m      (x: bu geçişteki değer, f ve g: öğrenilmiş kapılar, rank 64 †)',40,148,13,HL);
+   var X0=40,cx=[40,100,190,280,370,460],hd=['i','x','m','f','g','çıkış'];hd.forEach(function(h,j){txt(h,cx[j]+(j?30:6),180,12,'#9aa3b6','center')});
+   for(i=0;i<8;i++){var x=1.7*hsh(91,0,i),m=1.7*hsh(92,0,i),f=0.5+0.4*hsh(93,0,i),g=0.8*hsh(94,0,i),o=(1-f)*x+g*m,y=196+i*26,on=i<n;
+    ctx.globalAlpha=on?1:.22;txt(String(i+1),cx[0]+6,y+14,12,'#e8ebf2','center');
+    [x,m,f,g,o].forEach(function(vv,j){rect(cx[j+1],y,56,20,col(j<2||j===4?vv:vv*2,j===4?2.5:2));txt(f2(vv),cx[j+1]+28,y+14,12,'#fff','center')});ctx.globalAlpha=1}
+   frame(40,194,490,8*26,'#4a5468');
+   txt('Kapılar f ve g:',560,214,12,'#9aa3b6');txt('«eski bilgiden ne kadar tut,',560,232,12,'#9aa3b6');txt('mesajdan ne kadar al»',560,250,12,'#9aa3b6');txt('f küçükse x korunur,',560,274,12,'#9aa3b6');txt('g büyükse mesaj girer.',560,292,12,'#9aa3b6');
+   txt('Örnek 8 boyut (gerçek 2304).',560,322,11,'#6b7589');txt('Sayılar şematik.',560,338,11,'#6b7589');txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){var i=Math.min(7,Math.floor(clamp((t-.25)/.7,0,.999)*8)),x=1.7*hsh(91,0,i),m=1.7*hsh(92,0,i),f=0.5+0.4*hsh(93,0,i),g=0.8*hsh(94,0,i);
+   return 'çıkış['+(i+1)+'] = (1 − '+f2(f)+')·('+f2(x)+') + ('+f2(g)+')·('+f2(m)+') = <b>'+f2((1-f)*x+g*m)+'</b>'},
+  say:'<b>Üç geçiş «aynı girdiyi üç kez işlemek» değildir.</b> 1. geçişte kapı yok. 2. ve 3. geçişte, bir önceki geçişin blok toplamları (Blok 2 ve Blok 3), katman başına dört öğrenilmiş sorguyla (Q, K, V ve MoE girişi için) «mesaj» olarak okunur. Kapı: <b>çıkış = (1 − f)·x + g·m</b>. f ve g öğrenilir: model, önceki geçişin bulgusundan ne kadar alacağını kendi seçer.',
+  neden:'Üçüncü kez okuyan biri, ikinci okumada ne bulduğunu bilmeli. Mesaj kapısı bu bilgiyi geçişten geçişe taşır.',soz:'«İlk turda ne gördüğümü hatırlıyorum; ikinci turda ona dayanarak daha derine iniyorum.»',elde:'Geçişler arası bilgi akışı: kapı rank 64, tanh †. Formül yayımlanan şemadan; kapıların eğitimdeki davranışı doğrulanmadı.'};
+ var k3={dur:28,tag:'K3 · Derinlik karışımı: katman girişini seçmek',
+  draw:function(t){var i,j,SN=['token gömmesi','Blok 1 toplamı','Blok 2 toplamı','Blok 3 toplamı'],src=[],z=[],w,ts=ease(clamp(t/.3,0,1)),tw=ease(clamp((t-.3)/.3,0,1)),to=clamp((t-.6)/.4,0,1);
+   for(j=0;j<4;j++){var a=[];for(i=0;i<24;i++)a.push(1.7*hsh(101+j,0,i));src.push(a);z.push(2.2*hsh(111,0,j))}w=sm(z);
+   txt('Normal transformer: katman girişi = bir önceki katmanın çıktısı (tek artık akış)',40,30,13,'#9aa3b6');txt('Inkling: giriş = geçmiş toplamlar üzerinde ÖĞRENİLMİŞ dikkat (örnek katman, 2. geçiş)',40,52,13,'#e8ebf2');
+   for(j=0;j<4;j++){var y=84+j*54;ctx.globalAlpha=ts;txt(SN[j],40,y+14,12,'#e8ebf2');strip(40,y+20,360,20,src[j],24,2);ctx.globalAlpha=1;
+     if(tw>0){rect(430,y+20,Math.max(2,w[j]*260*tw),20,j===3?'rgba(255,200,46,.7)':'rgba(110,160,255,.6)');txt(pct(w[j]*tw),700,y+35,13,'#9aa3b6')}}
+   txt('dikkat yüzdesi',430,80,11,'#9aa3b6');
+   txt('karışım = Σ  yüzdeᵢ · kaynakᵢ   →  bu katmanın girişi',40,322,13,HL);
+   var out=[];for(i=0;i<24;i++){var s=0;for(j=0;j<4;j++)s+=w[j]*src[j][i];out.push(s)}
+   for(i=0;i<24;i++)rect(40+i*15,336,14,26,i<Math.floor(to*24)?col(out[i],2):EMPTY);frame(40,336,360,26,HL);
+   txt('4 blok × 6 katman; her katman (ve her MoE girişi) kendi karışımını seçer. Sayılar şematik.',40,396,12,'#9aa3b6');txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){var z=[0,1,2,3].map(function(j){return 2.2*hsh(111,0,j)}),w=sm(z);return 'yüzdeler: gömme '+pct(w[0])+' · Blok 1 '+pct(w[1])+' · Blok 2 '+pct(w[2])+' · Blok 3 '+pct(w[3])+' → bu katmanın girişi bu karışım'},
+  say:'<b>Derinlik karışımı</b> (block attention residuals): standart modelde her katmanın girişi yalnız bir öncekinin çıktısıdır. Burada her katmanın girişi, <b>token gömmeleri ve önceki blok toplamları</b> üzerinde öğrenilmiş dikkatle seçilir (4 blok × 6 katman). Bu, <b>tüm katmanlarda</b> vardır; mesaj kapısından (yalnız döngü geçişleri) ayrı bir mekanizmadır.',
+  neden:'Derin bir yığında erken katmanların bilgisi sona doğru seyrelir; model hangi derinlikteki bilgiyi alacağını seçebilirse kayıp azalır.',soz:'«Bu katman için en çok hangi derinlikteki sonuca bakayım?»',elde:'Her katman girişi = geçmişin ağırlıklı karışımı. Döngü yok ama «derinlikte dikkat» var.'};
+ var k4={dur:26,tag:'K4 · Bedeli: bellek ve önbellek',
+  draw:function(t){var tg=ease(clamp(t/.7,0,1)),C=[['8K',8192],['128K',131072],['1M',1000000]],PERTOK=32768,sc=520/34e9,i;
+   txt('Ağırlık sabit; KV önbelleği bağlamla büyür. Hesap ise 48 ziyaret × token.',40,30,13,'#e8ebf2');
+   rect(40,52,20e9*sc,22,'#6ea0ff');txt('ağırlıklar ≈20 GB (bir kez saklanır, 4-bit)',40+20e9*sc+10,68,12,'#9aa3b6');
+   for(i=0;i<3;i++){var y=106+i*98,kv=C[i][1]*PERTOK*tg,kv2=kv/2;txt('Bağlam '+C[i][0]+' token',40,y,13,'#e8ebf2');
+     rect(40,y+10,Math.max(2,kv*sc),20,'#ffb454');txt('döngülü (48 ziyaret): '+(C[i][1]*PERTOK/1e9).toFixed(1).replace('.',',')+' GB',40+Math.max(2,kv*sc)+10,y+25,12,'#ffc66e');
+     rect(40,y+38,Math.max(2,kv2*sc),20,'#8aa0b8');txt('aynı model, döngüsüz (24 ziyaret): '+(C[i][1]*PERTOK/2e9).toFixed(1).replace('.',',')+' GB',40+Math.max(2,kv2*sc)+10,y+53,12,'#9aa3b6')}
+   txt('Hesap: token başına KV = 8 global ziyaret × 4 KiB = 32 KiB †  (48 ziyaretin 1/6\'sı tam bağlama bakar: 5:1)',40,404,11,'#9aa3b6');
+   txt('4 KiB = K ve V × 8 grup × 128 boyut × 2 bayt †. Kayan pencereli katmanların önbelleği ihmal edildi.',40,422,11,'#9aa3b6');txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){return '1M token bağlamda yalnızca global katmanların önbelleği ≈32,8 GB; döngü her geçiş için ayrı önbellek tuttuğundan döngüsüz eşleniğin 2 katı †'},
+  say:'<b>Döngünün bedeli:</b> ağırlıklar aynı kalır (≈20 GB) ama her geçiş kendi KV önbelleğini tutar, <b>önbellek ve bant genişliği</b> artar. Hesap: tam bağlama bakan (global) ziyaret sayısı 48/6 = 8; ziyaret başına 4 KiB varsayımıyla token başına 32 KiB, 1M token için ≈32,8 GB. Döngüsüz aynı model bunun yarısı. (Kaynaklarda ziyaret başına toplam ≈192 KiB ve ≈32 GiB geçiyor; bu sayımla uyumlu, ama kafa boyutu ve pencere önbelleği doğrulanmadı †.)',
+  neden:'«Küçük dosya = küçük maliyet» değildir: aynı ağırlığı üç kez okumak bellek trafiğini artırır.',soz:'«Az ağırlıkla çok iş yapıyorum, ama her turun notunu da saklamam gerekiyor.»',elde:'Ağırlık ≈20 GB sabit; KV önbelleği döngüsüz eşleniğin ≈2×\'i. Hesap detayı † ile işaretli.'};
+ var k5={dur:24,tag:'K5 · Bir katmanın içi: ✦ yeniler',
+  draw:function(t){var B=[['✦ derinlik karışımı + mesaj',1],['RMSNorm',0],['kapılı GQA (24 Q / 8 K,V)',0],['5:1 kayan pencere · göreli konum yanlılığı',0],['kısa konv. (çekirdek 4) + ⊕',1],['✦ derinlik karışımı + mesaj',1],['RMSNorm',0],['MoE: 128 uzman, 8 çalışır',0],['kısa konv. + ⊕',1]],k=Math.min(8,Math.floor(t*9)),i;
+   txt('Bir katman = dikkat alt-bloğu + MoE alt-bloğu (sarı çerçeve: şu an anlatılan)',40,30,13,'#e8ebf2');
+   for(i=0;i<9;i++){var col2=i<5?0:1,x=40+col2*470,y=60+(i<5?i:i-5)*64,on=i===k;rect(x,y,420,46,B[i][1]?'rgba(79,195,247,.12)':'#1a1f2b',on?HL:B[i][1]?'#4fc3f7':'#4a5468',on?3:1.5);txt(B[i][0],x+210,y+29,13,on?HL:'#e8ebf2','center');if(i%5<4&&i!==4&&i!==8)arw(x+210,y+46,x+210,y+62,'#9aa3b6')}
+   txt('Mavi çerçeve: sitede başka derslerde olmayan parçalar (✦). Diğerleri GQA ve MoE turlarında anlatıldı.',40,420,11,'#9aa3b6');txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){var L=['Derinlik karışımı + mesaj: katman girişi','RMSNorm','Kapılı GQA: 24 sorgu kafası, 8 K/V grubu','5 katman kayan pencere, 1 katman global; konum = öğrenilmiş yanlılık','Kısa konvolüsyon (4) + artık bağ','MoE girişi için derinlik karışımı + mesaj','RMSNorm','Router: 128 uzmandan 8','Kısa konvolüsyon + artık bağ'];return L[Math.min(8,Math.floor(t*9))]},
+  say:'<b>Katmanın iç yapısı</b> Llama/Qwen’e benzer ama yeni parçalar var (✦): öğrenilmiş derinlik karışımı, döngü geçişlerinde mesaj kapısı, <b>kısa konvolüsyon</b> (her token’ı önceki 3 token’la küçük pencerede karıştırır), RoPE yerine öğrenilmiş göreli konum yanlılığı. Dikkat: 24 sorgu / 8 K,V grubu (3’lü gruplama), 5:1 kayan pencere/global. MoE: 128 uzman, token başına 8, paylaşılan uzman yok.',
+  neden:'Bu parçaların çoğu tek başına bilinen yöntemler; Inkling’i özel yapan, hepsini bir döngünün içinde birleştirmesi.',soz:'«Katmanın içi tanıdık; yeni olan, aynı katmanı üç kez dolaşıp aralarında mesaj taşımam.»',elde:'Gerçek mimariye karşılık gelen 3B parçaların hepsi sol tarafta; ayrıntılı GQA ve MoE sahneleri gpt-oss turunda.'};
+ var ORD=['k1','k2','k3','k4','k5'],SCN=[k1,k2,k3,k4,k5];
+ return {ORD:ORD,SCN:SCN,
+  SHORT:{k1:'24 katman → 48 ziyaret',k2:'Mesaj kapısı',k3:'Derinlik karışımı',k4:'Bellek ve önbellek bedeli',k5:'Katmanın içi (✦ yeniler)'},
+  CRUMB:{k1:'Inkling › Prelude · döngü ×3 · Coda',k2:'Inkling › Geçişler arası mesaj kapısı',k3:'Inkling › Derinlik karışımı',k4:'Inkling › Bedeli: ağırlık sabit, KV önbelleği ×2',k5:'Inkling › Katmanın içi'},
+  COLS:{k1:null,k2:[17,18],k3:[3,4],k4:[7,7],k5:[3,27]}}})();
+var tourK=mkTour({arch:'ik',tag:'🔁 Inkling 2 Mini turu: 24 katman → 48 ziyaret',title:'🔁 Inkling 2 Mini turu — yol haritası (3B mimaride aynı sırayla ilerler)',
+ ORD:INKT.ORD,SCN:INKT.SCN,hvSc:[],SHORT:INKT.SHORT,CRUMB:INKT.CRUMB,COLS:INKT.COLS,
+ cap1:'Solda/üstte Inkling 2 Mini (3B). Tur: döngü, mesaj kapısı, derinlik karışımı, bedel.',capOut:'Tur bitti: 24 saklı katman, 48 ziyaret; geçişler arası mesaj; derinlik karışımı; bellek bedeli.',
+ liveIntro:'Inkling 2 Mini turu (5 durak): 24 katman → 48 ziyaret → mesaj kapısı → derinlik karışımı → bellek ve önbellek bedeli → katmanın içi.',
+ sayIntro:'<b>🔁 Inkling 2 Mini turu.</b> Bu model, ortadaki 12 katmanı <b>aynı ağırlıklarla üç kez</b> çalıştırıyor. Tur dört şeyi gösterir: <b>döngü</b> (24 katman → 48 ziyaret), geçişler arası <b>mesaj kapısı</b>, her katmandaki <b>derinlik karışımı</b> ve bunun <b>bedeli</b> (KV önbelleği). Bilgiler modelin yayımlanan şemasından; † işaretliler doğrulanmadı, sayısal örnekler şematik.',
+ sayOut:'<b>Tur bitti.</b> Ağırlık sabit (24 katman), hesap 48 ziyaret. Üç geçişi birbirine bağlayan mesaj kapısı ve her katman girişini seçen derinlik karışımı modelin ayırt edici parçaları. Bedeli: KV önbelleği ve bellek trafiği.'});
+
+var SC=[tour].concat(TEMEL).concat(SCN).concat(OSS).concat([tourO,tourR,tourM,tourE,tourK]),cur=0,t=0,playing=true,last=0,lastLive='',lastSay=null;
 function curT(){return t}
 function setTourT(v){t=v;playing=true;document.getElementById('bPlay').textContent='⏸ Duraklat'}
 var GP0=1+OFF;
 var tabsWrap=document.getElementById('tabs'),TB=[];
-[['🎬 Mimari turu — video (3B GPT-2 mimarisi + zoom)',0,1],['🎬 Mimari turu — gpt-oss (3B MoE mimarisi + zoom)',SC.length-4,SC.length-3],['🌀 RoPE turu — önceki adım → RoPE → skor → softmax → ×V',SC.length-3,SC.length-2],['🧩 Multi-Head turu — Q,K,V → 12 kafa → W_O',SC.length-2,SC.length-1],['🔀 Encoder-decoder turu — soru → bellek → çapraz dikkat',SC.length-1,SC.length],['🧱 Temel — küçük sayılarla (3 token, 2 boyut)',1,1+OFF],['🔬 GPT-2 boyutunda — 4×768, 12 kafa, 12 blok',GP0,GP0+SCN.length],['🟢 gpt-oss-120b — MoE, kayan pencere, GQA (şematik)',GP0+SCN.length,SC.length-4]].forEach(function(gr){
+[['🎬 Mimari turu — video (3B GPT-2 mimarisi + zoom)',0,1],['🎬 Mimari turu — gpt-oss (3B MoE mimarisi + zoom)',SC.length-5,SC.length-4],['🌀 RoPE turu — önceki adım → RoPE → skor → softmax → ×V',SC.length-4,SC.length-3],['🧩 Multi-Head turu — Q,K,V → 12 kafa → W_O',SC.length-3,SC.length-2],['🔀 Encoder-decoder turu — soru → bellek → çapraz dikkat',SC.length-2,SC.length-1],['🔁 Inkling 2 Mini turu — döngü, mesaj kapısı, derinlik karışımı',SC.length-1,SC.length],['🧱 Temel — küçük sayılarla (3 token, 2 boyut)',1,1+OFF],['🔬 GPT-2 boyutunda — 4×768, 12 kafa, 12 blok',GP0,GP0+SCN.length],['🟢 gpt-oss-120b — MoE, kayan pencere, GQA (şematik)',GP0+SCN.length,SC.length-5]].forEach(function(gr){
   var d=document.createElement('div');d.className='tgrp';var l=document.createElement('div');l.className='tglab';l.textContent=gr[0];d.appendChild(l);
   var row=document.createElement('div');row.className='tabs';d.appendChild(row);
   for(var i=gr[1];i<gr[2];i++)(function(i){var b=document.createElement('button');b.textContent=SC[i].tag;b.onclick=function(){go(i)};row.appendChild(b);TB[i]=b})(i);
   tabsWrap.appendChild(d)});
 var hs=document.getElementById('hsel');for(var i=0;i<H;i++){var o=document.createElement('option');o.value=i;o.textContent=(i+1);hs.appendChild(o)}
 hs.onchange=function(){head_=+hs.value;draw(true)};
-function grpRange(i){if(i===0||i>=SC.length-4)return [i,i+1];if(i>=1&&i<=TEMEL.length)return [1,1+TEMEL.length];if(i>=GP0&&i<GP0+SCN.length)return [GP0,GP0+SCN.length];return [GP0+SCN.length,SC.length-4]}
+function grpRange(i){if(i===0||i>=SC.length-5)return [i,i+1];if(i>=1&&i<=TEMEL.length)return [1,1+TEMEL.length];if(i>=GP0&&i<GP0+SCN.length)return [GP0,GP0+SCN.length];return [GP0+SCN.length,SC.length-5]}
 var stepsKey='',stepsIdx=-1;
 function stepsBuild(){var el=document.getElementById('steps'),sc=SC[cur];var key=sc.tour?'t'+cur:'g'+grpRange(cur)[0];if(key===stepsKey)return;stepsKey=key;stepsIdx=-2;el.innerHTML='';
   var lab=document.createElement('b');lab.textContent=sc.tour?'Duraklar:':'Sahneler:';el.appendChild(lab);
@@ -2262,9 +2349,9 @@ function stepsBuild(){var el=document.getElementById('steps'),sc=SC[cur];var key
   else{var r=grpRange(cur);for(var i=r[0];i<r[1];i++)(function(i){var b=document.createElement('button');b.textContent=SC[i].tag.replace(/^(T\d|[0-9]+[ab]?|[①-⑳⓪]) · /,'$1 · ');b.onclick=function(){go(i)};el.appendChild(b)})(i)}}
 function stepsSync(){var sc=SC[cur],k=sc.tour?sc.curIdx():cur-grpRange(cur)[0];if(k===stepsIdx)return;stepsIdx=k;
   [].forEach.call(document.querySelectorAll('#steps button'),function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('done',!!sc.tour&&j<k)})}
-function pickKey(i){return i===0?'gpt2':i===SC.length-4?'oss':i===SC.length-3?'rope':i===SC.length-2?'mh':i===SC.length-1?'ed':(i>=1&&i<=TEMEL.length)?'temel':''}
+function pickKey(i){return i===0?'gpt2':i===SC.length-5?'oss':i===SC.length-4?'rope':i===SC.length-3?'mh':i===SC.length-2?'ed':i===SC.length-1?'ik':(i>=1&&i<=TEMEL.length)?'temel':''}
 function pickSync(){var k=pickKey(cur);document.querySelectorAll('#pick button').forEach(function(b){b.classList.toggle('on',b.dataset.pk===k)})}
-document.querySelectorAll('#pick button').forEach(function(b){b.onclick=function(){var k=b.dataset.pk;go(k==='gpt2'?0:k==='oss'?SC.length-4:k==='rope'?SC.length-3:k==='mh'?SC.length-2:k==='ed'?SC.length-1:1);
+document.querySelectorAll('#pick button').forEach(function(b){b.onclick=function(){var k=b.dataset.pk;go(k==='gpt2'?0:k==='oss'?SC.length-5:k==='rope'?SC.length-4:k==='mh'?SC.length-3:k==='ed'?SC.length-2:k==='ik'?SC.length-1:1);
   if(!SNAP)history.replaceState(null,'',location.pathname+location.search+(k==='gpt2'?'':'#'+(k==='oss'?'ossturu':k)))}});
 function go(i){cur=clamp(i,0,SC.length-1);t=0;playing=true;lastLive='';document.getElementById('bPlay').textContent='⏸ Duraklat';
   TB.forEach(function(b,k){b.className=k===cur?'on':''});document.getElementById('tabsSum').textContent='📑 Sahne listesi ('+SC.length+' sahne) — şu an: '+SC[cur].tag;
@@ -2300,7 +2387,7 @@ function tick(ts){
     if(t>=1){t=1;playing=false;document.getElementById('bPlay').textContent='▶ Oynat';
       if(document.getElementById('auto').checked&&!SC[cur].tour&&cur<grpRange(cur)[1]-1){var n=cur+1;setTimeout(function(){go(n)},700)}}}
   draw();requestAnimationFrame(tick)}
-window.__matAnim={OFF:OFF,GP0:GP0,TD:tour.TD,TS:tour.TS,tourO:tourO,tourR:tourR,tourM:tourM,tourE:tourE,ROPE:ROPE,go:go,setT:function(v){t=v;playing=false;draw(true)},setHead:function(h){head_=h;hs.value=h},cache:head};
+window.__matAnim={OFF:OFF,GP0:GP0,TD:tour.TD,TS:tour.TS,tourO:tourO,tourR:tourR,tourM:tourM,tourE:tourE,tourK:tourK,ROPE:ROPE,go:go,setT:function(v){t=v;playing=false;draw(true)},setHead:function(h){head_=h;hs.value=h},cache:head};
 var SNAP=/[?&]snap=1/.test(location.search);
 if(SNAP){
   /* A4 yazdırma için gizli kare: sahneleri sabit bir andan resme çevirir (postMessage: {type:'snapReq',id,kind:'gpt2'|'gptoss',mode:'mid'|'end'}) */
@@ -2317,7 +2404,7 @@ if(SNAP){
   go(GP0);playing=false;
   parent.postMessage({type:'snapReady'},'*');
 }else{
-go(/encdec|encoderdecoder|#ed$/i.test(location.hash)?SC.length-1:/multihead|mhturu|#mh$/i.test(location.hash)?SC.length-2:/rope/i.test(location.hash)?SC.length-3:/ossturu/i.test(location.hash)?SC.length-4:/oss/i.test(location.hash)?GP0+SCN.length:/gpt2/i.test(location.hash)?GP0:/temel|transpoz/i.test(location.hash)?1:0);requestAnimationFrame(tick);
+go(/inkling|#ik$/i.test(location.hash)?SC.length-1:/encdec|encoderdecoder|#ed$/i.test(location.hash)?SC.length-2:/multihead|mhturu|#mh$/i.test(location.hash)?SC.length-3:/rope/i.test(location.hash)?SC.length-4:/ossturu/i.test(location.hash)?SC.length-5:/oss/i.test(location.hash)?GP0+SCN.length:/gpt2/i.test(location.hash)?GP0:/temel|transpoz/i.test(location.hash)?1:0);requestAnimationFrame(tick);
 }
 })();
 </script><script>/*home-back*/(function(){try{if(window!==window.top||/[?&]embed=|[?&]snap=/.test(location.search))return}catch(e){return}
