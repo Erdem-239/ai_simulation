@@ -943,7 +943,7 @@ function frame(){
   let span=0,fdim=0;const grp=tourOn&&tourParts.length?tourParts:(selected&&focusOn?[selected,...pairs]:null),foc=!!grp;
   if(foc){const c=new THREE.Vector3();grp.forEach(q=>c.add(q.group.position));c.multiplyScalar(1/grp.length);focusV=focusV||c.clone();focusV.lerp(c,0.2);
     grp.forEach(a=>grp.forEach(b=>{span=Math.max(span,a.group.position.distanceTo(b.group.position))}));fdim=Math.max(...grp.map(q=>Math.max(q.w,q.h)))}
-  wt.set(cx,(EMB&&stackSt)?-3.2:0,0).add(panOff);tgt.lerp(foc?focusV:wt,0.14);
+  wt.set(cx,(EMB&&stackSt)?-3.2:0,0).add(panOff);tgt.lerp(foc?focusV.clone().add(panOff):wt,0.14);
   const distEx=Math.max(Lmax*1.12,totH*1.6+4);
   let dist=(foc?(fdim*sc+6+span*(tourOn?2.1:1.7)):(5+(distEx-5)*e))*zoom;
   if(EMB&&!foc){const asp=camera.aspect||1,need=(Lmax/2*1.25)/(Math.tan(21*Math.PI/180)*asp);dist=Math.max(dist,need*e+dist*(1-e));if(stackSt)dist*=1.22}
@@ -1539,7 +1539,7 @@ addEventListener('keydown',e=>{if(!storyOn||/INPUT|SELECT|TEXTAREA/.test((e.targ
 const EMB=/[?&]embed=1/.test(location.search);
 const EA=(/[?&]arch=(\w+)/.exec(location.search)||[])[1],EARCH=ARCHS.find(A=>A.key===EA)||GPT2;
 if(EMB){document.body.classList.add('emb','nobar');ARCHS.forEach(A=>{A.on=A===EARCH});EARCH._fresh=true;EARCH.mm=EARCH.mT=EARCH.mDef;tT=1;t=1;yaw=0.22;pitch=0.55;zoom=0.8;
-  addEventListener('message',ev=>{const d=ev.data;if(d&&d.type==='stack'){stackSt=d.cnt?d:null;return}if(!d||d.type!=='tour3d')return;stackSt=null;
+  addEventListener('message',ev=>{const d=ev.data;if(d&&d.type==='key'){if(d.clear)keys.clear();else if(d.down)keys.add(String(d.key).toLowerCase());else keys.delete(String(d.key).toLowerCase());return}if(d&&d.type==='stack'){stackSt=d.cnt?d:null;return}if(!d||d.type!=='tour3d')return;stackSt=null;panOff.set(0,0,0);
     if(!d.cols){tourOn=false;tourParts=[];select(null);yaw=0.22;pitch=0.55;zoom=0.8;return}
     yaw=0.32;pitch=0.2;zoom=1;
     tourParts=EARCH.parts.filter(p=>p.ci>=d.cols[0]&&p.ci<=d.cols[1]);tourOn=true;select(null)})}
