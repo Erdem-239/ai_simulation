@@ -835,7 +835,7 @@ function resetView(){select(null);zoom=1;panOff.set(0,0,0);yaw=0.32;pitch=0.2;if
 $('bf').onclick=resetView;
 $('ix').onclick=()=>select(null);
 stage.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY,k=Math.exp(d*0.0016);
-  if(e.ctrlKey||e.metaKey){zoomAt(k,e.clientX,e.clientY);return}
+  if(e.ctrlKey||e.metaKey||EMB){zoomAt(k,e.clientX,e.clientY);return}
   if(tT<0.999&&d<0){tT=clamp(tT-d*0.0012,0,1);return}
   if(d>0&&zoom>=0.999&&!(selected&&focusOn)){tT=clamp(tT-d*0.0012,0,1);return}
   zoomAt(k,e.clientX,e.clientY)},{passive:false});
@@ -945,8 +945,9 @@ function frame(){
     grp.forEach(a=>grp.forEach(b=>{span=Math.max(span,a.group.position.distanceTo(b.group.position))}));fdim=Math.max(...grp.map(q=>Math.max(q.w,q.h)))}
   wt.set(cx,(EMB&&stackSt)?-3.2:0,0).add(panOff);tgt.lerp(foc?focusV.clone().add(panOff):wt,0.14);
   const distEx=Math.max(Lmax*1.12,totH*1.6+4);
-  let dist=(foc?(fdim*sc+6+span*(tourOn?2.1:1.7)):(5+(distEx-5)*e))*zoom;
+  let dist=(foc?(fdim*sc+6+span*(tourOn?2.1:1.7)):(5+(distEx-5)*e));
   if(EMB&&!foc){const asp=camera.aspect||1,need=(Lmax/2*1.25)/(Math.tan(21*Math.PI/180)*asp);dist=Math.max(dist,need*e+dist*(1-e));if(stackSt)dist*=1.22}
+  dist*=zoom;
   camPos.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pitch),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(yaw)*Math.cos(pitch));
   camera.position.lerp(camPos,0.2);camera.lookAt(tgt);
   renderer.render(scene,camera);
@@ -1538,9 +1539,9 @@ addEventListener('keydown',e=>{if(!storyOn||/INPUT|SELECT|TEXTAREA/.test((e.targ
 /* ---- gömülü mod (matris-animasyon.html turu): ?embed=1 → yalnız GPT-2, arayüz yok, mesajla kamera ---- */
 const EMB=/[?&]embed=1/.test(location.search);
 const EA=(/[?&]arch=(\w+)/.exec(location.search)||[])[1],EARCH=ARCHS.find(A=>A.key===EA)||GPT2;
-if(EMB){document.body.classList.add('emb','nobar');ARCHS.forEach(A=>{A.on=A===EARCH});EARCH._fresh=true;EARCH.mm=EARCH.mT=EARCH.mDef;tT=1;t=1;yaw=0.22;pitch=0.55;zoom=0.8;
+if(EMB){document.body.classList.add('emb','nobar');ARCHS.forEach(A=>{A.on=A===EARCH});EARCH._fresh=true;EARCH.mm=EARCH.mT=EARCH.mDef;tT=1;t=1;yaw=0.22;pitch=0.55;zoom=1;
   addEventListener('message',ev=>{const d=ev.data;if(d&&d.type==='key'){if(d.clear)keys.clear();else if(d.down)keys.add(String(d.key).toLowerCase());else keys.delete(String(d.key).toLowerCase());return}if(d&&d.type==='stack'){stackSt=d.cnt?d:null;return}if(!d||d.type!=='tour3d')return;stackSt=null;panOff.set(0,0,0);
-    if(!d.cols){tourOn=false;tourParts=[];select(null);yaw=0.22;pitch=0.55;zoom=0.8;return}
+    if(!d.cols){tourOn=false;tourParts=[];select(null);yaw=0.22;pitch=0.55;zoom=1;return}
     yaw=0.32;pitch=0.2;zoom=1;
     tourParts=EARCH.parts.filter(p=>p.ci>=d.cols[0]&&p.ci<=d.cols[1]);tourOn=true;select(null)})}
 applyArch();
