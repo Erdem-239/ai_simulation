@@ -70,7 +70,7 @@ html.emb body{padding-top:0}
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
 <p class="sub">Altı animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 11 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 12 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -2424,15 +2424,42 @@ var INKT=(function(){
   live:function(t){return t<.25?'Metin parçalara bölünüyor':t<.55?'Her parça embedding tablosundan bir satır (2304 sayı) seçer':'RMSNorm: kartların ölçeği sabitlenir → x₀ (4 × 2304), yığına girer'},
   say:'<b>Modelin başlangıcı.</b> Önce <b>tokenizer</b> metni parçalara böler (ağırlığı yok). Her parça <b>embedding tablosundan</b> (≈200 bin satır †) 2304 sayılık bir kart seçer; ardından <b>embedding RMSNorm</b> kartları aynı ölçeğe getirir. Çıkan x₀ (4 × 2304), 24 katmanlı yığına girer: önce Prelude, sonra ortadaki 12 katmanlık döngü, en sonda Coda. <b>Konum burada eklenmez</b>; RoPE yok, konum dikkat skoruna girer.',
   neden:'Sinir ağı harfleri değil sayıları işler; yığına girmeden önce her parçanın sayı kartına dönüşmesi gerekir.',soz:'«Metni parçalara böldüm, her parçaya bir sayı kartı verdim; şimdi katmanlar bunları işleyecek.»',elde:'x₀: 4 × 2304. Bundan sonraki bütün sahneler bu kartlar üzerinde ilerler (ilk durak: Prelude).'};
- var ORD=['k0','k1','k5','k3','k2','k6','k10','k7','k8','k9','k4'],SCN=[k0,k1,k5,k3,k2,k6,k10,k7,k8,k9,k4];
+ var k11={dur:42,tag:'K11 · Derinlik karışımı + mesaj: üç durum',
+  draw:function(t){var ph=t<.2?0:t<.46?1:2,u=ph===0?t/.2:ph===1?(t-.2)/.26:(t-.46)/.54,i,j,SN,src=[],wz=[],w,msg=null,PH=['Katman 0 (Prelude)','Katman 1 (Prelude)','Katman 8, döngünün 2. turu'];
+   var n=ph===0?1:ph===1?2:3;SN=['token gömmesi','Blok 1 (katman 0 çıktısı)','Blok 1 + Blok 2 (o ana kadar)'];if(ph===2)SN=['token gömmesi','Blok 1 toplamı','Blok 2 (o ana kadar)'];
+   for(j=0;j<n;j++){var a=[];for(i=0;i<24;i++)a.push(1.7*hsh(181+j+ph*7,0,i));src.push(a);wz.push(2*hsh(191+ph,0,j))}w=n===1?[1]:sm(wz);
+   var sa=ease(clamp(u/.22,0,1)),wa=ease(clamp((u-.22)/.2,0,1)),ma=ph<2?ease(clamp((u-.44)/.4,0,1)):ease(clamp((u-.4)/.2,0,1)),ga=ph===2?ease(clamp((u-.62)/.3,0,1)):0,qa=ph<2?ease(clamp((u-.85)/.15,0,1)):ease(clamp((u-.92)/.08,0,1));
+   txt('Derinlik karışımı + mesaj: katman girişi nasıl hazırlanıyor?',40,24,13,'#e8ebf2');
+   txt('① '+PH[ph],40,50,14,HL);
+   for(j=0;j<n;j++){var y=76+j*46;ctx.globalAlpha=sa;txt(SN[j],40,y+10,11,'#e8ebf2');strip(40,y+14,340,18,src[j],24,2);ctx.globalAlpha=1;
+     if(wa>0){rect(400,y+14,Math.max(2,w[j]*190*wa),18,j===n-1&&n>1?'rgba(255,200,46,.7)':'rgba(110,160,255,.6)');txt(pct(w[j]*wa),408+w[j]*190*wa,y+27,11,'#9aa3b6')}}
+   if(wa>0)txt('öğrenilmiş yüzdeler',400,70,10,'#9aa3b6');
+   var ym=76+n*46+6,mix=[];for(i=0;i<24;i++){var s=0;for(j=0;j<n;j++)s+=w[j]*src[j][i];mix.push(s)}
+   txt('② karışım x = Σ yüzdeᵢ · kaynakᵢ  (satır başına)',40,ym+10,12,'#9aa3b6');
+   for(i=0;i<24;i++)rect(40+i*14.2,ym+16,13,22,i<Math.floor(ma*24)?col(mix[i],2):EMPTY);frame(40,ym+16,340,22,HL);
+   var yy=ym+16+22;
+   if(ph===2){var m=[],f=[],g=[],o=[];for(i=0;i<24;i++){m.push(1.7*hsh(201,0,i));f.push(0.5+0.4*hsh(202,0,i));g.push(0.8*hsh(203,0,i));o.push((1-f[i])*mix[i]+g[i]*m[i])}
+     ctx.globalAlpha=ma;txt('③ mesaj m = 1. turun blok toplamları (okunur)',40,yy+22,11,'#ffc66e');strip(40,yy+28,340,18,m,24,2,'#ffc66e');ctx.globalAlpha=1;
+     if(ga>0){txt('④ kapı:  x\' = (1 − f)·x + g·m',40,yy+72,12,HL);for(i=0;i<24;i++)rect(40+i*14.2,yy+78,13,22,i<Math.floor(ga*24)?col(o[i],2):EMPTY);frame(40,yy+78,340,22,HL)}
+     yy=yy+100}
+   var py=ph===2?yy+22:yy+36;ctx.globalAlpha=qa;txt('→ RMSNorm → Q, K, V  (kapı sonrası tablo bunlara girer)',40,py,12,'#5fcf8a');ctx.globalAlpha=1;
+   var X=700,L1=[['Katman 0',ph===0],['Katman 1',ph===1],['Döngü 2. tur',ph===2]];
+   L1.forEach(function(a,k){rect(X,76+k*34,200,26,a[1]?'rgba(255,200,46,.14)':'#1a1f2b',a[1]?HL:'#4a5468',a[1]?3:1.5);txt(a[0],X+100,93+k*34,12,a[1]?HL:'#e8ebf2','center')});
+   var T=[['kaynak: yalnız gömme','karışım = gömme','mesaj YOK'],['kaynak: gömme + katman 0','ilk gerçek karışım','mesaj YOK (Prelude)'],['kaynak: gömme + blok toplamları','sonra mesaj ile birleşir','mesaj VAR (2. tur)']][ph];
+   T.forEach(function(s,k){txt(s,X,200+k*22,12,k===2&&ph===2?'#ffc66e':'#9aa3b6')});
+   txt('Satırlar (token\'lar) birbirine karışmaz.',X,268,11,'#9aa3b6');txt('Sayılar şematik (24 kutu = 96\'şar sayı).',X,300,11,'#6b7589');txt(NOTE,40,452,11,'#6b7589')},
+  live:function(t){var ph=t<.2?0:t<.46?1:2;return ph===0?'Katman 0: tek kaynak var (gömme), karışım = gömme; mesaj yok':ph===1?'Katman 1: iki kaynak (gömme + katman 0 çıktısı) yüzdelerle karışır; mesaj yok':'Döngü 2. tur: kaynaklar karışır, sonra 1. turun blok toplamları (mesaj) kapıyla eklenir: x\' = (1 − f)·x + g·m'},
+  say:'<b>Derinlik karışımı + mesaj</b> katmanın ilk kutusu. <b>Katman 0:</b> kaynak yalnız token gömmesi, karışım gömmenin kendisi. <b>Katman 1:</b> kaynaklar gömme ve katman 0 çıktısı; öğrenilmiş yüzdelerle karışırlar (<b>her satır kendi başına</b>). <b>Döngünün 2. turunda:</b> aynı karışımın ardına, 1. turun blok toplamlarından okunan <b>mesaj</b>, kapıyla (1 − f)·x + g·m eklenir. Sonra RMSNorm ve Q, K, V gelir.',
+  neden:'Her katman geçmişin hangi derinliğinden ne alacağını seçer; döngüde ayrıca bir önceki turun bulgusuna doğrudan erişir.',soz:'«Önce geçmiş taslaklarımdan karıştırıyorum; ikinci turdaysam bir önceki turun notunu da kapıyla ekliyorum.»',elde:'Q, K, V\'ye giren 4×2304\'lük tablo. Karışımın ve kapının tam biçimi † doğrulanmadı.'};
+ var ORD=['k0','k1','k5','k3','k2','k11','k6','k10','k7','k8','k9','k4'],SCN=[k0,k1,k5,k3,k2,k11,k6,k10,k7,k8,k9,k4];
  return {ORD:ORD,SCN:SCN,
-  SHORT:{k0:'Girdi: token → embedding',k1:'24 katman → 48 ziyaret',k2:'Mesaj kapısı',k3:'Derinlik karışımı',k4:'Bellek ve önbellek bedeli',k5:'Katmanın içi (✦ yeniler)',k6:'Kapılı GQA (24 Q / 8 K,V)',k10:'QK-Norm',k7:'5:1 kayan pencere + konum yanlılığı',k8:'Kısa konvolüsyon',k9:'MoE: 128 uzmandan 8'},
-  CRUMB:{k0:'Inkling › Girdi: token → embedding',k1:'Inkling › Prelude · döngü ×3 · Coda',k2:'Inkling › Geçişler arası mesaj kapısı',k3:'Inkling › Derinlik karışımı',k4:'Inkling › Bedeli: ağırlık sabit, KV önbelleği ×2',k5:'Inkling › Katmanın içi',k6:'Inkling › Kapılı GQA',k10:'Inkling › QK-Norm: skorları sınırlamak',k7:'Inkling › 5:1 kayan pencere + göreli konum yanlılığı',k8:'Inkling › Kısa konvolüsyon',k9:'Inkling › MoE: 128 uzmandan 8'},
-  COLS:{k0:[0,2],k1:null,k2:[4,4],k3:[3,3],k4:[7,7],k5:null,k6:[6,9],k10:[8,8],k7:[8,11],k8:[15,15],k9:[17,25]}}})();
+  SHORT:{k0:'Girdi: token → embedding',k1:'24 katman → 48 ziyaret',k2:'Mesaj kapısı',k3:'Derinlik karışımı',k4:'Bellek ve önbellek bedeli',k5:'Katmanın içi (✦ yeniler)',k11:'Derinlik karışımı + mesaj: üç durum',k6:'Kapılı GQA (24 Q / 8 K,V)',k10:'QK-Norm',k7:'5:1 kayan pencere + konum yanlılığı',k8:'Kısa konvolüsyon',k9:'MoE: 128 uzmandan 8'},
+  CRUMB:{k0:'Inkling › Girdi: token → embedding',k1:'Inkling › Prelude · döngü ×3 · Coda',k2:'Inkling › Geçişler arası mesaj kapısı',k3:'Inkling › Derinlik karışımı',k4:'Inkling › Bedeli: ağırlık sabit, KV önbelleği ×2',k5:'Inkling › Katmanın içi',k11:'Inkling › Derinlik karışımı + mesaj: katman 0, 1 ve döngü',k6:'Inkling › Kapılı GQA',k10:'Inkling › QK-Norm: skorları sınırlamak',k7:'Inkling › 5:1 kayan pencere + göreli konum yanlılığı',k8:'Inkling › Kısa konvolüsyon',k9:'Inkling › MoE: 128 uzmandan 8'},
+  COLS:{k0:[0,2],k1:null,k2:[4,4],k3:[3,3],k11:[3,4],k4:[7,7],k5:null,k6:[6,9],k10:[8,8],k7:[8,11],k8:[15,15],k9:[17,25]}}})();
 var tourK=mkTour({arch:'ik',tag:'🔁 Inkling 2 Mini turu: 24 katman → 48 ziyaret',title:'🔁 Inkling 2 Mini turu — yol haritası (3B mimaride aynı sırayla ilerler)',
  ORD:INKT.ORD,SCN:INKT.SCN,hvSc:[],SHORT:INKT.SHORT,CRUMB:INKT.CRUMB,COLS:INKT.COLS,
  cap1:'Solda/üstte Inkling 2 Mini (3B). Tur: döngü, mesaj kapısı, derinlik karışımı, bedel.',capOut:'Tur bitti: 24 saklı katman, 48 ziyaret; geçişler arası mesaj; derinlik karışımı; bellek bedeli.',
- liveIntro:'Inkling 2 Mini turu (11 durak): girdi (token → embedding) → 24 katman → 48 ziyaret → bir katmanın içi → derinlik karışımı → mesaj kapısı → kapılı GQA → QK-Norm → kayan pencere → kısa konvolüsyon → MoE → bedel.',
+ liveIntro:'Inkling 2 Mini turu (12 durak): girdi (token → embedding) → 24 katman → 48 ziyaret → bir katmanın içi → derinlik karışımı → mesaj kapısı → birlikte üç durum → kapılı GQA → QK-Norm → kayan pencere → kısa konvolüsyon → MoE → bedel.',
  sayIntro:'<b>🔁 Inkling 2 Mini turu.</b> Bu model, ortadaki 12 katmanı <b>aynı ağırlıklarla üç kez</b> çalıştırıyor. Tur <b>girdiden</b> (token → embedding) başlar; sonra <b>döngü</b> (24 katman → 48 ziyaret), ardından <b>bir katmanın içi</b> ve katmanın akış sırasıyla: <b>derinlik karışımı</b>, <b>mesaj kapısı</b>, <b>kapılı GQA</b>, <b>QK-Norm</b>, <b>5:1 kayan pencere</b>, <b>kısa konvolüsyon</b>, <b>MoE</b>; en sonda <b>bedeli</b> (KV önbelleği). Bilgiler modelin yayımlanan şemasından; † işaretliler doğrulanmadı, sayısal örnekler şematik.',
  sayOut:'<b>Tur bitti.</b> Ağırlık sabit (24 katman), hesap 48 ziyaret. Üç geçişi birbirine bağlayan mesaj kapısı ve her katman girişini seçen derinlik karışımı modelin ayırt edici parçaları. Bedeli: KV önbelleği ve bellek trafiği.'});
 
