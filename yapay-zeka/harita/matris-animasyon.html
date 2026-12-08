@@ -2479,7 +2479,11 @@ document.getElementById('fsPrev').onclick=function(){document.getElementById('bP
 document.getElementById('fsNext').onclick=function(){document.getElementById('bNext').click()};
 document.getElementById('fsPlay').onclick=function(){document.getElementById('bPlay').click()};
 addEventListener('keydown',function(e){if(!b.classList.contains('stfull'))return;if(e.key==='Escape')set(false);else if(e.key==='ArrowRight')document.getElementById('bNext').click();else if(e.key==='ArrowLeft')document.getElementById('bPrev').click();else if(e.key===' '){e.preventDefault();document.getElementById('bPlay').click()}})})();
-document.getElementById('f3dBtn').onclick=function(){var d=document.getElementById('arch3d');d.classList.toggle('live');this.textContent=d.classList.contains('live')?'🔒 3B\'yi kilitle':'🖱️ 3B\'yi elle gez'};
+(function(){var KS=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'];function liveOn(){var d=document.getElementById('arch3d');return d.classList.contains('live')&&f3&&f3ok}
+function fw(e,down){if(!liveOn()||KS.indexOf(e.key)<0||/INPUT|SELECT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;e.preventDefault();e.stopImmediatePropagation();f3.contentWindow.postMessage({type:'key',down:down,key:e.key},'*')}
+addEventListener('keydown',function(e){fw(e,true)},true);addEventListener('keyup',function(e){fw(e,false)},true);
+addEventListener('blur',function(){if(f3&&f3ok)f3.contentWindow.postMessage({type:'key',clear:1},'*')})})();
+document.getElementById('f3dBtn').onclick=function(){var d=document.getElementById('arch3d');d.classList.toggle('live');if(!d.classList.contains('live')&&f3&&f3ok)f3.contentWindow.postMessage({type:'key',clear:1},'*');this.textContent=d.classList.contains('live')?'🔒 3B\'yi kilitle':'🖱️ 3B\'yi elle gez'};
 document.getElementById('tPrev').onclick=function(){tourSeek(-1)};document.getElementById('tNext').onclick=function(){tourSeek(1)};
 document.getElementById('bPrev').onclick=function(){if(SC[cur].tour){tourSeek(-1);return}var r=grpRange(cur);if(cur>r[0])go(cur-1)};
 document.getElementById('bNext').onclick=function(){if(SC[cur].tour){tourSeek(1);return}var r=grpRange(cur);if(cur<r[1]-1)go(cur+1)};
