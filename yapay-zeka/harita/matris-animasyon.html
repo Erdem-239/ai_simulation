@@ -2477,7 +2477,7 @@ document.getElementById('bPlay').onclick=function(){playing=!playing;if(playing&
 document.getElementById('bRe').onclick=function(){t=0;playing=true;document.getElementById('bPlay').textContent='⏸ Duraklat'};
 (function(){var b=document.body,f=document.getElementById('stFull');function set(v){b.classList.toggle('stfull',v);f.textContent=v?'✕ Kapat':'⛶ Tam ekran';window.dispatchEvent(new Event('resize'))}
 f.onclick=function(){set(!b.classList.contains('stfull'))};
-var fsS=document.getElementById('fsScrub'),mS=document.getElementById('scrub');fsS.oninput=function(){mS.value=fsS.value;mS.dispatchEvent(new Event('input'))};setInterval(function(){if(document.body.classList.contains('stfull')&&document.activeElement!==fsS)fsS.value=mS.value},200);
+var fsS=document.getElementById('fsScrub'),mS=document.getElementById('scrub');fsS.oninput=function(){mS.value=fsS.value;mS.dispatchEvent(new Event('input'))};var dragFs=false;fsS.addEventListener('pointerdown',function(){dragFs=true});addEventListener('pointerup',function(){if(dragFs){dragFs=false;fsS.blur()}});setInterval(function(){if(document.body.classList.contains('stfull')&&!dragFs)fsS.value=mS.value},100);
 document.getElementById('fsX').onclick=function(){set(false)};
 document.getElementById('fsPrev').onclick=function(){document.getElementById('bPrev').click()};
 document.getElementById('fsNext').onclick=function(){document.getElementById('bNext').click()};
