@@ -1,5 +1,137 @@
 [
  {
+  "date": "2026-12-08",
+  "title": "Post-quantum SSH on the Hub ile Kuantum Dirençli Bağlantı",
+  "note": "Kuantum bilgisayarların tehdit ettiği şifreleme protokollerine alternatif sunarak güvenliği artırıyor",
+  "url": "https://huggingface.co/blog/ssh-post-quantum",
+  "source": "huggingface.co",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "CohereLabs/cohere-transcribe-2.0 Otomatik Konuşma Tanıma Modeli",
+  "note": "Yüksek doğruluk ve düşük gecikme ile ses‑görüntü uygulamalarında devrim yaratabilir",
+  "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "source": "HF trend model",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Millennium, OpenAI modellerine ve uzmanlığına erişimi genişletiyor",
+  "note": "Kurumsal müşterilerin ChatGPT ve Codex'i daha düşük maliyetle kullanabilmesi inovasyonu hızlandıracak",
+  "url": "https://openai.com/index/millennium-expands-openai-access",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Genelci Beyin MRI Foundation Modelleri",
+  "note": "Beyin MRI’da sınıflandırma ve segmentasyon görevlerini tek modelle birleştiriyor",
+  "url": "https://huggingface.co/papers/2612.07385",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "bilim"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Neural Deformable Optimizer: Kıyafet Simülasyonu İçin Öğrenen Çözücü",
+  "note": "Kıyafet fiziği simülasyonunda hız ve doğruluk artışı sağlayacak",
+  "url": "https://zhoujingyu.com/nedo/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Harness Adapters for All, Now!",
+  "note": "Adapter katmanları sayesinde büyük modelleri düşük kaynaklarla özelleştirmek mümkün",
+  "url": "https://huggingface.co/blog/harness-adapters-for-all",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "black-forest-labs/flung-8b Metin Üretim Modeli",
+  "note": "8B parametreli açık model, yüksek kalite metin üretiminde yeni bir seçenek",
+  "url": "https://huggingface.co/black-forest-labs/flung-8b",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "OpenAI‑LECG Ortaklığıyla Hukukta Bağlantılı Zeka",
+  "note": "AI, büyük hukuk veri setlerini bağlayarak karar süreçlerini hızlandırıyor",
+  "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Inspiration Sliders: Eğitim‑Ücretsiz Görüntü Düzenleme",
+  "note": "Kullanıcıların ilham kaynaklarını görsel olarak manipüle etmesi yaratıcı iş akışlarını hızlandırıyor",
+  "url": "https://huggingface.co/papers/2612.11002",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "OpenRouter’da GPT‑4.1 mini/4o Endpointleri",
+  "note": "Yeni mini modeller, düşük maliyetli yüksek performanslı API erişimi sağlıyor",
+  "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "BotPsy: Cihaz İçinde Sub‑Milyar Parametreli Kişisel Asistan",
+  "note": "Küçük modelle yerel cihazda gizlilik odaklı asistan deneyimi sunuyor",
+  "url": "https://huggingface.co/blog/qvac/botpsy",
+  "source": "huggingface.co",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Looped-Qwen4-35B-A3B Modeli",
+  "note": "35B parametreli büyük model, döngüsel eğitimle verimliliği artırıyor",
+  "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
   "date": "2026-12-07",
   "title": "Qwen4-35B-A3B-GSQ-RCO-GGUF Modeli HF Trend’de Popüler",
   "note": "757 beğeni ve 491k indirme, büyük ölçekli görüntü‑metin modelinin açık‑kaynak erişimi AI araştırmalarını hızlandırıyor.",
