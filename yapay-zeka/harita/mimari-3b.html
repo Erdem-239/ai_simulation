@@ -630,6 +630,18 @@ const lmat=new THREE.LineBasicMaterial({color:0x6a7390,transparent:true,opacity:
 const bgeo=new THREE.BoxGeometry(1,1,1);
 const labs=$('labels');
 const mkLb=(c,h)=>{const d=document.createElement('div');d.className='lb';d.style.setProperty('--c',c);d.innerHTML=h;labs.appendChild(d);return d};
+/* Inkling: 24 saklı katmanın yığın çizimi (Prelude / döngü çekirdeği / Coda). Yalnız animasyon sayfası mesaj gönderince görünür. */
+let STK=null,stackSt=null;
+const SG=[{n:'Prelude 0–5 (1×)',c:'#6ea0ff',a:0,b:5},{n:'döngü çekirdeği 6–17 (3×)',c:'#ffb454',a:6,b:17},{n:'Coda 18–23 (1×)',c:'#5fcf8a',a:18,b:23}];
+function mkStack(){const g=new THREE.Group(),cells=[];for(let i=0;i<24;i++){const grp=i<6?0:i<18?1:2,cc=new THREE.Color(SG[grp].c),m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:cc.clone(),transparent:true,opacity:.1,depthWrite:false})),e=mkEdges(new THREE.BoxGeometry(1,1,1),cc.clone(),.7);m.add(e);g.add(m);cells.push({m,e,grp,cc})}
+  g.visible=false;scene.add(g);return {g,cells,labs:SG.map(x=>mkLb(x.c,x.n)),lastKey:''}}
+function stackFrame(A,proj,v3){if(!STK)STK=mkStack();const on=!!stackSt&&A.on;STK.g.visible=on;if(!on){STK.labs.forEach(l=>l.style.opacity=0);return}
+  let x0=1e9,x1=-1e9,y0=1e9;A.parts.forEach(p=>{const q=p.group.position;x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y)});
+  const cw=(x1-x0)/24,hh=Math.min(cw*1.7,2.2),ys=y0-4.6,ZS=6,cnt=stackSt.cnt||[];
+  STK.cells.forEach((c,i)=>{const cur=i===stackSt.cur,vis=cnt[i]>0;c.m.position.set(x0+(i+.5)*cw,ys,ZS);c.m.scale.set(cw*.85,hh,hh*.8);
+    c.m.material.color.copy(cur?new THREE.Color('#ffc82e'):c.cc);c.m.material.opacity=cur?.85:vis?.4:.08;c.e.material.color.copy(cur?new THREE.Color('#ffc82e'):c.cc);c.e.material.opacity=cur?1:vis?.9:.5});
+  const key=stackSt.pass+'|'+stackSt.cur;if(key!==STK.lastKey){STK.lastKey=key;STK.labs[1].innerHTML='döngü çekirdeği 6–17 · geçiş '+(stackSt.pass>=1&&stackSt.pass<=3?stackSt.pass+'/3':'—')}
+  SG.forEach((x,k)=>{v3.set(x0+((x.a+x.b+1)/2)*cw,ys-hh*.5-.45,ZS);proj(v3,STK.labs[k],1)})}
 
 const G=(title,col,cols,body,carry,o={})=>Object.assign({title,col,cols,body,carry,pm:1},o);
 const C_TOK='#8a93a6',C_EMB='#6ea0ff',C_POS='#b592f0',C_ATT='#3fc7c1',C_FFN='#e8a94d',C_OUT='#f27a88',C_ALT='#7fd18b',C_NEW='#4fc3f7';
@@ -931,10 +943,10 @@ function frame(){
   let span=0,fdim=0;const grp=tourOn&&tourParts.length?tourParts:(selected&&focusOn?[selected,...pairs]:null),foc=!!grp;
   if(foc){const c=new THREE.Vector3();grp.forEach(q=>c.add(q.group.position));c.multiplyScalar(1/grp.length);focusV=focusV||c.clone();focusV.lerp(c,0.2);
     grp.forEach(a=>grp.forEach(b=>{span=Math.max(span,a.group.position.distanceTo(b.group.position))}));fdim=Math.max(...grp.map(q=>Math.max(q.w,q.h)))}
-  wt.set(cx,0,0).add(panOff);tgt.lerp(foc?focusV:wt,0.14);
+  wt.set(cx,(EMB&&stackSt)?-3.2:0,0).add(panOff);tgt.lerp(foc?focusV:wt,0.14);
   const distEx=Math.max(Lmax*1.12,totH*1.6+4);
   let dist=(foc?(fdim*sc+6+span*(tourOn?2.1:1.7)):(5+(distEx-5)*e))*zoom;
-  if(EMB&&!foc){const asp=camera.aspect||1,need=(Lmax/2*1.25)/(Math.tan(21*Math.PI/180)*asp);dist=Math.max(dist,need*e+dist*(1-e))}
+  if(EMB&&!foc){const asp=camera.aspect||1,need=(Lmax/2*1.25)/(Math.tan(21*Math.PI/180)*asp);dist=Math.max(dist,need*e+dist*(1-e));if(stackSt)dist*=1.22}
   camPos.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pitch),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(yaw)*Math.cos(pitch));
   camera.position.lerp(camPos,0.2);camera.lookAt(tgt);
   renderer.render(scene,camera);
@@ -947,6 +959,7 @@ function frame(){
     (A.groups||[]).forEach((g,gi)=>{const c=A._gb[gi],d=A.glb[gi];v3.set(c.x,c.y,c.z);proj(v3,d,(EMB&&!tourOn&&!/^(Tokenizer|Embedding|Attention|FFN alt|MoE alt|Çıkış)/.test(g.title))?0:bo);d.style.pointerEvents=Number(d.style.opacity)>0.5?'auto':'none'});
     if(A.two){const r=A.byId.r,w1=A.byId.W1,pa=r.group.position,pb=w1.group.position;v3.set((pa.x+pb.x)/2,(pa.y+pb.y)/2,(pa.z+pb.z)/2);proj(v3,A.contLb,bo*(1-A.mm))}
     if(A.memLb&&A._memMid){v3.set(A._memMid[0],A._memMid[1],A._memMid[2]);proj(v3,A.memLb,EMB?0:bo)}
+    if(A.key==='ik')stackFrame(A,proj,v3);
     v3.set(A.XC_A,A.yo+0.9,0);proj(v3,A.asmLb,clamp(1-t*4,0,1))});
   declutter(act);
   requestAnimationFrame(frame)}
@@ -1526,7 +1539,7 @@ addEventListener('keydown',e=>{if(!storyOn||/INPUT|SELECT|TEXTAREA/.test((e.targ
 const EMB=/[?&]embed=1/.test(location.search);
 const EA=(/[?&]arch=(\w+)/.exec(location.search)||[])[1],EARCH=ARCHS.find(A=>A.key===EA)||GPT2;
 if(EMB){document.body.classList.add('emb','nobar');ARCHS.forEach(A=>{A.on=A===EARCH});EARCH._fresh=true;EARCH.mm=EARCH.mT=EARCH.mDef;tT=1;t=1;yaw=0.22;pitch=0.55;zoom=0.8;
-  addEventListener('message',ev=>{const d=ev.data;if(!d||d.type!=='tour3d')return;
+  addEventListener('message',ev=>{const d=ev.data;if(d&&d.type==='stack'){stackSt=d.cnt?d:null;return}if(!d||d.type!=='tour3d')return;stackSt=null;
     if(!d.cols){tourOn=false;tourParts=[];select(null);yaw=0.22;pitch=0.55;zoom=0.8;return}
     yaw=0.32;pitch=0.2;zoom=1;
     tourParts=EARCH.parts.filter(p=>p.ci>=d.cols[0]&&p.ci<=d.cols[1]);tourOn=true;select(null)})}

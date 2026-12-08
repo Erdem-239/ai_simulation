@@ -2251,8 +2251,10 @@ var INKT=(function(){
  /* ziyaret dizisi: Prelude 0-5, çekirdek 6-17 ×3, Coda 18-23 */
  var VL=[],VP=[],v;for(v=0;v<48;v++){if(v<6){VL.push(v);VP.push(0)}else if(v<42){VL.push(6+((v-6)%12));VP.push(1+Math.floor((v-6)/12))}else{VL.push(18+(v-42));VP.push(4)}}
  var PC=['#6ea0ff','#ffc66e','#ff9f45','#e8743b','#5fcf8a'],PN=['Prelude (bir kez)','döngü 1. geçiş','döngü 2. geçiş','döngü 3. geçiş','Coda (bir kez)'];
+ var k1L=-1,k1T=0;
  var k1={dur:26,tag:'K1 · 24 saklı katman → 48 ziyaret',
   draw:function(t){var cur=Math.min(47,Math.floor(t*48)),i,cnt=[];for(i=0;i<24;i++)cnt.push(0);for(i=0;i<=cur;i++)cnt[VL[i]]++;
+   var nw=Date.now();if((cur!==k1L||nw-k1T>500)&&f3&&f3ok&&f3arch==='ik'){k1L=cur;k1T=nw;f3.contentWindow.postMessage({type:'stack',cnt:cnt.slice(),cur:VL[cur],pass:VP[cur]},'*')}
    txt('Saklanan ağırlık: 24 katman',40,34,14,'#e8ebf2');
    for(i=0;i<24;i++){var g=i<6?0:i<18?1:4,x=40+i*38,on=VL[cur]===i;rect(x,56,34,46,cnt[i]?'#1d2536':EMPTY,on?HL:PC[g],on?3:1.5);txt(String(i),x+17,76,11,on?HL:'#e8ebf2','center');if(cnt[i])txt('×'+cnt[i],x+17,94,11,PC[g],'center')}
    txt('Prelude 0–5',40,122,11,PC[0]);txt('döngü çekirdeği 6–17  (aynı 12 katman üç kez)',270,122,11,PC[2]);txt('Coda 18–23',780,122,11,PC[4]);
