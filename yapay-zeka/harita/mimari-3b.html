@@ -913,6 +913,7 @@ function frame(){
   const act=ARCHS.filter(A=>A.on);
   act.forEach(A=>{A.mm+=(A.mT-A.mm)*0.12;if(Math.abs(A.mT-A.mm)<1e-4)A.mm=A.mT;A.LENc=A.LEN2+(A.LEN1-A.LEN2)*A.mm;A.hh=A.two?(13.5+(6-13.5)*A.mm):(A.split?6.5+(A.rowsep||ROWSEP):6.5)});
   const totH=act.reduce((s,A)=>s+A.hh,0)+GAPY*(act.length-1);let yy=totH/2;act.forEach(A=>{A.yoT=yy-A.hh/2;yy-=A.hh+GAPY});
+  {const gy=Math.min(-3.2,-totH/2-2.4);grid.position.y+=(gy-grid.position.y)*0.15}
   const v3=new THREE.Vector3();
   act.forEach(A=>{if(A._fresh){A.yo=A.yoT;A._fresh=false}A.yo+=(A.yoT-A.yo)*0.12;const mm=A.mm,P=A.parts;
     P.forEach(p=>{p.E.x=p.E2.x+(p.E1.x-p.E2.x)*mm;p.E.y=p.E2.y+(p.E1.y-p.E2.y)*mm;p.E.z=p.E2.z;
