@@ -1,5 +1,103 @@
 [
  {
+  "date": "2026-12-09",
+  "title": "Agents That Wake Up: CUGA’nin Dinleme ve Raporlama Yeteneği",
+  "note": "Yeni nesil ajan mimarisi, gerçek zamanlı veri toplama ve geri bildirimle etkileşimli sistemleri mümkün kılıyor.",
+  "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "State of AI 2026 – Yıllık Trend Analizi",
+  "note": "Sektörün büyüklüğü, model ölçekleri ve regülasyon eğilimleri hakkında kapsamlı bir bakış sunuyor.",
+  "url": "https://openrouter.ai/state-of-ai/2026",
+  "source": "Hacker News",
+  "tags": [
+   "bilim",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Mazda ve OpenAI, Astra ile Otomotiv Tasarımını Yeniden Şekillendiriyor",
+  "note": "AI destekli simülasyonlar, çarpışma testleri ve aerodinamik optimizasyonunu hızlandırarak araç geliştirme sürecini dönüştürüyor.",
+  "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Quantization Scientist: LLM Sunucuları İçin Optimize Edilmiş Kuantizasyon Tarifleri",
+  "note": "Bellek ve işlemci tasarrufu, büyük modellerin daha geniş donanımlarda çalışmasını sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.12957",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Qwen4‑35B‑A3B‑abliterated‑GGUF: Yeni Nesil Metin Üretim Modeli",
+  "note": "35 B parametreli model, düşük bellek gereksinimiyle yüksek kaliteli metin üretimini mümkün kılıyor.",
+  "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "SPECTER3: Bilimsel ve Patent Arama İçin Gelişmiş Gömme Vektörleri",
+  "note": "Araştırma keşfi ve patent analizi süreçlerini hızlandırarak inovasyonu destekliyor.",
+  "url": "https://huggingface.co/blog/allenai/specter3",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Theta: İlk Temel Model Olarak Sinir Ağları",
+  "note": "Temel model yaklaşımı, farklı görevlerde yeniden kullanılabilir bir çekirdek sunarak araştırma verimliliğini artırıyor.",
+  "url": "https://weightspacelabs.ai/theta/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "VLX‑Decide: Dijital ve Fiziksel Ortamlarda Çok Modlu Ajanlar İçin Tek Model",
+  "note": "Tek bir modelle hem sanal hem gerçek dünya görevlerini birleştirmek, robotik ve AR/VR uygulamalarını hızlandırıyor.",
+  "url": "https://huggingface.co/papers/2612.11416",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Trend Model: GensPI/Vidu‑S3 – Görüntüden Videoya Dönüşüm",
+  "note": "Yüksek kaliteli video üretimi, medya ve eğitim içeriklerinde üretim maliyetlerini düşürebilir.",
+  "url": "https://huggingface.co/GensPI/Vidu-S3",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-12-08",
   "title": "Post-quantum SSH on the Hub ile Kuantum Dirençli Bağlantı",
   "note": "Kuantum bilgisayarların tehdit ettiği şifreleme protokollerine alternatif sunarak güvenliği artırıyor",
