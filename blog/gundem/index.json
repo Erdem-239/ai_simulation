@@ -1,5 +1,135 @@
 [
  {
+  "date": "2026-12-10",
+  "title": "ABD’de sınır aşırı AI denetimi için yeni federal yasa taslağı",
+  "note": "Yasa, ileri AI sistemlerinin güvenliğini ve şeffaflığını yasal çerçeveye oturtmayı amaçlıyor.",
+  "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Google Cloud TPU’larıyla yeni Olmo modeli eğitimi",
+  "note": "TPU‑optimizasyonu, büyük ölçekli dil modellerinin daha verimli eğitilmesini mümkün kılıyor.",
+  "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "OpenAI, AI güvenliği standartları için ortak bir başlangıç noktası önerdi",
+  "note": "Standart önerisi, endüstri çapında sorumlu AI geliştirme ve düzenlemeye yön verebilir.",
+  "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Ideogram-4.6-dev: Görüntü‑görüntü dönüşümünde yeni trend model",
+  "note": "Yüksek beğeni ve indirme sayısı, görsel üretim araçlarının hızla benimsenmesini gösteriyor.",
+  "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Looped Language Models: Katmanları tekrar ederek derinlik artırma",
+  "note": "Aynı ağırlıklarla daha derin hesaplama, model kapasitesini maliyet artırmadan genişletiyor.",
+  "url": "https://huggingface.co/papers/2612.13385",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "DeepSeek, Şanghay’da 250 Milyar Dolar değerlemeli IPO hedefliyor",
+  "note": "Büyük bir Asya AI girişiminin halka arz planı, bölgesel rekabeti ve yatırım akışını artırabilir.",
+  "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "QVAC TranscribePsy2: Çok dilli konuşma tanıma GPU’da",
+  "note": "GPU‑optimizasyonu, düşük maliyetli çok dilli ASR çözümlerinin yaygınlaşmasını sağlayabilir.",
+  "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+  "source": "huggingface.co",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "OpenAI, San Francisco’da konut projelerine 100 Milyon Dolar kredi sağlıyor",
+  "note": "Şirketin konut finansmanına girişi, AI gelirlerini çeşitlendirme ve toplumsal sorumluluk stratejilerini gösteriyor.",
+  "url": "https://openai.com/index/investing-in-san-francisco-housing",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Nanbeige4.3-3B: 3B parametreli yeni metin üretim modeli",
+  "note": "Yüksek beğeni ve indirme, açık‑kaynak büyük dil modellerine talebin artığını gösteriyor.",
+  "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Temporal video benchmark’inde videoya ihtiyaç duymayan ölçütler incelendi",
+  "note": "Benchmark analizleri, video modellerinin gerçek‑zamanlı performansını daha doğru ölçmeye yardımcı olur.",
+  "url": "https://huggingface.co/papers/2612.11940",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Meta’nın Universal Brain Model’i beş beyin cihazını tek enkoderle birleştiriyor",
+  "note": "Beyin‑bilgisayar arayüzlerinde ortak temsil öğrenimi, nöroteknoloji ve AI entegrasyonunu hızlandırabilir.",
+  "url": "https://github.com/facebookresearch/universal-brain",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Phonon TTS 15 dili destekli yeni ses sentez modeli",
+  "note": "Geniş dil desteği, çok‑dilli içerik üretiminde erişilebilirliği artırıyor.",
+  "url": "https://huggingface.co/blog/phonon-15-languages",
+  "source": "huggingface.co",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ]
+ },
+ {
   "date": "2026-12-09",
   "title": "Agents That Wake Up: CUGA’nin Dinleme ve Raporlama Yeteneği",
   "note": "Yeni nesil ajan mimarisi, gerçek zamanlı veri toplama ve geri bildirimle etkileşimli sistemleri mümkün kılıyor.",
