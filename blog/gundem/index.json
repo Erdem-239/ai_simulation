@@ -1,5 +1,125 @@
 [
  {
+  "date": "2026-12-11",
+  "title": "OpenAI GPT‑6.3 Astra: Yeni Bayrak Modeli",
+  "note": "En büyük ölçekli model, zor görevlerde performans artışı vaat ediyor.",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+  "source": "openai.com",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "GPT‑6.3 Astra Hakkında Hacker News Tartışması",
+  "note": "Toplulukta yüksek oy ve yorum sayısı, modelin ilgi çektiğini gösteriyor.",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Ideogram‑4.6‑dev‑Comfy Görüntü‑Üretim Modeli Trend",
+  "note": "Yüksek indirme ve beğeni, görsel AI’da yeni bir standart oluşturuyor.",
+  "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "GoodCodeBench: Kod Bakımını Ölçen Yeni Benchmark",
+  "note": "LLM’lerin gerçek dünya kod bakımı yetenekleri ölçülüyor, uygulama kalitesi artıyor.",
+  "url": "https://huggingface.co/papers/2612.07307",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Mozilla, GPT‑6 Cyber ile 146 Firefox Hatası Buldu",
+  "note": "Modelin kod güvenliği testlerinde pratik faydası kanıtlandı.",
+  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "OpenFace: Açık‑Kaynak AI Model Arşivi",
+  "note": "Model paylaşımını kalıcı ve erişilebilir kılıyor, topluluk iş birliğini artırıyor.",
+  "url": "https://openface.co/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Qwen4‑35B‑A3B‑abliterated‑UD‑GGUF Çok‑Modelli Model",
+  "note": "Milyonlarca indirme, geniş çaplı görüntü‑metin uygulamalarını destekliyor.",
+  "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Gerçek Zamanlı VLA’lar İçin Dünya Modeli Öngörüsü",
+  "note": "Robotik kontrol ve etkileşimde gecikme sorununu azaltıyor.",
+  "url": "https://huggingface.co/papers/2612.17132",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "GPT‑6.2 Astra ile Moleküler Yapı Tahmini",
+  "note": "AI, biyomedikal araştırmalarda uzman seviyesinde sonuçlar üretebiliyor.",
+  "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "ABD Hükümeti ve Frontier AI Laboratuvarları Açık‑Ağırlık Modelleri",
+  "note": "Regülasyon tartışması, AI erişilebilirliğini ve güvenliğini etkileyebilir.",
+  "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "TokenBrush: Gaussian Avatar Stilizasyonu",
+  "note": "3D avatarların stilizasyonu, oyun ve film prodüksiyonunda yeni yaratıcı akımlar sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.13194",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-12-10",
   "title": "ABD’de sınır aşırı AI denetimi için yeni federal yasa taslağı",
   "note": "Yasa, ileri AI sistemlerinin güvenliğini ve şeffaflığını yasal çerçeveye oturtmayı amaçlıyor.",
