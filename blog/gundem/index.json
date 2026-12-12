@@ -1,5 +1,134 @@
 [
  {
+  "date": "2026-12-12",
+  "title": "GPT-6.3 Astra, Claude Fable 5.2’ye göre 4 kat daha düşük maliyetle rekabet ediyor",
+  "note": "Düşük maliyetli yüksek performanslı model, geniş AI uygulamalarının erişilebilirliğini artırıyor",
+  "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "ACE-Music-V1-Flash: Metinden ses üretiminde yeni nesil flash model",
+  "note": "Gerçek zamanlı yüksek kaliteli müzik sentezi, yaratıcı AI araçlarının kullanımını genişletiyor",
+  "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Causal Self Forcing: Video model distilasyonunda yeni öğretmen yöntemi",
+  "note": "Video dünyası modellerinin verimliliğini ve doğruluğunu artırarak multimodal AI’yı ilerletiyor",
+  "url": "https://huggingface.co/papers/2611.38678",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "OpenAI‑Moonshot ortaklığı: Şiddet önleyici sohbet uyarıları ve geçici hesap duraklatmaları",
+  "note": "Kullanıcı güvenliğini artıran yeni koruma mekanizmaları, AI etik standartlarını güçlendiriyor",
+  "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Decision Models in Hugging Face: Açık kaynak karar modelleri koleksiyonu",
+  "note": "Karar verme süreçlerine AI entegrasyonu için geniş bir model yelpazesi sunuyor",
+  "url": "https://huggingface.co/blog/decision",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Search smuggling: AI araştırmalarını manipüle etme teknikleri ortaya çıktı",
+  "note": "Araştırma sonuçlarını yönlendirme potansiyeli, güvenlik ve doğruluk açısından kritik bir risk oluşturuyor",
+  "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Edit What Matters: Görüntü düzenlemede bağlam‑duyarlı seyrek çıkarım",
+  "note": "Yerel düzenlemelerde işlem maliyetini %90’a kadar düşürerek pratik görüntü editörlerini hızlandırıyor",
+  "url": "https://huggingface.co/papers/2612.16694",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "OpenAI, kritik güvenlik açıklarına koordineli yanıt sürecini ölçeklendiriyor",
+  "note": "Kod tabanındaki zafiyetleri hızlı tespit ve düzeltme, AI sistemlerinin güvenilirliğini artırıyor",
+  "url": "https://openai.com/index/vulnerability-response-with-ai",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Swarms, Solos ve Messageboards: Topluluk AI iletişiminin sınırları nerede?",
+  "note": "Farklı AI etkileşim modellerinin verimliliği ve ölçeklenebilirliği üzerine yeni bir perspektif sunuyor",
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Evolution strategies at scale: LLM ince ayarı için yeni bir yaklaşım",
+  "note": "Reinforcement learning dışındaki yöntemlerle model performansını artırma potansiyeli sunuyor",
+  "url": "https://arxiv.org/abs/2509.24372",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Steer-S1: Dünya‑eylem modelleri için ölçeklenebilir yönlendirilebilir ön‑eğitim",
+  "note": "Robotik manipülasyonda görev‑seviye akıl yürütme ve hassas eylem kontrolünü birleştiriyor",
+  "url": "https://huggingface.co/papers/2612.15277",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "AI’nın su ve enerji tüketimi: ChatGPT ve Codex sorgularının çevresel etkisi",
+  "note": "Enerji verimliliği ve sürdürülebilir AI geliştirme konularında önemli bir referans çalışması",
+  "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+  "source": "openai.com",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
   "date": "2026-12-11",
   "title": "OpenAI GPT‑6.3 Astra: Yeni Bayrak Modeli",
   "note": "En büyük ölçekli model, zor görevlerde performans artışı vaat ediyor.",
