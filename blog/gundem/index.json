@@ -1,5 +1,123 @@
 [
  {
+  "date": "2026-12-13",
+  "title": "Swift-Qwen4-35B-A3B Modeli Görüntü‑Metin‑Metin Üretiminde Öne Çıktı",
+  "note": "Petabyte‑scale veriyle eğitilmiş yeni multimodal model, yaratıcı AI uygulamalarını genişletiyor.",
+  "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Perplexity, GPT‑6 Astra ve Sol ile AI Arama ve Kodlama Sunuyor",
+  "note": "Yeni GPT‑6 sürümleri, arama ve yazılım geliştirme süreçlerini hızlandırarak üretkenliği artırıyor.",
+  "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Frontier LLM‑Tabanlı ASR Modeli Nasıl Eğitilir?",
+  "note": "Büyük dil modelleriyle ses tanıma birleştirilerek konuşma AI’sının sınırları zorlanıyor.",
+  "url": "https://huggingface.co/papers/2612.15931",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Petabyte‑Scale Veri Akışı: S3‑ten Hugging Face Buckets’a Kopyalama",
+  "note": "Büyük veri setlerinin hızlı transferi, model eğitimi ve dağıtım süreçlerini hızlandırıyor.",
+  "url": "https://huggingface.co/blog/hf-s3ream",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Qwen4-35B‑A3B‑Cyber‑GGUF Modeli Popülerlik Kazandı",
+  "note": "Yüksek indirme sayısı ve beğeni, açık‑kaynak büyük dil modellerine talebin artığını gösteriyor.",
+  "url": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Kaliforniya Kamu Çalışanları için ChatGPT Enterprise Ücretsiz",
+  "note": "Devlet kurumlarının AI erişimini genişleterek kamu hizmetlerinde verimlilik artışı hedefleniyor.",
+  "url": "https://openai.com/index/expanding-ai-access-california-government",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "B‑MEM: LLM Ajanları İçin Prosedürel Bilgi Kullanımı",
+  "note": "Geçmiş deneyimlerin yeniden kullanılmasını sağlayarak ajanların verimliliğini ve tutarlılığını artırıyor.",
+  "url": "https://huggingface.co/papers/2612.16400",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Recall‑Eval: Ajan Belleklerinin Doğruluğunu Ölçen Yeni Değerlendirme",
+  "note": "Bellek tabanlı AI sistemlerinin tutarlılığını test eden araç, güvenilir ajan geliştirmeye yardımcı oluyor.",
+  "url": "https://huggingface.co/blog/recall-eval",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Perplexity ve Zeka: Model Değerlendirme İçin Yeni Yaklaşım",
+  "note": "Perplexity ölçütü, AI modellerinin ilerlemesini standartlaştırılmış bir metrikle izlemeye yardımcı oluyor.",
+  "url": "https://openai.com/index/perplexity-and-intelligence",
+  "source": "openai.com",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Flow Model Post‑Training ile Dağıtım Eşleştirme",
+  "note": "Post‑training teknikleri, akış modellerinin performansını ödül‑temelli görevlerde artırıyor.",
+  "url": "https://huggingface.co/papers/2612.16508",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "title": "Küçük Dil Modelleriyle 24 Saatte Lenovo ThinkStation PGX Projesi",
+  "note": "Düşük kaynaklı modellerin pratik uygulamalara entegrasyonu, erişilebilir AI geliştirmeyi gösteriyor.",
+  "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
   "date": "2026-12-12",
   "title": "GPT-6.3 Astra, Claude Fable 5.2’ye göre 4 kat daha düşük maliyetle rekabet ediyor",
   "note": "Düşük maliyetli yüksek performanslı model, geniş AI uygulamalarının erişilebilirliğini artırıyor",
