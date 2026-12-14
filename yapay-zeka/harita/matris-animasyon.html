@@ -2512,8 +2512,10 @@ var LOOPT=(function(){
   say:'<b>Benzer fikirler.</b> Aynı katmanları tekrar çalıştırmak (<b>looped / döngülü</b> transformer) yeni bir fikir değil: Universal Transformer ve yinelemeli derinlik çalışmaları buna yakın. <b>Kapılı karışım</b> ise LSTM/GRU\'daki gibi «eskiden tut, yeniden al» mantığı, ama zaman yerine <b>derinlik</b> ekseninde. Inkling\'in mesaj kapısı ikisini birleştiriyor: tekrarlanan bloğun turları arasında kapılı bilgi taşımak.',
   neden:'Bir fikrin yeniliğini anlamak için onu bilinen akrabalarıyla karşılaştırmak gerekir; hangi parça bilinen, hangisi yeni?',soz:'«Döngü bilinen bir fikir, kapılı mesaj da bilinen bir fikir; yenilik ikisini bir arada kullanması.»',elde:'Looped = ağırlık paylaşımı derinlikte. Kapı = tut/al karışımı. Inkling = ikisi bir arada. Ayrıntılar † doğrulanmadı.'};
  var OPS=[['✦ derinlik karışımı + mesaj','kaynakları (gömme, önceki toplamlar) karıştırır; her satır kendi başına',1],['RMSNorm','her satırın ölçeğini dengeler',0],['dikkat','token\'lar birbirinden bilgi alır (yalnız öncekilerden)',0],['kısa konv. + ⊕','yakın 3 token ile karıştırır, sonucu girişe ekler',0],['✦ derinlik karışımı + mesaj','aynı işlem, bu kez MoE yarısının girişi için',1],['RMSNorm','ölçeği yine dengeler',0],['MoE','her satır kendi başına 8 uzmandan geçer (token\'lar karışmaz)',0],['kısa konv. + ⊕','yine yakın karışım ve artık bağ',0]];
+ var llL=-1,llD=0,LLC=[[3,4],[5,5],[10,12],[15,16],[17,18],[19,19],[21,22],[26,27]];
  var ll={dur:36,tag:'L0 · Bir katman: tablo hangi işlemlerden geçer?',
-  draw:function(t){var st=Math.min(7,Math.floor(clamp(t/.94,0,1)*8)),cs=[],prev=[],r,g,k,i;
+  draw:function(t){var st=Math.min(7,Math.floor(clamp(t/.94,0,1)*8)),cs=[],prev=[],r,g,k,i,nw=Date.now();
+   if((st!==llL||nw-llD>1500)&&f3&&f3ok&&f3arch==='ik'){llL=st;f3.contentWindow.postMessage({type:'tour3d',cols:LLC[st]},'*')}llD=nw;
    for(r=0;r<4;r++){prev.push([]);for(g=0;g<12;g++)prev[r].push(1.7*hsh(161,r,g*2))}cs.push(prev);
    for(k=0;k<8;k++){var cur=[];for(r=0;r<4;r++){cur.push([]);for(g=0;g<12;g++)cur[r].push(.62*prev[r][g]+.85*hsh(400+k,r,g))}cs.push(cur);prev=cur}
    txt('Katman = tablonun 8 işlemden geçtiği bir paket. Tablo her işlemde değişir, şekli (4 × 2304) hiç değişmez.',30,26,12,'#e8ebf2');
