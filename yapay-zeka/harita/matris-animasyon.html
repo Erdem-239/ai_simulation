@@ -70,7 +70,7 @@ html.emb body{padding-top:0}
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
 <p class="sub">Yedi animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 12 durak</small></button><button data-pk="lp">♻️ Looped transformer turu<small>aynı katmanları tekrar çalıştırmak, 8 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 12 durak</small></button><button data-pk="lp">♻️ Looped transformer turu<small>aynı katmanları tekrar çalıştırmak, 10 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -2468,9 +2468,9 @@ var LOOPT=(function(){
  var NOTE='Şekiller ve sayım gerçek (yayımlanan şemadan); sayısal örnekler şematik. † = doğrulanmadı.';
  function arw(x1,y1,x2,y2,c){ctx.strokeStyle=c||'#9aa3b6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var a=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-9*Math.cos(a-.4),y2-9*Math.sin(a-.4));ctx.lineTo(x2-9*Math.cos(a+.4),y2-9*Math.sin(a+.4));ctx.closePath();ctx.fillStyle=c||'#9aa3b6';ctx.fill()}
  function curve(x1,y1,x2,y2,cy,c,dash){ctx.strokeStyle=c;ctx.lineWidth=2;if(dash)ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,cy,x2,y2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.beginPath();var d=y2>cy?-1:1;ctx.moveTo(x2,y2);ctx.lineTo(x2-5,y2+d*10);ctx.lineTo(x2+5,y2+d*10);ctx.closePath();ctx.fill()}
- var l1={dur:28,tag:'L1 · Normal ↔ döngülü transformer',
+ var l1={dur:28,tag:'L1 · Özet: normal ↔ döngülü transformer',
   draw:function(t){var tp=clamp(t/.92,0,1),vis=Math.min(7,Math.floor(tp*8)),i;
-   txt('Aynı hesap derinliği, iki yol: 8 katman ziyareti (örnek ölçek; Inkling gerçekte 24 saklı katman, 48 ziyaret)',40,26,12,'#e8ebf2');
+   txt('Özet: aynı hesap derinliği, iki yol. W = bir katmanın ağırlık seti (o katmanın bütün tabloları). Örnek ölçek: 8 ziyaret.',40,26,12,'#e8ebf2');
    txt('NORMAL transformer',40,62,14,'#6ea0ff');txt('her ziyaret = ayrı ağırlık seti',40,80,11,'#9aa3b6');
    for(i=0;i<8;i++){var x=40+i*52,on=i<=vis;rect(x,96,46,54,on?'#1d2536':EMPTY,i===vis?HL:on?'#6ea0ff':'#323a4a',i===vis?3:1.5);txt('W'+(i+1),x+23,128,13,on?'#e8ebf2':'#4a5468','center')}
    txt('8 ziyaret · 8 FARKLI ağırlık seti',40,174,12,'#6ea0ff');
@@ -2511,17 +2511,36 @@ var LOOPT=(function(){
   live:function(t){var k=Math.min(4,Math.floor(clamp(t/.9,0,1)*5));return ['Universal Transformer: aynı katman derinlikte tekrar','Yinelemeli derinlik: çekirdeği daha çok tekrar','LSTM/GRU: kapılar zaman ekseninde','Highway: kapılı artık bağ, derinlik ekseninde','Inkling: aynı kapı mantığı, geçişten geçişe taşınan mesajda'][k]},
   say:'<b>Benzer fikirler.</b> Aynı katmanları tekrar çalıştırmak (<b>looped / döngülü</b> transformer) yeni bir fikir değil: Universal Transformer ve yinelemeli derinlik çalışmaları buna yakın. <b>Kapılı karışım</b> ise LSTM/GRU\'daki gibi «eskiden tut, yeniden al» mantığı, ama zaman yerine <b>derinlik</b> ekseninde. Inkling\'in mesaj kapısı ikisini birleştiriyor: tekrarlanan bloğun turları arasında kapılı bilgi taşımak.',
   neden:'Bir fikrin yeniliğini anlamak için onu bilinen akrabalarıyla karşılaştırmak gerekir; hangi parça bilinen, hangisi yeni?',soz:'«Döngü bilinen bir fikir, kapılı mesaj da bilinen bir fikir; yenilik ikisini bir arada kullanması.»',elde:'Looped = ağırlık paylaşımı derinlikte. Kapı = tut/al karışımı. Inkling = ikisi bir arada. Ayrıntılar † doğrulanmadı.'};
+ var OPS=[['✦ derinlik karışımı + mesaj','kaynakları (gömme, önceki toplamlar) karıştırır; her satır kendi başına',1],['RMSNorm','her satırın ölçeğini dengeler',0],['dikkat','token\'lar birbirinden bilgi alır (yalnız öncekilerden)',0],['kısa konv. + ⊕','yakın 3 token ile karıştırır, sonucu girişe ekler',0],['✦ derinlik karışımı + mesaj','aynı işlem, bu kez MoE yarısının girişi için',1],['RMSNorm','ölçeği yine dengeler',0],['MoE','her satır kendi başına 8 uzmandan geçer (token\'lar karışmaz)',0],['kısa konv. + ⊕','yine yakın karışım ve artık bağ',0]];
+ var ll={dur:36,tag:'L0 · Bir katman: tablo hangi işlemlerden geçer?',
+  draw:function(t){var st=Math.min(7,Math.floor(clamp(t/.94,0,1)*8)),cs=[],prev=[],r,g,k,i;
+   for(r=0;r<4;r++){prev.push([]);for(g=0;g<12;g++)prev[r].push(1.7*hsh(161,r,g*2))}cs.push(prev);
+   for(k=0;k<8;k++){var cur=[];for(r=0;r<4;r++){cur.push([]);for(g=0;g<12;g++)cur[r].push(.62*prev[r][g]+.85*hsh(400+k,r,g))}cs.push(cur);prev=cur}
+   txt('Katman = tablonun 8 işlemden geçtiği bir paket. Tablo her işlemde değişir, şekli (4 × 2304) hiç değişmez.',30,26,12,'#e8ebf2');
+   txt('girdi',30,52,11,'#ffc82e');for(r=0;r<4;r++)for(g=0;g<12;g++)rect(30+g*8,58+r*7,7,6,col(cs[0][r][g],2));frame(30,58,96,28,'#ffc82e');txt('4×2304 (az önceki x₀)',134,78,11,'#9aa3b6');
+   txt('① dikkat yarısı',30,106,12,'#6ea0ff');txt('② MoE yarısı',30,262,12,'#6ea0ff');
+   for(k=0;k<8;k++){var rw=k<4?0:1,c=k%4,x=30+c*236,y=(rw?278:122),on=k===st,done=k<=st,nw=OPS[k][2];
+     rect(x,y,212,40,on?'rgba(255,200,46,.14)':nw?'rgba(79,195,247,.12)':done?'#1d2536':EMPTY,on?HL:nw?'#4fc3f7':'#4a5468',on?3:1.5);txt(OPS[k][0],x+106,y+25,12,on?HL:done?'#e8ebf2':'#4a5468','center');
+     if(c<3)arw(x+214,y+20,x+234,y+20,done?'#9aa3b6':'#323a4a');
+     if(done){for(r=0;r<4;r++)for(g=0;g<12;g++)rect(x+58+g*8,y+50+r*7,7,6,col(cs[k+1][r][g],2));frame(x+58,y+50,96,28,on?HL:'#4a5468')}}
+   txt('↓ aynı tablo ikinci yarıya girer',30+3*236+212,246,11,'#9aa3b6','right');
+   var o=OPS[st];txt('Adım '+(st+1)+'/8:  '+o[0]+'  —  '+o[1],30,388,13,HL);
+   txt('Mavi çerçeve: ✦ yalnız bu modelde olan parça (derinlik karışımı + mesaj). Bu turun asıl konusu bu kutu ve katmanın tekrarlanması.',30,414,11,'#9aa3b6');
+   txt('Çıkan tablo yine 4×2304 → sıradaki katmanın girdisi. Bu paket her katmanda, o katmanın KENDİ ağırlıklarıyla tekrarlanır.',30,432,11,'#9aa3b6');txt(NOTE,30,454,11,'#6b7589')},
+  live:function(t){var st=Math.min(7,Math.floor(clamp(t/.94,0,1)*8));return 'Adım '+(st+1)+'/8 — '+OPS[st][0]+': '+OPS[st][1]},
+  say:'<b>Bir katman, tablonun geçtiği 8 işlemdir.</b> Önce <b>dikkat yarısı</b>: derinlik karışımı + mesaj (girişi hazırlar), RMSNorm, dikkat (token\'lar birbirinden bilgi alır), kısa konvolüsyon + artık bağ. Sonra <b>MoE yarısı</b>: aynı hazırlık, RMSNorm, MoE (her token kendi başına), kısa konvolüsyon + artık bağ. Girdi de çıktı da 4 × 2304\'lük tablo; yalnız içindeki sayılar değişir. Bu turun konusu: <b>böyle bir katman paketinin aynı ağırlıklarla tekrar tekrar çalıştırılması</b>.',
+  neden:'Önce tek katmanın işleyişini görmeden «aynı katmanı tekrar çalıştırmak» anlaşılmaz: neyin tekrarlandığını bilmek gerekir.',soz:'«Tablo bir katmandan geçince sekiz işlem görüyor; bir sonraki katman bunu yine aynı sırayla yapıyor.»',elde:'Bir katmanın işlem sırası. Sonraki sahnelerde bu paketin katman katman, sonra tur tur tekrarını göreceğiz.'};
  var S=INKT.S;
- var ORD=['l1','k1','l2','k3','k2','k11','k4','l5'],SCN=[l1,S.k1,l2,S.k3,S.k2,S.k11,S.k4,l5];
+ var ORD=['k0','ll','k1','l2','k3','k2','k11','k4','l1','l5'],SCN=[S.k0,ll,S.k1,l2,S.k3,S.k2,S.k11,S.k4,l1,l5];
  return {ORD:ORD,SCN:SCN,
-  SHORT:{l1:'Looped nedir? Normal ↔ döngülü',k1:'24 katman → 48 ziyaret',l2:'Üç geçişte tablo',k3:'Derinlik karışımı',k2:'Mesaj kapısı',k11:'Derinlik karışımı + mesaj',k4:'Bedel: bellek ve önbellek',l5:'Benzer fikirler'},
-  CRUMB:{l1:'Looped transformer › Normal ↔ döngülü',k1:'Looped › Prelude · çekirdek ×3 · Coda',l2:'Looped › Üç geçişte tablo',k3:'Looped › Derinlik karışımı',k2:'Looped › Geçişler arası mesaj kapısı',k11:'Looped › Derinlik karışımı + mesaj: üç durum',k4:'Looped › Bedeli',l5:'Looped › Benzer fikirler'},
-  COLS:{l1:null,k1:null,l2:null,k3:[3,3],k2:[4,4],k11:[3,4],k4:[7,7],l5:null}}})();
+  SHORT:{k0:'Girdi: token → embedding (4×2304)',ll:'Bir katman: tablo hangi işlemlerden geçer',l1:'Özet: normal ↔ döngülü',k1:'24 katman → 48 ziyaret',l2:'Üç geçişte tablo',k3:'Derinlik karışımı',k2:'Mesaj kapısı',k11:'Derinlik karışımı + mesaj',k4:'Bedel: bellek ve önbellek',l5:'Benzer fikirler'},
+  CRUMB:{k0:'Looped › Girdi: tablo oluşuyor',ll:'Looped › Bir katmanın 8 işlemi',l1:'Looped › Özet: normal ↔ döngülü',k1:'Looped › Prelude · çekirdek ×3 · Coda',l2:'Looped › Üç geçişte tablo',k3:'Looped › Derinlik karışımı',k2:'Looped › Geçişler arası mesaj kapısı',k11:'Looped › Derinlik karışımı + mesaj: üç durum',k4:'Looped › Bedeli',l5:'Looped › Benzer fikirler'},
+  COLS:{k0:[0,2],ll:null,l1:null,k1:null,l2:null,k3:[3,3],k2:[4,4],k11:[3,4],k4:[7,7],l5:null}}})();
 var tourL=mkTour({arch:'ik',tag:'🔁 Looped transformer turu: aynı katmanları tekrar çalıştırmak',title:'🔁 Looped transformer turu — yol haritası',
  ORD:LOOPT.ORD,SCN:LOOPT.SCN,hvSc:[],SHORT:LOOPT.SHORT,CRUMB:LOOPT.CRUMB,COLS:LOOPT.COLS,
  cap1:'Solda Inkling 2 Mini (3B): looped fikrinin gerçek bir örneği. Tur yalnız döngü fikrini anlatır.',capOut:'Tur bitti: looped = aynı katmanları tekrar çalıştırmak; mesaj kapısı ve derinlik karışımı turlar arası bilgiyi taşır.',
- liveIntro:'Looped transformer turu (8 durak): normal ↔ döngülü → 24 katman 48 ziyaret → üç geçişte tablo → derinlik karışımı → mesaj kapısı → birlikte üç durum → bedel → benzer fikirler.',
- sayIntro:'<b>🔁 Looped transformer turu.</b> Bu tur yalnız <b>«aynı katmanları tekrar çalıştırma»</b> fikrini anlatır; dikkat, MoE gibi ayrıntılar yok. Önce normal ve döngülü model karşılaştırılır, sonra Inkling 2 Mini\'nin gerçek yapısı (24 saklı katman, 48 ziyaret) üzerinden tablonun yolculuğu, geçişleri bağlayan <b>mesaj kapısı</b>, her katman girişini seçen <b>derinlik karışımı</b>, bedeli ve benzer fikirler görülür. † işaretli ayrıntılar doğrulanmadı.',
+ liveIntro:'Looped transformer turu (10 durak): girdi (4×2304 tablo) → bir katmanın 8 işlemi → 24 katman 48 ziyaret → üç geçişte tablo → derinlik karışımı → mesaj kapısı → birlikte üç durum → bedel → özet (normal ↔ döngülü) → benzer fikirler.',
+ sayIntro:'<b>🔁 Looped transformer turu.</b> Bu tur yalnız <b>«aynı katmanları tekrar çalıştırma»</b> fikrini anlatır; dikkat, MoE gibi ayrıntılar yok. Önce <b>girdi tablosu (4×2304)</b> ve bir katmanın tabloyu geçirdiği <b>8 işlem</b> görülür, sonra Inkling 2 Mini\'nin gerçek yapısı (24 saklı katman, 48 ziyaret) üzerinden tablonun yolculuğu, geçişleri bağlayan <b>mesaj kapısı</b>, her katman girişini seçen <b>derinlik karışımı</b>, bedeli ve benzer fikirler görülür. † işaretli ayrıntılar doğrulanmadı.',
  sayOut:'<b>Tur bitti.</b> Looped transformer: ağırlık sabit, hesap tekrarla artıyor. Turlar arası bilgi akışı: zincir + mesaj kapısı; katman girişleri: derinlik karışımı. Bedel: bellek trafiği ve KV önbelleği.'});
 
 var SC=[tour].concat(TEMEL).concat(SCN).concat(OSS).concat([tourO,tourR,tourM,tourE,tourK,tourL]),cur=0,t=0,playing=true,last=0,lastLive='',lastSay=null;
