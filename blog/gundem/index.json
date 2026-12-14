@@ -1,5 +1,109 @@
 [
  {
+  "date": "2026-12-14",
+  "title": "DeepSeek‑v4.1‑Flash‑1214 Modeli Yayınlandı",
+  "note": "Yeni sürüm, çoklu modalite ve düşük gecikmeli yanıtlarıyla LLM yarışında öne çıkıyor.",
+  "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "DeepSeek‑V4.1‑Flash‑1214 Trend Modeli Popülerleşti",
+  "note": "Hugging Face'te 1796 beğeni toplaması, topluluk ilgisinin yüksek olduğunu gösteriyor.",
+  "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Skydive: ChatGPT’nin Mac Üzerinde Gerçek Zamanlı Kontrolü",
+  "note": "Kullanıcıların yerel bilgisayarlarıyla etkileşime geçebilen bir araç, uygulama senaryolarını genişletiyor.",
+  "url": "https://openai.com/index/meet-skydive",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "EvidenceQuest: Web Ajanları İçin Yeni Değerlendirme Kriteri",
+  "note": "Araç‑kullanıcı ajanların gerçek görev başarısını ölçen standart bir benchmark sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.16826",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Token Pooling‑Aware Eğitim: Çok‑Vektör Gömme Modelleri",
+  "note": "Gömme kalitesini artırarak arama ve öneri sistemlerinde performans iyileştiriyor.",
+  "url": "https://huggingface.co/blog/token-pooling",
+  "source": "huggingface.co",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Gemini Agent: Google’ın Araç‑Kullanıcı AI’sı",
+  "note": "Araçları entegre eden ilk büyük model, web ve kod görevlerinde verimliliği artırıyor.",
+  "url": "https://gemini.google/overview/agent/",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Magenta‑Realtime‑3: Gerçek‑Zamanlı Ses‑Ses Dönüşümü",
+  "note": "Müzik üretiminde düşük gecikmeli dönüşüm sağlayarak yaratıcı iş akışlarını destekliyor.",
+  "url": "https://huggingface.co/google/magenta-realtime-3",
+  "source": "HF trend model",
+  "tags": [
+   "ses-görüntü",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "OpenAI ve NORAD’ın Tatil Etkinlikleri",
+  "note": "Yapay zekâ ile etkileşimli eğlence deneyimi, geniş kitlelere AI farkındalığı kazandırıyor.",
+  "url": "https://openai.com/index/norad-tracks-santa-2026",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "DeepSeek v4.1 Flash 1214 Kullanıcı Deneyimi",
+  "note": "İlk saat içinde elde edilen geri bildirimler, modelin pratikteki güçlü yönelerini ortaya koydu.",
+  "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Inkling‑2‑Mini‑Base Görüntü‑Metin Modeli",
+  "note": "Küçük boyutlu ama yüksek performanslı model, uç cihazlarda AI kullanımını kolaylaştırıyor.",
+  "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
   "date": "2026-12-13",
   "title": "Swift-Qwen4-35B-A3B Modeli Görüntü‑Metin‑Metin Üretiminde Öne Çıktı",
   "note": "Petabyte‑scale veriyle eğitilmiş yeni multimodal model, yaratıcı AI uygulamalarını genişletiyor.",
