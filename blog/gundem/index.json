@@ -1,6 +1,135 @@
 [
  {
   "date": "2026-12-16",
+  "title": "Bilge-9B-base: Türkiye‑Özeli 9 B Parametreli Metin Üretim Modeli",
+  "note": "Açık‑ağırlıklı büyük dil modeli, yerel dil ve veri odaklı araştırmalara ivme kazandırıyor",
+  "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Diffusers.js ile Tarayıcıda Görüntü, Video ve Müzik Üretimi",
+  "note": "Modelin tarayıcıda yerel çalışması, AI yaratıcı araçların erişimini büyük ölçüde genişletiyor",
+  "url": "https://huggingface.co/blog/diffusersjs",
+  "source": "huggingface.co",
+  "tags": [
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Gemini Decision 2: Google’ın Yeni Karar‑Destek Modeli",
+  "note": "Karar verme süreçlerinde çok‑adımlı akıl yürütme yeteneği, AI asistanlarının güvenilirliğini artırıyor",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "AGX Cave: Ağır Makineler İçin Fizik‑Temelli Öğrenme Çerçevesi",
+  "note": "Gerçek zamanlı fizik simülasyonu, otonom inşaat ve madencilik robotlarının performansını artırıyor",
+  "url": "https://huggingface.co/papers/2612.15111",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Sigorta Şirketleri İçin AI Risk Değerlendirme Modelleri",
+  "note": "AI ajanlarının kontrol riski, sigorta sektöründe yeni fiyatlandırma modellerini tetikliyor",
+  "url": "https://openai.com/index/is-insurance-the-answer",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Dexter-1-0.8B: Robotik İçin Yeni Hafif LLM",
+  "note": "0.8B parametreli model, robotik uygulamalarda düşük gecikme ve enerji tüketimi sağlıyor",
+  "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Anthropic ve OpenAI SDK’ları Go Binary Boyutunu %75 Artırdı",
+  "note": "SDK’ların büyüklüğü, dağıtım ve performans optimizasyonu gereksinimlerini gündeme taşıyor",
+  "url": "https://jo3-l.dev/posts/chonky-sdk/",
+  "source": "Hacker News",
+  "tags": [
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "CertMem: LLM Ajanları İçin Güvenilir Uzun‑Vadeli Bellek",
+  "note": "Kesin yanıtlar üzerinden bellek oluşturma, ajanların tutarlı ve tutarlı diyaloglar sürdürmesini sağlıyor",
+  "url": "https://huggingface.co/papers/2612.24625",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "The Judgement Bubble: AI Tavsiye Maliyeti ve İnsan Kararı",
+  "note": "AI tavsiyelerinin maliyeti, insan yargısının hâlâ kritik olduğunu gösteriyor",
+  "url": "https://openai.com/index/the-judgement-bubble",
+  "source": "openai.com",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Clef-2: Görüntü‑Metin‑Metin Üretimi İçin Yeni Model",
+  "note": "Tek bir modelle görüntüden metin ve ardından metinden yeni metin üretimi, çok‑modal uygulamaları kolaylaştırıyor",
+  "url": "https://huggingface.co/Cloudflare/clef-2",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "TileStream: Video Anlama İçin Codec‑Yönlendirmeli Omni Model",
+  "note": "Kodlayıcı temelli uzun video işleme, akış ve offline video analizinde verimliliği artırıyor",
+  "url": "https://huggingface.co/papers/2612.24502",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "MIXI Takımları Codex ile Mobil Oyun ve Robot Testleri",
+  "note": "Kod yazma deneyimi olmayan ekiplerin hızlı prototipleme yapabilmesi, AI‑kod üretiminin erişimini genişletiyor",
+  "url": "https://openai.com/business/customer-stories/mixi-codex",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-16",
   "title": "GPT-6.3 Astra video ve 3D modellemede devrim yaratıyor",
   "note": "Model, yüksek çözünürlüklü video ve üç boyutlu içerik üretiminde önceki nesillere göre çok daha hızlı ve kaliteli sonuçlar veriyor, yaratıcı endüstrileri dönüştürebilir.",
   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
