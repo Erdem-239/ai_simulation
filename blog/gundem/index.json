@@ -1,5 +1,136 @@
 [
  {
+  "date": "2026-12-16",
+  "title": "GPT-6.3 Astra video ve 3D modellemede devrim yaratıyor",
+  "note": "Model, yüksek çözünürlüklü video ve üç boyutlu içerik üretiminde önceki nesillere göre çok daha hızlı ve kaliteli sonuçlar veriyor, yaratıcı endüstrileri dönüştürebilir.",
+  "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "OpenAI, GPT‑6 Cyber ile NGINX HTTP/2 güvenlik açığını dinamik olarak test etti",
+  "note": "Dinamik Weird Machine Programlama, gerçek dünya web sunucularındaki kritik güvenlik açıklarını otomatik keşfetme yeteneği gösterdi.",
+  "url": "https://openai.com/index/dynamic-weird-machine-programming",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Coarse-to-Sparse Diffusion, görsel ve video üretiminde verimliliği artırıyor",
+  "note": "Yeni difüzyon yaklaşımı, dikkat maliyetini katmanlı olarak azaltarak büyük ölçekli içerik üretiminde maliyet ve enerji tasarrufu sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.10446",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "NVIDIA Kumo‑Labs Tabular Language Prediction Model, tablo verilerinde bağlamsal öğrenme sağlıyor",
+  "note": "LLM’lerin tabular veri setlerinde in‑context öğrenme yeteneği, veri bilimi ve iş analitiği uygulamalarını hızlandırıyor.",
+  "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Brezilya Nubank, AI ajanları için MCP sunucusu sağlıyor",
+  "note": "FinTech şirketinin çok‑kullanıcı protokol (MCP) sunucusu, AI ajanlarının güvenli ve ölçeklenebilir şekilde bankacılık hizmetlerine erişimini mümkün kılıyor.",
+  "url": "https://nu-mcp.nubank.com.br/?lang=en",
+  "source": "Hacker News",
+  "tags": [
+   "uygulama",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Kurumsal AI kullanımı 2026’da iki katına çıktı, firmalar arasındaki fark büyüyor",
+  "note": "AI ajanlarının yaygınlaşması, rekabet avantajı elde eden şirketlerle geride kalanlar arasındaki uçurumu derinleştiriyor.",
+  "url": "https://openai.com/index/enterprise-ai-in-2027",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "HiDream Video, fiziksel ve nedensel zekâyla etkileşimli video dünyaları yaratıyor",
+  "note": "Model, sadece görsel kaliteyi değil, sahnedeki fizik kurallarını ve nedensel ilişkileri de öğrenerek programlanabilir ortamlar sunuyor.",
+  "url": "https://huggingface.co/papers/2612.22396",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Domain‑Adapted Tabular Foundation Models, sektörel veri setlerine özelleşiyor",
+  "note": "Alan‑spesifik tabular modeller, finans ve sağlık gibi kritik sektörlerde daha doğru tahminler ve düşük veri ihtiyacı sunuyor.",
+  "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Alpöge‑Anonymous‑Claude Lean Proofs doğrulaması, formal kanıtların AI ile entegrasyonunu gösteriyor",
+  "note": "Bu çalışma, büyük dil modellerinin matematiksel kanıtları doğrulama ve üretme yeteneğini sınırlandırılmış ortamda test ediyor.",
+  "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Ollive AI, Decisions API ve Codex ile AI sorumluluğunu sigortalıyor",
+  "note": "AI sistemlerinin olası zararlarını otomatik tespit edip düzeltme önerileri sunan platform, endüstride regülasyon uyumunu kolaylaştırıyor.",
+  "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Stochastic Rounding, düşük hassasiyetli RL eğitiminde devrim",
+  "note": "4‑bit ve 8‑bit kayan nokta formatlarında büyük modellerin eğitilmesini mümkün kılarak altyapı maliyetlerini önemli ölçüde düşürüyor.",
+  "url": "https://huggingface.co/papers/2612.18291",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Ash, 8 GB Jetson’da gerçek robot kolunu simülasyondan öğrenerek kontrol ediyor",
+  "note": "Küçük kenar cihazlarda simülasyon‑tabanlı öğrenme, robotik uygulamaların dağıtık ve maliyet‑etkin hale gelmesini sağlıyor.",
+  "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "donanım"
+  ]
+ },
+ {
   "date": "2026-12-14",
   "title": "DeepSeek‑v4.1‑Flash‑1214 Modeli Yayınlandı",
   "note": "Yeni sürüm, çoklu modalite ve düşük gecikmeli yanıtlarıyla LLM yarışında öne çıkıyor.",
