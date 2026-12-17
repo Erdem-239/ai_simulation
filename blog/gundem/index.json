@@ -1,5 +1,91 @@
 [
  {
+  "date": "2026-12-17",
+  "title": "DeepSeek Flash, Sonnet 5.5 ve GPT‑6 Astra’yı kodlama benchmark’inde geride bıraktı",
+  "note": "Yeni nesil kodlama modelleri arasındaki performans farkını göstererek geliştiricilerin verimliliğini artırabilir.",
+  "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "PixVerse‑Omni: 2K çözünürlükte 90 saniyelik video üreten ilk omni‑modal model",
+  "note": "Video üretiminde kalite ve uzunluk sınırlarını aşarak yaratıcı içerik üretimini dönüştürebilir.",
+  "url": "https://huggingface.co/papers/2612.25958",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Tokenizers v1.0.0: Daha hızlı ve hatasız tokenleştirme",
+  "note": "Tüm popüler modellerde ön işleme süresini %30’a kadar azaltarak eğitim ve çıkarım maliyetlerini düşürüyor.",
+  "url": "https://huggingface.co/blog/tokenizers-v1-release",
+  "source": "huggingface.co",
+  "tags": [
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "PerfectTed: ChatGPT ve Codex ile global matcha markasını ölçeklendiren startup",
+  "note": "AI‑destekli yaratıcı süreçler ve otomasyon, küçük işletmelerin küresel pazara hızlı girişini gösteriyor.",
+  "url": "https://openai.com/business/customer-stories/perfectted",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Gemini Titanium tanıtıldı: Daha büyük ve daha hızlı bir LLM",
+  "note": "Google’ın en yeni büyük dil modeli, ölçeklenebilirlik ve yanıt hızı açısından sektörde yeni bir çıta koyuyor.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Phonon: 12‑22 MB boyutundaki üç yeni Text‑to‑Speech modeli",
+  "note": "Küçük boyutlu TTS modelleri, kenar cihazlarda gerçek‑zamanlı ses sentezini mümkün kılıyor.",
+  "url": "https://huggingface.co/blog/phonon-small",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Deutsche Telekom, gerçek‑zamanlı AI çeviri ile telefon görüşmelerini dönüştürüyor",
+  "note": "Dil bariyerlerini ortadan kaldırarak uluslararası iletişimi ve müşteri deneyimini iyileştiriyor.",
+  "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Gemini Live 1 ve Gemini Live Duplex 1 duyuruldu",
+  "note": "Gerçek zamanlı çoklu modal etkileşimler sunan bu modeller, ses‑görüntü entegrasyonunda yeni uygulamaları mümkün kılıyor.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-12-16",
   "title": "Bilge-9B-base: Türkiye‑Özeli 9 B Parametreli Metin Üretim Modeli",
   "note": "Açık‑ağırlıklı büyük dil modeli, yerel dil ve veri odaklı araştırmalara ivme kazandırıyor",
