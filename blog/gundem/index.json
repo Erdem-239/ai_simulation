@@ -1,5 +1,136 @@
 [
  {
+  "date": "2026-12-18",
+  "title": "OpenAI 2026 Seçim Sonrası Raporu: ChatGPT’nin Oy Vericilere Katkısı",
+  "note": "Seçim güvenliği ve yanlış bilgiyle mücadelede büyük ölçekli LLM kullanımının etkileri inceleniyor.",
+  "url": "https://openai.com/index/global-post-election-report",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "AASIST4: Ses Deepfake Tespiti İçin Büyük Ölçekli Çalışma",
+  "note": "Yeni benchmark, ses sahteciliği algılamada mevcut modellerin zayıflıklarını ortaya koyuyor.",
+  "url": "https://huggingface.co/papers/2612.23279",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "güvenlik",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Arabic ASR with NVIDIA Nemotron 3.5: Prompt Dili Önemli",
+  "note": "Dil seçimi, modelin konuşma tanıma başarısını büyük ölçüde etkiliyor, bu da çok dilli uygulamalarda kritik.",
+  "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Mistral 5 Nano ve Flash: Ultra Küçük Ama Güçlü Modeller",
+  "note": "Nano boyutlu modeller, kenar cihazlarda yüksek performans sunarak AI’nın erişilebilirliğini artırıyor.",
+  "url": "https://mistral.ai/news/mistral-5/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Trend Model: mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "note": "422B parametreli Flash modeli, yüksek doğruluk ve düşük gecikme sunarak büyük ölçekli görevlerde öne çıkıyor.",
+  "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Brex, Daybreak ile Güvenlik İncelemelerini Hızlandırıyor",
+  "note": "Uygulama güvenliği otomasyonu, riskli kod değişikliklerini hızlıca tespit etmeyi mümkün kılıyor.",
+  "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Diffusion‑Tabanlı Robot Politikalarıyla Çevrimiçi RL Yeniden Düşünülüyor",
+  "note": "Diffusion yöntemleri, robotik kontrolünde daha esnek ve genelleştirilebilir politikalar sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.17766",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "vLLM’ye Molmo 3 için Segmentasyon ve Metinsiz İşaretleme Eklendi",
+  "note": "Görsel‑dil modellerinde metinsiz yönlendirme, çok modlu uygulamaları genişletiyor.",
+  "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Opus5.5: Huawei GPU ve Yerel Modeller İçin Güvenlik Tetikleyicisi",
+  "note": "Donanım‑özel güvenlik önlemleri, hassas modellerin korunmasını sağlıyor.",
+  "url": "https://news.ycombinator.com/item?id=50933107",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Trend Model: mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "note": "95B parametreli nano model, düşük kaynaklarla büyük dil modeli yetenekleri sağlıyor.",
+  "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Meesho, GPT‑6.1 Sol ile Düşük Riskli PR’ları Otomatikleştiriyor",
+  "note": "Kod inceleme otomasyonu, geliştirici verimliliğini artırıp hatalı kod riskini azaltıyor.",
+  "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "araç"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Self‑Evolving Multimodal Modeller İçin Öğrenme Müfredatı",
+  "note": "Kendini geliştiren multimodal modeller, sürekli veri akışıyla performansını artırabiliyor.",
+  "url": "https://huggingface.co/papers/2612.29446",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
   "date": "2026-12-17",
   "title": "DeepSeek Flash, Sonnet 5.5 ve GPT‑6 Astra’yı kodlama benchmark’inde geride bıraktı",
   "note": "Yeni nesil kodlama modelleri arasındaki performans farkını göstererek geliştiricilerin verimliliğini artırabilir.",
