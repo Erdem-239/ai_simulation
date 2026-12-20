@@ -1,5 +1,104 @@
 [
  {
+  "date": "2026-12-20",
+  "title": "DeepSeek v4.1 Flash: 812 token/s hızında en ucuz ve hızlı model",
+  "note": "Açık kaynaklı ve yüksek hızda token üretimi, düşük maliyetli AI uygulamaları için kritik.",
+  "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "LoyalAI/loyal-6gb: 6 GB boyutunda yüksek performanslı metin üretimi",
+  "note": "Küçük boyutlu ama güçlü model, sınırlı donanımda LLM kullanımını genişletiyor.",
+  "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "ChatGPT Intelligent UI: Yeni yanıt formatı ve sunucu‑tarafı derleyici",
+  "note": "Kullanıcı deneyimini iyileştiren mimari, daha hızlı ve etkileşimli sohbetler sağlıyor.",
+  "url": "https://openai.com/index/how-we-built-intelligent-ui",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "A²‑JEPA: Eylem Dinamiklerini öğrenen JEPA dünya modelleri",
+  "note": "Planlama ve kontrol görevlerinde daha tutarlı sonuçlar veren yeni bir dünya modeli mimarisi.",
+  "url": "https://huggingface.co/papers/2612.28528",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Anthropic’in bilimsel özgürlüğe tehdit oluşturması tartışması",
+  "note": "Büyük LLM şirketlerinin araştırma politikaları, akademik bağımsızlık açısından önemli bir risk oluşturuyor.",
+  "url": "https://twitter.com/mark_k/status/2134189805395120497",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214: Görüntü‑metin çift yönlü model",
+  "note": "Görsel ve metin entegrasyonu, çok modlu uygulamalarda yeni fırsatlar sunuyor.",
+  "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Qodo: Kod incelemesinde %50 token tasarrufu ve 1.5x hız",
+  "note": "Kod inceleme verimliliğini artırarak geliştiricilerin üretkenliğini yükseltiyor.",
+  "url": "https://openai.com/business/customer-stories/qodo",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Claude API ücretlerinden kaçınma stratejileri",
+  "note": "Maliyet optimizasyonu, küçük ölçekli projeler için alternatif LLM kullanımını teşvik ediyor.",
+  "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "Apple/FLiTo: Görüntü‑tabanlı 3D oluşturma trend modeli",
+  "note": "2D görsellerden 3D içerik üretimi, AR/VR ve oyun geliştirmede devrim yaratabilir.",
+  "url": "https://huggingface.co/apple/FLiTo",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
   "date": "2026-12-19",
   "title": "Qwen4 için Tek LoRA Adaptörü: Verimli Ajan Kodlaması",
   "note": "Tek bir LoRA adaptörü, Qwen4'ün her seviyedeki akıl yürütme görevinde performansı artırırken maliyeti düşürüyor.",
@@ -3155,39 +3254,6 @@
   "tags": [
    "model",
    "uygulama"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "Lightricks/LTX‑2.5: Görüntü‑Video Modeli 3M İndirme ile Popüler",
-  "note": "Yaratıcı içerik üretiminde yüksek kalite video çıktısı sağlıyor.",
-  "url": "https://huggingface.co/Lightricks/LTX-2.5",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "llama.cpp v1.0.0: Yerel AI Ekosistemi İçin Daha Güçlü Temel",
-  "note": "",
-  "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "OpenAI Research Acceleration: Kodlama Ajanları Araştırma Hızını Katlıyor",
-  "note": "Otomatik kodlama ajanları, yeni buluşların ortaya çıkış süresini kısaltıyor.",
-  "url": "https://openai.com/index/research-acceleration-jagged-frontier",
-  "source": "openai.com",
-  "tags": [
-   "araştırma",
-   "araç"
   ]
  }
 ]
