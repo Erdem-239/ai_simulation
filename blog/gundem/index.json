@@ -1,5 +1,91 @@
 [
  {
+  "date": "2026-12-21",
+  "title": "Nemotron-Labs-Cascade-3-30B-A3B Modeli HF’de Popülerleşti",
+  "note": "30B parametreli yeni metin üretim modeli, yüksek indirme sayısı ve beğeniyle büyük ilgi görüyor.",
+  "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Mixture‑of‑Loops Transformer Yeni Mimari Tasarımı",
+  "note": "Döngü‑karışımı transformer, uzun bağlamları daha verimli işleyebilecek.",
+  "url": "https://arxiv.org/abs/2611.34923",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "ExecWorld: Görev Geribildirimli Sim‑Hazır Dünya Modelleme",
+  "note": "Embodied video verisiyle simülasyon‑hazır ortamlar oluşturma, robotik ve AR/VR uygulamalarını hızlandırabilir.",
+  "url": "https://huggingface.co/papers/2612.31059",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Küçük Varlık Firması ChatGPT ve Codex’i İş Akışına Entegre Ediyor",
+  "note": "AI‑destekli otomasyon, küçük ölçekli finans hizmetlerinde verimlilik artışı sağlıyor.",
+  "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Lightricks LTX-2.5 Görüntü‑Video Modeli 2.5M Beğeni Aldı",
+  "note": "Görsel‑videoya dönüştürme yeteneğiyle içerik üretiminde yeni bir standart sunuyor.",
+  "url": "https://huggingface.co/Lightricks/LTX-2.5",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Yubikey‑Agent Post‑Kuantum SSH Anahtarlarıyla Güncellendi",
+  "note": "Post‑kuantum kriptografi entegrasyonu, AI sistemlerinin güvenliğini artırıyor.",
+  "url": "https://words.filippo.io/yubikey-agent-pqc/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "CodeRabbit Tasarımcıyı Codex ile Yazılıma Dönüştürüyor",
+  "note": "Kod üretim asistanı, tasarım‑kod dönüşüm sürecini hızlandırarak üretkenliği artırıyor.",
+  "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Anthropic Trafiği Web Sitelerinden Engelleme Araçları",
+  "note": "Kullanıcıların veri gizliliğini korumak için model erişimini sınırlama talebi artıyor.",
+  "url": "https://github.com/LEXUGE/robotic",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ]
+ },
+ {
   "date": "2026-12-20",
   "title": "DeepSeek v4.1 Flash: 812 token/s hızında en ucuz ve hızlı model",
   "note": "Açık kaynaklı ve yüksek hızda token üretimi, düşük maliyetli AI uygulamaları için kritik.",
@@ -3166,94 +3252,6 @@
   "tags": [
    "bilim",
    "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Non‑penetrating World Models: Nesne Geçişini Önleyen Benchmark",
-  "note": "Yeni benchmark, video dünyalarında nesnelerin iç içe geçmesini engelleyen model yeteneklerini ölçüyor.",
-  "url": "https://huggingface.co/papers/2611.27963",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "Qwen3.8‑27B Modeli 20 Milyon Beğeniyle En Popüler HF Modeli Oldu",
-  "note": "Geniş topluluk desteği, modelin ekosistemdeki etkisini artırıyor.",
-  "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "Inkling 2 Mini Yerel Kurulumda Kesintisiz Performans Sunuyor",
-  "note": "Küçük donanımlarda yüksek kalite görüntü‑metin üretimi mümkün hâle geliyor.",
-  "url": "https://huggingface.co/blog/inkling2mini",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "donanım"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "OpenAI, Adversarial Distillation’a Katmanlı Savunma Yaklaşımı Geliştirdi",
-  "note": "Model yeteneklerinin izinsiz çıkarılmasını önleyerek güvenliği artırıyor.",
-  "url": "https://openai.com/index/combatting-adversarial-distillation",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "Vibecoding: Inference Chip Üzerinde Ses‑Kodlama Devrimi",
-  "note": "Düşük güç tüketimiyle gerçek‑zamanlı ses işleme sağlanıyor.",
-  "url": "https://ankitg.me/blog/vibecoding-inference-chip/",
-  "source": "Hacker News",
-  "tags": [
-   "donanım",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "Qwen3.8‑27B‑pi‑adapted Modeli Harness‑Hub’da Görüntü‑Metin Üretimi İçin Uyarladı",
-  "note": "Adaptasyon sayesinde maliyet ve gecikme önemli ölçüde azaldı.",
-  "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "180B Parametre, 32GB RAM ile MoE İnferansı Sınırları Zorladı",
-  "note": "Büyük MoE modelleri, orta ölçekli sunucularda çalıştırılabilir hâle geldi.",
-  "url": "https://huggingface.co/blog/moe-expert-streaming",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "donanım"
-  ]
- },
- {
-  "date": "2026-11-22",
-  "title": "GPT‑6 Astra, Finansal Araştırmalarda Kaynak Kapsamı ve Atıf Kalitesini Yükseltti",
-  "note": "Finans sektöründe LLM‑tabanlı analizlerin doğruluk ve verimliliği artıyor.",
-  "url": "https://openai.com/business/customer-stories/hebbia",
-  "source": "openai.com",
-  "tags": [
-   "model",
-   "uygulama"
   ]
  }
 ]
