@@ -119,25 +119,31 @@ def main():
     host = os.environ.get('MAIL_HOST', 'smtp.gmail.com')
     port = int(os.environ.get('MAIL_PORT', '465'))
     ctx = ssl.create_default_context()
-    denemeler = [('SSL', port)] + ([('STARTTLS', 587)] if port == 465 else [])
+    yollar = [('SSL', 465, 'PLAIN'), ('SSL', 465, 'LOGIN'), ('STARTTLS', 587, 'PLAIN'), ('STARTTLS', 587, 'LOGIN')] if port == 465 else [('SSL' if port == 465 else 'STARTTLS', port, 'PLAIN'), ('SSL' if port == 465 else 'STARTTLS', port, 'LOGIN')]
     son = None
-    for mod, pt in denemeler:
+    for mod, pt, yontem in yollar:
+        asama = 'bağlantı'
         try:
             if mod == 'SSL':
                 srv = smtplib.SMTP_SSL(host, pt, context=ctx, timeout=30)
             else:
-                srv = smtplib.SMTP(host, pt, timeout=30); srv.ehlo(); srv.starttls(context=ctx); srv.ehlo()
+                srv = smtplib.SMTP(host, pt, timeout=30); asama = 'selamlaşma'; srv.ehlo(); asama = 'STARTTLS'; srv.starttls(context=ctx); srv.ehlo()
             with srv as s:
+                asama = 'selamlaşma'; s.ehlo()
+                ozellik = s.esmtp_features.get('auth', '(yok)')
+                if yontem == 'LOGIN': s.esmtp_features['auth'] = 'LOGIN'
+                asama = 'giriş (%s; sunucu der ki: %s)' % (yontem, str(ozellik)[:60])
                 s.login(user, pw)
+                asama = 'gönderim'
                 s.send_message(msg)
-            print('mail gönderildi (%s:%d %s): %d haber, konu: %s' % (host, pt, mod, len(items), konu)); return
+            print('mail gönderildi (%s:%d %s/%s): %d haber, konu: %s' % (host, pt, mod, yontem, len(items), konu)); return
         except smtplib.SMTPAuthenticationError as e:
             print('mail HATA: kimlik doğrulama reddedildi (kod %s): %s' % (e.smtp_code, (e.smtp_error or b'').decode('utf-8', 'replace')[:300]), file=sys.stderr)
             print('  -> MAIL_USER doğru adres mi? MAIL_PASS 16 haneli UYGULAMA şifresi mi (normal şifre değil)? 2 adımlı doğrulama açık mı?', file=sys.stderr)
             sys.exit(1)
         except Exception as e:
             son = e
-            print('mail: %s:%d %s başarısız (%s: %s)' % (host, pt, mod, type(e).__name__, str(e)[:160]), file=sys.stderr)
+            print('mail: %s:%d %s/%s — "%s" aşamasında kesildi (%s: %s) [şifre 16 hane: %s, kullanıcı adında @ var: %s]' % (host, pt, mod, yontem, asama, type(e).__name__, str(e)[:120], 'evet' if len(pw) == 16 else 'HAYIR', 'evet' if '@' in user else 'HAYIR'), file=sys.stderr)
     print('mail HATA: hiçbir bağlantı yolu çalışmadı (%s)' % type(son).__name__, file=sys.stderr)
     sys.exit(1)
 
