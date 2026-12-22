@@ -8,6 +8,10 @@ on:
         description: 'Bugünün e-posta bültenini de gönder'
         type: boolean
         default: false
+      sadece_mail:
+        description: 'Bülteni yeniden üretme, yalnız e-posta gönder (deneme için)'
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -18,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Bülteni üret
+        if: ${{ !inputs.sadece_mail }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -26,6 +31,7 @@ jobs:
           SOCIALDATA_API_KEY: ${{ secrets.SOCIALDATA_API_KEY }}
         run: python3 tools/gundem-bulten.py
       - name: Değişiklik varsa commit'le
+        if: ${{ !inputs.sadece_mail }}
         run: |
           if [ -n "$(git status --porcelain blog/gundem)" ]; then
             git config user.name "gundem-bot"; git config user.email "gundem-bot@users.noreply.github.com"
@@ -34,7 +40,7 @@ jobs:
             git push
           fi
       - name: E-posta bülteni (günlük, en fazla 20 haber)
-        if: ${{ github.event_name == 'schedule' || inputs.mail }}
+        if: ${{ github.event_name == 'schedule' || inputs.mail || inputs.sadece_mail }}
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}

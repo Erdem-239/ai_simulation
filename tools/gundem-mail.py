@@ -105,10 +105,10 @@ def main():
         out = sys.argv[sys.argv.index('--onizleme') + 1]
         open(out, 'w', encoding='utf-8').write(htm)
         print('önizleme yazıldı:', out, '|', len(items), 'haber | konu:', konu); return
-    user, pw = os.environ.get('MAIL_USER'), os.environ.get('MAIL_PASS')
+    user, pw = (os.environ.get('MAIL_USER') or '').strip(), re.sub(r'\s+', '', os.environ.get('MAIL_PASS') or '')  # uygulama şifresi boşluklarla gösterilir
     if not (user and pw):
         print('mail: MAIL_USER/MAIL_PASS tanımlı değil, atlandı'); return
-    to = os.environ.get('MAIL_TO') or user
+    to = (os.environ.get('MAIL_TO') or '').strip() or user
     msg = EmailMessage()
     msg['Subject'] = konu
     msg['From'] = formataddr(('AI Gündem', user))
@@ -116,10 +116,29 @@ def main():
     msg['Date'] = formatdate(localtime=False)
     msg.set_content(txt)
     msg.add_alternative(htm, subtype='html')
-    host, port = os.environ.get('MAIL_HOST', 'smtp.gmail.com'), int(os.environ.get('MAIL_PORT', '465'))
-    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=30) as s:
-        s.login(user, pw)
-        s.send_message(msg)
-    print('mail gönderildi: %d haber, konu: %s' % (len(items), konu))
+    host = os.environ.get('MAIL_HOST', 'smtp.gmail.com')
+    port = int(os.environ.get('MAIL_PORT', '465'))
+    ctx = ssl.create_default_context()
+    denemeler = [('SSL', port)] + ([('STARTTLS', 587)] if port == 465 else [])
+    son = None
+    for mod, pt in denemeler:
+        try:
+            if mod == 'SSL':
+                srv = smtplib.SMTP_SSL(host, pt, context=ctx, timeout=30)
+            else:
+                srv = smtplib.SMTP(host, pt, timeout=30); srv.ehlo(); srv.starttls(context=ctx); srv.ehlo()
+            with srv as s:
+                s.login(user, pw)
+                s.send_message(msg)
+            print('mail gönderildi (%s:%d %s): %d haber, konu: %s' % (host, pt, mod, len(items), konu)); return
+        except smtplib.SMTPAuthenticationError as e:
+            print('mail HATA: kimlik doğrulama reddedildi (kod %s): %s' % (e.smtp_code, (e.smtp_error or b'').decode('utf-8', 'replace')[:300]), file=sys.stderr)
+            print('  -> MAIL_USER doğru adres mi? MAIL_PASS 16 haneli UYGULAMA şifresi mi (normal şifre değil)? 2 adımlı doğrulama açık mı?', file=sys.stderr)
+            sys.exit(1)
+        except Exception as e:
+            son = e
+            print('mail: %s:%d %s başarısız (%s: %s)' % (host, pt, mod, type(e).__name__, str(e)[:160]), file=sys.stderr)
+    print('mail HATA: hiçbir bağlantı yolu çalışmadı (%s)' % type(son).__name__, file=sys.stderr)
+    sys.exit(1)
 
 main()
