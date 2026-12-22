@@ -85,7 +85,15 @@ const PF={x:['X','#1d9bf0'],youtube:['YT','#e0372f'],reddit:['R','#ff5a1f'],hn:[
 function pfOf(u){try{const h=new URL(u).hostname.replace(/^www\./,'');if(/(^|\.)(x|twitter)\.com$/.test(h))return'x';if(/youtube\.com|youtu\.be/.test(h))return'youtube';if(/reddit\.com/.test(h))return'reddit';if(/ycombinator\.com/.test(h))return'hn';if(/arxiv\.org/.test(h))return'arxiv';if(/github\.com/.test(h))return'github';if(/linkedin\.com/.test(h))return'linkedin'}catch(e){}return'diger'}
 let posts=[],news=[],tag='',npf='',ntag='',allTags=false;
 const tabs=a=>'<div class="tabs"><a href="#/"'+(a==='y'?' class="on"':'')+'>Yazılar</a><a href="#/gundem"'+(a==='g'?' class="on"':'')+'>Haber &amp; gündem</a></div>';
-async function load(){try{posts=await (await fetch('yazilar/index.json?'+Date.now())).json()}catch(e){posts=[]}posts.sort((a,b)=>b.date.localeCompare(a.date));try{news=await (await fetch('gundem/index.json?'+Date.now())).json()}catch(e){news=[]}news.sort((a,b)=>b.date.localeCompare(a.date))}
+async function load(){try{posts=await (await fetch('yazilar/index.json?'+Date.now())).json()}catch(e){posts=[]}posts.sort((a,b)=>b.date.localeCompare(a.date));try{news=await (await fetch('gundem/index.json?'+Date.now())).json()}catch(e){news=[]}news.sort((a,b)=>b.date.localeCompare(a.date));news=karma(news)}
+/* Aynı güne ait haberleri önem (p, yoksa 5) ve yeniliğe göre sıralar; aynı kaynak art arda gelmesin diye ardışık kaynağa küçük ceza verir. */
+function karma(all){const gun={};all.forEach(n=>(gun[n.date]=gun[n.date]||[]).push(n));
+  return Object.keys(gun).sort((a,b)=>b.localeCompare(a)).flatMap(d=>{const arr=gun[d],q={};
+    arr.forEach((n,i)=>{const k=n.source||n.pf||pfOf(n.url);(q[k]=q[k]||[]).push({n,i,p:(+n.p)||5})});
+    Object.values(q).forEach(a=>a.sort((x,y)=>y.p-x.p||x.i-y.i));
+    const out=[];let last='';
+    while(out.length<arr.length){let best=null,bk='';for(const k in q){if(!q[k].length)continue;const h=q[k][0],sc=h.p-(k===last?1.5:0);if(!best||sc>best.sc||(sc===best.sc&&h.i<best.h.i)){best={sc,h};bk=k}}out.push(best.h.n);q[bk].shift();last=bk}
+    return out})}
 function list(){document.title='Blog — Erdem Erzurumlu';
   const tags=[...new Set(posts.flatMap(p=>p.tags||[]))];
   let h='<h1 class="t">Blog</h1><p class="sub">Çalışmalar, projeler, öğrenilenler ve düşünceler.</p>'+tabs('y');

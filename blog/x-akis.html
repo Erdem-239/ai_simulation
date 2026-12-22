@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>X akışı</title>
+<style>
+:root{--bg:#0b0e14;--card:#131824;--line:#232b3d;--fg:#e8ebf2;--mut:#8a94a8;--ac:#7aa8ff}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6fa;--card:#fff;--line:#dde3ee;--fg:#141a28;--mut:#5b6578;--ac:#2f5fd0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.sub a{color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.chip.on{border-color:var(--ac);color:var(--ac)}
+.chip small{color:var(--mut);margin-left:4px}
+.gun{margin:22px 0 8px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px}
+.tw{margin:0 0 14px;min-height:54px}
+.fb{display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;color:var(--fg);text-decoration:none;font-size:13.5px}
+.fb span{color:var(--mut)}
+.more{display:block;margin:18px auto 0;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:9px 18px;cursor:pointer;font-size:14px}
+.bos{color:var(--mut);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐦 X akışı</h1>
+  <p class="sub">Takip ettiğim hesaplardan gelen tüm tweet'ler (son 7 gün), süzülmeden. Tweet'ler X'in kendi gömmesiyle gösterilir, metin bu sitede saklanmaz. <a href="index.html#/gundem">← Gündem</a></p>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <button class="more" id="more" style="display:none">Daha fazla göster</button>
+  <div class="bos" id="bos" style="display:none">Henüz tweet yok. Bülten bir sonraki çalışmada dolduracak.</div>
+</div>
+<script>
+(function(){
+var PAGE=20,all=[],filt='*',shown=0,cur=[],lastDay='';var TH=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+var list=document.getElementById('list'),chips=document.getElementById('chips'),more=document.getElementById('more'),bos=document.getElementById('bos');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function gunAdi(iso){var d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}
+function saat(iso){return new Date(iso).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+function twUrl(u){return u.replace(/^https?:\/\/(www\.)?x\.com\//,'https://twitter.com/')}
+function chipsKur(){
+  var c={};all.forEach(function(t){c[t.author]=(c[t.author]||0)+1});
+  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+  chips.innerHTML='';
+  [['*','Hepsi',all.length]].concat(ks.map(function(k){return [k,k,c[k]]})).forEach(function(a){
+    var b=document.createElement('button');b.className='chip'+(filt===a[0]?' on':'');b.innerHTML=esc(a[1])+'<small>'+a[2]+'</small>';
+    b.onclick=function(){filt=a[0];chipsKur();yenile()};chips.appendChild(b)});
+}
+function yenile(){list.innerHTML='';shown=0;lastDay='';cur=all.filter(function(t){return filt==='*'||t.author===filt});
+  bos.style.display=cur.length?'none':'block';ekle()}
+function ekle(){
+  var parca=cur.slice(shown,shown+PAGE);
+  parca.forEach(function(t){
+    var g=gunAdi(t.created);if(g!==lastDay){lastDay=g;var h=document.createElement('div');h.className='gun';h.textContent=g;list.appendChild(h)}
+    var w=document.createElement('div');w.className='tw';
+    var u=twUrl(t.url);
+    w.innerHTML='<blockquote class="twitter-tweet" data-dnt="true" data-theme="'+TH+'"><a href="'+esc(u)+'"></a></blockquote><noscript><a class="fb" href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.author)+' <span>'+saat(t.created)+'</span></a></noscript>';
+    list.appendChild(w)});
+  shown+=parca.length;more.style.display=shown<cur.length?'block':'none';
+  if(parca.length)gom(list);
+}
+function gom(el){
+  if(window.twttr&&window.twttr.widgets){window.twttr.widgets.load(el);return}
+  if(document.getElementById('twjs'))return;
+  var s=document.createElement('script');s.id='twjs';s.async=true;s.src='https://platform.twitter.com/widgets.js';
+  s.onload=function(){window.twttr&&window.twttr.widgets&&window.twttr.widgets.load(list)};
+  s.onerror=function(){[].forEach.call(document.querySelectorAll('blockquote.twitter-tweet'),function(q){var a=q.querySelector('a');if(a){a.textContent='Tweet\'i X\'te aç →';a.className='fb';a.target='_blank';a.rel='noopener'}})};
+  document.head.appendChild(s);
+}
+more.onclick=ekle;
+fetch('gundem/x-ham.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){all=d;chipsKur();yenile()}).catch(function(){bos.style.display='block'});
+})();
+</script>
+</body>
+</html>
