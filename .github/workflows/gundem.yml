@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '30 4 * * *'   # her gün ~07:30 TR
   workflow_dispatch:
+    inputs:
+      mail:
+        description: 'Bugünün e-posta bültenini de gönder'
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -28,3 +33,10 @@ jobs:
             git commit -m "Gündem: günlük bülten"
             git push
           fi
+      - name: E-posta bülteni (günlük, en fazla 20 haber)
+        if: ${{ github.event_name == 'schedule' || inputs.mail }}
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 tools/gundem-mail.py
