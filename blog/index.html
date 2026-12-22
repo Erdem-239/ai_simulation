@@ -37,10 +37,27 @@ h1.t{font:italic 400 clamp(40px,7vw,64px)/1.05 "Instrument Serif",Georgia,serif;
 .nw{display:flex;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:10px;text-decoration:none;transition:.2s}
 .nw:hover{background:rgba(255,255,255,.07)}
 .nw .pf{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:600 13px Inter;color:#fff}
-.nw h3{font:500 16px/1.35 Inter;margin:0 0 4px}.nw p{font-size:14px;color:#aab1c4;margin:0}
+.nw>div{min-width:0}.nw h3,.nw p{overflow-wrap:anywhere}.nw h3{font:500 16px/1.35 Inter;margin:0 0 4px}.nw p{font-size:14px;color:#aab1c4;margin:0}
 .nw .src{font:400 12px "JetBrains Mono",monospace;color:var(--mut);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
 .pfl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .note{font-size:13px;color:var(--mut);margin-top:26px}
+/* gündem: geniş ekranda 3 pencere (sol süzgeç · orta akış · sağ özet) */
+.g3{display:block}.side,.rside{display:none}
+@media(min-width:1180px){
+body.wide .top,body.wide main{max-width:1280px}
+.g3{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:32px;align-items:start}
+.side,.rside{display:block;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+.chiprow{display:none}.cen .day:first-child{margin-top:0}}
+.side h4,.rside h4{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.sl{display:flex;flex-direction:column;gap:3px;margin-bottom:22px}
+.sl button{font:inherit;font-size:14px;color:#c9cfdd;background:transparent;border:0;border-radius:9px;padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;text-align:left}
+.sl button:hover{background:rgba(255,255,255,.06)}.sl button.on{background:#fff;color:#0a0b10}
+.sl small{color:var(--mut);font-size:12px}.sl button.on small{color:#555}
+.bx{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:16px 16px 12px;margin-bottom:16px}
+.bx .big{font:italic 400 42px/1 "Instrument Serif",Georgia,serif;margin:0 0 10px}.bx .big small{font:400 13px Inter;color:var(--mut)}
+.bar{display:grid;grid-template-columns:1fr 70px 22px;gap:8px;align-items:center;font-size:13px;color:#c9cfdd;margin:5px 0}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar i{display:block;height:5px;border-radius:3px;background:var(--ac)}.bar b{font:500 12px "JetBrains Mono",monospace;text-align:right;color:var(--mut)}
+.rp{display:block;text-decoration:none;font-size:14.5px;line-height:1.35;margin:0 0 12px;color:#e3e7f2}.rp small{display:block;font:400 11.5px "JetBrains Mono",monospace;color:var(--mut);margin-top:2px}
 /* yazı */
 article h1{font:italic 400 clamp(34px,6vw,52px)/1.08 "Instrument Serif",Georgia,serif;margin:6px 0 10px}
 article h2{font:400 28px/1.2 "Instrument Serif",Georgia,serif;margin:34px 0 10px}
@@ -102,23 +119,36 @@ function list(){document.title='Blog — Erdem Erzurumlu';
   h+=ps.length?ps.map(p=>'<a class="card" href="#/'+p.slug+'"><h2>'+esc(p.title)+'</h2><p>'+esc(p.summary||'')+'</p><div class="meta"><span>'+fmt(p.date)+'</span>'+(p.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div></a>').join(''):'<p class="empty">İlk yazılar yolda.</p>';
   m.innerHTML=h;m.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>{tag=b.dataset.t;list()})}
 function gundem(){document.title='Haber & gündem — Erdem Erzurumlu';
-  const cnt={};news.forEach(n=>(n.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));const tg=Object.keys(cnt).sort((a,z)=>cnt[z]-cnt[a]),pfs=[...new Set(news.map(n=>n.pf||pfOf(n.url)))];
-  let h='<h1 class="t">Haber &amp; gündem</h1><p class="sub">Takip ettiğim yapay zekâ ve teknoloji gelişmelerinden, X ve diğer platformlardan derlediklerim. Her kart özgün kaynağa bağlanır.</p>'+tabs('g');
-  if(pfs.length>1)h+='<div class="tags pfl"><button data-p=""'+(npf?'':' class="on"')+'>Tüm kaynaklar</button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+({x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Diğer'})[x]+'</button>').join('')+'</div>';
-  if(tg.length){const vis=allTags?tg:tg.slice(0,10),more=tg.length>10;h+='<div class="tags"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi</button>'+vis.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+' <small>'+cnt[t]+'</small></button>').join('')+(more?'<button data-more="1">'+(allTags?'Daha az':'Daha fazla ('+(tg.length-10)+')')+'</button>':'')+'</div>'}
+  const cnt={};news.forEach(n=>(n.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));const tg=Object.keys(cnt).sort((a,z)=>cnt[z]-cnt[a]);
+  const pfc={};news.forEach(n=>{const k=n.pf||pfOf(n.url);pfc[k]=(pfc[k]||0)+1});const pfs=Object.keys(pfc).sort((a,z)=>pfc[z]-pfc[a]);
+  const PFN={x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Diğer'};
+  const head='<h1 class="t">Haber &amp; gündem</h1><p class="sub">Takip ettiğim yapay zekâ ve teknoloji gelişmelerinden, X ve diğer platformlardan derlediklerim. Her kart özgün kaynağa bağlanır.</p>'+tabs('g');
+  let chips='<div class="chiprow">';
+  if(pfs.length>1)chips+='<div class="tags pfl"><button data-p=""'+(npf?'':' class="on"')+'>Tüm kaynaklar</button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+PFN[x]+'</button>').join('')+'</div>';
+  if(tg.length){const vis=allTags?tg:tg.slice(0,10),more=tg.length>10;chips+='<div class="tags"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi</button>'+vis.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+' <small>'+cnt[t]+'</small></button>').join('')+(more?'<button data-more="1">'+(allTags?'Daha az':'Daha fazla ('+(tg.length-10)+')')+'</button>':'')+'</div>'}
+  chips+='</div>';
   const ns=news.filter(n=>(!npf||(n.pf||pfOf(n.url))===npf)&&(!ntag||(n.tags||[]).includes(ntag)));
-  if(!ns.length)h+='<p class="empty">Henüz derleme yok. İlk haberler yolda.</p>';
-  else{let d='';for(const n of ns){if(n.date!==d){d=n.date;h+='<div class="day">'+fmt(d)+'</div>'}const k=n.pf||pfOf(n.url),c=PF[k]||PF.diger;
-    h+='<a class="nw" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer"><span class="pf" style="background:'+c[1]+'">'+c[0]+'</span><div><h3>'+esc(n.title)+'</h3>'+(n.note?'<p>'+esc(n.note)+'</p>':'')+'<div class="src"><span>'+esc(n.source||({x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Bağlantı'})[k])+'</span>'+(n.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div></div></a>'}}
-  h+='<p class="note">Bu sayfa kişisel derlemedir; içerikler ilgili kaynaklara aittir, doğruluğu kaynağa bağlıdır.</p>';
-  m.innerHTML=h;m.querySelectorAll('.pfl button').forEach(b=>b.onclick=()=>{npf=b.dataset.p;gundem()});m.querySelectorAll('.tags:not(.pfl) button').forEach(b=>b.onclick=()=>{if(b.dataset.more){allTags=!allTags}else{ntag=b.dataset.t}gundem()})}
+  let list='';
+  if(!ns.length)list='<p class="empty">Henüz derleme yok. İlk haberler yolda.</p>';
+  else{let d='';for(const n of ns){if(n.date!==d){d=n.date;list+='<div class="day">'+fmt(d)+'</div>'}const k=n.pf||pfOf(n.url),c=PF[k]||PF.diger;
+    list+='<a class="nw" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer"><span class="pf" style="background:'+c[1]+'">'+c[0]+'</span><div><h3>'+esc(n.title)+'</h3>'+(n.note?'<p>'+esc(n.note)+'</p>':'')+'<div class="src"><span>'+esc(n.source||({x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Bağlantı'})[k])+'</span>'+(n.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div></div></a>'}}
+  /* sol pencere: süzgeçler (geniş ekranda) */
+  const side='<aside class="side"><h4>Kaynak</h4><div class="sl"><button data-p=""'+(npf?'':' class="on"')+'>Tümü<small>'+news.length+'</small></button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+PFN[x]+'<small>'+pfc[x]+'</small></button>').join('')+'</div><h4>Konu</h4><div class="sl"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi<small>'+news.length+'</small></button>'+tg.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+'<small>'+cnt[t]+'</small></button>').join('')+'</div></aside>';
+  /* sağ pencere: günün özeti + son yazılar (geniş ekranda) */
+  const last=news.length?news[0].date:'',today=news.filter(n=>n.date===last),tc={};today.forEach(n=>{const k=n.source||PFN[n.pf||pfOf(n.url)]||'Diğer';tc[k]=(tc[k]||0)+1});
+  const tk=Object.keys(tc).sort((a,z)=>tc[z]-tc[a]).slice(0,7),mx=Math.max(1,...tk.map(k=>tc[k]));
+  const rside='<aside class="rside"><div class="bx"><h4>'+(last?fmt(last):'Bugün')+'</h4><div class="big">'+today.length+' <small>haber</small></div>'+tk.map(k=>'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+Math.round(tc[k]/mx*100)+'%"></i><b>'+tc[k]+'</b></div>').join('')+'</div>'+(posts.length?'<div class="bx"><h4>Son yazılar</h4>'+posts.slice(0,3).map(p=>'<a class="rp" href="#/'+p.slug+'">'+esc(p.title)+'<small>'+fmt(p.date)+'</small></a>').join('')+'</div>':'')+'</aside>';
+  m.innerHTML=head+'<div class="g3">'+side+'<section class="cen">'+chips+list+'<p class="note">Bu sayfa kişisel derlemedir; içerikler ilgili kaynaklara aittir, doğruluğu kaynağa bağlıdır.</p></section>'+rside+'</div>';
+  m.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{npf=b.dataset.p;gundem()});
+  m.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{ntag=b.dataset.t;gundem()});
+  m.querySelectorAll('button[data-more]').forEach(b=>b.onclick=()=>{allTags=!allTags;gundem()})}
 async function post(slug){const p=posts.find(x=>x.slug===slug);
   if(!p){m.innerHTML='<a class="back" href="#/">← Tüm yazılar</a><p class="empty">Yazı bulunamadı.</p>';return}
   document.title=p.title+' — Erdem Erzurumlu';
   m.innerHTML='<a class="back" href="#/">← Tüm yazılar</a><p class="post-meta">'+fmt(p.date)+(p.tags&&p.tags.length?' · '+p.tags.map(t=>'#'+esc(t)).join(' '):'')+'</p><article>…</article>';
   try{const t=await (await fetch('yazilar/'+slug+'.md?'+Date.now())).text();m.querySelector('article').innerHTML=md(t)}catch(e){m.querySelector('article').innerHTML='<p class="empty">Yazı yüklenemedi.</p>'}
   scrollTo(0,0)}
-function route(){const s=(location.hash.match(/^#\/(.+)$/)||[])[1];s==='gundem'?gundem():s?post(s):list()}
+function route(){const s=(location.hash.match(/^#\/(.+)$/)||[])[1];document.body.classList.toggle('wide',s==='gundem');s==='gundem'?gundem():s?post(s):list()}
 addEventListener('hashchange',route);load().then(route);
 })();
 </script>
