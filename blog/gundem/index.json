@@ -1,5 +1,137 @@
 [
  {
+  "date": "2026-12-22",
+  "title": "OpenAI Voyager: Şirket ve araştırmacılar için yeni AI erişim programı",
+  "note": "Önceki modellerin ötesinde yetenekler sunarak büyük ölçekli problemleri çözmeyi hedefliyor",
+  "url": "https://openai.com/index/voyager",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI GPT‑6.2 Cyber: Siber güvenlikte en yeni frontier model",
+  "note": "Zafiyet keşfi ve yama yazımında insan hatasını azaltarak güvenlik süreçlerini hızlandırıyor",
+  "url": "https://x.com/OpenAI/status/2135114759423078503",
+  "source": "@OpenAI",
+  "tags": [
+   "model",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "DFlash2 ile LFM3, dizüstü ve telefonlarda 4.5× daha hızlı",
+  "note": "Küçük cihazlarda büyük dil modellerinin kullanılabilirliğini büyük ölçüde artırıyor",
+  "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Nvidia ve SpaceXSI Frontier Model Forum’da bir araya geldi",
+  "note": "Endüstri devleri, frontier modellerin standartlaştırılması ve ortak araştırma yol haritası belirledi",
+  "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Kod‑renderlı AI video ve tespit sınırları üzerine yeni çalışma",
+  "note": "Video sahteciliği tespiti için yeni metodolojiler önererek güvenlik risklerini azaltıyor",
+  "url": "https://huggingface.co/papers/2612.32296",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "GPT‑Ada, fizikçilerin evren modellemesinde devrim yaratıyor",
+  "note": "Klasik problemleri hızla çözerek temel bilimlerde AI kullanımını genişletiyor",
+  "url": "https://openai.com/index/gpt-ada-physics",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Claude Opus 5.6 ve Sonnet 5.6 resmi olarak yayınlandı",
+  "note": "Anthropic’in en yeni modelleri, daha iyi güvenlik ve çok‑modal performans sunuyor",
+  "url": "https://x.com/AnthropicAI/status/2135097431272693850",
+  "source": "@AnthropicAI",
+  "tags": [
+   "model",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Microduck ajan kontrolü: Isaac Sim ve Jetson Orin Nano’da yeni deney",
+  "note": "Gerçek zamanlı robotik kontrol için ajan‑temelli mimarilerin pratik bir örneği",
+  "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "donanım",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI Voyager Hacker News’taki popüler tartışması",
+  "note": "Topluluk, programın erişim politikaları ve potansiyel etik etkileri üzerine yoğun ilgi gösterdi",
+  "url": "https://openai.com/index/voyager/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "GUI yerleşimi, niyet‑seviyesi nesne algılamasıyla yeniden tanımlanıyor",
+  "note": "VLM tabanlı arayüz ajanları, koordinat tahmininden nesne niyetine geçerek daha doğal etkileşim sağlıyor",
+  "url": "https://huggingface.co/papers/2612.32063",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI GPT‑6.3 Astra, Hebbia’da yanıt süresini %40 kısalttı",
+  "note": "Veri analistlerinin karar verme sürecini hızlandırarak iş verimliliğini artırıyor",
+  "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "180B parametre, 32 GB RAM ile MoE inference sınırları zorlanıyor",
+  "note": "MoE mimarileri, devasa modelleri daha düşük bellekle çalıştırma yolunu gösteriyor",
+  "url": "https://huggingface.co/blog/moe-expert-streaming",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "donanım"
+  ]
+ },
+ {
   "date": "2026-12-21",
   "title": "Nemotron-Labs-Cascade-3-30B-A3B Modeli HF’de Popülerleşti",
   "note": "30B parametreli yeni metin üretim modeli, yüksek indirme sayısı ve beğeniyle büyük ilgi görüyor.",
@@ -3121,137 +3253,6 @@
   "tags": [
    "model",
    "araç"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "higurashi-ai/Haru-4B Ses Modeli 9 087 İndirme Aldı",
-  "note": "Çok dilli ses sentezi alanında yeni bir referans noktası oluşturuyor.",
-  "url": "https://huggingface.co/higurashi-ai/Haru-4B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "GLM-5.4: İlk Loop Transformer ile Genel Kodlama Yeteneği",
-  "note": "Yeni mimari, kod üretiminde döngüsel düşünceyi entegre ederek daha karmaşık programları otomatikleştirebilir.",
-  "url": "https://z.ai/blog/glm-5.4",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "StereoVLM: 3D Mekânsal Akıl Yürütme için Binoküler VLM",
-  "note": "Metric 3D uzay akıl yürütmesi, robotik ve AR/VR uygulamalarında gerçek dünya etkileşimini iyileştiriyor.",
-  "url": "https://huggingface.co/papers/2611.27915",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "OpenAI modelleriyle Çip Tasarımı: Jalapeño silikon ve RISC‑V iyileştirmeleri",
-  "note": "AI‑destekli devre tasarımı, çip performansını artırarak donanım‑yazılım entegrasyonunu hızlandırıyor.",
-  "url": "https://openai.com/index/advancing-chip-design-with-our-models",
-  "source": "openai.com",
-  "tags": [
-   "donanım",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Inkling-2-Mini: Görüntü‑Metin‑Metin modeli trend modeli",
-  "note": "Küçük parametreli ama yüksek performanslı model, çok-modelli uygulamalarda yaygın kullanım buluyor.",
-  "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Hugging Face ve OpenRouter: Açık‑ağırlıklı modelleri kolay çalıştırma",
-  "note": "Entegrasyon, geliştiricilerin açık‑ağırlıklı modelleri bulut ve kenar ortamlarında sorunsuz dağıtmasını sağlıyor.",
-  "url": "https://huggingface.co/blog/openrouter",
-  "source": "huggingface.co",
-  "tags": [
-   "açık-model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Jensen Huang Nvidia CEO olarak yeniden atandı",
-  "note": "Nvidia’nın lideri değişmedi, bu da şirketin AI donanım stratejisinin istikrarını gösteriyor.",
-  "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
-  "source": "Hacker News",
-  "tags": [
-   "donanım"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "MemOnce: Uzun‑horizontlu LLM’ler için Ölçeklenebilir Bellek Mimarisi",
-  "note": "Tekrarlayan ve uzun süreli görevlerde hafıza yönetimi, modelin tutarlı ve bağlam‑farkındalığını artırıyor.",
-  "url": "https://huggingface.co/papers/2611.27973",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "MedChemBench: AI ile ilaç adaylarını keşfetmek",
-  "note": "Modelin moleküler yapı ve deneysel kanıtları yorumlayabilmesi, ilaç keşfinde maliyet ve zaman tasarrufu sağlayabilir.",
-  "url": "https://openai.com/index/introducing-medchembench",
-  "source": "openai.com",
-  "tags": [
-   "araştırma",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "LongCat Video Avatar 1.6: Video Avatar Modeli Trendi",
-  "note": "Gerçek zamanlı video avatar oluşturma, sanal iletişim ve içerik üretiminde yeni bir akım yaratıyor.",
-  "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Robotik Pick‑and‑Place Simülasyonu: SimReady varlıklarıyla oluşturma",
-  "note": "Gerçekçi simülasyon ortamı, robotik kontrol ve LLM‑tabanlı eylem planlaması araştırmalarını hızlandırıyor.",
-  "url": "https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place",
-  "source": "huggingface.co",
-  "tags": [
-   "uygulama",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "title": "Anthropic gücünün %87'i gaz, %11'i kömürden gelecek (2028)",
-  "note": "Enerji tüketimi, büyük ölçekli modellerin sürdürülebilirliği için kritik bir risk faktörü.",
-  "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
-  "source": "Hacker News",
-  "tags": [
-   "bilim",
-   "güvenlik"
   ]
  }
 ]
