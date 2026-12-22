@@ -135,8 +135,10 @@ function gundem(){document.title='Haber & gündem — Erdem Erzurumlu';
   /* sol pencere: süzgeçler (geniş ekranda) */
   const side='<aside class="side"><h4>Kaynak</h4><div class="sl"><button data-p=""'+(npf?'':' class="on"')+'>Tümü<small>'+news.length+'</small></button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+PFN[x]+'<small>'+pfc[x]+'</small></button>').join('')+'</div><h4>Konu</h4><div class="sl"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi<small>'+news.length+'</small></button>'+tg.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+'<small>'+cnt[t]+'</small></button>').join('')+'</div></aside>';
   /* sağ pencere: günün özeti + son yazılar (geniş ekranda) */
-  const last=news.length?news[0].date:'',today=news.filter(n=>n.date===last),tc={};today.forEach(n=>{const k=n.source||PFN[n.pf||pfOf(n.url)]||'Diğer';tc[k]=(tc[k]||0)+1});
-  const tk=Object.keys(tc).sort((a,z)=>tc[z]-tc[a]).slice(0,7),mx=Math.max(1,...tk.map(k=>tc[k]));
+  const last=ns.length?ns[0].date:'',today=ns.filter(n=>n.date===last),tc={};
+  /* süzgece uyar; X hesapları tek satırda toplanır (X süzgeci açıkken hesaba göre ayrılır) */
+  today.forEach(n=>{const f=n.pf||pfOf(n.url),k=npf==='x'?(n.source||'X'):(f==='x'?'X':(n.source||PFN[f]||'Diğer'));tc[k]=(tc[k]||0)+1});
+  const tk=Object.keys(tc).sort((a,z)=>tc[z]-tc[a]).slice(0,8),mx=Math.max(1,...tk.map(k=>tc[k]));
   const rside='<aside class="rside"><div class="bx"><h4>'+(last?fmt(last):'Bugün')+'</h4><div class="big">'+today.length+' <small>haber</small></div>'+tk.map(k=>'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+Math.round(tc[k]/mx*100)+'%"></i><b>'+tc[k]+'</b></div>').join('')+'</div>'+(posts.length?'<div class="bx"><h4>Son yazılar</h4>'+posts.slice(0,3).map(p=>'<a class="rp" href="#/'+p.slug+'">'+esc(p.title)+'<small>'+fmt(p.date)+'</small></a>').join('')+'</div>':'')+'</aside>';
   m.innerHTML=head+'<div class="g3">'+side+'<section class="cen">'+chips+list+'<p class="note">Bu sayfa kişisel derlemedir; içerikler ilgili kaynaklara aittir, doğruluğu kaynağa bağlıdır.</p></section>'+rside+'</div>';
   m.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{npf=b.dataset.p;gundem()});
