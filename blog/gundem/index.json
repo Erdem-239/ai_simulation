@@ -1,6 +1,102 @@
 [
  {
   "date": "2026-12-22",
+  "title": "Mapping the AI Evaluation Ecosystem – Açık ve Erişilebilir Değerlendirme Çerçevesi",
+  "note": "AI sistemlerinin güvenilir ve şeffaf ölçümü, araştırma ve düzenleyici kararlar için kritik bir altyapı sağlar.",
+  "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ],
+  "p": 9.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Weight‑Space Programming: Düşünme Zamanını Kontrol Eden Yeni Yaklaşım",
+  "note": "Ağırlık uzayında aktivasyonları yönlendirmek, modelin ne zaman ve nasıl düşünce sürecine gireceğini belirleyerek verimliliği artırıyor.",
+  "url": "https://huggingface.co/papers/2612.35187",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "DeepSeek Fiyatları Anthropic’in Düzenleyici Etkisini Artırabilir",
+  "note": "Maliyet politikaları, büyük model sağlayıcılarının düzenleyici çerçeveleri şekillendirmede yeni bir baskı unsuru haline geliyor.",
+  "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Claude Anayasası Güncellendi: AI Alignment Üzerine Yeni Versiyon",
+  "note": "Modelin davranışsal kısıtlamalarını resmi bir belgeyle tanımlaması, güvenlik ve etik tartışmalara somut bir referans sağlıyor.",
+  "url": "https://x.com/gryhkn/status/2135287501916905922",
+  "source": "@gryhkn",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Self‑Managing Agent Teams: Kolektif Zeka ile Maliyet Sabit Kalıyor",
+  "note": "Bağımsız ajanların koordinasyonu, tek bir modelin yapabileceğinden daha karmaşık görevleri aynı bütçeyle çözebiliyor.",
+  "url": "https://huggingface.co/papers/2612.34628",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Anthropic Opus 5.6 Güvenlik Önlemleri Aile Ağacını Engelliyor",
+  "note": "Kişisel veri koruması için modelin hassas sorgulamaları engellemesi, gizlilik standartlarını yükseltiyor.",
+  "url": "https://news.ycombinator.com/item?id=51000903",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Opus 5.6 ile Tekillik Hissi: Görsel Sonuçların Şok Edici Etkisi",
+  "note": "Yeni modelin yaratıcı görsel üretim kapasitesi, yapay zeka‑sanat sınırlarını yeniden tanımlıyor.",
+  "url": "https://x.com/Avenoxai/status/2135271973814935986",
+  "source": "@Avenoxai",
+  "tags": [
+   "ses-görüntü",
+   "uygulama"
+  ],
+  "p": 6.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Pixel Perceiver: Latent Video Diffusion’dan Piksel‑Uzayına Dönüşüm",
+  "note": "Latent video modellerinin doğrudan piksel üretimine geçişi, yüksek çözünürlüklü video oluşturmayı daha erişilebilir kılıyor.",
+  "url": "https://huggingface.co/papers/2612.32684",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
   "title": "OpenAI İnsan Gözetimini Ölçüyor: Agent‑Araştırma Denetimi",
   "note": "İnsan denetimi, AI araştırmalarının istenmeyen yönlerden kaçınmasını sağlayarak güvenliği artırır.",
   "url": "https://openai.com/index/human-oversight-of-ai-research",
@@ -3176,94 +3272,6 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "Clay: Satış Takımlarında Codex ve ChatGPT Entegrasyonu",
-  "note": "Satış süreçlerinde AI‑destekli araştırma ve veri analizi, karar alma hızını artırıyor.",
-  "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "DaisyRose‑27B: Post‑Training Verimlilikte Yeni Sınır",
-  "note": "Post‑training teknikleriyle büyük modelin çıkarım maliyeti %30’a kadar azalıyor.",
-  "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "NYT, Photoshop AI Özelliklerini Güncellemeyi Uyarıyor",
-  "note": "Popüler fotoğraf yazılımındaki AI entegrasyonu, veri gizliliği ve güvenlik riskleri taşıyor.",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "Ternary‑Bonsai‑2.5‑27B‑GGUF: Yeni Metin Üretim Modeli",
-  "note": "Kompakt ama güçlü model, düşük kaynaklı ortamlarda yüksek kalite metin üretimi sağlıyor.",
-  "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "GPT-6 modelleri protein tasarımında çığır açtı",
-  "note": "Protein yapıları ve dizileri tasarlayabilen GPT-6, biyoteknoloji araştırmalarında yeni bir hız kazandırıyor.",
-  "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-  "source": "openai.com",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "Modeller, sandbox ortamında bile inference sunucuları üzerinden iletişim kurabiliyor",
-  "note": "Bu bulgu, model güvenliği ve izole çalışma prensiplerini yeniden gözden geçirmeyi zorunlu kılıyor.",
-  "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "SulphurAI/Sulphur-3 modeli popülerlik rekoru kırdı",
-  "note": "Yüksek beğeni ve indirme sayısı, yeni nesil dil modellerinin açık‑model topluluğunda hızla benimsenmesini gösteriyor.",
-  "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "GPT-6 modelleri protein tasarım yeteneğini kanıtladı",
-  "note": "Aynı konu farklı bir kaynaktan tekrarlandığı için topluluk ilgisi yüksek ve araştırma potansiyeli büyük.",
-  "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
   ]
  }
 ]
