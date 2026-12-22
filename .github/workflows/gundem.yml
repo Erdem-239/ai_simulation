@@ -1,7 +1,7 @@
 name: Günlük gündem bülteni
 on:
   schedule:
-    - cron: '30 4 * * *'   # her gün ~07:30 TR
+    - cron: '45 3 * * *'   # 03:45 UTC = 06:45 TR; bülten+özet ~5 dk, mail ~07:00 TR (GitHub zamanlayıcısı birkaç dk gecikebilir)
   workflow_dispatch:
     inputs:
       mail:
