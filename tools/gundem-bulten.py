@@ -307,6 +307,57 @@ def ozet_haber(new, its):
         if o: new[i]['ozet'] = o[:520]; y += 1
     print('haber özeti:', y, '/', len(new), file=sys.stderr)
 
+def sayfa_metni(url):
+    """Kaynak sayfanın okunabilir metnini (meta açıklama + paragraflar, ~1500 karakter) döndürür; okunamazsa ''."""
+    import html as _h
+    if re.search(r'(x|twitter)\.com/', url): return ''
+    try:
+        raw = get(url, {'User-Agent': 'Mozilla/5.0 (compatible; gundem-bulten/1.0)', 'Accept-Language': 'en,tr;q=0.8'}, timeout=15)[:600000]
+    except Exception:
+        return ''
+    parts = []
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:description|description)["\'][^>]+content=["\']([^"\']+)', r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:description|description)["\']'):
+        m = re.search(pat, raw, re.I)
+        if m: parts.append(m.group(1)); break
+    body = re.sub(r'(?is)<(script|style|nav|header|footer|aside|form|noscript)\b.*?</\1>', ' ', raw)
+    for p_ in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body):
+        t = re.sub(r'(?s)<[^>]+>', ' ', p_); t = re.sub(r'\s+', ' ', _h.unescape(t)).strip()
+        if len(t) >= 60: parts.append(t)
+        if sum(len(x) for x in parts) > 1800: break
+    return re.sub(r'\s+', ' ', _h.unescape(' '.join(parts))).strip()[:1500]
+
+def geri_doldur(allv):
+    """Özeti olmayan ESKİ haberlere kaynak sayfayı okuyup ayrıntılı özet yazar (günlük sınırlı; okunamayanları işaretler)."""
+    if os.environ.get('GUNDEM_MOCK'): return
+    lim = CFG.get('ozet_eski_gunluk', 40)
+    bekl = [n for n in allv if not n.get('ozet') and not n.get('oz_yok')][:lim]
+    if not bekl: return
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex: metinler = list(ex.map(lambda n: sayfa_metni(n['url']), bekl))
+    uygun = []
+    for n, t in zip(bekl, metinler):
+        if len(t) >= 200: uygun.append((n, t))
+        else: n['oz_yok'] = True
+    print('geri doldurma: %d aday, %d sayfa okundu, %d okunamadı' % (len(bekl), len(uygun), len(bekl) - len(uygun)), file=sys.stderr)
+    y = 0
+    for b in range(0, len(uygun), 10):
+        g = uygun[b:b + 10]
+        lst = '\n'.join('[%s] %s :: %s' % (kod(i), n['title'], t) for i, (n, t) in enumerate(g))
+        p = ('Aşağıdaki her haber için Türkçe, 2-4 cümlelik (en fazla 420 karakter) bir ÖZET yaz: ne oldu, kim yaptı, sayısal/teknik ayrıntı varsa ve neden önemli. '
+             'KENDİ CÜMLELERİNLE yaz, kaynağı kopyalama/alıntılama; model/ürün adlarını koru. Yalnızca verilen kaynak metindeki bilgiyi kullan, UYDURMA; '
+             'metin haberle ilgisizse ya da boşsa o haber için "o" alanını boş bırak. '
+             'Her haberin başındaki [kod] değerini AYNEN i alanına yaz. Yanıt yalnız JSON nesnesi: {"ozetler":[{"i":"kod","o":"..."}]}\n\n' + lst)
+        try: d = llm(p)
+        except Exception as e:
+            print('geri doldurma grubu atlandı:', str(e)[:120], file=sys.stderr); continue
+        kodlar = {kod(i): i for i in range(len(g))}
+        for x in d if isinstance(d, list) else []:
+            try: i = kodlar[str(x['i']).strip().lower()]; o = str(x['o']).strip()
+            except Exception: continue
+            if o: g[i][0]['ozet'] = o[:520]; y += 1
+            else: g[i][0]['oz_yok'] = True
+    print('geri doldurma özeti:', y, '/', len(uygun), file=sys.stderr)
+
 def main():
     dry = '--dry-run' in sys.argv
     if '--girdi' in sys.argv:
@@ -372,6 +423,9 @@ def main():
     except Exception as e: print('haber özeti hata', e, file=sys.stderr)
     print('eklenen:', len(new))
     allv = (new + old)[:300]
+    if not dry:
+        try: geri_doldur(allv)
+        except Exception as e: print('geri doldurma hata', e, file=sys.stderr)
     if dry:
         print(json.dumps(new, ensure_ascii=False, indent=1)); return
     json.dump(allv, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
