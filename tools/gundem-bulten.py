@@ -127,7 +127,7 @@ def apify_items():
         url = t.get('url') or t.get('twitterUrl') or ''
         au = (t.get('author') or {}).get('userName', '')
         if text and url:
-            out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0)})
+            out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0), 'created': t.get('createdAt', '')})
     return out
 
 def gemini(prompt):
@@ -229,6 +229,32 @@ def norm_tags(tags):
         if t in ETIKETLER and t not in out: out.append(t)
     return out[:3] or ['diğer']
 
+HAM = os.path.join(os.path.dirname(OUT), 'x-ham.json')
+
+def ham_yaz(items):
+    """Hesaplardan gelen HER tweet'in bağlantısını (metin YOK) x-ham.json'a yazar; sayfa tweet'i X'in kendi gömmesiyle gösterir."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    def zaman(it):
+        c = it.get('created') or ''
+        for f in ('%a %b %d %H:%M:%S %z %Y', '%Y-%m-%dT%H:%M:%S.%f%z', '%Y-%m-%dT%H:%M:%S%z'):
+            try: return datetime.datetime.strptime(c, f).astimezone(datetime.timezone.utc)
+            except Exception: pass
+        return now
+    kayit = {}
+    if os.path.exists(HAM):
+        try:
+            for o in json.load(open(HAM, encoding='utf-8')): kayit[o['url']] = o
+        except Exception: pass
+    for it in items:
+        u = it.get('url', '')
+        if not re.search(r'(x|twitter)\.com/[^/]+/status/\d+', u): continue
+        u = re.sub(r'\?.*$', '', u)
+        kayit[u] = {'url': u, 'author': it['author'], 'created': zaman(it).strftime('%Y-%m-%dT%H:%M:%SZ'), 'likes': it.get('likes', 0)}
+    sinir = (now - datetime.timedelta(days=CFG.get('ham_gun', 7))).strftime('%Y-%m-%dT%H:%M:%SZ')
+    out = sorted((o for o in kayit.values() if o['created'] >= sinir), key=lambda o: o['created'], reverse=True)
+    json.dump(out, open(HAM, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('x-ham:', len(out), 'tweet bağlantısı yazıldı', file=sys.stderr)
+
 def main():
     dry = '--dry-run' in sys.argv
     if '--girdi' in sys.argv:
@@ -246,6 +272,9 @@ def main():
         try: items += socialdata_items()
         except Exception as e: print('socialdata hata', e, file=sys.stderr)
     from collections import Counter
+    if not dry and '--girdi' not in sys.argv:
+        try: ham_yaz(items)
+        except Exception as e: print('x-ham hata', e, file=sys.stderr)
     print('kaynaklara göre aday:', dict(Counter(it['author'] for it in items).most_common(30)))
     old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else []
     seen = {o['url'] for o in old}
@@ -285,7 +314,7 @@ def main():
             if r < len(byk[k]) and len(new) < nmax:
                 s_ = byk[k][r]; it = s_['_it']
                 new.append({'date': today, 'title': str(s_['title'])[:120], 'note': str(s_.get('note', ''))[:240], 'url': it['url'],
-                            'source': it['author'], 'tags': norm_tags(s_.get('tags'))})
+                            'source': it['author'], 'tags': norm_tags(s_.get('tags')), 'p': round(float(s_.get('puan', 0) or 0), 1)})
     print('eklenen:', len(new))
     allv = (new + old)[:300]
     if dry:
