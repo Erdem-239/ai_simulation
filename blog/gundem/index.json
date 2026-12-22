@@ -1,6 +1,136 @@
 [
  {
   "date": "2026-12-22",
+  "title": "OpenAI İnsan Gözetimini Ölçüyor: Agent‑Araştırma Denetimi",
+  "note": "İnsan denetimi, AI araştırmalarının istenmeyen yönlerden kaçınmasını sağlayarak güvenliği artırır.",
+  "url": "https://openai.com/index/human-oversight-of-ai-research",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "araştırma"
+  ],
+  "p": 9.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Anthropic Model Alınması ve Değerlendirme Yöntemleri Teknik Özeti",
+  "note": "Alınan modellerin hizalanması ve değerlendirilmesi, güvenli AI dağıtımının temelini oluşturuyor.",
+  "url": "https://x.com/AnthropicAI/status/2135070130212159638",
+  "source": "@AnthropicAI",
+  "tags": [
+   "model",
+   "güvenlik"
+  ],
+  "p": 9.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "4K Kötü Amaçlı Ajan Becerileri Windows Infostealer’a Yol Açıyor",
+  "note": "Büyük ölçekli kötü amaçlı ajan veri setleri, siber tehdit algılamasında yeni bir risk vektörü oluşturuyor.",
+  "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Embodied Studio: Robot‑Kullanım Ajanlarını Görev Üretimiyle Değerlendirme",
+  "note": "Ajan‑türevi görev üretimi, robotik ajanların gerçek dünya performansını ölçmek için yeni bir benchmark sunuyor.",
+  "url": "https://huggingface.co/papers/2612.33569",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "donanım"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Accelerating Color’ın Beta Gelişimi Açık Modellerle",
+  "note": "Açık kaynak modellerin hızlı prototipleme süreçlerine entegrasyonu, yenilikçi ürünlerin piyasaya çıkış süresini kısaltıyor.",
+  "url": "https://huggingface.co/blog/color-speech",
+  "source": "huggingface.co",
+  "tags": [
+   "açık-model",
+   "araç"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "ChatGPT Marketing Eklentisi: Otomatik Kampanya Tasarımı",
+  "note": "Pazarlama otomasyonu, AI’nın iş uygulamalarına entegrasyonunu hızlandırarak geniş kitlelere ulaşmayı kolaylaştırıyor.",
+  "url": "https://openai.com/index/market-beyond-your-means",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ],
+  "p": 6.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Yeni Model: Bilimsel Keşif ve İcatlarda Kullanıcıları Güçlendirecek",
+  "note": "Ön uç AI modeli, bilimsel araştırma ve icat süreçlerini hızlandırarak geniş topluluk faydası sağlıyor.",
+  "url": "https://x.com/sama/status/2135018874408239401",
+  "source": "@sama",
+  "tags": [
+   "model",
+   "bilim"
+  ],
+  "p": 9.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "GNM: Google’ın Açık Kaynak 3D Dijital İnsan Kafa Motoru",
+  "note": "Açık kaynak 3D insan başı motoru, avatar ve sanal gerçeklik uygulamalarında yenilikçi gelişmelere kapı açıyor.",
+  "url": "https://google.github.io/GNM/",
+  "source": "Hacker News",
+  "tags": [
+   "açık-model",
+   "ses-görüntü"
+  ],
+  "p": 8.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Inkling 2 Mini: Yerel Kurulumlar İçin Kesintisiz Performans",
+  "note": "Küçük ölçekli ama güçlü model, yerel donanımda yüksek verimlilik sunarak erişilebilirliği artırıyor.",
+  "url": "https://huggingface.co/blog/inkling2mini",
+  "source": "huggingface.co",
+  "tags": [
+   "açık-model",
+   "donanım"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI Voyager: Şirket ve Araştırmacılar İçin Frontier AI Erişimi",
+  "note": "Voyager programı, en yeni AI yeteneklerini dışarıdaki projelere taşıyarak gerçek dünya sorunlarını çözmeyi hedefliyor.",
+  "url": "https://x.com/OpenAI/status/2135014448427565210",
+  "source": "@OpenAI",
+  "tags": [
+   "uygulama",
+   "model"
+  ],
+  "p": 9.0
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Claude XSS Denetimini ‘Defense Access’ Olmadan Tamamlayamıyor",
+  "note": "Güvenlik açıklarını otomatik tespit eden modellerin sınırlamaları, savunma mekanizmalarının önemini gösteriyor.",
+  "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 7.0
+ },
+ {
+  "date": "2026-12-22",
   "title": "GPT‑6.2 Cyber: Yeni siber güvenlik modeli",
   "note": "Güvenlik araştırmaları ve tersine mühendislik için özel olarak tasarlanmış ilk büyük ölçekli model",
   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
@@ -3134,126 +3264,6 @@
   "tags": [
    "model",
    "araştırma"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "Sentinel7/h3 modeli 1925 beğeni topladı",
-  "note": "Büyük topluluk desteği, yeni nesil çok‑modal modellerin hızla yayılacağını gösteriyor.",
-  "url": "https://huggingface.co/Sentinel7/h3",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "LLM ajanları şirketlerine hizmet ediyor, kullanıcılarına değil",
-  "note": "Bu durum, AI entegrasyon stratejilerinin şirket içi verimlilik odaklı yeniden tasarlanmasını zorunlu kılıyor.",
-  "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
-  "source": "Hacker News",
-  "tags": [
-   "uygulama",
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "title": "Apple DepthPro2 derinlik tahmini modeli trend oldu",
-  "note": "Mobil ve AR uygulamalarında daha doğru derinlik haritaları, görsel‑ses etkileşimlerini geliştirecek.",
-  "url": "https://huggingface.co/apple/DepthPro2",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "OpenAI ve Cisco Shirudo'yu Tanıttı",
-  "note": "Linux için açık kaynak runtime, güvenlik yamalarını sorunsuz dağıtmayı sağlıyor",
-  "url": "https://openai.com/index/introducing-shirudo",
-  "source": "openai.com",
-  "tags": [
-   "araç",
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "DexDuet Bimanual Dexterity Öğreniyor",
-  "note": "İki elle hassas robotik hareketler, endüstriyel otomasyonda yeni kapılar açıyor",
-  "url": "https://huggingface.co/papers/2611.30495",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "bilim"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "tencent/Hy4-flash Görüntü‑Metin Modeli Çıktı",
-  "note": "Görsel ve metin entegrasyonu, multimodal uygulamaları hızlandırıyor",
-  "url": "https://huggingface.co/tencent/Hy4-flash",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "Rumble‑2‑Flash 0.5B Konuşma Modeli 40+ Dil Desteğiyle",
-  "note": "Küçük boyutlu çok‑dilli ses modeli, düşük kaynaklı uygulamalara imkan tanıyor",
-  "url": "https://huggingface.co/blog/rumble-2-flash",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "OpenAI Sınır AI Risk Yönetimi Stratejisi",
-  "note": "Model hizalanması ve sandboxing ile uç AI risklerinin kontrolü ele alınıyor",
-  "url": "https://openai.com/index/managing-frontier-ai-risk",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "Open Vision Banana Görsel Algı Çerçevesi",
-  "note": "Üretken RGB tabanlı algı, görsel görevlerde tek modelle çok iş yapmayı sağlıyor",
-  "url": "https://huggingface.co/papers/2611.28489",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "AtomicChat Inkling‑2‑Mini Uncensored GGUF Yayınlandı",
-  "note": "Küçük boyutlu görüntü‑metin modeli, kenar cihazlarda AI kullanımını genişletiyor",
-  "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "LLMON: Granite 4.1’de LLM‑Yerel İşaretleme Dili",
-  "note": "Model içinde yapılandırılmış çıktı üretimi, entegrasyonları basitleştiriyor",
-  "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
   ]
  }
 ]
