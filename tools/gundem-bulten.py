@@ -288,6 +288,25 @@ def ham_yaz(items):
     json.dump(out, open(HAM, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('x-ham:', len(out), 'tweet bağlantısı yazıldı', file=sys.stderr)
 
+def ozet_haber(new, its):
+    """Seçilen haberlere, kartta açılan 2-4 cümlelik Türkçe özet ('ozet') yazar; yalnız yeni haberler, kaynak metni kopyalanmaz."""
+    if not new: return
+    if os.environ.get('GUNDEM_MOCK'):
+        for n in new: n['ozet'] = 'Örnek ayrıntılı özet (test).'
+        return
+    lst = '\n'.join('[%s] %s :: %s' % (kod(i), new[i]['title'], its[i]['text'][:900].replace('\n', ' ')) for i in range(len(new)))
+    p = ('Aşağıdaki her haber için Türkçe, 2-4 cümlelik (en fazla 420 karakter) bir ÖZET yaz: ne oldu, kim yaptı, sayısal/teknik ayrıntı varsa ve neden önemli. '
+         'KENDİ CÜMLELERİNLE yaz, kaynağı kopyalama/alıntılama; model/ürün adlarını koru. Kaynak metinde olmayan bilgiyi UYDURMA: metin kısaysa kısa özet yaz. '
+         'Her haberin başındaki [kod] değerini AYNEN i alanına yaz. Yanıt yalnız JSON nesnesi: {"ozetler":[{"i":"kod","o":"..."}]}\n\n' + lst)
+    d = llm(p)
+    kodlar = {kod(i): i for i in range(len(new))}
+    y = 0
+    for x in d if isinstance(d, list) else []:
+        try: i = kodlar[str(x['i']).strip().lower()]; o = str(x['o']).strip()
+        except Exception: continue
+        if o: new[i]['ozet'] = o[:520]; y += 1
+    print('haber özeti:', y, '/', len(new), file=sys.stderr)
+
 def main():
     dry = '--dry-run' in sys.argv
     if '--girdi' in sys.argv:
@@ -330,7 +349,7 @@ def main():
     nmax = CFG.get('max_yeni_gunluk', 12)
     sel = summarize(items, int(nmax * 2))
     today = datetime.date.today().isoformat()
-    new = []
+    new, new_it = [], []
     sel = sorted([x for x in sel if isinstance(x, dict)], key=lambda x: -float(x.get('puan', 0) or 0))
     byk = {}
     kcap = CFG.get('secim_kaynak_basina', 3)
@@ -348,6 +367,9 @@ def main():
                 s_ = byk[k][r]; it = s_['_it']
                 new.append({'date': today, 'title': str(s_['title'])[:120], 'note': str(s_.get('note', ''))[:240], 'url': it['url'],
                             'source': it['author'], 'tags': norm_tags(s_.get('tags')), 'p': round(float(s_.get('puan', 0) or 0), 1)})
+                new_it.append(it)
+    try: ozet_haber(new, new_it)
+    except Exception as e: print('haber özeti hata', e, file=sys.stderr)
     print('eklenen:', len(new))
     allv = (new + old)[:300]
     if dry:
