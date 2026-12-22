@@ -231,6 +231,34 @@ def norm_tags(tags):
 
 HAM = os.path.join(os.path.dirname(OUT), 'x-ham.json')
 
+def ozet_yaz(kayit, metin):
+    """Özeti olmayan tweet'lere LLM ile tek cümlelik, KENDİ cümlelerimizle Türkçe özet yazar (tweet metni saklanmaz, yalnız özet)."""
+    bekl = [u for u, o in kayit.items() if not o.get('ozet') and metin.get(u, '').strip()]
+    bekl.sort(key=lambda u: kayit[u]['created'], reverse=True)
+    bekl = bekl[:CFG.get('ozet_max_gunluk', 150)]
+    if not bekl: return
+    if os.environ.get('GUNDEM_MOCK'):
+        for u in bekl: kayit[u]['ozet'] = 'Örnek özet (test).'
+        return
+    yazildi = 0
+    for b in range(0, len(bekl), 20):
+        grup = bekl[b:b + 20]
+        lst = '\n'.join('[%s] (%s) %s' % (kod(i), kayit[u]['author'], metin[u][:350].replace('\n', ' ')) for i, u in enumerate(grup))
+        p = ('Aşağıdaki tweet\'lerin her biri için Türkçe, TEK cümlelik, en fazla 130 karakterlik KENDİ CÜMLELERİNLE bir özet yaz: tweet ne söylüyor / ne duyuruyor. '
+             'Metni kopyalama ya da alıntılama; model/ürün adlarını koru. Tweet yalnızca bağlantı/emoji ise ne paylaştığını kısaca söyle. '
+             'Her tweet\'in başındaki [kod] değerini AYNEN i alanına yaz. Yanıt yalnız JSON nesnesi: {"ozetler":[{"i":"kod","o":"..."}]}\n\n' + lst)
+        try:
+            d = llm(p)
+        except Exception as e:
+            print('özet grubu atlandı:', str(e)[:120], file=sys.stderr); continue
+        kodlar = {kod(i): u for i, u in enumerate(grup)}
+        for x in d if isinstance(d, list) else []:
+            try:
+                u = kodlar[str(x['i']).strip().lower()]; o = str(x['o']).strip()
+            except Exception: continue
+            if o: kayit[u]['ozet'] = o[:160]; yazildi += 1
+    print('x-ham özet:', yazildi, '/', len(bekl), file=sys.stderr)
+
 def ham_yaz(items):
     """Hesaplardan gelen HER tweet'in bağlantısını (metin YOK) x-ham.json'a yazar; sayfa tweet'i X'in kendi gömmesiyle gösterir."""
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -240,7 +268,7 @@ def ham_yaz(items):
             try: return datetime.datetime.strptime(c, f).astimezone(datetime.timezone.utc)
             except Exception: pass
         return now
-    kayit = {}
+    kayit, metin = {}, {}
     if os.path.exists(HAM):
         try:
             for o in json.load(open(HAM, encoding='utf-8')): kayit[o['url']] = o
@@ -249,7 +277,12 @@ def ham_yaz(items):
         u = it.get('url', '')
         if not re.search(r'(x|twitter)\.com/[^/]+/status/\d+', u): continue
         u = re.sub(r'\?.*$', '', u)
+        eski = kayit.get(u, {})
         kayit[u] = {'url': u, 'author': it['author'], 'created': zaman(it).strftime('%Y-%m-%dT%H:%M:%SZ'), 'likes': it.get('likes', 0)}
+        if eski.get('ozet'): kayit[u]['ozet'] = eski['ozet']
+        metin[u] = it.get('text', '')
+    try: ozet_yaz(kayit, metin)
+    except Exception as e: print('özet hata', e, file=sys.stderr)
     sinir = (now - datetime.timedelta(days=CFG.get('ham_gun', 7))).strftime('%Y-%m-%dT%H:%M:%SZ')
     out = sorted((o for o in kayit.values() if o['created'] >= sinir), key=lambda o: o['created'], reverse=True)
     json.dump(out, open(HAM, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
