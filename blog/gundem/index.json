@@ -1,6 +1,71 @@
 [
  {
   "date": "2026-12-22",
+  "title": "DaisyRose-27B: Post-Training Verimliliğinde Sınırları Zorlayan Model",
+  "note": "Eğitim sonrası sıkıştırma teknikleriyle 27B parametreli modeli daha düşük maliyetle çalıştırma imkanı sağlıyor.",
+  "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "DaisyRose-27B modeli, eğitim sonrası verimliliği artırmak için yeni teknikler sunuyor. Model, mevcut yöntemlerin sınırlarını zorlayarak daha az kaynakla daha yüksek performans elde etmeyi hedefliyor. Bu gelişme, büyük dil modellerinin maliyet ve enerji tüketimini azaltabilir."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "MiaodaBench: Uçtan Uca Uygulama İnşasını Ölçen Yeni Benchmark",
+  "note": "Kod ajanlarının doğal dil komutlarından tam uygulama üretimine kadar performansını kapsamlı şekilde değerlendiriyor.",
+  "url": "https://huggingface.co/papers/2612.32326",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 7.0,
+  "ozet": "MiaodaBench, doğal dil komutlarından tam çalışan uygulamalar üreten kod ajanlarını ölçmek için yeni bir benchmark tanımlıyor. Mevcut testler fonksiyon sentezi veya tek sayfa web üretimi gibi dar kapsamlı görevleri ölçerken, bu benchmark uçtan uca çalıştırılabilir ve iyi tasarlanmış uygulamaları değerlendiriyor. Böylece gerçek dünya uygulama geliştirme yetenekleri daha doğru bir şekilde ölçülüyor."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Anthropic: AI Öz-Gelişimini 14 Gün Sınırlayan Pilot Proje",
+  "note": "Model iyileştirmesini sınırlayarak güvenlik testleri yapma yaklaşımı, AI güvenlik protokollerine örnek teşkil ediyor.",
+  "url": "https://x.com/AnthropicAI/status/2135163825662177436",
+  "source": "@AnthropicAI",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Anthropic, AI öz-gelişimini 14 gün ile sınırlayan bir pilot proje yürüttü. Bu süre içinde yeni bir iç model, güvenlik ve diğer görevler için kullanılabilirken, daha yetenekli modellerin inşası yasaklandı. Proje, laboratuvarların ve politika yapıcıların benzer sınırlamaları nasıl uygulayabileceği konusunda deneyim sağladı."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "StateFlow: Video Dünya Modellerinde Görünmeyen Durumların Evrimini Modelleme",
+  "note": "Kontrol sinyalleriyle dinamik sahnelerde uzun vadeli tahmin yapabilen modellerin eksik yönünü dolduruyor.",
+  "url": "https://huggingface.co/papers/2612.31529",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "StateFlow, video dünyası modellerinde gözden dışı kalan durumların evrimini modellemeye odaklanıyor. Mevcut modeller, kontrol sinyalleri ve geçmiş gözlemlerle gelecekteki videoları tahmin ederken genellikle statik sahnelere odaklanıyor ve gözden dışı kalan değişimleri kaçırıyor. Bu araştırma, gözden dışı kalan durumların nasıl ilerlediğini tahmin ederek daha gerçekçi video tahminleri yapmayı amaçlıyor."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Riemann-8K: Riemann Hipotezi Kanıtı İçin Yüksek Kaliteli Veri Seti",
+  "note": "Matematiksel kanıtların AI eğitimi için veri seti haline getirilmesi, bilimsel AI uygulamalarına yeni bir yol açıyor.",
+  "url": "https://huggingface.co/papers/2612.32252",
+  "source": "HF günün makalesi",
+  "tags": [
+   "bilim",
+   "araştırma"
+  ],
+  "p": 6.0,
+  "ozet": "Levent Alpöge, Kasım 2026'da Claude ile birlikte Riemann hipotezinin kanıtını yayımladı. Kanıt, 17 milyondan fazla satır Lean kodu içeren bir kütüphane ile destekleniyor. Bu kütüphane, istenen bir adıma kadar kanıtı yeniden oynatarak hedef ve gerekli gerçekleri ortaya çıkarabiliyor, matematiksel kanıtların doğrulanabilirliğini artırıyor."
+ },
+ {
+  "date": "2026-12-22",
   "title": "Mapping the AI Evaluation Ecosystem – Açık ve Erişilebilir Değerlendirme Çerçevesi",
   "note": "AI sistemlerinin güvenilir ve şeffaf ölçümü, araştırma ve düzenleyici kararlar için kritik bir altyapı sağlar.",
   "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
@@ -3213,61 +3278,6 @@
   "title": "Nemotron-Labs-Image-30B-A3B: Metinden Görsele Yeni Model",
   "note": "30 milyar parametreli model, yüksek kaliteli görsel üretiminde yeni bir standart belirliyor.",
   "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "GOLD‑SLAM: Panoramik LiDAR‑Derinlik SLAM",
-  "note": "Tam küresel görüş sağlayan LiDAR‑derinlik haritalama, otonom araçların algısını güçlendiriyor.",
-  "url": "https://huggingface.co/papers/2611.32335",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "donanım"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "Richpanel, GPT‑6 Astra ile Destek Süreçlerini %50 Azaltıyor",
-  "note": "Müşteri hizmetlerinde yapay zeka otomasyonu, maliyet ve yanıt süresinde belirgin iyileşme getiriyor.",
-  "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "Inkling 2 Mini: RTX PRO 6000 Üzerinde Mini Çıkarım",
-  "note": "Tek bir GPU’da yüksek verimlilikle model çıkarımı, uç‑uç uygulamalara kapı açıyor.",
-  "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "OpenAI, GPT-6.2 Kullanımını %40 Daha Hızlı Kısıtladı",
-  "note": "Performans iyileştirmeleri, maliyet ve ölçeklenebilirlik açısından kritik bir adım.",
-  "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "title": "Qwen3.8-27B-NariQ: Görüntü‑Metin‑Metin Üretiminde Çığır Açıyor",
-  "note": "Çok-modlu yetenekleri, görsel ve metinsel görevlerde tek modelle yüksek performans sağlıyor.",
-  "url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
   "source": "HF trend model",
   "tags": [
    "model",
