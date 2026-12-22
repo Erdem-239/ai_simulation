@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Günlük 'AI Gündem' e-posta bülteni.
+blog/gundem/index.json'daki BUGÜNÜN haberlerinden önem puanına göre en fazla 20 tanesini seçer:
+  - 'Bu sayıda' + 'Ana haberler' (ilk 6, ayrıntılı özetle) + 'Kısa haberler' (kalan, en fazla 14, tek paragraf)
+ve SMTP ile gönderir. Gizli bilgiler YALNIZ ortam değişkeninden (depoda yok):
+  MAIL_USER (gönderen adres, ör. Gmail), MAIL_PASS (uygulama şifresi), MAIL_TO (alıcı; boşsa MAIL_USER)
+  MAIL_HOST / MAIL_PORT (varsayılan smtp.gmail.com / 465, SSL)
+Kullanım:
+  python3 tools/gundem-mail.py --onizleme dosya.html   # göndermeden HTML yaz
+  python3 tools/gundem-mail.py [--tarih YYYY-MM-DD]    # gönder (MAIL_* yoksa atlar)
+"""
+import json, os, sys, re, html, datetime, smtplib, ssl
+from email.message import EmailMessage
+from email.utils import formataddr, formatdate
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'blog', 'gundem', 'index.json')
+SITE = 'https://erdemerzurumlu.dev/blog/#/gundem'
+AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+MAX_TOPLAM, MAX_ANA = 20, 6
+
+def tr_tarih(iso):
+    d = datetime.date.fromisoformat(iso)
+    return '%d %s %d' % (d.day, AYLAR[d.month - 1], d.year)
+
+def sec(items):
+    """Önem puanı (p) yüksek olan önce; ayrıntılı özeti olanlar eşitlikte öne; aynı kaynaktan en fazla 3."""
+    s = sorted(items, key=lambda n: (-float(n.get('p') or 0), 0 if n.get('ozet') else 1))
+    out, per = [], {}
+    for n in s:
+        k = n.get('source') or ''
+        if per.get(k, 0) >= 3: continue
+        per[k] = per.get(k, 0) + 1
+        out.append(n)
+        if len(out) >= MAX_TOPLAM: break
+    return out
+
+def kisa_kaynak(n):
+    src = n.get('source') or ''
+    if src.startswith('@'): return src
+    m = re.match(r'https?://(?:www\.)?([^/]+)', n.get('url', ''))
+    return (m.group(1) if m else src) or 'kaynak'
+
+def govde(n):
+    return (n.get('ozet') or n.get('note') or '').strip()
+
+def render(items, gun):
+    ana, kisa = items[:MAX_ANA], items[MAX_ANA:]
+    e = html.escape
+    baslik = 'AI Gündem — %s' % tr_tarih(gun)
+    konu = '%s: %s' % (baslik, items[0]['title'][:70]) if items else baslik
+    # --- düz metin
+    t = [baslik, '=' * len(baslik), '', 'Bu sayıda', '']
+    t += ['- ' + n['title'] for n in ana]
+    if kisa: t.append('ve %d kısa haber' % len(kisa))
+    t += ['', 'ANA HABERLER', '']
+    for n in ana: t += [n['title'], govde(n), '%s · %s' % (kisa_kaynak(n), n['url']), '']
+    if kisa:
+        t += ['KISA HABERLER', '']
+        for n in kisa: t += ['%s. %s' % (n['title'], govde(n)), '%s · %s' % (kisa_kaynak(n), n['url']), '']
+    t += ['Tüm haberler: ' + SITE, 'Özetler yapay zekâ ile yazılır; ayrıntı için kaynağa bakın.']
+    # --- HTML (e-posta istemcileri için tablo + satır içi stil)
+    css_p = 'margin:0 0 6px;font:400 15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2a2f3a'
+    h = ['<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+         '<title>%s</title></head><body style="margin:0;padding:0;background:#f2f4f8">' % e(baslik),
+         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f8"><tr><td align="center" style="padding:24px 12px">',
+         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:14px;border:1px solid #e3e7ef"><tr><td style="padding:28px 28px 8px">',
+         '<div style="font:600 12px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a93a6">AI Gündem</div>',
+         '<h1 style="margin:10px 0 4px;font:700 26px/1.2 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h1>' % e(tr_tarih(gun)),
+         '<div style="font:400 14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">Bugünün öne çıkan yapay zekâ gelişmeleri · %d haber</div>' % len(items),
+         '</td></tr><tr><td style="padding:18px 28px 4px">',
+         '<div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e;margin-bottom:10px">Bu sayıda</div><ul style="margin:0;padding-left:20px">']
+    for n in ana: h.append('<li style="margin:0 0 7px;font:500 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2230">%s</li>' % e(n['title']))
+    if kisa: h.append('<li style="margin:0;font:400 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">ve %d kısa haber</li>' % len(kisa))
+    h.append('</ul></td></tr><tr><td style="padding:22px 28px 0"><div style="border-top:1px solid #e3e7ef"></div></td></tr>')
+    h.append('<tr><td style="padding:18px 28px 4px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e">Ana haberler</div></td></tr>')
+    for n in ana:
+        h.append('<tr><td style="padding:12px 28px 6px"><h2 style="margin:0 0 6px;font:700 19px/1.3 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h2><p style="%s">%s</p>'
+                 '<div style="font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#8a93a6">%s · <a href="%s" style="color:#2f5fd0;text-decoration:none">Kaynağa git →</a></div></td></tr>'
+                 % (e(n['title']), css_p, e(govde(n)), e(kisa_kaynak(n)), e(n['url'])))
+    if kisa:
+        h.append('<tr><td style="padding:20px 28px 0"><div style="border-top:1px solid #e3e7ef"></div></td></tr>')
+        h.append('<tr><td style="padding:18px 28px 4px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e">Kısa haberler</div></td></tr>')
+        for n in kisa:
+            h.append('<tr><td style="padding:10px 28px 4px"><p style="%s"><b style="color:#14171f">%s.</b> %s</p>'
+                     '<div style="font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#8a93a6">%s · <a href="%s" style="color:#2f5fd0;text-decoration:none">Kaynağa git →</a></div></td></tr>'
+                     % (css_p, e(n['title'].rstrip('.')), e(govde(n)), e(kisa_kaynak(n)), e(n['url'])))
+    h.append('<tr><td style="padding:26px 28px 28px"><div style="border-top:1px solid #e3e7ef;padding-top:16px;font:400 12.5px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#8a93a6">'
+             'Tüm haberler ve takip ettiğim hesaplar: <a href="%s" style="color:#2f5fd0;text-decoration:none">erdemerzurumlu.dev</a><br>'
+             'Özetler yapay zekâ ile yazılır; ayrıntı ve doğruluk için kaynağa bakın.</div></td></tr></table></td></tr></table></body></html>' % e(SITE))
+    return konu, '\n'.join(t), '\n'.join(h)
+
+def main():
+    gun = datetime.date.today().isoformat()
+    if '--tarih' in sys.argv: gun = sys.argv[sys.argv.index('--tarih') + 1]
+    data = json.load(open(SRC, encoding='utf-8'))
+    items = sec([n for n in data if n.get('date') == gun])
+    # Ana haberler: ayrıntılı özeti olanlar önce (puan sırasıyla), eksikse diğerleriyle tamamla; kalanlar kısa haber
+    oz = [x for x in items if x.get('ozet')][:MAX_ANA]
+    items = oz + [x for x in items if x not in oz][:max(0, MAX_ANA - len(oz))] + [x for x in items if x not in oz][max(0, MAX_ANA - len(oz)):]
+    if not items:
+        print('mail: %s için haber yok, gönderilmedi' % gun); return
+    konu, txt, htm = render(items, gun)
+    if '--onizleme' in sys.argv:
+        out = sys.argv[sys.argv.index('--onizleme') + 1]
+        open(out, 'w', encoding='utf-8').write(htm)
+        print('önizleme yazıldı:', out, '|', len(items), 'haber | konu:', konu); return
+    user, pw = os.environ.get('MAIL_USER'), os.environ.get('MAIL_PASS')
+    if not (user and pw):
+        print('mail: MAIL_USER/MAIL_PASS tanımlı değil, atlandı'); return
+    to = os.environ.get('MAIL_TO') or user
+    msg = EmailMessage()
+    msg['Subject'] = konu
+    msg['From'] = formataddr(('AI Gündem', user))
+    msg['To'] = to
+    msg['Date'] = formatdate(localtime=False)
+    msg.set_content(txt)
+    msg.add_alternative(htm, subtype='html')
+    host, port = os.environ.get('MAIL_HOST', 'smtp.gmail.com'), int(os.environ.get('MAIL_PORT', '465'))
+    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=30) as s:
+        s.login(user, pw)
+        s.send_message(msg)
+    print('mail gönderildi: %d haber, konu: %s' % (len(items), konu))
+
+main()
