@@ -1,6 +1,104 @@
 [
  {
   "date": "2026-12-22",
+  "title": "GPT‑6.2 Cyber: Yeni siber güvenlik modeli",
+  "note": "Güvenlik araştırmaları ve tersine mühendislik için özel olarak tasarlanmış ilk büyük ölçekli model",
+  "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "GPT‑Ada fizikçiler için on yıllık problemleri çözüyor",
+  "note": "Bilimsel araştırmalarda LLM destekli hipotez üretimi yeni bir dönemi işaret ediyor",
+  "url": "https://openai.com/index/gpt-ada-physics/",
+  "source": "Hacker News",
+  "tags": [
+   "bilim",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Muse‑Glimmer‑1.5‑30B‑GGUF: Görüntü‑Metin‑Metin modeli",
+  "note": "30 B parametreli açık‑kaynak model, multimodal uygulamalarda maliyet‑verimlilik sağlıyor",
+  "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "CoSiT: Gerçek‑Sim‑Gerçek robot manipülasyonu çerçevesi",
+  "note": "Maliyetli gerçek denemeleri azaltarak robotik öğrenmede verimliliği artırıyor",
+  "url": "https://huggingface.co/papers/2612.34071",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "donanım"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI GPT‑Ada ile iki hafta içinde iki oyun geliştirildi",
+  "note": "Oyun geliştirme sürecini hızlandıran LLM entegrasyonu sektöre yeni bir üretkenlik örneği sunuyor",
+  "url": "https://openai.com/index/next-generation-game-development",
+  "source": "openai.com",
+  "tags": [
+   "uygulama",
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Claude 5.6 Sonnet ve Opus duyuruldu",
+  "note": "Anthropic’in yeni nesil LLM’leri, daha uzun bağlam ve kod yetenekleriyle rekabeti kızıştırıyor",
+  "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "AtomicChat‑Muse‑Glimmer‑1.5‑30B‑Uncensored‑GGUF",
+  "note": "Sansürsüz sürüm, içerik üretiminde daha geniş kullanım senaryolarına izin veriyor",
+  "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Codex ile Firmware Güvenlik Açığı Araştırması",
+  "note": "LLM’lerin düşük‑seviye kod analizinde pratik bir araç olarak benimsenmesi",
+  "url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Ajan günlüklerini yükleyerek açık‑kaynak LLM araştırması hızlandırıldı",
+  "note": "Topluluk verisiyle model ince ayarı ve güvenlik testleri daha hızlı yapılabilecek",
+  "url": "https://commontraces.org/",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "güvenlik"
+  ]
+ },
+ {
+  "date": "2026-12-22",
   "title": "OpenAI Voyager: Şirket ve araştırmacılar için yeni AI erişim programı",
   "note": "Önceki modellerin ötesinde yetenekler sunarak büyük ölçekli problemleri çözmeyi hedefliyor",
   "url": "https://openai.com/index/voyager",
@@ -3153,103 +3251,6 @@
   "note": "Model içinde yapılandırılmış çıktı üretimi, entegrasyonları basitleştiriyor",
   "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
   "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "OpenAI Performance Factory ChatGPT’yi Hızlı Tutuyor",
-  "note": "Performans izleme ve otomatik düzeltme pipeline’ı, hizmet sürekliliğini artırıyor",
-  "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-  "source": "openai.com",
-  "tags": [
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "Wactorz: Kenar’da Kendini Yazabilen LLM Ajanları",
-  "note": "Ajanların kendini güncellemesi, dinamik ortamlarda sürdürülebilir otomasyonu mümkün kılıyor",
-  "url": "https://huggingface.co/papers/2611.29619",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "SenseNova‑Loop‑9B Görüntü‑Metin Modeli Yayınlandı",
-  "note": "Orta ölçekli model, araştırmacılar için erişilebilir multimodal çözüm sunuyor",
-  "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "3D Üretim Modelleri İçin Kesin Fine‑Tuning Kılavuzu",
-  "note": "3D içerik üretiminde model adaptasyonu, yaratıcı AI akışlarını hızlandırıyor",
-  "url": "https://huggingface.co/blog/3d-lora-finetuning",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "Nvidia Jensen Huang CEO'luk Görevine Geri Döndü",
-  "note": "Şirketin stratejik yönelimini ve GPU pazarındaki liderliğini pekiştirecek bir adım.",
-  "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
-  "source": "Hacker News",
-  "tags": [
-   "model"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "Qwen-Image-2.1-Uncensored-Omni-Quantized Modeli 427 005 Kez İndirildi",
-  "note": "Metin‑görüntü üretiminde yüksek kalite ve düşük maliyet sunuyor.",
-  "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "VLM'ler Robot Manipülasyonu İçin Temel Model Olarak Eğitildi",
-  "note": "Robotik kontrolünde genel amaçlı görsel dil modellerinin kullanılabilirliğini gösteriyor.",
-  "url": "https://huggingface.co/papers/2611.29338",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "OpenAI PR Tarama Demo'su Yayınlandı",
-  "note": "Kod inceleme süreçlerinde güvenlik ve verimlilik artışı sağlıyor.",
-  "url": "https://openai.com/business/learn/pr-scans-demo",
-  "source": "openai.com",
-  "tags": [
-   "araç",
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "title": "unsloth/Inkling-2-Mini-GGUF Modeli Popülerleşti",
-  "note": "Küçük boyutu ve yüksek performansı sayesinde çok sayıda cihazda kullanılabilir.",
-  "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
-  "source": "HF trend model",
   "tags": [
    "model",
    "araç"
