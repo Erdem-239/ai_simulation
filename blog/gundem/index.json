@@ -1,6 +1,45 @@
 [
  {
   "date": "2026-12-22",
+  "title": "DNPMorph: Diffusion Morphing İçin Gürültü-Yolu Optimizasyonu",
+  "note": "Diffusion modellerinde pürüzsüz ve tutarlı görüntü dönüşümleri, yaratıcı tasarım ve medikal görüntüleme uygulamalarını ilerletiyor.",
+  "url": "https://huggingface.co/papers/2612.33102",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ],
+  "p": 7.0,
+  "ozet": "DNPMorph, önceden eğitilmiş bir diffusion modelini kullanarak görüntü morflamasını sorunsuz ve tutarlı hâle getiren bir yöntemdir. Yöntem, gürültü-yolu optimizasyonu (Direct Noise-Path Optimization) sayesinde morf sürecindeki geçişleri yumuşatır ve mevcut tekniklerin sınırlamalarını aşar. Görsel içerik üretiminde daha doğal geçişler sağladığı için önemlidir."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Gemini 4 Neon ile Tarayıcıda ESP32 Robotik Laboratuvarı",
+  "note": "Web tabanlı 3D ortamda gerçek donanım kontrolü, düşük maliyetli robotik eğitim ve prototiplemeyi demokratikleştiriyor.",
+  "url": "https://x.com/0xKapri/status/2135191122712670362",
+  "source": "@0xKapri",
+  "tags": [
+   "donanım",
+   "araç"
+  ],
+  "p": 7.0,
+  "ozet": "Gemini 4 Neon, tarayıcı tabanlı bir 3D laboratuvarı sunarak kullanıcıların ESP32 tabanlı robotik sistemleri sanal ortamda adım adım birleştirmesine olanak tanır. Platform, bir boş karttan sensörlü bir araba ve bir robot koluna kadar tüm bileşenleri simüle eder, USB üzerinden kod yükleyerek gerçek zamanlı hareket ve engel algılamasını gösterir. Fiziksel parça harcamasını önleyip robotik öğrenmeyi erişilebilir kılar."
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Anthropic Max Aboneliği İptali: Kullanıcı Maliyeti ve Performans Tartışması",
+  "note": "Ücretli büyük modellerin erişilebilirliği ve performans beklentileri, pazar dinamiklerini yeniden şekillendiriyor.",
+  "url": "https://news.ycombinator.com/item?id=51002983",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 5.0,
+  "ozet": "Kullanıcı, Anthropic Max aboneliğini maliyet ve performans konularındaki memnuniyetsizlik nedeniyle iptal ettiğini belirtiyor. Abonelik, yüksek fiyatlı bir yapay zeka hizmeti sunarken, beklenen performansın yeterli gelmemesi iptalin temel nedenleri olarak vurgulanıyor."
+ },
+ {
+  "date": "2026-12-22",
   "title": "Sys0.5: Aksiyon Üretimini Fiziksel Yürütmeden Ayıran Model",
   "note": "Robotik sistemlerde düşük hesaplama gücüyle yüksek esneklik sağlayarak bulut‑tabanlı AI entegrasyonunu kolaylaştırıyor.",
   "url": "https://huggingface.co/papers/2612.19876",
@@ -658,7 +697,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Nemotron-Labs Cascade-3, 30B parametreli bir Mixture-of-Experts (MoE) modelidir ve 3B aktif parametreyle kodlama yetenekleri sunar. Model, yaklaşık 1M ortam ve görev üzerinden eğitilmiş, NVIDIA-Nemotron-3-Nano-30B-A3B tabanlıdır ve OpenMDW lisansı altında yayınlanmıştır."
  },
  {
   "date": "2026-12-21",
@@ -669,7 +709,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Mixture‑of‑Loops Transformer, arXiv 2611.34923 numaralı bir makale için yeni bir mimari tasarımı tanıtan bir abstract sayfasıdır; arXivLabs çerçevesi üzerinden topluluk katkılarına açıktır."
  },
  {
   "date": "2026-12-21",
@@ -680,7 +721,8 @@
   "tags": [
    "araştırma",
    "uygulama"
-  ]
+  ],
+  "ozet": "ExecWorld, görev geribildirimli bir sim‑hazır dünya modelleme çerçevesi sunar; görsel tutarlılık, fiziksel geçerlilik ve görev kısıtlamaları gibi çok‑seviyeli geri bildirimleri entegre ederek simülasyon ortamlarını ve politikalarını otomatik olarak iyileştirir."
  },
  {
   "date": "2026-12-21",
@@ -690,7 +732,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "Abundance Wealth Counselors, küçük bir varlık firmasında ChatGPT ve Codex kullanarak evrak otomasyonu ve özel araçlar geliştirmiştir; örneğin K‑1 formlarını PDF’den ayırıp adlandırma ve e‑posta verilerini formlara aktarma gibi görevleri otomatikleştirir."
  },
  {
   "date": "2026-12-21",
@@ -701,7 +744,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Lightricks LTX-2.5, metin, görüntü ve video girdilerinden senkronize yüksek kaliteli video‑ses üretimi yapan açık ağırlıklı bir Image‑to‑Video modelidir; topluluk lisansı altında ücretsiz kullanım ve özelleştirilebilir yerel barındırma imkanı sunar."
  },
  {
   "date": "2026-12-21",
@@ -712,7 +756,8 @@
   "tags": [
    "güvenlik",
    "donanım"
-  ]
+  ],
+  "ozet": "yubikey-agent v0.2.0, YubiKey 4/5 ve gelecek YubiKey 6 üzerinde post‑kuantum SSH anahtarları (ssh‑mldsa44‑ed25519) üretme yeteneği ekler; bu, 256‑bit eliptik eğri anahtarlarından geçişi hızlandırmak için tasarlanmıştır."
  },
  {
   "date": "2026-12-21",
@@ -723,7 +768,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "CodeRabbit, tasarımcı Isabella Wang’ın Figma tasarımlarını Codex aracılığıyla doğrudan kod ve pull request’e dönüştürmesini sağlayarak tasarım‑geliştirme sürecini tek adımda tamamlamasına imkan tanır."
  },
  {
   "date": "2026-12-21",
@@ -734,7 +780,8 @@
   "tags": [
    "güvenlik",
    "araç"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-20",
@@ -745,7 +792,8 @@
   "tags": [
    "model",
    "açık-model"
-  ]
+  ],
+  "ozet": "DeepSeek V4.1 Flash, 812 token/s hızında çalışan ve milyon token başına $0.0938 giriş, $0.375 çıkış maliyetine sahip, düşük maliyetli ve hızlı bir metin modeli olarak sunulmuştur; gerçek maliyet tahmini %95.2 önbellekli girişle $0.0094/MT."
  },
  {
   "date": "2026-12-20",
@@ -756,7 +804,8 @@
   "tags": [
    "model",
    "açık-model"
-  ]
+  ],
+  "ozet": "LoyalAI/loyal-6gb, 27B parametreli ternary ağırlıklı bir modeldir; ağırlıkların %99.9’u -1,0,+1 olduğu için sadece 6.16 GB boyutunda olup, 262K bağlam penceresi ve araç çağrılarıyla yerel asistan görevlerini yerine getirir."
  },
  {
   "date": "2026-12-20",
@@ -767,7 +816,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "ChatGPT Intelligent UI, yeni bir yanıt formatı, sunucu‑tarafı derleyici ve istemci çalışma zamanı ile modellerin diyagram, araç gibi etkileşimli arayüzler üretmesini sağlar; bu, yanıt sistemindeki en büyük güncellemelerden biridir."
  },
  {
   "date": "2026-12-20",
@@ -778,7 +828,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "A²‑JEPA, JEPA dünya modellerinde eylem uyarımı ve eylem çıkarımı birleştirerek uzman gösterimlerinin ötesindeki hedeflerde planlamayı iyileştiriyor. Uzman eylemlerini veri toplama sırasında bozan eylem uyarımı, farklı eylemlerin sonuçlarını gösterirken, eylem çıkarımı ters dinamikle bu eylemleri tahmin ediyor. Yedi Meta‑World görevinde başarı oranı %23,9'dan %71,9'a yükseldi."
  },
  {
   "date": "2026-12-20",
@@ -789,7 +840,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-20",
@@ -800,7 +852,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "OpenUncensored, 763 M parametreli görüntü‑metin çift yönlü bir model olan DeepSeek‑V4.1‑Flash‑1214'ü API üzerinden 250+ tps hızla sunuyor. Model, zararlı istekleri %100 tutuyor, 4 096‑8 192 token sınırı ve çeşitli sıcaklık‑top‑p‑top‑k ayarlarıyla çalışıyor; yanıtlar iki farklı model ailesi (Kimi, GLM) tarafından değerlendiriliyor."
  },
  {
   "date": "2026-12-20",
@@ -811,7 +864,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "Qodo, GPT‑5.6 ile kod incelemelerinde %50 token tasarrufu ve 1.5 kat hız sağlarken, GPT‑6 ile bulunan hataların %20 daha fazlasının uygulanmasını sağlıyor. Platform, kurumsal bağlam ve standartları göz önünde bulunduran AI‑destekli kod inceleme ve yönetişim sunuyor."
  },
  {
   "date": "2026-12-20",
@@ -822,7 +876,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "Claude API maliyetlerinden kaçınma stratejileri üzerine bir rehber; yazar, Anthropic’in API fiyatlarının yüksek olduğunu ve performansının fiyatına göre rekabetçi olmadığını belirtiyor, bu yüzden analizlerinden Claude’u çıkarmış."
  },
  {
   "date": "2026-12-20",
@@ -833,7 +888,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "FLiTo, tek adımlı bir görüntü‑tabanlı 3D modelidir; bir B200 GPU’da 0,2 s, M5 Max MacBook’ta 3,2 s sürede 518×518 giriş görüntüsünden 3D Gauss ve mesh’ler üretir. LiTo’nun tokenizasyonunu ve yüksek kaliteli kayıpları koruyarak hızlı bir distilasyon gerçekleştirir."
  },
  {
   "date": "2026-12-19",
@@ -844,7 +900,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Qwen4‑35B‑A3B için düşük‑rütbeli adaptör (LoRA), yüksek akıl yürütme çabasında çıktı tokenlarını %21 azaltıyor ve aynı çözüm oranını (%69,3) koruyor. Adaptör, RL ile eğitilen küçük ağırlık setleriyle modelin temelini dondurur, araç çağrıları ve token kullanımını azaltır."
  },
  {
   "date": "2026-12-19",
@@ -854,7 +911,8 @@
   "source": "Hacker News",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Google Gemini Helium, yüksek hacimli iş akışları ve kodlama görevleri için daha düşük gecikme ve maliyetle tasarlandı. Aynı zeka seviyesinde Hydrogen’dan %40 daha az çıktı tokenı kullanıyor ve iç testlerde maliyet ve gecikmeyi önemli ölçüde düşürdü."
  },
  {
   "date": "2026-12-19",
@@ -865,7 +923,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "GPT‑Live‑1.2, ChatGPT’ye tam çift yönlü video desteği ekleyerek aynı anda görme, ses ve yanıt verme yeteneği sunuyor. Kullanıcılar kamera ve ekran paylaşımıyla gerçek zamanlı rehberlik ve çeviri alabiliyor; Plus ve üstü planlarda varsayılan ses modeli olarak kullanılmakta."
  },
  {
   "date": "2026-12-19",
@@ -876,7 +935,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "ARC‑AGI‑3D, soyut hedeflerden 3D ortamda görev yürütme için bir benchmark sunar; 12 sahne, 5 alan ve 48 görev içerir. İki seviyeli talimat ve robot kontrolüyle planlama, keşif, bellek ve acil durum gibi yetenekleri ölçer."
  },
  {
   "date": "2026-12-19",
@@ -887,7 +947,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "DeepSeek‑V4.1‑Flash‑1214‑GGUF, 748 B parametreli bir görüntü‑metin‑metin modelidir; paralel araç çağrılarıyla araç‑çağrı gecikmelerini azaltarak kodlama ve uzun vadeli görevlerde performans‑zaman verimliliğini artırır. Açık kaynak modellerle boyut açısından rekabet eder."
  },
  {
   "date": "2026-12-19",
@@ -898,7 +959,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Granite Switch 4.1.2, IBM Granite tarafından yayınlanan bir model güncellemesidir. Decision adaptörü, Granite 4.1 8B ve 30B modelleri için yeni bir eğitim hedefiyle yeniden eğitildi ve doğru seçeneği ilk sıraya koyma ve güvenilir olasılık tahmini ödüllendirildi. Sonuçta Jev Decision Index'te tüm kategorilerde büyük artış sağlandı; 30B LoRA 53.8'den 67.6'ya, 8B LoRA 48.2'den 64.4'e yükseldi. Ayrıca vLLM'nin /v1/systemone uç noktasıyla kalibreli olasılık çıktısı alınabiliyor."
  },
  {
   "date": "2026-12-19",
@@ -909,7 +971,8 @@
   "tags": [
    "donanım",
    "model"
-  ]
+  ],
+  "ozet": "Mistral 5 Nano (95B) modeli, CUDA uzantıları sayesinde bir RTX 3090 GPU'sunda 107.9 token/s hızla çalıştırıldı. chonk.cpp adlı yazılım, MoE uzmanlarını VRAM'de tutup geri kalanını sistem RAM'ine taşıyarak bellek verimliliği sağlıyor ve PCIe transferlerini örtüştürüyor. Bu yöntemle 12‑32 GB GPU'larda 95B model tek bir kartta çalıştırılabiliyor."
  },
  {
   "date": "2026-12-19",
@@ -920,7 +983,8 @@
   "tags": [
    "donanım",
    "model"
-  ]
+  ],
+  "ozet": "OpenAI, Etched çipleri üzerinde modellerin çıkarım hızını artırdı. 28 saat içinde Kimi‑K3 çekirdeği %97 performans tavanına (roofline) ulaştı. Modeller, Etched'in programlama belgeleriyle otomatik olarak sayısal olarak doğru Gated MLA çekirdeği oluşturup optimize etti; bu, mühendislerin tek başına yapabileceğinden çok daha hızlı bir geliştirme süreci sağladı."
  },
  {
   "date": "2026-12-19",
@@ -931,7 +995,8 @@
   "tags": [
    "ses-görüntü",
    "model"
-  ]
+  ],
+  "ozet": "OctoPhys, video üretiminde aynı anda birden fazla fiziksel olayı ayırarak her birine tutarlı dinamikler kazandıran bir çerçevedir. Ortogonalite ve hizalama hedefleriyle olaylar arasındaki karışıklığı önler; VideoPhy2, OctoPhysBench ve Physics‑IQ testlerinde temel modele göre fiziksel tutarlılıkta önemli iyileşme gösterdi ve yeni bir benchmark sunuldu."
  },
  {
   "date": "2026-12-19",
@@ -942,7 +1007,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Muse‑Glimmer‑1.5‑30B, 30 b milyar parametreli bir görüntü‑metin‑metin modeli. BF16 tam hassasiyetli ağırlıkları ve iki kuantizasyon şeması (W4A16) sunuyor; NVFP4 ve INT4 formatları arasında hafif kalite farkları var. Model, daha iyi ajan ve kodlama yetenekleri, uzun bağlam ve hızlı yerel çıkarım sağlarken model boyutunu artırmıyor."
  },
  {
   "date": "2026-12-19",
@@ -953,7 +1019,8 @@
   "tags": [
    "araç",
    "açık-model"
-  ]
+  ],
+  "ozet": "Hugging Face, politika yapıcılar ve araştırmacılar için açık AI değerlendirme ekosistemi üzerine bir memo serisi başlattı. İlk memo, Hugging Face‑OpenAI olayı sonrası güvenlik konularını ele alıyor; açık ve kapalı modellerin risk ve faydalarını, ağırlık ve veri erişimini, geliştirme ve dağıtım koşullarını tartışıyor."
  },
  {
   "date": "2026-12-19",
@@ -964,7 +1031,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Anthropic, Rattle adlı Rust benzeri, bağımlı tipli bir programlama dili geliştirdi. Dil, yüksek performanslı ve doğrulanabilir programlar üretmeyi hedefliyor; fonksiyonlar \"requires\" ve \"ensures\" sözleşmeleriyle anotasyonlanıyor ve MIR üzerinden x86 Linux yürütülebilir dosyalarına derleniyor. Formal doğrulama, LLM'lerin kod yazdığı ortamda güvenliği artırmayı amaçlıyor."
  },
  {
   "date": "2026-12-18",
@@ -975,7 +1043,8 @@
   "tags": [
    "araştırma",
    "güvenlik"
-  ]
+  ],
+  "ozet": "OpenAI, 2026 seçim sonrası raporunda ChatGPT'nin seçmenlere güvenilir bilgi bulmada nasıl yardımcı olduğunu ve seçim sistemlerini koruma çabalarını raporladı. Model, haftada yaklaşık bir milyar aktif kullanıcıya ulaştı; yeni araç entegrasyonları, ajan iş akışları ve gelişmiş akıl yürütme yetenekleri seçim süreçlerinde bilgi erişimini değiştirdi."
  },
  {
   "date": "2026-12-18",
@@ -987,7 +1056,8 @@
    "araştırma",
    "güvenlik",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "AASIST4, ses deepfake tespiti için 26 000 saatlik veri ve 40'tan fazla dilde eğitilmiş bir W2V‑BERT2.0 ön uç ve daha derin bir grafik arka uç kullanıyor. 15 halka açık benchmarkta ortalama %4,05 EER elde ederek önceki en iyi sistemlerin dört kat daha düşük hata oranına ulaştı; gürültü ve zaman uzatmada da üstün performans gösterdi."
  },
  {
   "date": "2026-12-18",
@@ -998,7 +1068,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "NVIDIA Nemotron 3.5 Transcribe modeli, Arapça talimat verildiğinde kelime hata oranını (WER) %19,9 azaltıyor. 6 189 kliplik SADA test setinde Arapça prompt, İngilizce prompta göre daha doğru transkript sağladı; aynı zamanda diğer Altı Açık Evrensel Arapça ASR liderlik setinde de hata oranı düştü. Model, ses kodlayıcı ve dil modeli kombinasyonu ile talimat‑tabanlı çıktı üretiyor."
  },
  {
   "date": "2026-12-18",
@@ -1009,7 +1080,8 @@
   "tags": [
    "model",
    "donanım"
-  ]
+  ],
+  "ozet": "Mistral AI, NVIDIA iş birliğiyle Mistral 5 Nano ve Flash modellerini tanıttı. Nano, 95 M parametrenin (7 M aktif) sadece 1/10'u kadar boyutta, tek NVIDIA Hopper GPU’da çalışabiliyor ve siber savunmada yüksek başarım gösteriyor. Flash ise 422 B toplam, 24 B aktif parametreyle MoE mimarisi kullanarak kodlama ve ajan görevlerinde önde gelen performans sağlıyor."
  },
  {
   "date": "2026-12-18",
@@ -1019,7 +1091,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Mistral 5 Flash Preview, 422.1 B toplam ve 24.1 B aktif parametreli bir MoE modelidir; Frontier performansını maliyet ve hız açısından dengeleyerek kodlama ve ajan iş akışları için tasarlanmıştır. NVIDIA ile ortak ön‑eğitim yapılmış, tıbbi veya hukuki kararlar için önerilmez."
  },
  {
   "date": "2026-12-18",
@@ -1030,7 +1103,8 @@
   "tags": [
    "güvenlik",
    "uygulama"
-  ]
+  ],
+  "ozet": "Brex, OpenAI’nin Daybreak siber güvenlik araçlarını uygulama güvenliği testlerinde deniyor. Head of Trust Eileen Filmus, aracın yanlış alarm sayısını azalttığını ve mühendislerin karmaşık incelemelere daha çok zaman ayırmasını sağladığını belirtti. Amaç, güvenlik açıklarını müşterileri etkilemeden yakalamak."
  },
  {
   "date": "2026-12-18",
@@ -1041,7 +1115,8 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Araştırmacılar, difüzyon‑tabanlı robot politikalarını RL sonrası eğitimde yeniden düşünmek için PACE‑GRPO adlı bir çerçeve önerdi. Bu yöntem, yüksek‑boyutlu keşif alanlarında eylem ve görev bölümlerine gürültü ekleyerek daha tutarlı ve verimli davranış çeşitliliği elde etmeyi hedefliyor."
  },
  {
   "date": "2026-12-18",
@@ -1052,7 +1127,8 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Molmo 3, dikkat‑tabanlı işaretleme ve segmentasyon başlıklarıyla 3D ve yerleştirme görevlerini destekleyen bir VLM. Bu özellikler vLLM’ye entegre edildi; entegrasyon, model pipeline’ına yeni bileşenler eklemek için çeşitli hackler gerektirdi ve altyapının model tasarımını nasıl etkilediğini gösterdi."
  },
  {
   "date": "2026-12-18",
@@ -1063,7 +1139,8 @@
   "tags": [
    "güvenlik",
    "donanım"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-18",
@@ -1073,7 +1150,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Mistral 5 Nano Preview, 95.2 B toplam ve 6.7 B aktif parametreli bir MoE modelidir; tek GPU’da çalışabilir ve 1 M token bağlam penceresi sunar. Chat, kod üretimi ve uzun belge özetleme gibi yüksek hacimli görevler için tasarlanmıştır; tıbbi veya hukuki kararlar için önerilmez."
  },
  {
   "date": "2026-12-18",
@@ -1084,7 +1162,8 @@
   "tags": [
    "uygulama",
    "araç"
-  ]
+  ],
+  "ozet": "Meesho, GPT‑6.1 Sol ve Codex SDK kullanarak mReview adlı bir kod inceleme sistemi geliştirdi. Sistem, kanıtlanmış hataları tespit edip yüksek riskli değişiklikleri işaretleyerek geliştiricilerin güvenini artırıyor; hataları sadece değişiklikte değil, çevresindeki kodda da arıyor."
  },
  {
   "date": "2026-12-18",
@@ -3300,40 +3379,6 @@
   "tags": [
    "model",
    "araştırma"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Generation as Reverse Encoding: Görsel temsillerin jeneratif öğrenmedeki rolü",
-  "note": "Görsel ön‑öğrenmenin üretken modellerde verimliliği artırdığı gösterildi, yeni araştırma yönleri açtı.",
-  "url": "https://huggingface.co/papers/2611.34782",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "bilim"
-  ]
- },
- {
-  "date": "2026-11-27",
-  "title": "Trainium3 ile LTX-2.5 Video Üretimi",
-  "note": "Yeni donanım ve model birleşimi, yüksek kaliteli video üretimini hızlandırıyor",
-  "url": "https://huggingface.co/blog/video-trainium3",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "model",
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-27",
-  "title": "Voice-Isolator: Ses İzolasyonu İçin Yeni Model",
-  "note": "Ses‑görüntü uygulamalarında gürültü azaltma performansı büyük ölçüde iyileştirildi",
-  "url": "https://huggingface.co/inworld/voice-isolator",
-  "source": "HF trend model",
-  "tags": [
-   "ses-görüntü",
-   "model"
   ]
  }
 ]
