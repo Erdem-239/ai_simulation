@@ -1,5 +1,90 @@
 [
  {
+  "date": "2026-12-23",
+  "title": "ChatGPT for Financial Services, GPT‑6.3 Astra ile Güncellendi",
+  "note": "Finansal akıl yürütme ve şirket tarama yetenekleri, sektörel uygulamaları derinleştiriyor.",
+  "url": "https://openai.com/index/chatgpt-financial-services-updates",
+  "source": "openai.com",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 9.0,
+  "ozet": "ChatGPT for Financial Services, GPT‑6.3 Astra ile güncellendi; yeni sürüm finansal akıl yürütme, arama ve şirket tarama araçlarını güçlendiriyor, daha geniş finansal veri seti kullanıyor. Bu iyileştirmeler finans sektörü uygulamalarının doğruluğunu ve verimliliğini artırıyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Mistral Discovery: Bilim İnsanlarına Frontier AI Erişimi",
+  "note": "Araştırmacıların en yeni büyük modelleri deneyimlemesi, bilimsel keşif hızını artırabilir.",
+  "url": "https://mistral.ai/news/mistral-discovery/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Mistral Discovery, bilim insanlarına Frontier AI erişimi sağlıyor; araştırmacılar bu ileri yapay zeka sistemini deneysel çalışmalarında kullanabilecek. Bu, AI‑tabanlı keşiflerin hızlanması ve yeni bilimsel bulguların ortaya çıkması açısından kritik."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Trend Model: unsloth/NemoChonk‑Nano‑95B‑A7B‑Preview‑GGUF",
+  "note": "95 B parametreli nano model, düşük kaynaklarda yüksek performans vaat ediyor.",
+  "url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Trend Model, unsloth/NemoChonk‑Nano‑95B‑A7B‑Preview‑GGUF adlı 95 billion parametreli bir modelin ön izleme sürümünü sunuyor. Model, düşük kaynak tüketimiyle yüksek performans vaat ediyor, geliştiricilerin daha verimli uygulamalar oluşturmasını sağlıyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Modelin Ölçek Uzayında Keskin Kesilmesi: LLM Alignment Güçlendirme",
+  "note": "Ağırlık uzayında saldırılara karşı yeni koruma yöntemi, model güvenliğini artırıyor.",
+  "url": "https://huggingface.co/papers/2612.35476",
+  "source": "HF günün makalesi",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 7.0,
+  "ozet": "Araştırma, LLM ağırlık uzayında yapılan keskin kesimlerin model güvenliğini artırabileceğini, ancak frontier modellerin ağırlıkları kodla yeniden yazabilmesiyle bu korumanın kırılabileceğini gösteriyor. Bu bulgu, LLM güvenliği ve saldırı savunmalarının yeniden değerlendirilmesi gerektiğini vurguluyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "OpenAI Güvenlik Durum Güncellemesi: Eğitim İçin Safety Cases",
+  "note": "Safety case’ler, model eğitiminin ne zaman durdurulacağını belirleyerek riskleri azaltıyor.",
+  "url": "https://openai.com/index/openai-safety-cases-update",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 9.0,
+  "ozet": "OpenAI, eğitim süreçlerinde \"safety cases\" kullanarak bir modelin eğitilmesine başlamadan veya durdurulmadan önce uyumluluk, kontrol ve izleme kriterlerini değerlendiriyor. Bu prosedür, yapay zekanın güvenli ve sorumlu bir şekilde geliştirilmesini amaçlıyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Google Gemini, Frontier Performansına Geri Döndü",
+  "note": "Gemini’nin yeni sürümü, en son araştırma benchmark’larında lider konuma çıktı.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Google, Gemini modelini yeniden frontier performans seviyesine taşıdı; modelin yetenekleri ve verimliliği önceki sürümlerine göre önemli ölçüde iyileştirildi. Bu, rekabetçi AI pazarında Google'ın konumunu güçlendiriyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Cloudflare’ın Responsible AI Sayfası Veri Kullanımını Açıklıyor",
+  "note": "Kullanıcı verilerinin LLM eğitiminde kullanılmadığını netleştirerek şeffaflık sağlıyor.",
+  "url": "https://news.ycombinator.com/item?id=51016411",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 7.0,
+  "ozet": "Cloudflare, Responsible AI sayfasında kullanıcı verilerinin LLM eğitiminde kullanılmadığını açıklıyor; veri gizliliği ve güvenliği konularında şeffaflık sağlıyor. Bu, hizmet sağlayıcıların veri kullanım politikalarına dair güveni artırıyor."
+ },
+ {
   "date": "2026-12-22",
   "title": "DNPMorph: Diffusion Morphing İçin Gürültü-Yolu Optimizasyonu",
   "note": "Diffusion modellerinde pürüzsüz ve tutarlı görüntü dönüşümleri, yaratıcı tasarım ve medikal görüntüleme uygulamalarını ilerletiyor.",
@@ -1174,7 +1259,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "Self‑evolving multimodal modeller için öneri‑çözücü, görsel girdiden sorular üretip en sık cevapları kendi tanımlı \"gold label\" olarak kullanıyor. Bu yaklaşım insan etiketlerini ortadan kaldırıp öz‑öğrenme ve öz‑ödül güvenini test ediyor; önyargı (prop‑bias, solver‑bias) ve hatalı cevap oranları inceleniyor."
  },
  {
   "date": "2026-12-17",
@@ -1185,7 +1271,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "DeepSeek V4.1 Flash, 129 gerçek Go backend görevinden 113'ünü (%87.6) çözdü ve 36 model arasında 4.'üncüsü oldu; maliyeti $14.86, görev başına $0.13. Önceki sürümden 15 puan daha yüksek performans gösterdi, özellikle en zor görevlerde fark belirgin. Bu, düşük maliyetle yüksek kodlama başarısı sağlıyor."
  },
  {
   "date": "2026-12-17",
@@ -1196,7 +1283,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "PixVerse‑Omni, 2K çözünürlükte 90 saniyelik video üretebilen ilk omni‑modal model. Tek bir arka plan modeli, metin, görüntü ve çoklu‑modal referanslardan video üretip düzenleyebiliyor; 1 milyon token sınırını aşan uzun bağlamları işliyor ve %99 video dikkat parsity elde ediyor."
  },
  {
   "date": "2026-12-17",
@@ -1206,7 +1294,8 @@
   "source": "huggingface.co",
   "tags": [
    "araç"
-  ]
+  ],
+  "ozet": "Tokenizers kütüphanesinin 1.0.0 sürümü, önceki 0.23 sürümüne göre kodlama hızını 50 kat artırdı ve %99.99 kodlamada aynı token kimliklerini koruyor. Python, Rust ve JavaScript destekli, üretim ve araştırma için yüksek performans vaat ediyor."
  },
  {
   "date": "2026-12-17",
@@ -1216,7 +1305,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "PerfectTed, ChatGPT ve Codex kullanarak 3D sahne tasarımı ve görselleri otomatik üretti; bu sayede 50.000'den fazla lokasyonda satılan matcha ürünlerini 2026 sonunda $100 M ARR hedefiyle ABD pazarına genişletiyor."
  },
  {
   "date": "2026-12-17",
@@ -1227,7 +1317,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Google Gemini Titanium, siber güvenlik için geliştirilen yeni bir LLM; zafiyet keşfi, yama ve red‑team testlerinde en üst performansı sunuyor. Sadece onaylı ortaklara Fairwind Beacon programı kapsamında sunuluyor."
  },
  {
   "date": "2026-12-17",
@@ -1238,7 +1329,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Gradium Phonon, 11.5‑13‑6 MB boyutundaki üç yeni İngilizce TTS modeli yayınladı; 5 kat daha küçük olmasına rağmen %1.83‑2.08 kelime hata oranı ve %58.6 tercih oranıyla önceki 31 M modelini geride bırakıyor."
  },
  {
   "date": "2026-12-17",
@@ -1249,7 +1341,8 @@
   "tags": [
    "uygulama",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Deutsche Telekom, OpenAI ve Codex tabanlı Magenta AI Assistant ile telefon görüşmelerinde gerçek‑zamanlı çeviri sağlıyor; ek bir uygulama gerekmeden ağ içinde entegrasyonla dil bariyerlerini ortadan kaldırıyor."
  },
  {
   "date": "2026-12-17",
@@ -1260,7 +1353,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Google Gemini Live 1 ve Gemini Live Duplex 1, düşük gecikmeli ses‑video diyalogları için tasarlandı; Duplex modeli aynı anda görüp dinleyip konuşabiliyor, böylece kesintisiz, doğal konuşma deneyimi sunuyor."
  },
  {
   "date": "2026-12-16",
@@ -1271,7 +1365,8 @@
   "tags": [
    "model",
    "açık-model"
-  ]
+  ],
+  "ozet": "Bilge‑9B‑Base, 9 b milyar parametreli, Türkçe, İngilizce, Matematik ve Kod verileriyle eğitilmiş bir temel model; metin tamamlama için kullanılabilir, ancak hatalı ve yanlı içerik üretebileceği uyarısı var."
  },
  {
   "date": "2026-12-16",
@@ -1281,7 +1376,8 @@
   "source": "huggingface.co",
   "tags": [
    "araç"
-  ]
+  ],
+  "ozet": "Diffusers.js, Hugging Face tarafından geliştirilen bir JavaScript kütüphanesi, tarayıcıda WebGPU sayesinde yerel GPU hızında diffusion modelleri çalıştırarak görüntü, video ve müzik üretimi sağlıyor. Sunucu veya API anahtarı gerektirmiyor, model dosyaları Python ile aynı biçimde okunuyor ve Chrome/Edge gibi Chromium tabanlı tarayıcılarda çalışıyor."
  },
  {
   "date": "2026-12-16",
@@ -1292,7 +1388,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Google, Gemini Decision 2 modelini duyurdu; bu karar‑destek modeli çoklu modalite (metin, görsel, ses, video, PDF) ve 256 KB bağlam desteğiyle daha düşük gecikme ve daha yüksek doğruluk sunuyor. Girdi başına 0,10 $ ücretle, çıktı token ücreti yok; Google AI Studio ve Gemini for Business üzerinden erişilebiliyor."
  },
  {
   "date": "2026-12-16",
@@ -1303,7 +1400,8 @@
   "tags": [
    "model",
    "donanım"
-  ]
+  ],
+  "ozet": "AGX Cave, ağır makineler için fizik‑temelli öğrenme çerçevesi; AGX Dinamik ve Open‑PLX üzerine kurulu, fiziksel simülasyonları robot öğrenme ortamlarıyla birleştiriyor. Tekrar kullanılabilir fizik modelleri ve robot varlıkları sunarak, RL ve taklit öğrenme gibi yöntemlerle madencilik, uzay robotları ve kazı çalışmaları gibi uygulamalara olanak tanıyor."
  },
  {
   "date": "2026-12-16",
@@ -1314,7 +1412,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "Dean Ball, sigorta şirketlerinin sınır AI ajanları riskini bağımsız teknik değerlendirmelerle fiyatlandırmasını öneriyor. Bu değerlendirmelerin bağımsızlığı, düzenleyici güven ve model dağıtımına etkileri gibi sorulara yanıt arıyor; AI yönetişimi için üçüncü taraf denetim mekanizmasının gerekliliğini vurguluyor."
  },
  {
   "date": "2026-12-16",
@@ -1325,7 +1424,8 @@
   "tags": [
    "model",
    "donanım"
-  ]
+  ],
+  "ozet": "Dexter-1‑0.8B, Vision‑Language‑Action modeli, ekranda bir talimat (ör. \"Apply\" düğmesine tıkla) alıp video olarak ekranı algılayarak fare hareketleri, tıklama ve kaydırma gibi eylemleri gerçekleştiriyor. Mac Apple silicon’da yerel çalıştırma 700 ms+ sürebiliyor; her 133 ms’de yeni bir tahmin üretilebiliyor."
  },
  {
   "date": "2026-12-16",
@@ -1335,7 +1435,8 @@
   "source": "Hacker News",
   "tags": [
    "araç"
-  ]
+  ],
+  "ozet": "Bir Go projesinde Anthropic ve OpenAI SDK'larının derlenmiş ikili dosyaya yaklaşık 75 MB eklediği tespit edildi; bu durum Go'nun dead‑code elimination özelliğinin bu SDK'larda etkili olmadığını gösteriyor. SDK'lar büyük ölçüde otomatik kod üretimi ve kapsamlı API desteği içeriyor, bu da ikili boyutunu artırıyor."
  },
  {
   "date": "2026-12-16",
@@ -1346,7 +1447,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "CertMem, LLM ajanları için uzun‑vadeli bellek mekanizması öneriyor; modelin yanıtları belirli bir cevaba bağlayarak, versiyon çakışmalarını ve eski girdilerin üzerine yazılmasını önlüyor. Bellek, tutarlı veri tabanı prensibiyle saklanıp gerektiğinde güvenilir yanıtlar sağlıyor."
  },
  {
   "date": "2026-12-16",
@@ -1356,7 +1458,8 @@
   "source": "openai.com",
   "tags": [
    "araştırma"
-  ]
+  ],
+  "ozet": "The Judgement Bubble makalesi, AI tavsiye maliyetinin hâlâ insan kararını sınırladığını savunuyor; süper zekâ bile zaman ve kaynak sınırlamaları nedeniyle tüm kararları devralamaz. AI’nın öneri kalitesi yüksek olsa da, maliyet ve sorumluluk gibi faktörler insan yargısının yerini almasını engelliyor."
  },
  {
   "date": "2026-12-16",
@@ -1367,7 +1470,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Clef-2, 57 B parametreli bir görüntü‑metin‑metin karar modeli; bir durum (metin, JSON, görsel veya video) ve soru şeması alıp tek bir ileri geçişte olasılıkları döndürüyor. Serbest metin üretimi yok, sadece seçenek, güven ve skor gibi çıktılar sağlanıyor; maksimum 16 384 token giriş uzunluğunu destekliyor."
  },
  {
   "date": "2026-12-16",
@@ -1378,7 +1482,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "TileStream, codec‑tabanlı omni VLM modeli; bir saniyelik pencerelerde görsel tile’lar, ses ve metni birleştirerek video QA ve akışlı ses‑görsel etkileşimde daha az görsel token kullanıyor. Codec bit‑maliyetiyle uzamsal granülerlik ayarlanıyor, Qwen3.5‑9B üzerine 10,2 B token ile adaptasyon yapılıyor ve altı benchmarkta etkili sonuçlar gösteriyor."
  },
  {
   "date": "2026-12-16",
@@ -1389,7 +1494,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "Japon teknoloji şirketi MIXI, çalışanların kodlama deneyimi olmadan Codex'i kullanarak bir robot sensörünü bir hafta içinde bağladı ve bir gün içinde bir yazılım prototipi geliştirdi. Codex, mobil oyunların gerçek cihazlarda test edilmesi ve mühendislik dışı çalışanların fikirlerini çalışır yazılıma dönüştürmesi için yaygınlaşıyor. Şirket, güvenlik kurallarıyla AI kullanımını şirket çapında genişletti."
  },
  {
   "date": "2026-12-16",
@@ -1400,7 +1506,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "OpenAI'nin yeni GPT‑6.3 Astra modeli, 48 saat içinde 2D ve 3D animasyon ve modelleme yeteneğiyle dikkat çekti. Kullanıcılar, video oluşturmak için görüntü üretim aracını ve kodu birleştirerek karmaşık sahneler üretebiliyor. Model, OpenAI'nin önceki video üretim modeli Sora'yı bıraktıktan sonra bu alanda önemli bir adım olarak görülüyor."
  },
  {
   "date": "2026-12-16",
@@ -1411,7 +1518,8 @@
   "tags": [
    "güvenlik",
    "model"
-  ]
+  ],
+  "ozet": "OpenAI, GPT‑6 Cyber ve dinamik \"weird machine\" programlamasını kullanarak NGINX HTTP/2 güvenlik açığını her denemede kod yürütme başarısıyla istismar etti. Model, canlı heap bellek içeriğine göre payload ve teknikleri uyarlayarak geleneksel exploitlerin başarısız olduğu durumlarda bile çalıştı. Bu, AI destekli istismarların güvenlik değerlendirmelerini yeniden gözden geçirmeyi zorunlu kılıyor."
  },
  {
   "date": "2026-12-16",
@@ -1422,7 +1530,8 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Coarse-to-Sparse (C2S) Diffusion, görsel ve video üretiminde çözünürlüğü ve frekans detaylarını verimli bir şekilde artırıyor. Model, düşük çözünürlükteki token sayısını azaltıp, sadece iki hiperparametreyle yüksek çözünürlüklü çıktılar elde ediyor. Bu yaklaşım, büyük ölçekli diffusion modellerinin maliyetini düşürerek daha uzun videolar ve yüksek çözünürlük üretimini mümkün kılıyor."
  },
  {
   "date": "2026-12-16",
@@ -1433,7 +1542,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "NVIDIA Kumo‑Labs Tabular Language Prediction (TLP), tablo verilerini metin açıklamalarıyla birleştirerek daha az örnekle doğru tahminler yapıyor. Model, sadece sentetik verilerle ön‑eğitildi ve açık kaynak olarak Hugging Face'te sunuluyor. Açıklamalar, modelin tablo dışı bağlamı anlamasını sağlayarak finans, sağlık gibi sektörlerde veri tabanlı kararları hızlandırıyor."
  },
  {
   "date": "2026-12-16",
@@ -1444,7 +1554,8 @@
   "tags": [
    "uygulama",
    "güvenlik"
-  ]
+  ],
+  "ozet": "Brezilya merkezli fintech Nubank, müşterilerin yapay zekâ ajanlarını banka hesabı ve kart bilgileriyle bağlayarak ödeme ve finansal yönetim yapmalarına izin veriyor. Kullanıcı, her işlemde uygulama üzerinden onay veriyor; AI yalnızca talebi hazırlıyor. Bağlantı anahtarı AI aracında saklanıyor, güvenlik ve onay süreçleri Nubank uygulamasıyla korunuyor."
  },
  {
   "date": "2026-12-16",
@@ -1454,7 +1565,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "2026'da kurumsal AI kullanımı iki katına çıktı; en iyi %10'luk firmalar (frontier firms) AI ajanlarını 8 kat daha yoğun kullandı. Asana, dört Codex ajanını paralel çalıştırarak beş yıl sürecek bir test sistemi geçişini iki haftada tamamladı. Şirketler artık AI performansını kıyaslayıp, 2027'ye hazırlık için ChatGPT ile giriş yapabiliyor."
  },
  {
   "date": "2026-12-16",
@@ -1465,7 +1577,8 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "HiDream Video, fiziksel ve nedensel dinamiklerle etkileşimli video modelleri (HiDream‑O1‑Video, HiDream‑A1) geliştiriyor. Modeller, çok seviyeli nedensel bağlam ve yapı üzerinden olayları senkronize ses‑görüntüyle üretirken, 1080p çözünürlükte 5‑20 saniyelik içeriklerde 89.74 puan alıyor. Bu, sadece görsel değil, fiziksel tutarlılık da sağlayan yeni bir video üretim yaklaşımı."
  },
  {
   "date": "2026-12-16",
@@ -1476,7 +1589,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "IBM Research, RAD‑TFM çerçevesiyle tabular foundation modellerini sektör‑spesifik veri setlerine uyarlıyor. Sentetik veri dağılımını model yeteneklerine göre optimize ederek, orijinal ön‑eğitim verisinin %0.1'iyle AUC'de %10.8 artış sağladı ve zorlu tahminlerde modelin kazanım oranını %12'den %92'ye çıkardı."
  },
  {
   "date": "2026-12-16",
@@ -1487,7 +1601,8 @@
   "tags": [
    "araştırma",
    "güvenlik"
-  ]
+  ],
+  "ozet": "Alpöge‑Anonymous‑Claude projesi, 41 Lean kanıtını Claude Code ile bağımsız olarak doğruladı. Tüm kanıtlar, sadece standart aksiyomları kullanarak çözüldü ve 192 çekirdekli bir makinede saniyeler içinde derlendi. Bu, formal kanıtların AI destekli doğrulama süreçlerinde yüksek güvenilirlik ve ölçeklenebilirlik sağladığını gösteriyor."
  },
  {
   "date": "2026-12-16",
@@ -1498,7 +1613,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "ozet": "Ollive AI, AI sorumluluğu için Decisions API ile ihlalleri işaretleyip Codex ile düzeltmeleri test eden bir sigorta katmanı geliştiriyor. Sağlık sektöründe bir AI ajanının üye kimliğini doğrulamadan okuması gibi hataları tespit edip, sözleşme ve düzenleyici gereksinimlere uyumu kontrol ediyor. Bu, hatalı AI etkileşimlerinde sorumluluğun kim tarafından karşılanacağını belirlemek için kritik."
  },
  {
   "date": "2026-12-16",
@@ -1509,7 +1625,8 @@
   "tags": [
    "araştırma",
    "donanım"
-  ]
+  ],
+  "ozet": "Stochastic Rounding, düşük hassasiyetli (4‑bit) RL eğitiminde ağırlık senkronizasyonunu rastgele yuvarlayarak kayıpları önlüyor. Böylece 4‑bit modellerde RL sonrası eğitim tam 16‑bit performansına ulaşırken bellek tasarrufu ve daha hızlı kod çözümleme sağlanıyor. Bu yöntem, düşük‑precision modellerin uç‑uç eğitilmesinde önemli bir adım."
  },
  {
   "date": "2026-12-16",
@@ -1520,7 +1637,8 @@
   "tags": [
    "araştırma",
    "donanım"
-  ]
+  ],
+  "ozet": "Multiverse Computing, 8 GB Jetson Orin Nano üzerinde Ash‑Droid modelini çalıştırarak gerçek robot kolunu simülasyondan öğrenilen görevlerle kontrol etti. Model 1.51 B parametreye düşürülerek 230 ms karar süresiyle kalem ve atıştırmalık gibi nesneleri alıp bir insana teslim etti. Bulut olmadan kenar cihazda tam otonom kontrol, düşük gecikme ve taşınabilirlik sağlıyor."
  },
  {
   "date": "2026-12-14",
@@ -1530,7 +1648,8 @@
   "source": "Hacker News",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "DeepSeek V4.1‑Flash‑1214, Nvidia GPU ve Ascend 950DT ile eğitilen yeni bir LLM. Model, bilgisayar kullanım (CUA) yeteneklerini güçlendirerek uzun vadeli karmaşık görevleri kendi başına yürütüyor; kodlama, 3D modelleme ve video sahne oluşturma gibi alanlarda daha az promptla tam proje geliştirebiliyor. API ve fiyatlandırma değişmedi."
  },
  {
   "date": "2026-12-14",
@@ -1540,7 +1659,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "DeepSeek‑V4.1‑Flash‑1214, önceki sürümlerden paralel araç çağrısı ve daha hızlı araç‑çağrı döngüsü sayesinde görev tamamlama süresini önemli ölçüde kısaltıyor. 763 B parametreli bir görüntü‑metin‑metin modeli olarak, aynı çıktı uzunluğunu korurken kodlama ve uzun‑horizont görevlerde performans‑zaman verimliliğini artırıyor."
  },
  {
   "date": "2026-12-14",
@@ -1551,7 +1671,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "Skydive, ChatGPT’nin macOS ve Windows masaüstü uygulamalarında gerçek zamanlı ekran kontrolü sağlayan bir arayüz. Kullanıcı sesli veya yazılı komut vererek ekranı görebilir, tıklayabilir, yazabilir ve görevleri 10 kat daha hızlı tamamlayabilir. GPT‑6 model ailesinin gelişmiş bilgisayar kullanım hızı ve uyumu sayesinde karmaşık işlemler anında yürütülüyor."
  },
  {
   "date": "2026-12-14",
@@ -1562,7 +1683,8 @@
   "tags": [
    "araç",
    "araştırma"
-  ]
+  ],
+  "ozet": "EvidenceQuest, web‑ajanları için yeni bir değerlendirme ölçütü sunuyor; görevler izolasyon, doğrulanabilir değerlendirme, derecelendirilebilirlik ve çevresel yeniden üretilebilirlik üzerine kurulmuş. 120 Brazilya‑Portekizce görevde insan denetimiyle %99.0 anlaşma sağlanmış, araç‑kullanım gerektirmeyen modeller sadece %2.7 başarı gösteriyor."
  },
  {
   "date": "2026-12-14",
@@ -1572,7 +1694,8 @@
   "source": "huggingface.co",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Token Pooling‑Aware Eğitim, çok‑vektör gömme modellerinde benzer token vektörlerini birleştirerek depolama ihtiyacını azaltıyor, aynı zamanda bilgi kaybını önlemek için kodlayıcıyı eğitiyor. 4× sıkıştırmada %94.6 tutarlılık sağlanırken, pooling‑aware eğitimle %97.8’e çıkarılıyor; bu, büyük belge koleksiyonlarında daha verimli arama anlamına geliyor."
  },
  {
   "date": "2026-12-14",
@@ -1583,7 +1706,8 @@
   "tags": [
    "araç",
    "model"
-  ]
+  ],
+  "ozet": "Google Gemini Agent, kişisel ve proaktif bir AI asistanı olarak tek bir sohbet içinde sabah özetleri, görev delegasyonu ve arka plan işlemleri sunuyor. Kamera ve ekran paylaşımıyla görsel bilgi alabiliyor, e‑posta, takvim ve web üzerinden otomatik işlemler yapıyor; 70+ dilde ücretsiz ve mobilde kullanılabilir."
  },
  {
   "date": "2026-12-14",
@@ -1594,7 +1718,8 @@
   "tags": [
    "ses-görüntü",
    "araç"
-  ]
+  ],
+  "ozet": "Magenta‑Realtime‑3, gerçek‑zamanlı cihaz‑içi müzik akışı için açık kaynaklı bir ses‑ses dönüşüm modeli. Apache 2.0 ve CC‑BY 4.0 lisansları altında dağıtılıyor, kullanıcıların ürettiği içeriklerden sorumlu olduğu vurgulanıyor. Model, düşük gecikmeli müzik eşlikleri üretmek üzere tasarlanmış ve önceki sürümün üzerine geliştirilmiş."
  },
  {
   "date": "2026-12-14",
@@ -3303,82 +3428,6 @@
   "tags": [
    "araştırma",
    "bilim"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Harness Adapters: Model performansını maliyetle optimize eden yeni eklenti",
-  "note": "Mevcut modelleri farklı donanım ve görevler için hızlıca uyarlamayı mümkün kılıyor.",
-  "url": "https://huggingface.co/blog/harness-adapters-at-scale",
-  "source": "huggingface.co",
-  "tags": [
-   "araç",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Sıfır‑Şot Zaman Serisi Tahmini: Forecasting Leaderboard sonuçları",
-  "note": "Temel model bir kez eğitilip hiç görülmemiş serilerde tahmin yapabiliyor, zaman serisi alanında çığır açıyor.",
-  "url": "https://huggingface.co/papers/2611.31619",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "SpaceX’e karşı dava: Grok’un çocuk pornosu üretmesi",
-  "note": "AI içerik denetimi ve yasal sorumluluk konularında kritik bir örnek olarak öne çıkıyor.",
-  "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "ISTA-DASLab Inkling-2-Mini-GSQ-RCO-GGUF: Yeni metin üretim modeli",
-  "note": "Küçük boyutlu ama yüksek performanslı bir model, düşük kaynaklı ortamlarda LLM kullanımını genişletiyor.",
-  "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Agentic Evaluation: Yapay ajanların değerlendirme çerçevesi nasıl kurulur",
-  "note": "Ajan tabanlı sistemlerin performansını ölçmek için standart bir metodoloji öneriyor.",
-  "url": "https://huggingface.co/blog/agentic-evals",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "LLM’ler Bağlam Mühendisliği: Prompt tasarımının önemi",
-  "note": "Büyük modelleri verimli kullanmak için bağlam mühendisliği teknikleri topluluğa sunuldu.",
-  "url": "https://huggingface.co/papers/2611.30494",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "GPT 6.2 Astra: Tarihi bir gizemi çözen model",
-  "note": "Tarihsel metin analizi için özel olarak optimize edilmiş GPT sürümü, çok disiplinli araştırmalara yeni bir araç sunuyor.",
-  "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
   ]
  }
 ]
