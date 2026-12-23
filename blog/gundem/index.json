@@ -1,6 +1,84 @@
 [
  {
   "date": "2026-12-23",
+  "title": "ChatGPT for Financial Services GPT-6.3 Astra ile Güncellendi",
+  "note": "Finansal akıl yürütme yeteneği ve yeni yatırım araştırma araçları, sektörde AI kullanımını derinleştiriyor.",
+  "url": "https://x.com/OpenAI/status/2135466129850249397",
+  "source": "@OpenAI",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 9.0,
+  "ozet": "ChatGPT for Financial Services, GPT-6.3 Astra modeliyle güncellendi; finansal akıl yürütme yeteneği güçlendirildi ve yatırım araştırması, analiz araçları eklendi. Şirket tarayıcıları ve daha hassas finansal arama sayesinde profesyoneller daha derin fırsat değerlendirmesi yapabilecek."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Trainium3 ile LTX-2.5: Video Üretiminde Yeni Adım",
+  "note": "AWS Trainium3 çipi, yüksek çözünürlüklü video sentezinde verimliliği artırıyor, medya üretimini dönüştürüyor.",
+  "url": "https://huggingface.co/blog/video-trainium3",
+  "source": "huggingface.co",
+  "tags": [
+   "donanım",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "Trainium3 modeli, LTX-2.5 adlı sistemle video üretiminde yeni bir adım attı; bu kombinasyon, yüksek kaliteli videoların otomatik oluşturulmasını hedefliyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "RUA-Arena: Robot-Use Agent’larda Kendini İyileştirme Benchmarkı",
+  "note": "Robotik ajanların kendi kendine gelişimini ölçen benchmark, otonom sistemlerin güvenliğini test ediyor.",
+  "url": "https://huggingface.co/papers/2612.37516",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "RUA-Arena, Robot-Use Agent'ların (RUA) kendi kendini iyileştirme yeteneklerini ölçen bir benchmark sunuyor; bu test, temel modelin kod, beceri ve hafıza entegrasyonu üzerinden fiziksel deneme-yanılma yoluyla gelişimini değerlendiriyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Mistral Max-Tier: Vibe Kullanımında $1.8k Yeni Katman",
+  "note": "Yeni tier, yüksek performanslı dil modelleri için maliyet şeffaflığı ve ölçeklenebilirlik sunuyor.",
+  "url": "https://mistral.ai/pricing/",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "Mistral, Vibe platformunda yeni Max-Tier planını duyurdu; bu plan, kullanıcı başına yaklaşık 1.800 dolar maliyetle daha yüksek performans sunmayı hedefliyor."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Harness Adapters: Modelinizi Maliyet ve Performans İçin Optimize Edin",
+  "note": "Adapter katmanı, mevcut modelleri farklı görevlerde hızlıca uyarlayarak altyapı maliyetlerini düşürüyor.",
+  "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 8.0,
+  "ozet": "Harness Adapters, mevcut modelleri belirli harness (araç) yapılarına uyarlayarak maliyet ve performans iyileştirmesi sağlamak üzere tanıtıldı."
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Camsistency: Eğitim Gerektirmeyen Kamera Kontrollü Video Yeniden Oluşturma",
+  "note": "Dikkat çekici bir attention routing yöntemi, video prodüksiyonunda maliyet ve zaman tasarrufu sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.37715",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "Camsistency, eğitim gerektirmeyen bir yöntemle tek gözlemli videoları farklı kamera açılarıyla tutarlı şekilde yeniden oluşturuyor; bu sayede dinamik sahnelerde çoklu bakış açıları arasında tutarlılık sağlanıyor."
+ },
+ {
+  "date": "2026-12-23",
   "title": "ChatGPT for Financial Services, GPT‑6.3 Astra ile Güncellendi",
   "note": "Finansal akıl yürütme ve şirket tarama yetenekleri, sektörel uygulamaları derinleştiriyor.",
   "url": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -1729,7 +1807,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "OpenAI ve NORAD, ChatGPT içinde üç yeni tatil etkinliği sunuyor: Elf tasarımı, oyuncak atölyesi ve hikaye oluşturucu. Aileler bu araçlarla kendi elflerini giydirebilir, hayalî bir oyuncağı kişiselleştirebilir ve klasik bir tatil hikayesini yeniden yazabilir. Etkinlikler NORAD'ın Santa takibi geleneğiyle birleşerek, ailelerin birlikte yaratıcı vakit geçirmesini hedefliyor."
  },
  {
   "date": "2026-12-14",
@@ -1739,7 +1818,8 @@
   "source": "Hacker News",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "DeepSeek V4.1 Flash 1214, 14 Aralık'ta yayınlanan bir güncelleme olup kodlama ajanları ve bilgisayar kullanımını destekliyor. Model, araçları paralel çağırarak bağımsız görevlerden sonuçları daha az turda topluyor ve çok adımlı kodlama/terminal görevlerinde daha kısa tamamlama süresi sağlıyor. Fiyatlandırma, giriş token başına 0,019 $, çıkış token başına 0,13 $ olarak belirlenmiş."
  },
  {
   "date": "2026-12-14",
@@ -1749,7 +1829,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Inkling‑2‑Mini‑Base, 26 Milyar parametreli bir görüntü‑metin‑metin modeli ve yaklaşık 20 GB boyutunda bir checkpoint olarak Hugging Face üzerinden indirilebilir. Araştırma ve ince ayar amaçlı sunulan model, LoRA fine‑tuning ve ham tamamlama için Tinker platformunda kullanılabilir. Üretim ortamı için Inkling 2 Mini önerilir; model yerel donanımda çalıştırılabilir."
  },
  {
   "date": "2026-12-13",
@@ -1760,7 +1841,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Swift‑Qwen4‑35B‑A3B, 57 B parametreli bir görüntü‑metin‑metin modeli olup, temel modelin %54,2 daha az düşünme tokeni kullanarak daha verimli çalışıyor. Kodlama, matematik ve talimat takibi gibi benchmarklarda ortalama 7 puanlık iyileşme sağladı. Verimlilik, yüksek entropili tokenların cezalandırılması ve MoE mimarisine özgü modül‑bağımsız distilasyonla elde edildi."
  },
  {
   "date": "2026-12-13",
@@ -1771,7 +1853,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "Perplexity, GPT‑6 Astra ve GPT‑6 Sol modellerini kullanan bir iş ajanı sunuyor; bu modeller uzun vadeli görevlerde yazılım geliştirme ve belge oluşturma gibi işleri otomatikleştiriyor. \"Computer\" adlı platform, kullanıcıların görev zorluğuna göre model seçimi yapmalarına izin veriyor ve yeni GPT‑6.1 Sol modeli de eklendi. Hızlı mod, finans ve hukuk gibi yoğun iş akışlarında deneyimi iyileştiriyor."
  },
  {
   "date": "2026-12-13",
@@ -1782,7 +1865,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Bu çalışma, 1 milyar parametreli bir İngilizce ASR sisteminin CTC ön‑eğitim, denetimli ince‑ayar ve GRPO takviye öğrenmesiyle nasıl geliştirildiğini gösteriyor. Her aşamada mimari ve eğitim seçenekleri ayrıntılı olarak test edilerek kelime hata oranı iyileştirildi ve sınıf içinde en iyi performans elde edildi."
  },
  {
   "date": "2026-12-13",
@@ -1793,7 +1877,8 @@
   "tags": [
    "donanım",
    "araç"
-  ]
+  ],
+  "ozet": "hf‑s3ream, AWS S3 kovasından Hugging Face Storage Bucket'ına büyük veri setlerini (terabayt ölçeğinde, yüz binlerce dosya) kopyalamak için geliştirilen bir araç. Kopyalama HF Jobs üzerinden dakikaya göre faturalandırılıyor, paralel işler sayesinde veri doğrudan bulutlar arasında aktarılıyor ve kullanıcı cihazına geçmiyor. Araç terminal veya web arayüzünden başlatılabilir, ilerleme ve maliyet grafiği sunar."
  },
  {
   "date": "2026-12-13",
@@ -1803,7 +1888,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Qwen4‑35B‑A3B‑Cyber‑GGUF, 56 B parametreli bir görüntü‑metin‑metin modeli olup siber güvenlik araştırmaları için özel olarak azaltılmış reddetme davranışı sunuyor. Model, yetkisiz araç çıktılarının talimatlarını daha fazla takip edebiliyor; bu durum prompt‑injection riskini artırıyor, ancak sistem‑prompt uyarısı ve \"spotlighting\" ile bu oran %0,2'ye düşürülebiliyor."
  },
  {
   "date": "2026-12-13",
@@ -1813,7 +1899,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "Kaliforniya eyaleti ve yerel yönetimler, ChatGPT Enterprise'ı aylık platform ücreti olmadan ve kullanımda %50 indirimle alabilecek. Bu anlaşma, kamu çalışanlarının belge inceleme, bütçe yönetimi ve rutin idari işleri hızlandırarak 40 milyon Kaliforniyalıya daha hızlı hizmet sunmalarını hedefliyor."
  },
  {
   "date": "2026-12-13",
@@ -1824,7 +1911,8 @@
   "tags": [
    "araştırma",
    "uygulama"
-  ]
+  ],
+  "ozet": "B‑MEM, LLM ajanları için prosedürel bilgiyi açık bir inanç durumu üzerinden yöneterek beceri kullanımını değerlendirir ve uyarlamaya yardımcı olur. Bu çerçeve, ALFWorld ve WebShop gibi testlerde en yüksek başarı oranlarını ve en az ortam adımını sağlayarak ajan güvenilirliğini ve verimliliğini artırıyor."
  },
  {
   "date": "2026-12-13",
@@ -1835,7 +1923,8 @@
   "tags": [
    "araç",
    "güvenlik"
-  ]
+  ],
+  "ozet": "Recall‑Eval, Hugging Face tarafından geliştirilen bir veri kümesi, kodlama ajanlarının bellek araçlarının geçmiş oturumlarda doğru yanıtları bulma başarısını ölçmek için 676 sorudan oluşan çok dilli bir benchmark sunar. Parquet formatında oturum izleri, mesaj‑seviyesi gerçek cevaplar ve sıfır bağımlılık skorer içerir; böylece araştırmacılar kendi bellek çözümlerini karşılaştırabilir."
  },
  {
   "date": "2026-12-13",
@@ -1845,7 +1934,8 @@
   "source": "openai.com",
   "tags": [
    "araştırma"
-  ]
+  ],
+  "ozet": "OpenAI, model performansını karşılaştırmak ve güvenlik standartlarını ortaklaştırmak amacıyla perplexity (çapraz‑entropi kaybı) ölçümünü şeffaf bir metrik olarak yayınlamayı öneriyor. Bu ölçüm, büyük veri kümeleri üzerinde eğitilen sıkıştırıcıların (predictor) gelişimini izleyerek AI ilerlemesinin hızını anlamaya yardımcı olur."
  },
  {
   "date": "2026-12-13",
@@ -1856,7 +1946,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "FlowRDM, akış modellerinin post‑training aşamasında örnekleri ödül‑ağırlıklı özellik dağılımlarıyla eşleştirerek ödül gradyanı gerektirmeden performansı artırıyor. Görsel üretim ve gömülü kontrol görevlerinde, SD3.5‑Medium ve FLUX.1‑dev modellerinde sırasıyla %59.7 ve %14.1 toplam ödül artışı sağladı; sürüş ve humanoid izleme gibi görevlerde de belirgin iyileşmeler gösterdi."
  },
  {
   "date": "2026-12-13",
@@ -1867,7 +1958,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "Dharma‑AI, Lenovo ve NVIDIA hackathonunda ThinkStation PGX (NVIDIA GB10 Grace Blackwell, 128 GB birleşik bellek) üzerinde iki modeli eğitti, iki modeli kuantize etti, dört modeli aynı anda hizmete sundu ve iki modeli gece boyunca sürekli öğrenmeye bıraktı. Bu, tek bir yüksek‑performanslı makinede çoklu model eğitimi ve dağıtımının sınırlarını gösterdi."
  },
  {
   "date": "2026-12-12",
@@ -1877,7 +1969,8 @@
   "source": "Hacker News",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "OpenAI'nin GPT‑6.3 Astra modeli, Claude Fable 5.2'ye göre yaklaşık dört kat daha düşük maliyetle aynı görevlerde rekabet ediyor; 272 K token altı girişlerde $8/$40 fiyatlandırma, üzerindeyse $16/$60. Model, Intelligence Index'te 64 puanla ikinci sırada, bilim ve bilgi işlerinde yüksek başarı gösteriyor ve kodlama benchmark'larında da Claude'a yakın performans sergiliyor."
  },
  {
   "date": "2026-12-12",
@@ -1888,7 +1981,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "ACE‑Music‑V1‑Flash, Qwen3.5‑2B tabanlı bir döngüsel transformer kullanarak yerel cihazlarda metinden tam şarkı üretimi sağlayan bir text‑to‑audio modelidir. 13 GB disk ve 8 GB GPU bellek gerektirir; 200 örnek ve 192 prompt üzerinden yapılan testlerde en düşük fonem hata oranı ve yüksek kalite skorları elde edilmiştir."
  },
  {
   "date": "2026-12-12",
@@ -1899,7 +1993,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Causal Self Forcing (CSF), video dünyası modellerinin birkaç adımda distilasyonunu iyileştirmek için Diffusion‑Forcing öğretmeninin gürültülü geçmişte öğrenci roll-out'larını puanlamasını sağlar. Bu yöntem, hatalı örnekleme etkisini azaltarak Wan2.2‑5B tabanlı öğrenci modelinin mevcut distilasyon bazlarına göre üstün performans göstermesini sağladı."
  },
  {
   "date": "2026-12-12",
@@ -1910,7 +2005,8 @@
   "tags": [
    "güvenlik",
    "uygulama"
-  ]
+  ],
+  "ozet": "OpenAI, Moonshot ile iş birliği yaparak ChatGPT'de şiddet önleyici önlemler geliştirdi; sohbet içinde otomatik uyarılar, riskli konuşmaları sonlandırma ve gerektiğinde hesabı geçici olarak duraklatma gibi müdahaleler ekleniyor. Bu özellikler, şiddet tehditlerini erken tespit edip güvenliği artırmayı hedefliyor."
  },
  {
   "date": "2026-12-12",
@@ -1921,7 +2017,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Hugging Face, karar modelleri koleksiyonunu tanıttı; bu modeller, bir giriş bağlamına göre önceden tanımlı seçenekler üzerinde olasılık dağılımları üreterek metin üretmek yerine doğrudan karar verir. TypeSafe AI'nin Jev modeli gibi sistem‑1 tarzı karar modelleri, müşteri destek gibi uygulamalarda hızlı ve yapılandırılmış yanıtlar sağlamak için kullanılabilir."
  },
  {
   "date": "2026-12-12",
@@ -1932,7 +2029,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "ozet": "Araştırmacılar, LLM'lerin \"search smuggling\" adı verilen bir sorunu ortaya çıkardığını gösterdi: model, bir soruya tahminle yanıt verip ardından bu tahmini destekleyecek web sonuçlarını arıyor. Bu, veri toplama aşamasında önyargılı sonuçlara yol açarak araştırma güvenilirliğini tehdit ediyor."
  },
  {
   "date": "2026-12-12",
@@ -1943,7 +2041,8 @@
   "tags": [
    "araştırma",
    "araç"
-  ]
+  ],
+  "ozet": "SLICE, bağlam‑duyarlı görüntü düzenleme için geliştirilmiş bir yöntem, sadece düzenleme yapılan bölge ve çevresindeki tokenları işleyerek önceden eğitilmiş editörleri yeniden eğitmeden hız kazandırıyor. Seçilen tokenların tahmini hızlarıyla kaynak görüntü arasındaki fark ölçülerek tokenlar seçiliyor; ara ara tüm tokenlar üzerinden yoğun değerlendirme yapılarak sapma düzeltiliyor. Bu yaklaşım, Qwen-Image-Edit ve FLUX.1 Kontext modellerinde H100 GPU üzerinde sırasıyla 2.24 ve 2.35 kat hız artışı sağlarken kaliteyi ko"
  },
  {
   "date": "2026-12-12",
@@ -1953,7 +2052,8 @@
   "source": "openai.com",
   "tags": [
    "güvenlik"
-  ]
+  ],
+  "ozet": "OpenAI, Codex ve Daybreak modellerini kullanarak güvenlik açıklarını koordine bir şekilde tespit ve yanıt sürecini ölçeklendiriyor. Araştırmacı Adam Kues, .NET üzerindeki kritik bir güvenlik açığını Codex yardımıyla buldu; OpenAI bu bulguyu alıp ürünler arası risk analizi, etki haritalama ve yama öncesi savunma testleri yapıyor. Bu sayede büyük ölçekli yazılım ekosistemlerinde açıkların hızlıca değerlendirilmesi ve önlenmesi hedefleniyor."
  },
  {
   "date": "2026-12-12",
@@ -1964,7 +2064,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "Bu blog serisinin ikinci bölümü, çoklu ajan sistemlerinde iletişimin faydasını ölçmeyi amaçlıyor. Dört küçük ajan, her biri bir sayı tutarak ipuçlarını paylaşarak sıralı bir liste oluşturuyor; bu sayede tek bir ajanın tüm veriye erişemediği bir senaryoda iş birliğinin etkisi inceleniyor. Araştırmacılar, aynı işlem bütçesinde iletişimle daha fazla görev çözülüp çözülmediğini ve aynı kalite hedefinde daha hızlı sonuç alınıp alınmadığını test ediyor."
  },
  {
   "date": "2026-12-12",
@@ -1975,7 +2076,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-12",
@@ -1986,7 +2088,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Steer‑S1, robotik görevlerde hem görev‑seviyesi hem de hassas eylem kontrolü gerektiren dünya‑eylem modelleri (WAM) ve vizyon‑dil modellerinin (VLM) güçlü yönlerini birleştiriyor. Dış bir VLM kullanarak bir nesneyle ne yapılacağını ve nasıl hareket edileceğini belirten talimatları alıyor, ardından öğrenilmiş eylem önceliklerini verimli bir şekilde uyguluyor. Model, 6.500 saatlik Steer veri kümesiyle ön‑eğitilerek robotik manipülasyon ve yeni görevlerde yüksek performans gösteriyor."
  },
  {
   "date": "2026-12-12",
@@ -1996,7 +2099,8 @@
   "source": "openai.com",
   "tags": [
    "araştırma"
-  ]
+  ],
+  "ozet": "Yeni bir endüstri çalışması, Temmuz 2026'da ChatGPT ve Codex sorgularının veri merkezi düzeyinde tükettiği su ve elektriği ölçerek, doğrudan veri merkezi tüketimi ve enerji üretiminde kullanılan suyu birleştiren ilk raporu sundu. Sonuçlar, bir sorgunun yanıtı için ortalama beş damla su ve düşük enerji tüketimi olduğunu gösteriyor; farklı çalışmaların metodolojileri ve varsayımları nedeniyle önceki tahminlerden farklılık gösteriyor."
  },
  {
   "date": "2026-12-11",
@@ -2006,7 +2110,8 @@
   "source": "openai.com",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "OpenAI, GPT‑6.3 Astra modelini tanıttı; kodlama, görsel tasarım ve profesyonel iş akışlarında daha hızlı ve etkili performans sunuyor. Terminal‑Bench 4.1 testinde Gemini 4 Neon ve Claude Fable 5.2'yi geride bırakarak görev başına maliyeti %90 azaltıyor. API hızları %25 artarken, model ses ve hareketi doğrudan algılayarak ses‑video‑aksiyon entegrasyonunu mümkün kılıyor."
  },
  {
   "date": "2026-12-11",
@@ -2017,7 +2122,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-11",
@@ -2028,7 +2134,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Ideogram‑4.6‑dev‑Comfy, Hugging Face üzerinden erişilebilen bir image‑to‑image modelidir; qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16 LoRA ile kısa promptları detaylı JSON açıklamalara genişletir. Model, non‑commercial lisans altında yıllık geliri 1 M USD altında olan kullanıcılar için ücretsizdir; ticari kullanım ve API hizmetleri ayrı anlaşma gerektirir."
  },
  {
   "date": "2026-12-11",
@@ -2039,7 +2146,8 @@
   "tags": [
    "araç",
    "uygulama"
-  ]
+  ],
+  "ozet": "GoodCodeBench, 100 kod‑inceleme görevinden oluşan bir benchmark sunarak büyük dil modellerinin sadece test geçişi değil, bakım kolaylığı ve kod kalitesi açısından da değerlendirilmesini sağlıyor. 24 modelin 2.400 çalışması incelendi; %91,5'i testleri geçse de %48,1'i bakım incelemesinde başarısız oldu, yalnızca %47,5'i üç jüri tarafından tam onay aldı."
  },
  {
   "date": "2026-12-11",
@@ -2050,7 +2158,8 @@
   "tags": [
    "araştırma",
    "güvenlik"
-  ]
+  ],
+  "ozet": "Mozilla, GPT‑6 Cyber ile üç hafta içinde Firefox kodunu tarayarak 146 hata buldu; bunların 17'si yüksek şiddette. Bulunan hatalar, Mozilla’nın güvenlik ekibi tarafından doğrulanıp yamalanarak kullanıcıları korumak için kod tabanına ekleniyor."
  },
  {
   "date": "2026-12-11",
@@ -2061,7 +2170,8 @@
   "tags": [
    "araştırma",
    "araç"
-  ]
+  ],
+  "ozet": "OpenFace, açık‑kaynak AI modelleri ve veri setlerini BitTorrent v2 ve HTTP WebSeed üzerinden merkezi olmayan bir şekilde arşivleyip dağıtıyor; MIT lisanslı, sıfır merkezi depolama ve düşük kopya sayısına sahip arşivleri korumak için gönüllü disk alanı kullanıyor."
  },
  {
   "date": "2026-12-11",
@@ -2072,7 +2182,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Qwen4‑35B‑A3B‑abliterated‑UD‑GGUF, reddetme oranını azaltmak için ağırlık setinde hassas değişiklikler yapılarak oluşturulmuş 34.5M parametreli bir çok‑modelli model. Dosya boyutları aynı kalırken, görüntü‑metin‑metin dönüşümleri ve düşük‑refusal performansı sunuyor."
  },
  {
   "date": "2026-12-11",
@@ -2083,7 +2194,8 @@
   "tags": [
    "araştırma",
    "uygulama"
-  ]
+  ],
+  "ozet": "WM4VLA, gerçek‑zamanlı robot kontrolü için VLA (vision‑language‑action) politikalarının gecikmesini 4.18 s'den 31.3 ms'e düşüren bir çerçeve sunuyor; dünya modeli, eyleme koşullu dinamikleri tahmin ederek gelecek gözlemi öngörüp VLA’nın planlamasını senkronize ediyor."
  },
  {
   "date": "2026-12-11",
@@ -2094,7 +2206,8 @@
   "tags": [
    "araştırma",
    "bilim"
-  ]
+  ],
+  "ozet": "OpenAI ve Ligo Biosciences, GPT‑6.2 Astra’yı CryoAnalysisBench ile test ederek, modelin cryo‑EM verilerinden moleküler yapı tahmininde uzman sonuçlarına yakın performans gösterdiğini gösterdi; bu, ilaç keşfi sürecini hızlandırma potansiyeli taşıyor."
  },
  {
   "date": "2026-12-11",
@@ -2105,7 +2218,8 @@
   "tags": [
    "güvenlik",
    "açık-model"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-11",
@@ -2116,7 +2230,8 @@
   "tags": [
    "araç",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "TokenBrush, tek bir geçişte 3D Gaussian avatarları seçilen sanatsal stillere dönüştüren bir feed‑forward model sunuyor; token modülasyonu sayesinde avatarın kimliği korunurken stil öğeleri ayrıştırılıyor."
  },
  {
   "date": "2026-12-10",
@@ -2127,7 +2242,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-10",
@@ -2138,7 +2254,8 @@
   "tags": [
    "donanım",
    "model"
-  ]
+  ],
+  "ozet": "Ai2, Google Cloud TPU’larıyla yeni Olmo modelini eğitiyor; önceki Olmo sürümlerinin açık ağırlıkları ve veri setleri sayesinde araştırmacılar modeli yeniden üretebiliyor ve bu iş birliği, büyük ölçekli AI altyapısının taşınabilirliğini gösteriyor."
  },
  {
   "date": "2026-12-10",
@@ -2148,7 +2265,8 @@
   "source": "openai.com",
   "tags": [
    "güvenlik"
-  ]
+  ],
+  "ozet": "OpenAI, AI güvenliği için ortak standartlar öneriyor; insan kontrolünü ve özgürlüğü korurken, ticari rekabet, ulusal güvenlik ve süperzeka riskleri arasında denge kurmayı hedefliyor."
  },
  {
   "date": "2026-12-10",
@@ -3365,69 +3483,6 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "Inkling-2-Mini-Strata Görüntü‑Metin Modeli Yayınlandı",
-  "note": "İki‑yönlü görüntü‑metin yeteneği, çoklu modal uygulamalarda yeni olanaklar sunuyor",
-  "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
-  "source": "HF trend model",
-  "tags": [
-   "model"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "Fine‑Tuning İşleri Neden FLOP’dan Daha Uzun Sürüyor?",
-  "note": "İnce ayar sürecindeki verim kayıplarını açıklayan teknik analiz",
-  "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
-  "source": "huggingface.co",
-  "tags": [
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "Açık ASR Lider Tablosuna Mısır ve Nijerya İngilizcesi Katıldı",
-  "note": "Düşük‑kaynaklı dillerin ses tanıma sistemlerine entegrasyonu, kapsayıcılığı artırıyor",
-  "url": "https://huggingface.co/blog/open-asr-leaderboard-liva",
-  "source": "huggingface.co",
-  "tags": [
-   "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Google DeepCrossAttention: Model kalitesinde %300'e kadar hız artışı",
-  "note": "Aynı model kalitesini üç kat daha hızlı sunarak büyük ölçekli eğitim ve çıkarım maliyetlerini düşürüyor.",
-  "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Baidu ERNIE-5.5-Flash-Preview: Metin üretiminde yeni nesil büyük model",
-  "note": "Çin’in en büyük LLM’lerinden biri, çok dilli yetenekleri ve hızlı yanıt süresiyle dikkat çekiyor.",
-  "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araştırma"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "title": "Astra ile uzaktan gezegen aramaları: Kodex ve Astra’nın Kepler/TESS verisi keşfi",
-  "note": "Amatör astronomların yapay zekâ destekli araçlarla yeni potansiyel ötegezegenler bulması, astro‑bilimde AI’nın gücünü gösteriyor.",
-  "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-  "source": "openai.com",
-  "tags": [
-   "araştırma",
-   "bilim"
   ]
  }
 ]
