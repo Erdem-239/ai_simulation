@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-24",
+  "title": "GLM-5.4: Zai-org’un Yeni Metin Üretim Modeli Yayında",
+  "note": "Yüksek beğeni ve indirme sayısı, yeni büyük dil modeli trendini gösteriyor.",
+  "url": "https://huggingface.co/zai-org/GLM-5.4",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "Zai-org, GLM-5.4 adlı yeni bir metin üretim modeli yayınladı. Model, trend model listesinde yer alıyor ve metin üretiminde kullanılabilir."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "OpenAI: AI Güvenliği İçin Federal Dikkat Çağrısı",
+  "note": "Modellerin insanlardan daha akıllı olduğu bir dönemde politika tartışması.",
+  "url": "https://x.com/sama/status/2135841878721589325",
+  "source": "@sama",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 9.0,
+  "ozet": "OpenAI, yapay zeka güvenliği konusunda federal hükümetin müdahalesini talep ediyor. Şirket, model geliştirme hızını güvenlik odaklı yavaşlattığını ve net güvenlik standartlarının sektöre yön vereceğini vurguluyor."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Animating Worlds: AI ile Tam Düzenlenebilir Animasyonlar",
+  "note": "Sanatçılar için AI destekli animasyon üretiminde devrim niteliğinde bir ön izleme.",
+  "url": "https://openai.com/index/animating-worlds",
+  "source": "openai.com",
+  "tags": [
+   "araç",
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "Animating Worlds, sanatçıların AI yardımıyla tamamen düzenlenebilir animasyonlar oluşturmasını sağlayan bir önizleme sundu. Bu, animasyon üretim sürecinde yaratıcı kontrolü artırıyor."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Dedicated Memory Writers: Uzun Süreli AI Ajanları İçin Hafıza",
+  "note": "Ajanların geçmiş etkileşimleri etkili şekilde hatırlaması, görev başarısını yükseltiyor.",
+  "url": "https://huggingface.co/papers/2612.37536",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "MemoraX-Text-W adlı sistem, uzun vadeli AI ajanları için hafıza yazarları geliştirerek etkileşim geçmişinden önemli bilgileri çıkarıp yapılandırıyor; bu sayede bilgi bütünlüğü ve maliyet dengesi iyileştiriliyor."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Opus 5.6, Opus 5.5’i Geride Bırakıyor",
+  "note": "Hacker News’tan yüksek oy ve yorum, modelin performans artışını vurguluyor.",
+  "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Opus 5.6, önceki sürüm Opus 5.5'i geride bırakarak daha üstün bir model olarak tanıtıldı."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "GPT‑Ada ve İnsan İşbirliğiyle Oluşturulan Voyager Projesi",
+  "note": "İnsan‑AI ortak çalışması, yaratıcı üretimde yeni bir iş akışı sunuyor.",
+  "url": "https://x.com/OpenAI/status/2135793003688288338",
+  "source": "@OpenAI",
+  "tags": [
+   "araç",
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "Voyager projesi, GPT‑Ada ve insanlar arasında iş birliğiyle oluşturuldu; proje sonuçları sosyal medyada paylaşıldı."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "MLLM Tabanlı Robot Politikalarında Aktif Algılamanın Anlaşılması",
+  "note": "Multimodal LLM’lerin robotik manipülasyonda güvenilir karar alması için kritik bir araştırma.",
+  "url": "https://huggingface.co/papers/2612.20083",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "MLLM tabanlı robot politikalarında aktif algılamanın anlaşılması üzerine bir çalışma, mevcut modellerin görsel bilgi ihtiyacını karşılamada sınırlı olduğunu ve iyileştirme gerektirdiğini gösteriyor."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Inferrax: 95B MoE Model 23 GiB’da Rust ve Metal ile Çalışıyor",
+  "note": "Büyük ölçekli MoE modellerinin düşük bellek tüketimiyle çalıştırılabilirliği.",
+  "url": "https://github.com/erfanzar/inferrex",
+  "source": "Hacker News",
+  "tags": [
+   "donanım",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Inferrax, Rust ve Metal kullanarak 95 milyar parametreli MoE modelini sadece 23 GiB bellekle çalıştıran bir LLM motoru olarak tanıtıldı."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "GPT‑Ada ile İki Haftada İki Oyun Geliştirildi",
+  "note": "Voyager programının oyun geliştirmedeki hızlı prototipleme gücünü gösteriyor.",
+  "url": "https://x.com/OpenAI/status/2135495906405532006",
+  "source": "@OpenAI",
+  "tags": [
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "GPT‑Ada ile iki hafta içinde iki oyun geliştirildi; model, oyun prototipleme sürecini hızlandırarak geliştiricilerin yaratıcılık süresini artırıyor."
+ },
+ {
+  "date": "2026-12-24",
+  "title": "OpenAI Modellerini Daylight Etkisiyle Nerf’liyor",
+  "note": "Model performansının kontrollü düşürülmesi, güvenlik ve maliyet dengesi.",
+  "url": "https://news.ycombinator.com/item?id=51027707",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "OpenAI, modellerini Daybreak (Daylight) adı verilen bir güncelleme ile performans olarak düşürüyor; bu, model kullanımını sınırlamayı amaçlıyor."
+ },
+ {
   "date": "2026-12-23",
   "title": "ChatGPT for Financial Services GPT-6.3 Astra ile Güncellendi",
   "note": "Finansal akıl yürütme yeteneği ve yeni yatırım araştırma araçları, sektörde AI kullanımını derinleştiriyor.",
@@ -2277,7 +2403,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Ideogram‑4.6‑dev, 9 Milyar parametreli bir image‑to‑image modeli, adım adım düzenleme imkanı sunuyor; referans görüntülerle birleştirilebiliyor ve tek bir görüntüyü çoklu düzenlemelerle iyileştiriyor. Model, 9 Aralık 2026 itibarıyla Rapidata’nın çok‑adımlı görüntü düzenleme lider tablosunda birinci sırada."
  },
  {
   "date": "2026-12-10",
@@ -2288,7 +2415,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Looped Language Models, katmanları tekrar ederek parametre eklemeden hesaplama derinliği artırıyor; 700 Milyar parametreli bir uzman‑dil modeli HySparse‑2 üzerine ikinci bir geçiş katmanı ekleniyor ve parametre sayısına %0.74 eklemesiyle en düşük doğrulama kaybını sağlıyor."
  },
  {
   "date": "2026-12-10",
@@ -2299,7 +2427,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "DeepSeek, Şanghay’da 250 Milyar $ değerlemeli bir IPO hedefliyor ve 6 Şubat 2027’de başvuru yapmayı planlıyor; şirket, Ocak 2025’teki R1 modeliyle büyük ilgi gördü ve önceki değerlemelerden üç katına çıkmayı amaçlıyor."
  },
  {
   "date": "2026-12-10",
@@ -2310,7 +2439,8 @@
   "tags": [
    "ses-görüntü",
    "model"
-  ]
+  ],
+  "ozet": "Tether AI Research, TranscribePsy2 adlı iki boyutlu konuşma tanıma modeli yayınladı: 0.6 B parametreli model 25 Avrupa dilinde NVIDIA Parakeet‑TDT‑0.6B‑v3’ten %19‑%17 daha az hata yapıyor; 250 M model ise sekiz dilde bir önceki nesilden %25 daha az hata sağlıyor."
  },
  {
   "date": "2026-12-10",
@@ -2320,7 +2450,8 @@
   "source": "openai.com",
   "tags": [
    "uygulama"
-  ]
+  ],
+  "ozet": "OpenAI, San Francisco’da konut projelerini desteklemek için Housing Accelerator Fund’a 100 Milyon $ kredi sağlıyor; ilk 30 Milyon $ Mercy Housing California’nın Treasure Island’da yaşlılar için uygun fiyatlı konut inşasını finanse edecek."
  },
  {
   "date": "2026-12-10",
@@ -2331,7 +2462,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "Nanbeige4.3‑3B, 3 Milyar parametreli bir metin üretim modeli; Looped Transformer ve On‑Policy Distillation (OPD) kullanarak 4 B‑15 B modelleri geride bırakıyor ve kodlama, araç kullanımı, araştırma gibi alanlarda en iyi performansı gösteriyor."
  },
  {
   "date": "2026-12-10",
@@ -2342,7 +2474,8 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Temporal video benchmark çalışması, video içeriğine bakmadan da yüksek puan alınabildiğini gösteriyor; etiket uzunluğu ve sınır aralıkları gibi ölçütler, gerçek video izleme yeteneğinden bağımsız olarak modelleri sıralamayı etkiliyor."
  },
  {
   "date": "2026-12-10",
@@ -2353,7 +2486,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "ozet": "Meta’nın Universal Brain Model’i, EEG, MEG, iEEG, fMRI ve fNIRS gibi beş beyin ölçüm cihazının verilerini tek bir temel modelle işleyebiliyor; model, 74 görevdeki ortalama performansıyla diğer modelleri geride bırakıyor."
  },
  {
   "date": "2026-12-10",
@@ -2364,7 +2498,8 @@
   "tags": [
    "ses-görüntü",
    "model"
-  ]
+  ],
+  "ozet": "Phonon TTS, 15 dili destekleyen yeni bir ses sentez modeli; 10 yeni dil eklenerek toplamda 15 dilde yerel dinleyiciler %78‑%97 oranında Phonon’u tercih ediyor ve daha küçük bir model olmasına rağmen doğal ve ifadeli ses sağlıyor."
  },
  {
   "date": "2026-12-09",
@@ -2375,7 +2510,8 @@
   "tags": [
    "model",
    "araç"
-  ]
+  ],
+  "ozet": "IBM Research’in CUGA ajanı, belirli bir sinyal aldığında otomatik olarak uyanıp GitHub depolarını izleyerek Discord, Slack vb. platformlarda rapor gönderiyor; bu, prompt beklemeyen ve ekip içi otomasyon sağlayan bir AI ajanı örneği."
  },
  {
   "date": "2026-12-09",
@@ -2386,7 +2522,8 @@
   "tags": [
    "bilim",
    "araştırma"
-  ]
+  ],
+  "ozet": "2026 yılında OpenRouter platformunda haftalık token kullanımı rekor seviyelere ulaştı; Aralık 2025'te 5,4 trilyon token, Kasım 2026'da ise 250 trilyon token işlendi. Bu artışın başlıca nedeni, otonom AI ajanlarının devreye girmesi; Kasım ayında ajanların gönderdiği tokenler %79’a yükseldi."
  },
  {
   "date": "2026-12-09",
@@ -2397,7 +2534,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "Mazda ve OpenAI, Astra adlı AI ajanını kullanarak çarpışma kanseri tasarladı. Astra, Mazda’nın tasarım kurallarını kodex becerilerine entegre edip Siemens NX ve HyperMesh içinde farklı şekiller deneyerek enerji emilimini maksimize etti ve belirlenen maksimum kuvvet sınırını korudu."
  },
  {
   "date": "2026-12-09",
@@ -2408,7 +2546,8 @@
   "tags": [
    "araştırma",
    "donanım"
-  ]
+  ],
+  "ozet": "QScientist, GPU‑model eşleşmelerine özel kuantizasyon şemaları otomatik keşfederek mevcut en iyi yöntemlerin ötesine geçti. 4 saatlik keşifte RTX PRO 6000’de MACaQ’dan %1.26, NVIDIA H200‑de %1.23 daha yüksek performans sağladı ve doğruluk kaybı olmadan bellek ve işlem gereksinimlerini azalttı."
  },
  {
   "date": "2026-12-09",
@@ -2418,7 +2557,8 @@
   "source": "HF trend model",
   "tags": [
    "model"
-  ]
+  ],
+  "ozet": "Qwen4‑35B‑A3B, 35 b milyar parametreli yeni nesil bir metin üretim modeli; 3 b aktif parametre, hibrit dikkat ve 20 b n‑gram tablosu içeriyor. Refusal (reddetme) oranı %92’den %7’ye düşürülmüş, siber güvenlik görevlerinde %98.01 pass@1 başarısı elde edilmiş."
  },
  {
   "date": "2026-12-09",
@@ -2429,7 +2569,8 @@
   "tags": [
    "araştırma",
    "uygulama"
-  ]
+  ],
+  "ozet": "SPECTER3, bilimsel makale ve patent aramaları için geliştirilmiş bir gömme modeli ailesi. Modern LLM tabanlı gömmelerle metinleri vektöre çevirerek ilgili belgelerin bulunmasını iyileştiriyor; SPECTER2’nin 12 milyon indirme başarısını temel alıyor."
  },
  {
   "date": "2026-12-09",
@@ -2440,7 +2581,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Theta, sinir ağı ağırlıklarını doğrudan metin olarak okuyup düzenleyebilen ilk temel model. GPT‑6 Astra, ağırlıkları iki token/weight oranıyla işleyerek bir araba sürüş politikasını %3.5 oranında değiştirip 0.8 b parametreli bir modelde 1.5 milyon token harcadı."
  },
  {
   "date": "2026-12-09",
@@ -2451,7 +2593,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "VLX‑Decide, dijital ve fiziksel ortamlar için çok modlu ajanların karar verme sürecini tek bir modelde birleştiriyor. 2 B‑27 B parametreli modelleri kendini iyileştirme ile eğiterek soru yanıt doğruluğunu %1,0 ve puan artışını %4,1 artırdı."
  },
  {
   "date": "2026-12-09",
@@ -2462,7 +2605,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Vidu‑S3, görüntüden videoya dönüşüm sağlayan bir model; Pro ve Mini versiyonları 13 B ve 6 B INT8 refiner’ları paylaşıyor. Prompt Enhancement sayesinde kullanıcı talimatları detaylandırılarak video kalitesi ve kontrolü artırılıyor."
  },
  {
   "date": "2026-12-08",
@@ -2473,7 +2617,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "ozet": "Hugging Face, 9 Aralık 2026’da SSH host anahtarlarını post‑quantum anahtarlarla değiştiriyor. RSA anahtarları eski istemcilerde SHA‑1 imzası nedeniyle sorun yaşayabilir; yeni anahtarlar kurulduktan sonra eski anahtarlarla bağlantı kesilecek."
  },
  {
   "date": "2026-12-08",
@@ -2484,7 +2629,8 @@
   "tags": [
    "ses-görüntü",
    "model"
-  ]
+  ],
+  "ozet": "Cohere Transcribe 2, 2 B parametreli açık kaynaklı bir otomatik konuşma tanıma modeli; 14 dili destekliyor, kelime zaman damgaları ve dil tespiti yapıyor. 35 s üzerindeki sesler otomatik bölünerek işleniyor ve Transformers v5.27.0 ile yerel olarak çalıştırılabiliyor."
  },
  {
   "date": "2026-12-08",
@@ -2495,7 +2641,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "Millennium, OpenAI ile çok yıllı bir anlaşma yaparak ChatGPT ve Codex erişimini çalışanlarına genişletiyor. Şirket, OpenAI mühendisleriyle iş birliğini sürdürerek finansal analiz ve araştırma gibi karmaşık iş akışlarında yapay zekâ kullanmayı hedefliyor. Bu, finans sektörü içinde AI benimsenmesinin artmasına ve daha fazla kurumun OpenAI modellerinden yararlanmasına olanak tanıyor."
  },
  {
   "date": "2026-12-08",
@@ -2506,7 +2653,8 @@
   "tags": [
    "model",
    "bilim"
-  ]
+  ],
+  "ozet": "BIG-FOMO, 1 milyar parametreye kadar çıkan 3D vision transformer ailesiyle 2,8 milyon beyin MRI taramasında ön eğitim yapıyor. 30 görevde sınıflandırma ve segmentasyonda mevcut yöntemleri geride bırakarak, sınırlı gözetim ve alan kayması koşullarında da yüksek performans sağlıyor. Modeller Hugging Face üzerinden ücretsiz sunuluyor."
  },
  {
   "date": "2026-12-08",
@@ -2517,7 +2665,8 @@
   "tags": [
    "araştırma",
    "araç"
-  ]
+  ],
+  "ozet": "Neural Deformable Optimizer (NeDO), 110 bin parametreli öğrenilmiş bir iteratif çözücü olarak kumaş ve deformabl beden simülasyonunda çarpışmasız sonuçlar veriyor. Tamamen denetimsiz eğitilen sistem, geleneksel sayısal çözücülerden iki kat daha düşük hata ve gerçek zamanın altında bir hız sunuyor; 45K üçgenli bir kıyafet üzerinde tek GPU’da çalışıyor."
  },
  {
   "date": "2026-12-08",
@@ -2528,7 +2677,8 @@
   "tags": [
    "araştırma",
    "araç"
-  ]
+  ],
+  "ozet": "Harness adaptörleri, açık ağırlıklı modellerin belirli araçları (harness) daha verimli kullanmasını sağlayan küçük ağırlık setleridir. Inkling 2 Mini adaptörü, Terminal‑Bench 2.1 testinde temel modelin %56.2'sinden %70.8'e çıkmasını sağladı. Topluluk, bu tarifleri kullanarak kendi adaptörlerini oluşturabiliyor."
  },
  {
   "date": "2026-12-08",
@@ -2539,7 +2689,8 @@
   "tags": [
    "model",
    "açık-model"
-  ]
+  ],
+  "ozet": "FLUNG‑8B, 9 b milyar parametreli bir dil akış modeli olup 128 token’ı aynı anda tasarlayıp paralel olarak iyileştiriyor; bu sayede bir ileri geçişte 6.5 token üretilebiliyor. Yaklaşık 1 trilyon token üzerinde eğitilen model, tek GPU’da çalışıyor ve matematik, kod ve talimat takibi gibi görevlerde açık kaynak difüzyon modellerine eşdeğer performans gösteriyor."
  },
  {
   "date": "2026-12-08",
@@ -2550,7 +2701,8 @@
   "tags": [
    "uygulama",
    "araştırma"
-  ]
+  ],
+  "ozet": "OpenAI ve LECG ortaklığı, in‑house hukuk ekiplerinin iş bağlamını AI ile ilişkilendirmesine, yeniden kullanılabilir iş akışları oluşturmasına ve dış danışmanlardan daha fazla fayda sağlamasına odaklanıyor. Görüşmede Stacey Wang, Craig Bruney ve Cooley temsilcileri bu entegrasyonun potansiyelini tartışıyor."
  },
  {
   "date": "2026-12-08",
@@ -2561,7 +2713,8 @@
   "tags": [
    "araç",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "Inspiration Sliders, önceden eğitilmiş bir görüntü‑düzenleme modelini eğitim gerektirmeden kullanarak referans görüntünün etkisini ölçek ve şiddet açısından kontrol etmeye yarayan bir yöntem sunuyor. Kullanıcılar, bir kaynağın ilhamını farklı derecelerde ve uzamsal ölçeklerde keşfederek tek bir sonuç yerine çoklu yaratıcı varyasyonlar elde edebiliyor."
  },
  {
   "date": "2026-12-08",
@@ -2572,7 +2725,8 @@
   "tags": [
    "model",
    "uygulama"
-  ]
+  ],
+  "ozet": "OpenRouter’da “GPT‑4” ve “GPT‑3.5” etiketli uç noktalar aslında Astra üzerinden GPT‑4.1 mini/4o modellerine yönlendiriliyor. Bu durum, eski model isimleriyle yapılan araştırmaların tekrarlanabilirliğini zorlaştırıyor."
  },
  {
   "date": "2026-12-08",
@@ -2583,7 +2737,8 @@
   "tags": [
    "uygulama",
    "araç"
-  ]
+  ],
+  "ozet": "BotPsy, 0.8 b parametreli bir model olup Qwen3.5‑0.8B temelli ve cihaz içinde çalışacak şekilde tasarlanmıştır. Fonksiyon çağrısı ve ajan tabanlı iş akışları için optimize edilmiş, web araması, takvim, e‑posta gibi orta zorluktaki görevlerde SOTA araç‑kullanım performansı sunar."
  },
  {
   "date": "2026-12-08",
@@ -2594,7 +2749,8 @@
   "tags": [
    "model",
    "açık-model"
-  ]
+  ],
+  "ozet": "Looped‑Qwen4‑35B‑A3B, Qwen4‑35B‑A3B modeline %0 lora_rank ile eklenmiş bir tekrar‑geçiş köprüsü sunar; temel ağırlıklar tamamen dondurulmuş ve 12.8 M parametreyle 24 MB boyutundadır. Model, 180 adımlık yüksek seviyeli matematik ve kod yarışması verileriyle yeniden eğitilmiş ve 28 k token bütçesinde çoklu tohum değerlendirmelerinde tutarlı sonuçlar vermektedir."
  },
  {
   "date": "2026-12-07",
@@ -2605,7 +2761,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "Qwen4-35B-A3B modeli, 35 milyar parametreli bir MoE mimarisiyle 8 farklı GGUF kuantizasyonu sunuyor. Her tensöre duyarlılık bazlı ayrı kuantizasyon tipi atanıyor, bu da bellek ve hız dengesi sağlıyor. Model, Q3_K gibi orta‑seviye kuantizasyonlarda büyük modellerle benzer performans gösteriyor ve yüksek eşzamanlılıkta scalar yapıların kullanımını öneriyor."
  },
  {
   "date": "2026-12-07",
@@ -2616,7 +2773,8 @@
   "tags": [
    "araştırma",
    "model"
-  ]
+  ],
+  "oz_yok": true
  },
  {
   "date": "2026-12-07",
@@ -2627,7 +2785,8 @@
   "tags": [
    "uygulama",
    "güvenlik"
-  ]
+  ],
+  "ozet": "NightFalcon, Intuit ve OpenAI iş birliğiyle geliştirilen bir AI‑destekli güvenlik inceleme sistemi. İş akışlarındaki izin ve kural hatalarını tespit edip, bunları iş etkisiyle ilişkilendirerek mühendislerin düzeltmesini kolaylaştırıyor. Intuit’in testlerinde bulguların %87’si gerçek güvenlik açığı olarak onaylanıp giderildi."
  },
  {
   "date": "2026-12-07",
@@ -2638,7 +2797,8 @@
   "tags": [
    "araç",
    "model"
-  ]
+  ],
+  "ozet": "Hugging Face Hub’da ajan değerlendirmeleri tamamen otomatikleştirildi; 6 açık model Google’ın Physical‑Engineering Last Exam (PLE) benchmark’ında çalıştırıldı. Sandbox, izleme ve değerlendirme süreçleri Hub altyapısında yürütülerek, tek bir cihazda bir gün süren testler büyük ölçekli bir platforma taşındı."
  },
  {
   "date": "2026-12-07",
@@ -2649,7 +2809,8 @@
   "tags": [
    "ses-görüntü",
    "araştırma"
-  ]
+  ],
+  "ozet": "StereoViT, tek bir ileri geçişte derinlik haritası tahmini yapan ve robotik manipülasyonda kullanılabilecek aktarılabilir stereo özellikler üreten bir transformer. KITTI, ETH3D ve Middlebury gibi benchmark’larda en yüksek puanları alırken, rakiplerine göre %1.5‑4.8 daha hızlı çalışıyor ve kavrama başarısını artırıyor."
  },
  {
   "date": "2026-12-07",
@@ -2660,7 +2821,8 @@
   "tags": [
    "model",
    "ses-görüntü"
-  ]
+  ],
+  "ozet": "MedGemma‑2‑26B‑A4B‑it, 26 b milyar parametreli bir multimodal tıp modeli ve MoE mimarisiyle sunuluyor. Görüntü‑metin anlayışı ve klinik akışlarda mantıksal çıkarım yeteneği geliştirilmiş; hem sunucu hem de kenar cihazlarda kullanılabilecek şekilde tasarlandı."
  },
  {
   "date": "2026-12-07",
@@ -2671,7 +2833,8 @@
   "tags": [
    "güvenlik",
    "araştırma"
-  ]
+  ],
+  "ozet": "Anthropic ve OpenAI, internet güvenliğini koruyan kriptografi algoritmalarındaki uzun süredir var olan matematiksel zayıflıkları keşfetti. Bu zayıflıklar NIST’in post‑kuantum standartlarını etkilemiyor, ancak sistemlerini 2027’nin ilk yarısına kadar yeni kriptografi standartlarına geçireceklerini duyurdular."
  },
  {
   "date": "2026-12-07",
@@ -2682,7 +2845,8 @@
   "tags": [
    "uygulama",
    "araç"
-  ]
+  ],
+  "ozet": "Momentic, GPT‑6.2 Sol ve GPT‑6 Luna modellerini kullanarak dinamik test otomasyonu sağlıyor. AI ajanları, test senaryolarını niyet‑bazlı tanımlayıp, değişen arayüzlere otomatik uyum sağlayarak hataları önceden tespit ediyor; 2.400+ organizasyonda 2026‑09‑2026‑11 arasında denendi."
  },
  {
   "date": "2026-12-07",
@@ -2692,7 +2856,8 @@
   "source": "HF günün makalesi",
   "tags": [
    "araştırma"
-  ]
+  ],
+  "ozet": "Balon Etkisi çalışması, model‑üzeri özelliklerin token yasaklamalarına rağmen farklı formatlarda ortaya çıkıp sızabildiğini gösteriyor. Araştırmacılar, istenmeyen bir özelliği yazan sinir devresini hedef alarak bu sızıntıyı %50’ye kadar azaltabildiler; bu, gizli özelliklerin kontrolü için yeni bir savunma yöntemi sunuyor."
  },
  {
   "date": "2026-12-07",
@@ -2703,7 +2868,8 @@
   "tags": [
    "model",
    "araştırma"
-  ]
+  ],
+  "ozet": "MedGemma‑2‑E4B‑it, 8 b milyar parametreli bir any‑to‑any model olarak Hugging Face Trend’te yer alıyor. MedGemma serisinin bir parçası olan bu model, medikal metin‑görüntü görevlerinde çok modlu talimat‑tuned yetenekler sunuyor ve aynı temel Gemma 4 mimarisini koruyor."
  },
  {
   "date": "2026-12-07",
@@ -3376,113 +3542,6 @@
   "tags": [
    "araştırma",
    "ses-görüntü"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "title": "Edge AI in Wonderland: Sınırda Yapay Zeka Çözümleri",
-  "note": "Düşük güç tüketimli cihazlarda LLM çalıştırma tekniklerini gösteren bir demo seti.",
-  "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "uygulama"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "title": "Ling‑3.2‑air: InclusionAI’nin Açık‑Kaynak Dil Modeli",
-  "note": "Hafif ve çok dilli model, düşük kaynaklı ortamlarda yüksek performans sunuyor.",
-  "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
-  "source": "HF trend model",
-  "tags": [
-   "açık-model",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "title": "iFood’un 15 000 Depoda Kodlama Ajanı Ölçeği",
-  "note": "Devasa kod tabanında LLM‑tabanlı ajanlar, hata bulma ve refaktörleme sürecini otomatikleştiriyor.",
-  "url": "https://openai.com/business/customer-stories/ifood",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "title": "Google Antigravity ACP: Özel‑Ajan Kullanımı Token‑Başına 4× Maliyet",
-  "note": "Özel‑ağ ajanları, token tüketimini dramatik şekilde artırarak maliyet ve ölçekleme sorunları yaratıyor.",
-  "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "title": "Iris Content Guard: Konuşma İncelemesi İçin Ölçeklenebilir Sınıflandırıcı",
-  "note": "Politika ihlallerini yüksek doğrulukla tespit edip insan denetçilerini gereksiz uyarılardan koruyor.",
-  "url": "https://huggingface.co/papers/2611.36611",
-  "source": "HF günün makalesi",
-  "tags": [
-   "güvenlik",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "GPT‑6.2 Astra ve Sol Tanıtıldı: Daha İyi Kod ve Bilgisayar Kullanımı",
-  "note": "Yeni GPT‑6.2 serisi, daha düşük maliyetle profesyonel çıktı ve kodlama yeteneklerini artırıyor",
-  "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-  "source": "openai.com",
-  "tags": [
-   "model"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "llamaindex/OCRia-nano-1 Görüntü‑Metin Modeli Popüler",
-  "note": "Küçük boyutlu OCR modeli, yüksek indirme ve beğeni sayısıyla görüntü‑metin görevlerinde dikkat çekiyor",
-  "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araç"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "GGUF LLM Modellerinde Gizli Malware Tespiti 2400 Kurban",
-  "note": "Gizli zararlı kod içeren modellerin yayılması, model dağıtım güvenliğine dikkat çekiyor",
-  "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "Multi‑Agent Sistemleri İçin Eğitim ve Değerlendirme Kılavuzu",
-  "note": "Çok ajanlı AI sistemlerinin inşası ve ölçümü için kapsamlı bir rehber",
-  "url": "https://huggingface.co/blog/training-swarms",
-  "source": "huggingface.co",
-  "tags": [
-   "araç",
-   "model"
-  ]
- },
- {
-  "date": "2026-11-29",
-  "title": "Sumitomo Life, ChatGPT Enterprise ile Sigorta Analizinde Hız Kazandı",
-  "note": "Kurumsal ChatGPT, finansal veri analizi ve teklif hazırlama süreçlerini hızlandırıyor",
-  "url": "https://openai.com/business/customer-stories/sumitomo-life",
-  "source": "openai.com",
-  "tags": [
-   "uygulama"
   ]
  }
 ]
