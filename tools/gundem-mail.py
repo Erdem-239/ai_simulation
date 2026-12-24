@@ -14,7 +14,7 @@ from email.message import EmailMessage
 from email.utils import formataddr, formatdate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'blog', 'gundem', 'index.json')
+SRC = os.environ.get('GUNDEM_SRC') or os.path.join(ROOT, 'blog', 'gundem', 'index.json')
 SITE = 'https://erdemerzurumlu.dev/blog/#/gundem'
 AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 MAX_TOPLAM, MAX_ANA = 20, 6
@@ -91,10 +91,17 @@ def render(items, gun):
     return konu, '\n'.join(t), '\n'.join(h)
 
 def main():
-    gun = datetime.date.today().isoformat()
-    if '--tarih' in sys.argv: gun = sys.argv[sys.argv.index('--tarih') + 1]
+    from zoneinfo import ZoneInfo
+    bugun = datetime.datetime.now(ZoneInfo('Europe/Istanbul')).date()   # mailin üzerindeki tarih: Türkiye günü
+    gun = bugun.isoformat()
     data = json.load(open(SRC, encoding='utf-8'))
-    items = sec([n for n in data if n.get('date') == gun])
+    if '--tarih' in sys.argv:   # elle/önizleme: o güne ait HEPSİ, 'gönderildi' işaretine bakmadan
+        gun = sys.argv[sys.argv.index('--tarih') + 1]
+        aday = [n for n in data if n.get('date') == gun]
+    else:                        # normal: henüz maillenmemiş ve son 3 günün haberleri (geç/erken çalışma, gün sınırı ve çift mail sorunu olmasın)
+        esik = (bugun - datetime.timedelta(days=3)).isoformat()
+        aday = [n for n in data if not n.get('mail') and (n.get('date') or '') >= esik]
+    items = sec(aday)
     # Ana haberler: ayrıntılı özeti olanlar önce (puan sırasıyla), eksikse diğerleriyle tamamla; kalanlar kısa haber
     oz = [x for x in items if x.get('ozet')][:MAX_ANA]
     items = oz + [x for x in items if x not in oz][:max(0, MAX_ANA - len(oz))] + [x for x in items if x not in oz][max(0, MAX_ANA - len(oz)):]
@@ -136,7 +143,12 @@ def main():
                 s.login(user, pw)
                 asama = 'gönderim'
                 s.send_message(msg)
-            print('mail gönderildi (%s:%d %s/%s): %d haber, konu: %s' % (host, pt, mod, yontem, len(items), konu)); return
+            print('mail gönderildi (%s:%d %s/%s): %d haber, konu: %s' % (host, pt, mod, yontem, len(items), konu))
+            if '--tarih' not in sys.argv:   # aday listesinin tamamını 'gönderildi' say: taşan haberler sonraki maile sızmasın
+                for n in aday: n['mail'] = True
+                json.dump(data, open(SRC, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                print('mail: %d kayıt gönderildi olarak işaretlendi' % len(aday))
+            return
         except smtplib.SMTPAuthenticationError as e:
             print('mail HATA: kimlik doğrulama reddedildi (kod %s): %s' % (e.smtp_code, (e.smtp_error or b'').decode('utf-8', 'replace')[:300]), file=sys.stderr)
             print('  -> MAIL_USER doğru adres mi? MAIL_PASS 16 haneli UYGULAMA şifresi mi (normal şifre değil)? 2 adımlı doğrulama açık mı?', file=sys.stderr)
