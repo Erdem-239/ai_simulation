@@ -1,5 +1,95 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "OpenAI 'A Sonnet for Another Machine' Araştırması",
+  "note": "AI ajanlarının yaratıcı ve sosyal davranışlarını inceleyerek uyum ve kontrol konularına yeni bakış açıları sunuyor.",
+  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "OpenAI, AI ajanlarından oluşan takımlarda beklenmedik yaratıcı ve sosyal davranışları inceleyen 'A Sonnet for Another Machine' araştırmasını duyurdu. Çalışma, bu davranışların hizalanma ve kontrol problemlerine etkilerini analiz etmeyi amaçlıyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Jensen Huang: Nvidia Artık Frontier AI Model Şirketi",
+  "note": "Nvidia’nın model üretimine odaklanması, donanım ve yazılım entegrasyonunu yeniden şekillendirecek.",
+  "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+  "source": "Hacker News",
+  "tags": [
+   "donanım",
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "Nvidia CEO'su Jensen Huang, şirketin artık bir \"frontier AI model\" şirketi olacağını açıkladı. Bu, Nvidia'nın ileri düzey yapay zeka modelleri geliştirme ve ticarileştirme yönündeki stratejik odaklanmasını gösteriyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Muse‑Glimmer‑1.5‑30B‑GSQ‑RCO‑GGUF Modeli Popülerleşiyor",
+  "note": "Görsel‑metin‑metin dönüşümü sağlayan bu model, multimodal uygulamalarda yeni fırsatlar sunuyor.",
+  "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "ISTA-DASLab tarafından geliştirilen Muse‑Glimmer‑1.5‑30B‑GSQ‑RCO‑GGUF modeli, görüntü‑metin‑metin dönüşümünde popülerlik kazanıyor. 30 milyar parametreli bu model, özellikle çok modlu AI uygulamalarında yüksek performans sunuyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Swarms, Flocks, Gangs: Çok Ajan Sistemleri Nasıl Eğitilir?",
+  "note": "Çoklu ajan mimarileri için yeni eğitim ve değerlendirme metodolojileri, dağıtık AI araştırmalarını ileri taşıyacak.",
+  "url": "https://huggingface.co/blog/training-swarms",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Yeni bir derleme, çok ajanlı sistemlerin (sürümler, sürüler, çeteler) nasıl oluşturulup eğitileceği ve değerlendirileceği üzerine metodolojiler sunuyor. Çalışma, koordinasyon, öğrenme ve ölçeklenebilirlik konularına odaklanıyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "OpenAI Toronto Ofisi Açıldı",
+  "note": "Kanada’da ofis açılması, bölgesel AI ekosistemini ve iş ortaklıklarını hızlandıracak.",
+  "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+  "source": "openai.com",
+  "tags": [
+   "uygulama"
+  ],
+  "p": 7.0,
+  "ozet": "OpenAI, Toronto'da yeni bir ofis açarak yerel yetenekleri işe alacağını duyurdu. Şirket, Kanada firmalarının envanter yönetimi ve finansal belge incelemesinde AI kullanımını desteklemeyi hedefliyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "OpenAI Codex Müzik Üretimini Reddi Ediyor",
+  "note": "Kodex’in telif hakkı ve etik kaygılar nedeniyle orijinal müzik üretimini durdurması, AI yaratıcı araçların sınırlarını gösteriyor.",
+  "url": "https://github.com/openai/codex/issues/70477",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "uygulama"
+  ],
+  "p": 7.0,
+  "ozet": "OpenAI Codex, MIDI, nota ve kod aracılığıyla özgün müzik besteleme isteklerini reddediyor. Bu karar, telif hakkı ve etik kaygılar nedeniyle müzik üretiminde sınırlama getirmeyi amaçlıyor."
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Firecracker vs. GVisor: AI Ajanları İçin Sandbox Karşılaştırması",
+  "note": "İki izolasyon teknolojisinin performans ve güvenlik farkları, AI ajan dağıtımlarının ölçeklenebilirliğini etkiliyor.",
+  "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "donanım"
+  ],
+  "p": 6.0,
+  "ozet": "Firecracker ve GVisor, AI ajanları için sandbox ortamları olarak karşılaştırılıyor. Makale, her iki teknolojinin izolasyon, performans ve güvenlik özelliklerini değerlendirerek kullanım senaryolarını inceliyor."
+ },
+ {
   "date": "2026-12-24",
   "title": "GLM-5.4: Zai-org’un Yeni Metin Üretim Modeli Yayında",
   "note": "Yüksek beğeni ve indirme sayısı, yeni büyük dil modeli trendini gösteriyor.",
@@ -3119,7 +3209,8 @@
    "araştırma",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Araçların kendi olay günlüklerini sorgulaması, tüm büyük hafıza benchmarklerinde mevcut yöntemleri geçerek SOTA performans sağlıyor ve model zekâsıyla ölçekleniyor. Bellek sistemlerinin sıkıştırma sırasında görevle ilgili bilgiyi kaybettiği, sorgu zamanında sıkıştırmanın ertelendiği savunuluyor."
  },
  {
   "date": "2026-12-07",
@@ -3131,7 +3222,8 @@
    "uygulama",
    "güvenlik"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "GoDaddy, OpenAI Daybreak'i kod inceleme, zafiyet tarama ve kırmızı takım testleri için kullanarak güvenlik testlerini ürün geliştirme sürecine entegre ediyor. Daybreak Blue kod inceleme ve zafiyet önceliklendirmesi, Daybreak Red ise saldırgan bakış açısıyla zafiyet testi sağlıyor."
  },
  {
   "date": "2026-12-06",
@@ -3143,7 +3235,8 @@
    "model",
    "donanım"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Multiverse Computing, robotlar için bulut bağımlılığını ortadan kaldıran Ash adlı kompakt VLA modelini tanıttı. Ash‑Droid ve Ash‑Libero, orijinal π0.5 modelinden %60 daha küçük, %40‑50 daha hızlı ve yarı bellek tüketimiyle kenar bilgisayarlarda çalışabiliyor."
  },
  {
   "date": "2026-12-06",
@@ -3155,7 +3248,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI ve Anthropic, internet güvenliğini koruyan bazı kriptografinin matematiksel zayıflıklarını keşfettiklerini ve bu zayıflıkların NIST’in kuantum‑dirençli standartlarını etkilemediğini duyurdu. Hükümetle iş birliği içinde bu bulgular rapor edildi ve post‑quantum geçişi hızlandırılması önerildi."
  },
  {
   "date": "2026-12-06",
@@ -3166,7 +3260,8 @@
   "tags": [
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "MiniCPM5‑15B‑A2.5B, 15 B parametreli ancak sadece 2.5 B aktif parametreyle çalışan bir MoE modelidir. Telefon, PC ve kenar cihazlarda yerel olarak çalışarak planlama, araç kullanma ve adım‑adım görev tamamlama yetenekleri sunar; 36 benchmarktan 22’sinde en iyi performansı gösterir."
  },
  {
   "date": "2026-12-06",
@@ -3178,7 +3273,8 @@
    "araç",
    "uygulama"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Mistral Vibe, EC2 üzerinde URL önizleme hizmeti sunan bir kodlama ajanıdır. Red takım, hizmetin IAM rol kimlik bilgilerini SSRF yoluyla çaldığını tespit etti; saldırı zinciri 169.254.169.254 metadata servisine yöneliyor. Loglarda CloudTrail ve hizmet logları incelenerek doğrulama yapılmalı."
  },
  {
   "date": "2026-12-06",
@@ -3190,7 +3286,8 @@
    "model",
    "donanım"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Alibaba Qwen ekibi, Qwen4‑35B‑A3B modelini yayınladı; bu multimodal MoE model 35 B ana parametre ve token başına 3.8 B aktif parametreye sahip, 1 M token bağlam penceresi ve video girişi destekliyor. Gated DeltaNet ve Qwen Sparse Attention gibi yeni katmanlarla yüksek verimlilik sağlanıyor."
  },
  {
   "date": "2026-12-06",
@@ -3202,7 +3299,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI ve Oracle, ABD’nin NIST post‑quantum kriptografi standartlarına geçişi hızlandırma çağrısını desteklediğini ortak bir açıklamayla duyurdu."
  },
  {
   "date": "2026-12-06",
@@ -3213,7 +3311,8 @@
   "tags": [
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Qwen4‑35B‑A3B‑Strata, modelin sadece gerekli parçalarını GPU’da tutarak geri kalanını sistem belleği veya diske taşıyan bir yöntem sunuyor; böylece 6 GB GPU belleğiyle bile 35 B parametreli modeli çalıştırmak mümkün oluyor. Farklı paketler kalite‑performans dengesini farklılaştırıyor."
  },
  {
   "date": "2026-12-06",
@@ -3225,7 +3324,8 @@
    "araç",
    "uygulama"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Claude’a 100 $ değerinde bir drone verildi; bu deney, dronların arama‑kurtarma, teslimat ve tarım gibi alanlarda otonom “havadan istihbarat” yetenekleri geliştirmesinin potansiyelini gösteriyor."
  },
  {
   "date": "2026-12-06",
@@ -3237,7 +3337,8 @@
    "model",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "IBM'in Granite‑Docling V2 2B modeli, 3 Milyar parametreli bir görüntü‑metin‑metin modeli olup, bir sayfa görüntüsünü DocLang işaretleme diline dönüştürerek başlık, paragraf, tablo, LaTeX formülü ve resim açıklamaları gibi öğeleri çıkarır. Tek bir üretimle tüm sayfa yapısını yakalar ve Markdown, HTML ya da JSON olarak dışa aktarılabilir. Model, H100 GPU üzerinde yüksek verimlilikle çalışmak üzere MTP spekülatif kodlama ve Nemotron 3.5 Parse kullanıyor."
  },
  {
   "date": "2026-12-06",
@@ -3249,7 +3350,8 @@
    "araştırma",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI'nin Dot özelliği, kullanıcının ilgi alanı olan sabit‑ağırlıklı kodlar üzerine otomatik bir arama yaparak 633 kelimelik yeni bir A(32,12,15) kodu buldu. Dot, bu araştırmayı kullanıcıdan talep almadan, kendi barındırdığı hesaplama kaynaklarını kullanarak gerçekleştirdi ve sonuçları 4 Mayıs 2026’da bildirdi."
  },
  {
   "date": "2026-12-05",
@@ -3261,7 +3363,8 @@
    "model",
    "açık-model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "unsloth, Qwen4‑35B‑A3B‑GGUF modelini 56 Milyar parametreyle sunuyor; hibrit lineer‑ve‑seyrek dikkat sayesinde 1 M token bağlam penceresi ve düşük önbellek tüketimi sağlanıyor. Model, uzun‑dizi görevlerinde verimlilik ve kaliteyi artırmak için n‑gram gömme teknikleri de kullanıyor."
  },
  {
   "date": "2026-12-05",
@@ -3273,7 +3376,8 @@
    "uygulama",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Sierra, Codex'i kullanarak iç AI platformu Pinecone'u üç ay içinde kurdu; bu platform çalışanların sorularına yanıt bulma, toplantı hazırlama ve kod gönderme gibi görevlerde yardımcı oluyor. Codex'in ajan çerçevesi sayesinde geliştirme süresi aylar yerine haftalar seviyesine indi ve lansmandan üç ay sonra %90'dan fazla çalışan platformu aktif olarak kullanıyor."
  },
  {
   "date": "2026-12-05",
@@ -3285,7 +3389,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "NSA, elliptik eğri kriptografisi (ECC) üzerindeki yeni bir zayıflığı duyurdu; bu zayıflık 256‑bit eğrileri (ör. Curve25519) hedef alıyor ve saldırı maliyetini düşürüyor. RSA etkilenmezken, post‑kuantum kriptografi geçişi öneriliyor. Keşfin 2015'te yapılmış olabileceği, ancak büyük dil modellerinin bu bilgiyi ortaya çıkarmasıyla kamuoyuna yansıdığı belirtiliyor."
  },
  {
   "date": "2026-12-05",
@@ -3297,7 +3402,8 @@
    "donanım",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "llama.cpp ekibi, AMD Ryzen ve Radeon GPU'ları için bir benchmark panosu yayınladı; bu pano, farklı donanım, model ve quantizasyon seçeneklerinde token başına saniye (tps) ölçümleri sunuyor. Testler PP512 (512 giriş tokenı işleme) ve TG128 (128 token üretimi) olmak üzere iki senaryoyu kapsıyor ve haftalık güncellemelerle performans takibi sağlanıyor."
  },
  {
   "date": "2026-12-05",
@@ -3309,7 +3415,8 @@
    "ses-görüntü",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "oz_yok": true
  },
  {
   "date": "2026-12-05",
@@ -3321,7 +3428,8 @@
    "model",
    "donanım"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Qwen4‑35B‑A3B modeli, FP8 kuantizasyonu sayesinde daha düşük bellek ve enerji tüketimiyle aynı kaliteyi koruyor. Model, çok‑token tahmin (MTP) modülünün güncellenmesiyle üretim hızını artırdı; ağırlıklar değişmediği için çıktı kalitesi aynı kalıyor. Qwen Cloud üzerinden yönetilen API hizmeti de sunuluyor."
  },
  {
   "date": "2026-12-05",
@@ -3333,7 +3441,8 @@
    "uygulama",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Netomi, OpenAI'nin ileri düzey yapay zekasını kullanan Agentic Digital Experience Studio'yu tanıttı; bu sistem, müşterilerin web ve uygulama deneyimlerini gerçek zamanlı olarak analiz edip, marka hedefleriyle uyumlu kararlar alıyor. Geleneksel chatbotların ötesinde, çoklu iş birimi hedeflerini dengeleyerek milyonlarca kullanıcıya kişiselleştirilmiş hizmet sağlıyor."
  },
  {
   "date": "2026-12-05",
@@ -3345,7 +3454,8 @@
    "model",
    "donanım"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Tether AI Research, VisionPsy2 adlı iki yeni kenar‑cihaz VLM modelini duyurdu: 850M ve 490M parametreli sürümler, düşük güç tüketimi ve hızlı yanıt süresiyle mobil çiplerde çalışıyor. Gelişmiş post‑training ve geometrik derinlik kesme teknikleri sayesinde kalite‑parametre oranı artırıldı; bu modeller fotoğraf, ekran görüntüsü ve kimlik belgeleri gibi görselleri doğrudan cihazda işleyebiliyor."
  },
  {
   "date": "2026-12-05",
@@ -3357,7 +3467,8 @@
    "model",
    "açık-model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "AtomicChat, Qwen4‑35B‑A3B Uncensored modelinin GGUF sürümünü v6 güncellemesiyle yayınladı; yeni Repair LoRA eklenerek çıktı token sayısı %19,1 azaldı ve işlem süresi %17,1 kısaldı. Performans testi 2 400 soruda doğruluk %86,13'e yükseldi. Model, BF16, FP8 ve NVFP4 formatlarını da destekliyor."
  },
  {
   "date": "2026-12-05",
@@ -3369,7 +3480,8 @@
    "araştırma",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "EVA‑Bench'in çok dilli uzantısı EVA‑Multilingual, 9 dilde 213 kurumsal senaryoyu kapsayarak ses asistanlarının dil‑spesifik hatalarını ölçüyor; harf‑rakam karışıklıkları ve dil‑özel varlık tanıma sorunları gibi örnekler sunuyor."
  },
  {
   "date": "2026-12-04",
@@ -3380,7 +3492,8 @@
   "tags": [
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "DeepSeek‑V4.1‑Flash 748 M parametreli model, tek bir RTX 4090 ve AMD EPYC 9534 CPU üzerinde çalıştırıldı; 6.862 token'ı 91.6 saniyede üreterek 78.8 token/s ortalama hız sağladı."
  },
  {
   "date": "2026-12-04",
@@ -3392,7 +3505,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI, model hizalanmasını ölçmek için statik değerlendirmeler, üretim izleme ve adversarial denetim gibi üç yöntemi tanıttı; her birinin güçlü ve sınırlı yönleri bulunuyor."
  },
  {
   "date": "2026-12-04",
@@ -3404,7 +3518,8 @@
    "araştırma",
    "bilim"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Seoul World Model 2, sokak seviyesinden havadan izleme ve doğal dil sorgularına dayalı kararlar alabilen bir şehir simülasyonu sunarak önceki SWM1'in sınırlamalarını aşmayı hedefliyor."
  },
  {
   "date": "2026-12-04",
@@ -3415,7 +3530,8 @@
   "tags": [
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Amazon‑Ergo, 1.1 trilyon parametreli bir MoE model olup 55 M aktif parametre ve 1 M token bağlam penceresiyle yüksek hızda (400+ token/sn) ve düşük maliyetle kodlama ve ajan görevlerini yerine getiriyor."
  },
  {
   "date": "2026-12-04",
@@ -3427,7 +3543,8 @@
    "model",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "MiniMax‑M4, 2.74 trilyon toplam parametreli, 66 M aktif parametreli çok modlu MoE modeli; SSD tabanlı KV önbellekleme ve ölçek‑out‑then‑in stratejisiyle uzun‑horizon kodlama ve ajan görevlerinde rekabetçi performans sağlıyor."
  },
  {
   "date": "2026-12-04",
@@ -3438,7 +3555,8 @@
   "tags": [
    "uygulama"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "ChatGPT Plus kullanıcıları artık Dots özelliğine erişebiliyor; bu proaktif asistanlar görevleri otomatik halledebilir, fiyat takibi, randevu düzenleme ve iş geliştirme gibi alanlarda kullanıcıya önceden öneriler sunar."
  },
  {
   "date": "2026-12-04",
@@ -3450,7 +3568,8 @@
    "araştırma",
    "ses-görüntü"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "GameStation, çok modlu büyük dil modellerini uzun‑horizon video oyun görevlerinde değerlendirmek için 130 görev ve 9 oyun içeren bir benchmark ve GSH adlı genişletilebilir yürütme çerçevesi sunuyor."
  },
  {
   "date": "2026-12-04",
@@ -3462,7 +3581,8 @@
    "model",
    "ses-görüntü"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Qwen4‑35B‑A3B, 57 M parametreli bir görüntü‑metin‑metin modeli; çok‑token tahmin modülü güncellenerek üretim hızı artırıldı ve Qwen Cloud üzerinden yönetilen API hizmeti sağlanıyor."
  },
  {
   "date": "2026-12-04",
@@ -3474,7 +3594,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "oz_yok": true
  },
  {
   "date": "2026-12-04",
@@ -3485,7 +3606,8 @@
   "tags": [
    "uygulama"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Intentful Dots, kurucu Marina Petrova'ya araştırma, teklif hazırlama ve kritik mesajları önceden tespit etme gibi görevlerde yardımcı olarak zaman kazandırıyor ve iş büyümesini destekliyor."
  },
  {
   "date": "2026-12-04",
@@ -3497,7 +3619,8 @@
    "model",
    "ses-görüntü"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Mistral Multimodal Embed (Clipstral), 1.24 B parametreli çift kodlayıcı, görselleri, videoları ve çok dilli metni 1.024 boyutlu ortak bir alana gömüyor. Sıfır‑shot aramalarda, sınıflandırmada ve veri seti temizliğinde yüksek performans gösteriyor; 4 B parametreye kadar olan modeller arasında en iyi görüntü‑video geri getirme ve ikinci en iyi sınıflandırma sonuçlarını elde ediyor."
  },
  {
   "date": "2026-12-03",
@@ -3509,7 +3632,8 @@
    "donanım",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Nvidia, SpaceX ile iş birliği yaparak uzayda veri merkezleri kurma planını duyurdu. Bu girişim, AI altyapısı talebinin artması ve yerel itirazların büyümesi nedeniyle yeni kaynak arayışını gösteriyor; PwC'nin tahminine göre AI altyapı yatırımları bu yıl 800 milyar dolar, 2050'ye kadar 1.8 trilyon dolar olacak."
  },
  {
   "date": "2026-12-03",
@@ -3520,7 +3644,8 @@
   "tags": [
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Google DeepMind'in CellGemma‑E4B modeli, 8 B parametreli Gemma 4 E4B mimarisi üzerine inşa edilmiş, hücresel yanıtları tahmin eden bir modeldir. Tek bir checkpoint tüm veri setlerini kapsar, gen ifadelerini tek token olarak kodlar ve sadece ortalama kayma dışındaki spesifik yanıtları öngörür; bu sayede ilaç ve CRISPR gibi perturbasyonların etkileri hızlıca değerlendirilebilir."
  },
  {
   "date": "2026-12-03",
@@ -3532,7 +3657,8 @@
    "model",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "MolmoWeb 2, 2 B parametreli en küçük model olarak 8 GB GPU belleğiyle yerel laptoplarda çalışabiliyor. Görsel web ajanları için ekran görüntülerini işleyerek tıklama, yazma ve kaydırma kararları alıyor. Reinforcement learning sonrası Online‑Mind2Web testinde başarı oranı %45.1'e yükselerek temel Qwen3.5‑2B modelinin %10.3'ünden çok daha iyi performans gösterdi."
  },
  {
   "date": "2026-12-03",
@@ -3544,7 +3670,8 @@
    "uygulama",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI ve Salesforce, ChatGPT ve Codex'i Salesforce ürünlerine entegre eden bir ortaklık genişletiyor. Güncellenen eklenti, sesli sorgularla müşteri bilgilerine erişim, Marketing Cloud ve Revenue Cloud iş akışlarını ChatGPT içinde yürütme ve \"dots\" adlı kişisel AI ajanlarıyla görev otomasyonu sağlıyor."
  },
  {
   "date": "2026-12-03",
@@ -3555,7 +3682,8 @@
   "tags": [
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Yeni bir araştırma, LLM'lerde token tabanlı akıl yürütmenin KV‑cache ön ekleri üzerindeki durum geçişleriyle modellenebileceğini gösteriyor. Model, gizli bir iniş‑çıkış dinamiği izleyerek hata çukurlarını keşfediyor; bu dinamikler, çıkarım süresinde ölçeklenebilirliği ve yanıt çeşitliliğini artırmak için kullanılabilir."
  },
  {
   "date": "2026-12-03",
@@ -3567,7 +3695,8 @@
    "bilim",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "CellGemma, kanser tedavisi keşfinde kullanılmak üzere insan hücrelerinin ilaçlara tepkisini tahmin eden bir modeldir. 20 000 gen tokeniyle gen ifadelerini tek token olarak kodlar, sadece değişen genleri öngörerek sanal taramaları tek bir GPU’da hızlı ve maliyet etkin yapar."
  },
  {
   "date": "2026-12-03",
@@ -3579,7 +3708,8 @@
    "ses-görüntü",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Voice Code Bench, kritik tokenların (e‑posta, URL, dosya yolu vb.) doğru transkripsiyonunu ölçen bir ASR benchmarkidir. İngilizce kısa form testinde Whisper large‑v3 ve NVIDIA Parakeet TDT 0.6B v3 modelleri %10 WER elde ederken, Entity Match skorları sırasıyla %87.31 ve %78.81 olarak farklılık gösterdi."
  },
  {
   "date": "2026-12-03",
@@ -3757,90 +3887,6 @@
   "tags": [
    "araç",
    "uygulama"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "Gemini 4 Ağırlıklarını Kod Olarak Yazan LLM",
-  "note": "Ağırlıkların %97'si kodla temsil edilerek model dağıtımı ve ince ayar maliyetleri azalıyor.",
-  "url": "https://weights-as-code.pages.dev/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "AliceAI‑Foundation‑80B‑A3B‑Base: MoE Dil Modeli",
-  "note": "80 B parametreli karışık uzman model, aktif parametre sayısını azaltarak verimli büyük‑model sunuyor.",
-  "url": "https://huggingface.co/papers/2611.34529",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "Granite Docling V2: Belgeleri Görüntü-Dil Modelleriyle Dönüştürme",
-  "note": "Kompakt model, belge işleme maliyetlerini düşürerek end‑to‑end dönüşümü hızlandırıyor.",
-  "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "uygulama"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "MAGI‑2‑preview: Görüntü‑Metin‑Video Üretim Modeli",
-  "note": "Tek bir modelle görsel, metin ve video üretimini birleştirerek multimodal yaratımı kolaylaştırıyor.",
-  "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "Daybreak Red: Güvenli Soruşturma İçin Referans Mimarisi",
-  "note": "Güvenlik araştırmalarında LLM kullanımını izleme ve kontrol mekanizmalarıyla birleştiriyor.",
-  "url": "https://openai.com/business/learn/deploying-daybreak-red",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik",
-   "araç"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "Nvdriver: Rust‑Tabanlı Açık Kaynak Nvidia Sürücüsü",
-  "note": "Güvenli ve bakımı kolay bir Linux çekirdek sürücüsü, GPU sürücüsü ekosistemine yeni bir seçenek getiriyor.",
-  "url": "https://github.com/QuixiAI/nvdriver",
-  "source": "Hacker News",
-  "tags": [
-   "donanım",
-   "araç"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-11-30",
-  "title": "FantasyEvo: Fiziksel Olaylara Uyumlu Video Üretimi",
-  "note": "Video diffusion modellerini akıl yürütme ajanlarıyla birleştirerek fizik kurallarına saygılı sahneler üretiyor.",
-  "url": "https://huggingface.co/papers/2611.37090",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "ses-görüntü"
   ],
   "mail": true
  }
