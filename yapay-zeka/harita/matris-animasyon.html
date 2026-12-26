@@ -70,7 +70,7 @@ html.emb body{padding-top:0}
 <a class="sitebar" href="../index.html"><span class="sb-go">← Siteye dön</span><span class="sb-n">🧭 <b>Yapay Zekâ Yol Haritası</b></span><span class="sb-d">28 ders · canlı simülasyonlar · 3B mimariler</span></a>
 <h1>🎞️ Matris çarpımları — animasyon</h1>
 <p class="sub">Yedi animasyon tek sayfada. Üstten seç; her biri video gibi oynar, ⏮ ⏭ ile durak durak gidilir.</p>
-<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~5 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 12 durak</small></button><button data-pk="lp">♻️ Looped transformer turu<small>aynı katmanları tekrar çalıştırmak, 15 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
+<div id="pick"><button data-pk="gpt2">🎬 GPT-2 turu<small>3B mimari + matris işlemleri, ~4 dk</small></button><button data-pk="oss">🟢 gpt-oss turu<small>MoE, GQA, kayan pencere, RoPE</small></button><button data-pk="mh">🧩 Multi-Head turu<small>Q,K,V → 12 kafa → W_O, 7 durak</small></button><button data-pk="rope">🌀 RoPE turu<small>konum = okların dönmesi, 13 durak</small></button><button data-pk="ed">🔀 Encoder-Decoder turu<small>soru → bellek → çapraz dikkat, 20 durak</small></button><button data-pk="ik">🔁 Inkling 2 Mini turu<small>24 katman → 48 ziyaret, mesaj kapısı, GQA, QK-Norm, MoE, 12 durak</small></button><button data-pk="lp">♻️ Looped transformer turu<small>aynı katmanları tekrar çalıştırmak, 15 durak</small></button><button data-pk="temel">🧱 Matris temelleri<small>transpoz, satır × sütun, Q·Kᵀ, maske</small></button></div>
 <div id="steps"></div><details id="tabsBox" style="display:none"><summary id="tabsSum"></summary><div class="tabs" id="tabs"></div></details>
 <div class="bar">
   <button id="bPrev">◀ Geri</button><button id="bPlay">⏸ Duraklat</button><button id="bRe">↺ Baştan</button><button id="bNext">İleri ▶</button>
@@ -828,7 +828,8 @@ var ORD=['tok','emb','qkv','slice','qk','sm','av','cat','wo','ln2','w1','w2','bl
 var COLS={tok:[0,0],emb:[1,3],qkv:[4,6],slice:[7,7],qk:[8,8],sm:[9,9],av:[10,10],cat:[11,11],wo:[12,13],ln2:[14,14],w1:[15,16],w2:[17,18],blk:null,fln:[19,19],out:[20,20],sel:[21,22],loop:[22,22]};
 var SHORT={tok:"Token'lar",emb:'Embedding',qkv:'LN + Q, K, V',slice:'12 kafaya dilim',qk:'Q·Kᵀ → skor',sm:'maske + softmax',av:'A·V',cat:'12 kafayı yapıştır',wo:'×W_O + residual',ln2:'LayerNorm',w1:'×W₁ + GELU',w2:'×W₂ + residual',blk:'12 blok art arda',fln:'Son LayerNorm',out:'Çıkış katmanı',sel:'Softmax + seçim',loop:'Üretim + KV önbelleği'};
 var CRUMB={tok:"GPT-2 › Girdi › Token'lar → numaralar",emb:'GPT-2 › Girdi › Embedding (wte + wpe)',qkv:'GPT-2 › Blok × 12 › Attention › LayerNorm + W_Q, W_K, W_V → Q, K, V',slice:'GPT-2 › Blok × 12 › Attention › 12 kafaya dilimleme',qk:'GPT-2 › Blok × 12 › Attention › Q·Kᵀ → skor',sm:'GPT-2 › Blok × 12 › Attention › maske + softmax',av:'GPT-2 › Blok × 12 › Attention › A·V',cat:'GPT-2 › Blok × 12 › Attention › 12 kafayı yapıştır',wo:'GPT-2 › Blok × 12 › Attention › ×W_O + residual',ln2:'GPT-2 › Blok × 12 › FFN alt-bloğu › LayerNorm',w1:'GPT-2 › Blok × 12 › FFN alt-bloğu › ×W₁ + GELU',w2:'GPT-2 › Blok × 12 › FFN alt-bloğu › ×W₂ + residual',blk:'GPT-2 › Blok × 12 › 12 blok art arda',fln:'GPT-2 › Çıkış › Son LayerNorm',out:'GPT-2 › Çıkış › Çıkış katmanı (wteᵀ)',sel:'GPT-2 › Çıkış › Softmax + seçim',loop:'GPT-2 › Üretim döngüsü + KV önbelleği'};
-var ZI=1.6,ZO=1.2,f3=null,f3ok=false,f3pend=null,f3arch='';
+/* ZI: yol haritası ZH sn sabit durur, sonra sahneye erir; HOLD: sahne bitince son kare bekler */
+var ZI=3.4,ZH=2.3,ZO=.9,HOLD=1.2,f3=null,f3ok=false,f3pend=null,f3arch='';
 function ensure3d(a){a=a||'gpt2';if(f3&&f3arch===a)return;f3arch=a;f3ok=false;
   if(!f3){f3=document.createElement('iframe');f3.id='f3d';f3.title='3B mimari';f3.addEventListener('load',function(){f3ok=true;if(f3pend)f3.contentWindow.postMessage(f3pend,'*')});document.getElementById('arch3d').insertBefore(f3,document.getElementById('f3dBtn'))}
   f3.src='mimari-3b.html?embed=1&arch='+a+'&_='+Date.now()}
@@ -838,11 +839,14 @@ function drawRoute(cur,doneN,cap){var cols=4,cw=222,ch=ORD.length>28?36:44,x0=30
   txt(cfg.title,x0,36,14,'#e8ebf2');
   ORD.forEach(function(id,i){var cx=x0+(i%cols)*(cw+12),cy=y0+Math.floor(i/cols)*(ch+gp),st=i===cur?'cur':i<doneN?'done':'';
     rect(cx,cy,cw,ch,st==='cur'?'rgba(255,200,46,.14)':st==='done'?'rgba(95,207,138,.10)':'#1a1f2b',st==='cur'?HL:st==='done'?'#5fcf8a':'#4a5468',st==='cur'?3:1.5);
-    txt(i+1+'. '+SHORT[id]+(st==='done'?'  ✔':''),cx+12,cy+ch/2+5,12,st==='cur'?HL:'#e8ebf2')});
+    var fc=st==='cur'?HL:'#e8ebf2',mx=cw-(st==='done'?36:20),ln=[''],fs=12,ws=(i+1+'. '+SHORT[id]).split(' ');
+    ctx.save();txt('',0,0,12,fc);ws.forEach(function(w){var q=ln[ln.length-1],d=q?q+' '+w:w;if(ctx.measureText(d).width>mx&&q)ln.push(w);else ln[ln.length-1]=d});ctx.restore();
+    if(ln.length>1)fs=11;ln.forEach(function(L,j){txt(L,cx+12,cy+ch/2+4+(j-(ln.length-1)/2)*(fs+3),fs,fc)});
+    if(st==='done')txt('✔',cx+cw-20,cy+ch/2+5,12,'#5fcf8a')});
   if(cap)txt(cap,500,458,12,'#9aa3b6','center')}
 
 (function(){TS.push({k:'intro',d:8,s:0});TD=8;
-  SCN.forEach(function(sc,i){var ds=Math.round(sc.dur*0.7);TS.push({k:'sc',sc:sc,id:ORD[i],ds:ds,d:ZI+ds+ZO,s:TD});TD+=ZI+ds+ZO});
+  SCN.forEach(function(sc,i){var ds=clamp(Math.round(sc.dur*0.5),7,18);TS.push({k:'sc',sc:sc,id:ORD[i],ds:ds,d:ZI+ds+ZO,s:TD});TD+=ZI+ds+ZO});
   TS.push({k:'out',d:6,s:TD});TD+=6})();
 function segAt(t){var tau=clamp(t,0,1)*TD,i=TS.length-1;for(var k=0;k<TS.length;k++)if(tau<TS[k].s+TS[k].d){i=k;break}return {i:i,u:tau-TS[i].s,seg:TS[i]}}
 var tour={dur:TD,tour:true,arch:cfg.arch,tag:cfg.tag,
@@ -851,8 +855,8 @@ var tour={dur:TD,tour:true,arch:cfg.arch,tag:cfg.tag,
   if(a.i!==lastSeg){lastSeg=a.i;post3d({type:'tour3d',cols:sg.k==='sc'?(COLS[sg.id]||null):null})}
   if(sg.k==='intro'){drawRoute(-1,0,cfg.cap1);return}
   if(sg.k==='out'){drawRoute(-1,ORD.length,cfg.capOut);return}
-  var idx=a.i-1,tl=clamp((u-ZI)/sg.ds,0,1);
-  if(u<ZI){var f=ease(u/ZI);ctx.save();ctx.globalAlpha=1-f;drawRoute(idx,idx,'📍 '+CRUMB[sg.id]);ctx.restore();ctx.save();ctx.globalAlpha=f;sg.sc.draw(0);ctx.restore();return}
+  var idx=a.i-1,tl=clamp((u-ZI)/(sg.ds-HOLD),0,1);
+  if(u<ZI){var f=ease(clamp((u-ZH)/(ZI-ZH),0,1));ctx.save();ctx.globalAlpha=1-f;drawRoute(idx,idx,'📍 '+CRUMB[sg.id]);ctx.restore();ctx.save();ctx.globalAlpha=f;sg.sc.draw(0);ctx.restore();return}
   if(u<ZI+sg.ds){sg.sc.draw(tl);return}
   var g=ease((u-ZI-sg.ds)/ZO);ctx.save();ctx.globalAlpha=1-g;sg.sc.draw(1);ctx.restore();ctx.save();ctx.globalAlpha=g;drawRoute(idx+1,idx+1,'Sıradaki parçaya geçiliyor …');ctx.restore()},
  live:function(t){var a=segAt(t),sg=a.seg,u=a.u;
@@ -860,7 +864,7 @@ var tour={dur:TD,tour:true,arch:cfg.arch,tag:cfg.tag,
   if(sg.k==='out')return 'Tur tamamlandı. Üstteki durak düğmeleriyle istediğin yere dönebilirsin.';
   if(u<ZI)return '3B mimaride yakınlaşılıyor: '+CRUMB[sg.id]+' …';
   if(u>=ZI+sg.ds)return 'Sıradaki parçaya geçiliyor …';
-  return sg.sc.live(clamp((u-ZI)/sg.ds,0,1))},
+  return sg.sc.live(clamp((u-ZI)/(sg.ds-HOLD),0,1))},
  say:function(t){var a=segAt(t),sg=a.seg;
   if(sg.k==='intro')return cfg.sayIntro;
   if(sg.k==='out')return cfg.sayOut;
