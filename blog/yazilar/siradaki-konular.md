@@ -26,17 +26,17 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan. Yazısı hazırlanıyor.
 2. 🟢 **LSTM:** kapılar, hücre durumu, "gradyan otobanı".
 3. 🟢 **Q/K/V:** sorgu, anahtar, değer ve dikkat; neden ayrı üç tablo?
-4. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
-5. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
-6. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
-7. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
-8. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
-9. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
-10. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
-11. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
-12. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
-13. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
-14. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
+4. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
+5. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
+6. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
+7. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
+8. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
+9. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
+10. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
+11. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
+12. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
+13. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
+14. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
 15. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
 16. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
 17. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
