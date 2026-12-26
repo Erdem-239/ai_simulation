@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050608">
-<title>Laboratuvar — Erdem Erzurumlu</title>
+<title>Kilitli istasyon</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 50% 0,rgba(79,209,181,.1),transparent),#050608;color:#cfd6ea;font:15.5px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
 main{width:min(430px,100%);text-align:center}h1{font:400 40px/1.1 "Instrument Serif",Georgia,serif;color:#fff;margin:10px 0 8px}p{margin:0 0 20px;color:#9aa3b8}
@@ -36,14 +36,14 @@ button{background:#fff;color:#111;border:0;border-radius:12px;font:500 15px Inte
       return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(kasa.iv)},k,b64(kasa.c))))}catch(e){return null}}
   const MIME={svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',html:'text/html;charset=utf-8',css:'text/css',js:'text/javascript',json:'application/json',mp4:'video/mp4'};
   function ac(D,key){const url={};
-    const LAB={dosyalar:D,
+    const KASA={dosyalar:D,
       metin:p=>{if(!(p in D))throw new Error('yok: '+p);return new TextDecoder().decode(b64(D[p]))},
       url:p=>{if(!(p in D))return p;if(!url[p]){let v=b64(D[p]);const u=p.split('.').pop().toLowerCase();
-        if(u==='html')v='<base href="'+location.href.split('#')[0]+'">'+LAB.metin(p);url[p]=URL.createObjectURL(new Blob([v],{type:MIME[u]||'application/octet-stream'}))}return url[p]},
+        if(u==='html')v='<base href="'+location.href.split('#')[0]+'">'+KASA.metin(p);url[p]=URL.createObjectURL(new Blob([v],{type:MIME[u]||'application/octet-stream'}))}return url[p]},
       // yazıdaki yerel görsel/iframe adreslerini şifresi çözülmüş kopyaya çevirir
-      html:h=>h.replace(/(<(?:img|iframe|video|source)\b[^>]*?\ssrc=")([^"]+)"/g,(_,a,p)=>a+LAB.url(p)+'"'),
+      html:h=>h.replace(/(<(?:img|iframe|video|source)\b[^>]*?\ssrc=")([^"]+)"/g,(_,a,p)=>a+KASA.url(p)+'"'),
       kilitle:()=>{const o=oku();delete o[key];yaz(o);location.replace(location.pathname)}};
-    const h=LAB.metin('index.html');window.LAB=LAB;document.open();document.write(h);document.close()}
+    const h=KASA.metin('index.html');window.KASA=KASA;document.open();document.write(h);document.close()}
   async function dene(key){const D=await coz(key);if(!D)return false;const o=oku();if(!o[key]){o[key]=1;yaz(o)}ac(D,key);return true}
   $('f').onsubmit=async e=>{e.preventDefault();const key=canon($('k').value);if(!key){$('m').textContent='Beş sayı gir: saat dakika saniye, derece yay-dakikası.';return}
     if(!kasa){$('m').textContent='İçerik yüklenemedi, sayfayı yenile.';return}
