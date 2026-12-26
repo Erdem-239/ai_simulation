@@ -9,7 +9,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Neutrino-2, FermionResearch tarafından geliştirilen yeni nesil bir metin üretim modelidir. Daha büyük parametre sayısı ve verimli mimarisi sayesinde daha tutarlı ve uzun metinler oluşturabilir. Açık kaynak olması, araştırmacıların ve geliştiricilerin model üzerinde çalışmasını kolaylaştırır."
+  "ozet": "Neutrino-2, FermionResearch tarafından geliştirilen yeni nesil bir metin üretim modelidir. Daha büyük parametre sayısı ve verimli mimarisi sayesinde daha tutarlı ve uzun metinler oluşturabilir. Açık kaynak olması, araştırmacıların ve geliştiricilerin model üzerinde çalışmasını kolaylaştırır.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
@@ -22,7 +23,8 @@
    "araç"
   ],
   "p": 7.0,
-  "ozet": "Inference Cooperative, dağıtık bir çıkarım platformu sunar; farklı donanımlarda modelleri paralel çalıştırarak yanıt süresini ve ölçeklenebilirliği artırır. Platform, büyük ölçekli AI hizmetleri için düşük gecikmeli erişim sağlar."
+  "ozet": "Inference Cooperative, dağıtık bir çıkarım platformu sunar; farklı donanımlarda modelleri paralel çalıştırarak yanıt süresini ve ölçeklenebilirliği artırır. Platform, büyük ölçekli AI hizmetleri için düşük gecikmeli erişim sağlar.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
@@ -35,7 +37,8 @@
    "uygulama"
   ],
   "p": 7.0,
-  "ozet": "Granite Docling V2, belge dönüşümünü görüntü‑dil teknikleriyle gerçekleştiren bir modeldir. Görüntüden metne ve metinden yapısal veri çıkarmada yüksek doğruluk sunar; bu sayede taranmış belgeler otomatik olarak dijitalleştirilebilir."
+  "ozet": "Granite Docling V2, belge dönüşümünü görüntü‑dil teknikleriyle gerçekleştiren bir modeldir. Görüntüden metne ve metinden yapısal veri çıkarmada yüksek doğruluk sunar; bu sayede taranmış belgeler otomatik olarak dijitalleştirilebilir.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
@@ -48,7 +51,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "Hy4.1-flash, Tencent'in geliştirdiği görüntü‑metin‑metin modeli olup, bir görseli girdikten sonra ilgili metni ve açıklamayı aynı anda üretir. Flash mimarisi sayesinde düşük gecikme ve yüksek verimlilik sağlar."
+  "ozet": "Hy4.1-flash, Tencent'in geliştirdiği görüntü‑metin‑metin modeli olup, bir görseli girdikten sonra ilgili metni ve açıklamayı aynı anda üretir. Flash mimarisi sayesinde düşük gecikme ve yüksek verimlilik sağlar.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
@@ -60,7 +64,8 @@
    "güvenlik"
   ],
   "p": 6.0,
-  "ozet": "Açık kaynak AI destekçileri, Washington'da bir araya gelerek yapay zeka düzenlemeleri ve politikaları üzerine ortak bir savunma stratejisi oluşturmayı planlıyor. Bu buluşma, sektördeki düzenleyici risklere karşı koordineli bir yanıt geliştirmeyi amaçlıyor."
+  "ozet": "Açık kaynak AI destekçileri, Washington'da bir araya gelerek yapay zeka düzenlemeleri ve politikaları üzerine ortak bir savunma stratejisi oluşturmayı planlıyor. Bu buluşma, sektördeki düzenleyici risklere karşı koordineli bir yanıt geliştirmeyi amaçlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
@@ -73,7 +78,8 @@
    "araç"
   ],
   "p": 7.0,
-  "ozet": "Fine‑tuning işlemlerinin FLOPs (floating point operations) ile uyumsuzluğu, gerçek eğitim süresinin teorik FLOPs hesabından daha uzun olmasına yol açar. Bunun nedeni veri aktarım gecikmeleri, bellek sınırlamaları ve optimizasyon eksiklikleridir; bu da kaynak planlamasını zorlaştırır."
+  "ozet": "Fine‑tuning işlemlerinin FLOPs (floating point operations) ile uyumsuzluğu, gerçek eğitim süresinin teorik FLOPs hesabından daha uzun olmasına yol açar. Bunun nedeni veri aktarım gecikmeleri, bellek sınırlamaları ve optimizasyon eksiklikleridir; bu da kaynak planlamasını zorlaştırır.",
+  "mail": true
  },
  {
   "date": "2026-12-25",
