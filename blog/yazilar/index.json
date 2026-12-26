@@ -1,5 +1,15 @@
 [
  {
+  "slug": "rnn",
+  "title": "RNN: bir ağa hafıza nasıl takılır?",
+  "date": "2026-12-26",
+  "tags": [
+   "yapay zekâ",
+   "sinir ağları"
+  ],
+  "summary": "Aynı ağ bir görevde unutmayı, öbüründe hatırlamayı kendisi öğreniyor. Sonra 20 kelimelik bir cümlede takılıyor."
+ },
+ {
   "slug": "7-arti-5",
   "title": "7+5= yazınca ne olur?",
   "date": "2026-12-26",
