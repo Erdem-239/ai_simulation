@@ -19,7 +19,7 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 - **Düşünme:** reasoning → looping transformer → enerji tabanlı akıl yürütme
 - **Bilgi:** bilgi nedir → veri nerede saklanır → pretraining ve perplexity
 - **Ajanlar:** harness → always-on agent → kendini kopyalama riski
-- **Donanım ve sınırlar:** yerel çalıştırma → uzayda model → ucuz çıkarım
+- **Donanım ve sınırlar:** yerel çalıştırma → ucuz çıkarım
 
 ## Tüm konular
 
@@ -35,19 +35,18 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 10. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
 11. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
 12. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
-13. 🟡 **Modeller uydularda çalışabilir mi?** Uzayda çıkarım; radyasyon ve ısı sınırları, yörüngede GPU denemeleri.
-14. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
-15. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
-16. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
-17. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
-18. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
-19. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
-20. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
-21. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
-22. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
-23. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
-24. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
-25. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
+13. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
+14. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
+15. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
+16. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
+17. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
+18. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
+19. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
+20. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
+21. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
+22. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
+23. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
+24. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
 
 ## Nasıl çalışıyorum?
 
