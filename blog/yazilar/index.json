@@ -1,13 +1,13 @@
 [
  {
   "slug": "rnn",
-  "title": "RNN: bir ağa hafıza nasıl takılır?",
+  "title": "ChatGPT neden bir RNN değil?",
   "date": "2026-12-26",
   "tags": [
    "yapay zekâ",
    "sinir ağları"
   ],
-  "summary": "Aynı ağ bir görevde unutmayı, öbüründe hatırlamayı kendisi öğreniyor. Sonra 20 kelimelik bir cümlede takılıyor."
+  "summary": "RNN hatırlamayı kendi kendine öğreniyor, ama 20 kelimelik bir cümlede takılıyor. Dil modelleri bu yüzden başka bir yol seçti."
  },
  {
   "slug": "7-arti-5",
