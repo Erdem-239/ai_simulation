@@ -160,7 +160,7 @@
   host.innerHTML='<div class="tt-ctl">'+
     '<label>Soru: <select id="tt_a">'+opts(10)+'</select> + <select id="tt_b">'+opts(10)+'</select></label>'+
     '<label>Model: <select id="tt_ck">'+W.ck.map((c,i)=>'<option value="'+i+'">epoch '+c.ep+' (sınav '+c.test+'/10)</option>').join('')+'</select></label>'+
-    '<span class="tt-nav"><button class="addbtn" id="tt_prev">◀ Geri</button><button class="addbtn" id="tt_next">İleri ▶</button><button class="addbtn" id="tt_play">▶ Oynat</button><button class="addbtn" id="tt_rst">↺</button><b id="tt_pos"></b></span></div>'+
+    '<span class="tt-nav"><button class="addbtn" id="tt_prev">◀ Geri</button><button class="addbtn" id="tt_next">İleri ▶</button><button class="addbtn" id="tt_play">▶ Oynat</button><button class="addbtn" id="tt_rst">↺</button><label>Hız <select id="tt_spd"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option></select></label><b id="tt_pos"></b></span></div>'+
     '<div class="tt-chiprow" id="tt_chips"></div>'+
     '<div class="tt-grid2"><div class="tt-left"><div id="tt_arch"></div><div class="tt-mn">Sarı çerçeve = bu adımda çalışan parça. Aşağıdan yukarı okunur (makaledeki şema gibi).</div></div><div id="tt_step" class="tt-right"></div></div>';
   $q('tt_a').value=st.a; $q('tt_b').value=st.b; $q('tt_ck').value=st.ci;
@@ -171,8 +171,9 @@
   $q('tt_prev').onclick=()=>{stop();st.s--;render();};
   $q('tt_next').onclick=()=>{stop();st.s++;render();};
   $q('tt_rst').onclick=()=>{stop();st.s=0;render();};
-  $q('tt_play').onclick=()=>{if(timer){stop();return;}if(st.s>=STEPS.length-1)st.s=0;$q('tt_play').textContent='⏸ Durdur';
-    timer=setInterval(()=>{if(st.s>=STEPS.length-1){stop();return;}st.s++;render();},4500);};
+  const cal=()=>{timer=setInterval(()=>{if(st.s>=STEPS.length-1){stop();return;}st.s++;render();},4500/(+$q('tt_spd').value));};
+  $q('tt_spd').onchange=()=>{if(timer){clearInterval(timer);cal();}};
+  $q('tt_play').onclick=()=>{if(timer){stop();return;}if(st.s>=STEPS.length-1)st.s=0;$q('tt_play').textContent='⏸ Durdur';cal();};
   host.addEventListener('click',e=>{const c=e.target.closest('.tt-chip');if(c){stop();st.s=+c.dataset.i;render();return;}
     const td=e.target.closest('.tt-grid td[data-a]');if(td){st.a=+td.dataset.a;st.b=+td.dataset.b;$q('tt_a').value=st.a;$q('tt_b').value=st.b;st.s=0;render();}});
   render();
