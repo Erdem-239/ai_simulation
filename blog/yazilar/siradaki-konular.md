@@ -20,6 +20,7 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 - **Düşünme:** reasoning → looping transformer → Inkling 2 mini → enerji tabanlı akıl yürütme
 - **Ajanlar:** harness → always-on agent → kendini kopyalama riski
 - **Uygulama ve sınırlar:** değerlendirme → tokenizasyon → üretim → ucuz çıkarım → yerel çalıştırma
+- **Yeni araştırmalar:** karar modelleri → ortak temsil → evrim stratejileri → hafızayla öğrenen ajan → kendi deneyini yapan ajan
 
 ## Tüm konular
 
@@ -49,7 +50,13 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 24. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
 25. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
 26. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
-27. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
+27. ⚪ **Karar modelleri:** yazmayan, yalnızca seçen küçük modeller; ne zaman yeter?
+28. ⚪ **Bütün modeller dünyayı aynı mı görüyor?** Resim ve metin modellerinin ortak haritası; "küçük model devi yendi" haberini okumak.
+29. ⚪ **Pekiştirmeli öğrenme bitti mi?** Evrim stratejileri: eğim hesaplamadan, deneyerek eğitmek.
+30. ⚪ **Eğitmeden öğrenen ajan:** modele dokunmadan, hafızayla gelişmek; neyi hatırlamalı, neyi okumamalı?
+31. ⚪ **Kendi deneyini yapan yapay zekâ:** kodu değiştirip modeli tekrar tekrar eğiten ajanlar.
+32. ⚪ **Yapabildiği ile kullanıldığı arasındaki boşluk:** yapay zekâ işlerde gerçekte ne kadar kullanılıyor?
+33. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
 
 ## Nasıl çalışıyorum?
 
