@@ -24,7 +24,7 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 
 ## Tüm konular
 
-1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan. Yazısı hazırlanıyor.
+1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan.
 2. 🟢 **LSTM:** kapılar, hücre durumu, "gradyan otobanı".
 3. 🟢 **Attention:** dikkat neden gerekti? Tek nota sığmayan cümleden "her kelimeye dönüp bak" fikrine; formülsüz.
 4. 🟢 **Q/K/V:** dikkat nasıl hesaplanıyor? Sorgu, anahtar, değer; neden ayrı üç tablo?
