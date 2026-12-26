@@ -37,17 +37,19 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 12. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
 13. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
 14. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
-15. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
-16. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
-17. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
-18. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
-19. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
-20. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
-21. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
-22. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
-23. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
-24. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
-25. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
+15. 🟢 **RAG:** modele bilgiyi dışarıdan getirmek; arama neden modelden daha önemli?
+16. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
+17. 🟢 **Fine tuning:** modele bilgi mi, davranış mı öğretiyoruz? LoRA; RAG ile farkı.
+18. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
+19. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
+20. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
+21. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
+22. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
+23. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
+24. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
+25. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
+26. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
+27. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
 
 ## Nasıl çalışıyorum?
 
