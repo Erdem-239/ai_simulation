@@ -491,7 +491,7 @@ function inkling2(){const L=[],K='ik';
   mkP(L,K,'Emb','Token tablosu','Emb (kim)','in',40,16,'≈200.000 × 2304',"Minik GPT'deki E ile aynı fikir. Model boyutu 2304 (şemada yazıyor). Konum tablosu YOK: konum bilgisi sonradan Q·K skoruna öğrenilmiş göreli yanlılık olarak girer.");
   mkP(L,K,'x','x = Emb + Embedding RMSNorm','x','in',10,16,'T × 2304',"Şemada token gömmesinden hemen sonra bir «Embedding RMSNorm» var: ölçek dengelenir, yeni bilgi eklenmez. Bu x, derinlik karışımının (AttnRes) kaynaklarından biri olarak saklanır.");
   mkP(L,K,'ar1','AttnRes mix (derinlik karışımı)','AttnRes mix','att',10,16,'T × 2304',"Standart transformer'da katman çıktıları tek bir toplam akışa eklenir. Burada her katmanın girişi, DERİNLİK kaynaklarından (token gömmeleri + önceki blokların toplamları) öğrenilmiş dikkatle karıştırılır. 4 AttnRes bloğu × 6 katman. Ayrıntı şemadan okundu; ağırlıkların içeriği ölçülmedi.");
-  mkP(L,K,'msg1','Mesaj kapıları: Q, K, V','mesaj kapıları','att',10,16,'T × 2304',"YALNIZ döngü çekirdeğinin 2. ve 3. geçişinde var (Prelude ve Coda'da yok). Bir önceki geçişin blok toplamları (Blok 2 ve Blok 3) «mesaj» olarak okunur: katman başına 4 öğrenilmiş sorgu (Q, K, V ve MoE girişi için), kapı rank 64, tanh; formül (1 − f)·x + g·m.");
+  mkP(L,K,'msg1','Mesaj kapıları: Q, K, V','mesaj kapıları','att',10,16,'T × 2304',"YALNIZ döngü çekirdeğinin 2. ve 3. geçişinde var (Prelude ve Coda'da yok). Bir önceki geçişin blok toplamları (Blok 2 ve Blok 3) «mesaj» olarak okunur: katman başına 4 öğrenilmiş sorgu (Q, K, V ve MoE girişi için), kapı rank 64, tanh; formül (1 − f)·x + g·m. Her geçiş Prelude çıktısından YENİDEN başladığı için önceki geçişin bulgusu yalnız bu kapılardan gelir.");
   mkP(L,K,'rms1','RMSNorm 1','RMSNorm','norm',10,16,'T × 2304',"Attention alt-bloğunun girişinde ölçek dengeleme (şemada «RMSNorm 1»).");
   mkP(L,K,'Wq','W_Q','W_Q','att',16,16,'2304 × (24 × d_kafa)',"24 sorgu kafası. Kafa boyutu şemada yazmıyor; bu yüzden sütun sayısı «24 × d_kafa» olarak bırakıldı.");
   mkP(L,K,'Wk','W_K','W_K','att',16,8,'2304 × (8 × d_kafa)',"Yalnız 8 anahtar kafası: 3 sorgu kafası aynı K'yı paylaşır (grup başına 3).");
@@ -528,7 +528,7 @@ function inkling2(){const L=[],K='ik';
   ['ar1','msg1','cv1','ar2','msg2','cv2'].forEach(id=>{const p=L.find(q=>q.id===id);p.short+=' ✦';p.desc="✦ Yalnız Inkling'de: sitedeki diğer modellerde bu parça yok. "+p.desc});
   return {key:'ik',btn:'Inkling 2 Mini (2026)',parts:L,two:false,
     cols:[['tok'],['Emb'],['x'],['ar1'],['msg1'],['rms1'],['Wq','Wk','Wv'],['qT','kT','vT'],['qkn','rpb'],['qS','kS','vS'],['heads'],['aT'],['oS'],['cat'],['Wo'],['cv1'],['add1'],['ar2'],['msg2'],['rms2'],['Wr'],['topk'],['Wgate','Wup'],['swi'],['Wdown'],['mix'],['cv2'],['add2'],['lnf'],['head'],['logits'],['next']],
-    blocks:[[3,27]],blockHtml:['KATMAN × 24 → 48 ziyaret<small>Prelude 6 katman bir kez · DÖNGÜ ÇEKİRDEĞİ 12 katman aynı ağırlıkla 3 geçiş (mesaj kapılı) · Coda 6 katman bir kez</small>'],
+    blocks:[[3,27]],blockHtml:['KATMAN × 24 → 48 ziyaret<small>Prelude 6 katman bir kez · DÖNGÜ ÇEKİRDEĞİ 12 katman aynı ağırlıkla 3 geçiş; her geçiş Prelude çıktısından yeniden başlar, öncekinin bulgusu mesaj kapısından girer · Coda 6 katman bir kez</small>'],
     asm:'Inkling 2 Mini<small>26,4 milyar toplam, 3,4 aktif, 5,4 etkin</small>',title:'Döngülü MoE: Inkling 2 Mini şeması',
     sub:'Thinking Machines Lab, 20 Kasım 2026, açık ağırlıklı. Çizim, modelin yayımlanan şemasına (model kartı, config ve Transformers uygulamasından derlenmiş) dayanıyor: 24 fiziksel katman (6 + 12×3 + 6 = 48 ziyaret), 128 uzman / 8 seçilen / 0 paylaşılan, 24 sorgu / 8 K-V kafası, 5:1 kayan pencere-global dikkat, öğrenilmiş göreli konum yanlılığı, kısa konvolüsyon, derinlik karışımı (AttnRes) ve geçişler arası mesaj kapıları. Kafa boyutu ve pencere boyutu şemada yazmadığı için çizimde sayılmadı. Şekiller gerçek, renkli sayılar şematik. Çizimde kayan pencere/global ayrımı ve döngünün 3 geçişi tek katman sütunuyla gösterilir. ✦ = sitedeki diğer modellerde olmayan parça.'}}
 function decTokCv(){const T=['<s>','1','2'],S=['başla','üretildi','üretildi'],c=cv(480,100),g=c.getContext('2d');g.fillStyle='#161b26';g.fillRect(0,0,480,100);
@@ -763,7 +763,7 @@ Object.assign(CARRY,{ik:Object.assign({},CARRY.q3,{
  head:'Son satırı sözlükteki her token ile karşılaştıran çıkış tablosu; ardından logit softcap.'})});
 Object.assign(FAQ,{ik:{
  ar1:'AttnRes «residual yok» demek değil: artık bağlantı (⊕) hâlâ var. Fark, her katmanın girişinin tek bir toplam yerine, derinlik kaynaklarından öğrenilmiş dikkatle karıştırılması. Bu bölümü şemadan okudum; ağırlıkların gerçekte ne öğrendiğini ölçmedik.',
- msg1:'«Mesaj» ayrı bir tablo ya da token değil: bir önceki geçişin blok toplamı (Blok 2 ve Blok 3), kapıyla mevcut geçişe karıştırılan bir vektör. Formül (1 − f)·x + g·m: kapı g ne kadar açıksa o kadar mesaj girer.',
+ msg1:'«Mesaj» ayrı bir tablo ya da token değil: bir önceki geçişin blok toplamı (Blok 2 ve Blok 3), kapıyla mevcut geçişe karıştırılan bir vektör. Formül (1 − f)·x + g·m: kapı g ne kadar açıksa o kadar mesaj girer. «2. geçiş 1. geçişin çıktısından devam eder» sanılır; hayır, her geçiş Prelude çıktısından yeniden başlar, önceki geçiş yalnız bu mesajla hatırlanır.',
  rpb:'Burada RoPE YOK. Konum, skora eklenen öğrenilmiş bir yanlılık. Bu yüzden Q ve K döndürülmez; uzaklık bilgisi doğrudan skor tablosuna yazılır.',
  heads:'Kayan pencere + global (5:1): 6 katmanlık her blokta 5 katman yalnız yakın geçmişe bakar, 1 katman tüm geçmişe. Pencere boyutunu şemadan okuyamadım. 7+5= gibi kısa istemlerde maske fark yaratmaz.',
  cv1:'«Kısa konvolüsyon» attention değil: sabit boyutlu (4) küçük bir pencerede komşu token\'ları karıştıran ucuz bir işlem. Sitedeki diğer modellerde yok.',
@@ -1279,7 +1279,7 @@ Object.entries({
  up:"128 uzmanın her birinde W_gate ve W_up (kapılı ikili yol, ara boyut 1152); token başına yalnız 8 uzman çalışır.",
  act:"Seçilen 8 uzmanda kapılı aktivasyon (SwiGLU; softcapped SiLU).",
  down:"Her uzmanda W_down; 8 uzmanın çıktısı router yüzdeleriyle toplanır; ardından kısa konvolüsyon.",
- res2:"Katman çıktısı bir sonrakine girer; 24 fiziksel katman, döngü çekirdeği 3 geçiş: 48 ziyaret.",normf:"Final Block AttnRes + son RMSNorm.",
+ res2:"Katman çıktısı bir sonrakine girer; 24 fiziksel katman, döngü çekirdeği 3 geçiş: 48 ziyaret. Geçiş bitince 2. ve 3. geçiş, son çıktıdan değil Prelude çıktısından yeniden başlar.",normf:"Final Block AttnRes + son RMSNorm.",
  head:"≈200.000 sözlüğe çıkış tablosu + logit softcap (30); girişten ayrı olup olmadığı şemadan belli değil.",logits:"T × sözlük: her konum için skor satırı.",
  next:"Örnek bir token seçilir ve diziye eklenir.",
  mem:NOENC,dtok:NODTOK,cross:NOCROSS
@@ -1294,7 +1294,7 @@ INK.facts=['≈200 bin parça','2304','24 sorgu / 8 K-V (gruplu sorgu dikkati)',
   "<b>24 sorgu kafası</b> × T×T, maske + öğrenilmiş göreli yanlılık. Çoğu katman kayan pencereli, her blokta bir katman global (5:1).",
   "24 kafa birleşir, W_O ile model boyutuna döner, <b>kısa konvolüsyondan</b> (çekirdek 4) geçer, residual eklenir.",
   "FFN yerine <b>uzman karışımı (MoE)</b>: derinlik karışımı + mesaj → RMSNorm → <b>router</b> her token için 128 uzmana puan verir → <b>en iyi 8</b> → kapılı FFN'ler → router yüzdeleriyle toplanır. Paylaşılan uzman yok.",
-  "Kısa konvolüsyon + residual: katman biter. <b>12 katmanlık döngü çekirdeği bu adımlardan 3 kez geçer</b> (aynı ağırlık, mesaj kapılarıyla); Prelude ve Coda birer kez. Toplam 24 saklı katmandan 48 ziyaret.",
+  "Kısa konvolüsyon + residual: katman biter. <b>12 katmanlık döngü çekirdeği bu adımlardan 3 kez geçer</b> (aynı ağırlık); her geçiş Prelude çıktısından yeniden başlar, önceki geçişin bulgusu mesaj kapılarından gelir. Prelude ve Coda birer kez. Toplam 24 saklı katmandan 48 ziyaret.",
   "Final Block AttnRes + son RMSNorm, çıkış tablosu ve logit softcap (30): her konum için ≈200.000 skor.",
   "Aynı: skor → yüzde → seç → ekle → tekrar."];
  TOUR.forEach((st,i)=>{st.ids.ik=ids[i];st.txt.ik=txt[i]});
