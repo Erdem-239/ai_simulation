@@ -392,8 +392,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   const cv=document.getElementById('cosmos');if(!cv)return;const g=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=Math.random;
   const gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
-  let W=0,H=0,docH=1,dpr=Math.min(devicePixelRatio||1,2),stars=[],gals=[],shoot=null,nextShoot=3500,bhSpr=null,band=[],mw=null;
-  const R0=64;
+  let W=0,H=0,docH=1,dpr=Math.min(devicePixelRatio||1,2),stars=[],gals=[],shoot=null,nextShoot=3500,mw=null;
   // Gökada: Andromeda gibi — mor-mavi hale, parlak çekirdek, üstel yoğunluklu disk, halka, toz şeritleri
   function galaxy(S,hue){
     const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=S/2;x.globalCompositeOperation='lighter';
@@ -458,23 +457,55 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     const fh=x.createLinearGradient(0,0,bw,0);fh.addColorStop(0,'rgba(0,0,0,1)');fh.addColorStop(.2,'rgba(0,0,0,0)');fh.addColorStop(.8,'rgba(0,0,0,0)');fh.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=fh;x.fillRect(0,0,bw,bh);
     return c;
   }
-  function bh(){
-    const S=R0*16,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=S/2,R=R0;
-    let gr=x.createRadialGradient(m,m,R*.8,m,m,R*7.2);gr.addColorStop(0,'rgba(255,236,232,.30)');gr.addColorStop(.22,'rgba(255,190,190,.14)');gr.addColorStop(.6,'rgba(190,140,170,.05)');gr.addColorStop(1,'rgba(150,110,140,0)');x.fillStyle=gr;x.fillRect(0,0,S,S);
-    x.globalCompositeOperation='lighter';x.lineCap='round';
-    const wisp=half=>{for(let i=0;i<34;i++){const t=rnd(),rx=R*(2.4+4.4*rnd()),ry=R*(.012+.1*t*rnd()),y=(rnd()-.5)*R*.05,a=.1+.38*(1-t)*rnd(),lg=x.createLinearGradient(m-rx,0,m+rx,0);
-      lg.addColorStop(0,'rgba(255,200,190,0)');lg.addColorStop(.28,'rgba(255,215,205,'+a+')');lg.addColorStop(.5,'rgba(255,245,240,'+Math.min(.9,a*1.7)+')');lg.addColorStop(.72,'rgba(255,215,205,'+a+')');lg.addColorStop(1,'rgba(255,200,190,0)');
-      x.strokeStyle=lg;x.lineWidth=.8+rnd()*2.4;x.beginPath();x.ellipse(m,m+y,rx,ry,0,half?Math.PI:0,half?6.2832:Math.PI);x.stroke()}};
-    wisp(true);
-    x.shadowColor='rgba(255,215,210,.9)';x.shadowBlur=14;
-    for(let i=0;i<18;i++){const t=i/17;x.strokeStyle='rgba(255,'+Math.round(244-34*t)+','+Math.round(238-54*t)+','+(.5-.36*t)+')';x.lineWidth=R*(.075+.05*(1-t));x.beginPath();x.ellipse(m,m,R*(1.13+2.1*t),R*(1.13+.9*t),0,Math.PI,6.2832);x.stroke()}
-    for(let i=0;i<12;i++){const t=i/11;x.strokeStyle='rgba(255,'+Math.round(240-40*t)+','+Math.round(232-60*t)+','+(.42-.3*t)+')';x.lineWidth=R*(.07+.04*(1-t));x.beginPath();x.ellipse(m,m,R*(1.13+.95*t),R*(1.13+.85*t),0,0,Math.PI);x.stroke()}
-    x.shadowBlur=0;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.beginPath();x.arc(m,m,R,0,6.2832);x.fill();
-    x.globalCompositeOperation='lighter';x.shadowColor='rgba(255,230,225,.9)';x.shadowBlur=10;x.strokeStyle='rgba(255,245,240,.85)';x.lineWidth=R*.03;x.beginPath();x.arc(m,m,R*1.025,0,6.2832);x.stroke();x.shadowBlur=0;
-    wisp(false);
-    const lg=x.createLinearGradient(m-R*5,0,m+R*5,0);lg.addColorStop(0,'rgba(255,220,210,0)');lg.addColorStop(.3,'rgba(255,235,228,.55)');lg.addColorStop(.5,'rgba(255,252,250,1)');lg.addColorStop(.7,'rgba(255,235,228,.55)');lg.addColorStop(1,'rgba(255,220,210,0)');
-    x.strokeStyle=lg;x.lineWidth=R*.06;x.shadowColor='rgba(255,230,225,.9)';x.shadowBlur=12;x.beginPath();x.ellipse(m,m+R*.02,R*5,R*.035,0,0,Math.PI);x.stroke();
-    return c;
+  /* ---- Uzaktaki gök cisimleri: pulsar, mercekleyen kara delik, bulutsu, küme, çift yıldız, kuyruklu yıldız ---- */
+  let UZ={},nebS=null,kumS=null,arka=[],kuy=null,nextKuy=9000;
+  window.__gok={yer:k=>UZ[k]&&yer(UZ[k][0],UZ[k][1],0),kuyruklu:()=>{kuy=null;nextKuy=0},kuy:()=>kuy};
+  const yer=(fx,fy,p)=>[fx*W,(((fy*H+60-scrollY*p)%(H+120))+H+120)%(H+120)-60];
+  const isik=(x,y,r,c,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+c+','+a+')');q.addColorStop(.3,'rgba('+c+','+a*.35+')');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
+  function uzakKur(){
+    const m=W<600;UZ=m?{pul:[.11,.135],kum:[.235,.2],mer:[.85,.165],neb:[.09,.74],cift:[.9,.765],E:13}:{pul:[.085,.16],kum:[.265,.165],mer:[.79,.2],neb:[.065,.86],cift:[.95,.63],E:21};
+    const sp=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n*2;const x=c.getContext('2d');x.scale(2,2);x.translate(n/2,n/2);f(x);return c};
+    // gezegenimsi bulutsu: içte turkuaz oksijen, dışta kırmızı hidrojen, ortada ölen yıldız
+    nebS=sp(64,x=>{x.globalCompositeOperation='lighter';x.rotate(-.5);x.scale(1,.78);let q=x.createRadialGradient(0,0,0,0,0,30);
+      [[0,'70,190,200',.2],[.3,'70,200,200',.34],[.48,'120,225,170',.6],[.6,'240,190,110',.55],[.74,'225,90,70',.4],[1,'170,40,60',0]].forEach(k=>q.addColorStop(k[0],'rgba('+k[1]+','+k[2]+')'));x.fillStyle=q;x.beginPath();x.arc(0,0,30,0,6.283);x.fill();
+      for(let i=0;i<90;i++){const a=rnd()*6.283,r=12+rnd()*11,X=Math.cos(a)*r,Y=Math.sin(a)*r,R=3+rnd()*5,b=x.createRadialGradient(X,Y,0,X,Y,R);b.addColorStop(0,'rgba(255,'+(150+rnd()*90|0)+',140,'+rnd()*.13+')');b.addColorStop(1,'rgba(255,160,120,0)');x.fillStyle=b;x.fillRect(X-R,Y-R,2*R,2*R)}
+      x.fillStyle='rgba(235,245,255,.95)';x.beginPath();x.arc(0,0,.9,0,6.283);x.fill()});
+    // küresel küme: ortaya doğru sıklaşan yaşlı yıldızlar
+    kumS=sp(76,x=>{x.globalCompositeOperation='lighter';const q=x.createRadialGradient(0,0,0,0,0,30);q.addColorStop(0,'rgba(255,225,180,.3)');q.addColorStop(.35,'rgba(255,215,170,.1)');q.addColorStop(1,'rgba(255,210,170,0)');x.fillStyle=q;x.fillRect(-38,-38,76,76);
+      for(let i=0;i<300;i++){const a=rnd()*6.283,r=36*Math.pow(rnd(),1.9),z=.35+rnd()*.65;x.fillStyle=(rnd()<.25?'rgba(190,215,255,':'rgba(255,228,190,')+(.35+rnd()*.6)+')';x.fillRect(Math.cos(a)*r,Math.sin(a)*r,z,z)}});
+    // kara deliğin arkasından geçen küçük gökadanın noktaları (E birimiyle)
+    arka=[];for(let i=0;i<110;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.8)*.42;arka.push([Math.cos(a)*r,Math.sin(a)*r*.6,rnd()])}
+  }
+  // Einstein halkası yarıçapı E olan nokta mercek: b uzaklığındaki kaynağın iki görüntüsü (b ± √(b²+4E²))/2
+  function uzak(t,s,bx,by,E){
+    const T=reduce?0:t/1000,m=W<600,k=m?.72:1;let P;
+    g.globalCompositeOperation='lighter';
+    if(by>-E*4&&by<H+E*4){
+      const ph=T*6.283/52+(reduce?1.35:.6),sx=2.7*Math.cos(ph),sy=.16+.1*Math.sin(ph*.5);g.lineCap='round';
+      for(const q of arka){const ux=sx+q[0],uy=sy+q[1],u=Math.max(.02,Math.hypot(ux,uy)),w=Math.sqrt(u*u+4),an=Math.atan2(uy,ux),mu=(u*u+2)/(u*w);
+        for(const sg of [1,-1]){const th=(u+sg*w)/2,al=Math.min(1,Math.abs(mu+sg)*.5);if(al<.03)continue;const d=Math.min(.55,.05/u),A=sg>0?an:an+Math.PI;
+          g.strokeStyle=q[2]<.5?'rgba(255,190,120,'+.11*al+')':'rgba(255,150,170,'+.09*al+')';g.lineWidth=m?1.3:1.9;g.beginPath();g.arc(bx,by,Math.abs(th)*E,A-d,A+d);g.stroke()}}
+      // gölge + foton halkası (bize doğru dönen yan daha parlak)
+      g.globalCompositeOperation='source-over';const r=E*.5;let q=g.createRadialGradient(bx,by,r*.8,bx,by,r*1.25);q.addColorStop(0,'#000');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(bx,by,r*1.25,0,6.283);g.fill();
+      g.globalCompositeOperation='lighter';q=g.createLinearGradient(bx-r,by,bx+r,by);q.addColorStop(0,'rgba(255,225,190,.7)');q.addColorStop(1,'rgba(255,140,80,.2)');g.strokeStyle=q;g.lineWidth=m?.7:1;g.beginPath();g.arc(bx,by,r,0,6.283);g.stroke();}
+    // pulsar: 1,3 sn'de bir dönen iki ışın; ışın bize dönünce çakar
+    P=yer(UZ.pul[0],UZ.pul[1],.1);{const f=T*6.283/1.3+.9,L=30*k,ct=Math.cos(f),vx=Math.sin(f)*L,vy=ct*L*.3,co=Math.cos(-.55),si=Math.sin(-.55),dx=vx*co-vy*si,dy=vx*si+vy*co,fl=Math.pow(Math.max(0,ct),14);
+      for(const sg of [1,-1]){const ex=P[0]+dx*sg,ey=P[1]+dy*sg,n=Math.hypot(dx,dy)||1,ox=-dy/n*2.6*k,oy=dx/n*2.6*k,q=g.createLinearGradient(P[0],P[1],ex,ey);q.addColorStop(0,'rgba(170,205,255,.6)');q.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=q;g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(ex+ox,ey+oy);g.lineTo(ex-ox,ey-oy);g.closePath();g.fill()}
+      isik(P[0],P[1],(5+15*fl)*k,'200,222,255',.45+.55*fl);g.fillStyle='rgba(255,255,255,'+(.6+.4*fl)+')';g.beginPath();g.arc(P[0],P[1],1.2,0,6.283);g.fill()}
+    // bulutsu ve küme
+    P=yer(UZ.neb[0],UZ.neb[1],.08);g.globalAlpha=.75;g.drawImage(nebS,P[0]-32*k,P[1]-32*k,64*k,64*k);
+    P=yer(UZ.kum[0],UZ.kum[1],.07);g.globalAlpha=.95;g.drawImage(kumS,P[0]-38*k,P[1]-38*k,76*k,76*k);g.globalAlpha=1;
+    // çift yıldız: ortak kütle merkezi çevresinde; ağır mavi yakında, hafif turuncu uzakta
+    P=yer(UZ.cift[0],UZ.cift[1],.09);{const f=T*6.283/9+.7,R=11*k,cx=Math.cos(f),cy=Math.sin(f)*.5;
+      isik(P[0]-cx*R*.35,P[1]-cy*R*.35,9*k,'165,200,255',.95);isik(P[0]+cx*R*.9,P[1]+cy*R*.9,6*k,'255,170,95',.95);
+      g.fillStyle='#fff';g.fillRect(P[0]-cx*R*.35-.8,P[1]-cy*R*.35-.8,1.6,1.6);g.fillRect(P[0]+cx*R*.9-.6,P[1]+cy*R*.9-.6,1.2,1.2)}
+    // kuyruklu yıldız: arada bir; kuyruk hep ortadaki ışıktan (gözden) uzağa bakar
+    if(!reduce){if(!kuy&&t>nextKuy){const l=rnd()<.5;kuy={x:l?-40:W+40,y:H*(.1+rnd()*.25),vx:(l?1:-1)*W*1.12,vy:H*(.12+rnd()*.3),t0:t,d:m?15000:21000}}
+      if(kuy){const q=(t-kuy.t0)/kuy.d;if(q>1){kuy=null;nextKuy=t+38000+rnd()*45000}else{
+        const x=kuy.x+kuy.vx*q,y=kuy.y+kuy.vy*q*q,cr=coreEl.getBoundingClientRect(),ux=x-cr.left-cr.width/2,uy=y-cr.top-cr.height/2,n=Math.hypot(ux,uy)||1,ex=ux/n,ey=uy/n,al=Math.min(1,q*8,(1-q)*8),Lk=(60+70*Math.min(1,260/n))*k;
+        const kr=(aci,uz,gen,c,a)=>{const c2=Math.cos(aci),s2=Math.sin(aci),fx=ex*c2-ey*s2,fy=ex*s2+ey*c2,X=x+fx*uz,Y=y+fy*uz,gr=g.createLinearGradient(x,y,X,Y);gr.addColorStop(0,'rgba('+c+','+a*al+')');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.beginPath();g.moveTo(x-fy*1.2,y+fx*1.2);g.lineTo(X-fy*gen,Y+fx*gen);g.lineTo(X+fy*gen,Y-fx*gen);g.lineTo(x+fy*1.2,y-fx*1.2);g.closePath();g.fill()};
+        kr(0,Lk*1.25,3,'130,185,255',.5);kr(kuy.vx>0?.2:-.2,Lk*.85,8*k,'255,225,180',.3);isik(x,y,8*k,'215,240,255',.9*al)}}}
+    g.globalCompositeOperation='source-over';
   }
   function build(){
     W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;docH=document.documentElement.scrollHeight;
@@ -490,9 +521,8 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       {sc:.8,cx:.3,cy:.8,size:480*k,tilt:.2,sq:.7,spin:.003,al:.4,p:.15,h:0}
     ];
     gals.forEach(o=>{o.spr=galaxy(Math.round(o.size),o.h)});
-    if(!bhSpr)bhSpr=bh();
     mw=milky();
-    net();band=[];for(let i=0;i<110;i++)band.push({a:rnd()*6.28,r:1.5+rnd()*1.7,al:.5+rnd()*.5});
+    net();uzakKur();
   }
   function draw(t){
     const s=scrollY,maxS=Math.max(1,docH-H);
@@ -562,30 +592,19 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       if(e<.01)return;const P=window.__sky.pos(o),x=P[0]+.5,y=P[1]+.5,r=16+50*e,q=g.createRadialGradient(x,y,0,x,y,r);
       q.addColorStop(0,'rgba(255,255,255,'+e+')');q.addColorStop(.12,'rgba(255,255,255,'+.85*e+')');q.addColorStop(.35,'rgba(200,220,255,'+.32*e+')');q.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)});
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
-    // kara delik konumu (yıldızlar çevresinde bükülür)
-    const r=Math.max(8,Math.min(W,H)*(W<600?.015:.013)),bx=W*(W<600?.82:.88),by=H*.17+(0-s)*.25,Rl=0;
+    // kara delik: arkasındaki yıldızların görüntüsü kayar, yakındakilerin içte ikinci görüntüsü belirir
+    const E=UZ.E,mP=yer(UZ.mer[0],UZ.mer[1],.05),bx=mP[0],by=mP[1],Rl=E*7;
     const PZ=[.05,.12,.25];let lh=-1;
     for(const st of stars){
       let y=(((st.y*H-s*PZ[st.z])%H)+H)%H,x=st.x*W;
-      const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy);
-      if(d<Rl){if(d<r*1.05)continue;const sh=Math.pow(1-d/Rl,2)*Rl*.35;x+=dx/d*sh;y+=dy/d*sh}
+      const dx=x-bx,dy=y-by;let i2=0,k2=0;
+      if(dx<Rl&&dx>-Rl&&dy<Rl&&dy>-Rl){const d=Math.hypot(dx,dy)||.01;if(d<Rl){const w=Math.sqrt(d*d+4*E*E),kes=Math.min(1,(Rl-d)/(Rl*.35)),u=d/E;k2=(d-w)/2/d;i2=((u*u+2)/(u*Math.sqrt(u*u+4))-1)/2;const k1=1+((d+w)/2/d-1)*kes;x=bx+dx*k1;y=by+dy*k1}}
       g.globalAlpha=st.al*(.55+.45*Math.sin(t/1000*st.sp+st.ph));if(st.h!==lh){lh=st.h;g.fillStyle=lh===215?'rgb(170,200,255)':lh===28?'rgb(255,215,170)':'#fff'}
-      g.fillRect(x,y,st.s,st.s);
+      g.fillRect(x,y,st.s,st.s);if(i2>.05){const o=g.globalAlpha;g.globalAlpha=o*Math.min(1,i2);g.fillRect(bx+dx*k2,by+dy*k2,st.s,st.s);g.globalAlpha=o}
       if(st.z===2&&st.s>2.1){g.globalAlpha*=.35;g.fillRect(x-5,y+st.s/2-.3,12,.6);g.fillRect(x+st.s/2-.3,y-5,.6,12)}
     }
     g.fillStyle='#fff';SKY.forEach((o,i)=>{const P=window.__sky.pos(o);g.globalAlpha=.62*(.55+.45*Math.sin(t/1000*(.9+.3*i)+i*2));g.fillRect(P[0],P[1],1.1,1.1)});g.globalAlpha=1;
-    // kara delik
-    if(false&&by>-r*6&&by<H+r*6){
-      const k=r/R0,S=R0*16;g.globalAlpha=.92;g.drawImage(bhSpr,bx-S*k/2,by-S*k/2,S*k,S*k);g.globalAlpha=1;
-      g.globalCompositeOperation='lighter';
-      for(const b of band){
-        if(!reduce)b.a+=.9/Math.pow(b.r,1.3)*.012;
-        const sn=Math.sin(b.a),x=bx+Math.cos(b.a)*b.r*r,y=by+sn*b.r*r*.095;
-        if(sn<0&&Math.abs(x-bx)<r*1.02)continue;
-        g.fillStyle='rgba(255,'+(215+Math.round(b.al*35))+','+(205+Math.round(b.al*40))+','+b.al*.8+')';g.fillRect(x,y,1.3,1.3);
-      }
-      g.globalCompositeOperation='source-over';
-    }
+    uzak(t,s,bx,by,E);
     // kayan yıldız
     if(!reduce){
       if(!shoot&&t>nextShoot){shoot={x:rnd()*W*.7,y:rnd()*H*.3,vx:W*.3,vy:H*.14,t0:t};nextShoot=t+9000+rnd()*9000}
