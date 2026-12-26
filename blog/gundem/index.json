@@ -1,5 +1,81 @@
 [
  {
+  "date": "2026-12-26",
+  "title": "Neutrino-2: Yeni Nesil Metin Üretim Modeli",
+  "note": "FermionResearch tarafından yayınlanan Neutrino-2, yüksek verimlilik ve düşük parametre sayısıyla metin üretiminde dikkat çekiyor.",
+  "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+  "source": "HF trend model",
+  "tags": [
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Neutrino-2, FermionResearch tarafından geliştirilen yeni nesil bir metin üretim modelidir. Daha büyük parametre sayısı ve verimli mimarisi sayesinde daha tutarlı ve uzun metinler oluşturabilir. Açık kaynak olması, araştırmacıların ve geliştiricilerin model üzerinde çalışmasını kolaylaştırır."
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Inference Cooperative: Dağıtık Çıkarım Platformu",
+  "note": "Açık kaynak topluluğu, büyük modellerin düşük maliyetli ve ölçeklenebilir çıkarımını sağlayan bir çerçeve geliştirdi.",
+  "url": "https://docs.inference.coop/",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 7.0,
+  "ozet": "Inference Cooperative, dağıtık bir çıkarım platformu sunar; farklı donanımlarda modelleri paralel çalıştırarak yanıt süresini ve ölçeklenebilirliği artırır. Platform, büyük ölçekli AI hizmetleri için düşük gecikmeli erişim sağlar."
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Granite Docling V2: Belgeleri Görüntü‑Dil ile Dönüştürme",
+  "note": "Kompakt VLM, belge tarama ve OCR süreçlerini tek adımda yaparak endüstriyel uygulamalara hız kazandırıyor.",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 7.0,
+  "ozet": "Granite Docling V2, belge dönüşümünü görüntü‑dil teknikleriyle gerçekleştiren bir modeldir. Görüntüden metne ve metinden yapısal veri çıkarmada yüksek doğruluk sunar; bu sayede taranmış belgeler otomatik olarak dijitalleştirilebilir."
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Hy4.1-flash: Görüntü‑Metin‑Metin Modeli",
+  "note": "Tencent'in flash mimarisi, görüntü‑metin‑metin görevlerinde hem hız hem de kalite açısından yeni bir çıta koydu.",
+  "url": "https://huggingface.co/tencent/Hy4.1-flash",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "Hy4.1-flash, Tencent'in geliştirdiği görüntü‑metin‑metin modeli olup, bir görseli girdikten sonra ilgili metni ve açıklamayı aynı anda üretir. Flash mimarisi sayesinde düşük gecikme ve yüksek verimlilik sağlar."
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Açık Kaynak AI Destekçileri Washington’da Birleşiyor",
+  "note": "AI politikaları için lobi faaliyetleri, düzenleyici çerçevelerin şekillenmesinde topluluk etkisini gösteriyor.",
+  "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 6.0,
+  "ozet": "Açık kaynak AI destekçileri, Washington'da bir araya gelerek yapay zeka düzenlemeleri ve politikaları üzerine ortak bir savunma stratejisi oluşturmayı planlıyor. Bu buluşma, sektördeki düzenleyici risklere karşı koordineli bir yanıt geliştirmeyi amaçlıyor."
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Fine‑Tuning İşlemlerinin FLOPs ile Uyumsuzluğu",
+  "note": "Makale, ince ayar süresinin FLOPs tahminlerinden neden sapma gösterdiğini açıklayarak verimlilik optimizasyonuna ışık tutuyor.",
+  "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 7.0,
+  "ozet": "Fine‑tuning işlemlerinin FLOPs (floating point operations) ile uyumsuzluğu, gerçek eğitim süresinin teorik FLOPs hesabından daha uzun olmasına yol açar. Bunun nedeni veri aktarım gecikmeleri, bellek sınırlamaları ve optimizasyon eksiklikleridir; bu da kaynak planlamasını zorlaştırır."
+ },
+ {
   "date": "2026-12-25",
   "title": "OpenAI 'A Sonnet for Another Machine' Araştırması",
   "note": "AI ajanlarının yaratıcı ve sosyal davranışlarını inceleyerek uyum ve kontrol konularına yeni bakış açıları sunuyor.",
@@ -3728,7 +3804,8 @@
    "araç",
    "uygulama"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI Economic Research raporunda, işletmelerin büyük akıl yürütme modellerine olan talebinin 7 ay içinde üç katına çıktığı ortaya kondu. Teknik roller ve yüksek performanslı departmanlar bu modelleri daha sık kullanıyor. Model istekleri, genel istek artışının üzerinde büyüdü ve yeni GPT‑5.5, GPT‑5.6 ve GPT‑6 sürümleri bu artışı tetikledi."
  },
  {
   "date": "2026-12-03",
@@ -3740,7 +3817,8 @@
    "güvenlik",
    "araştırma"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Dario Amodei, AI laboratuvarlarının yeni modelleri geliştirmeden önce 60‑90 günlük bir bekleme süresi uygulanmasını önerdi ve bu sürede modelin halka açık olarak kullanılmasını şart koştu. Bu politika, hizalanma çalışmaları, kamu farkındalığı ve şirketler arasındaki rekabetin yavaşlatılması açısından faydalı olabilir."
  },
  {
   "date": "2026-12-03",
@@ -3752,7 +3830,8 @@
    "donanım",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Hugging Face, Google Cloud Marketplace üzerinden organizasyonların bağlanmasını sağlayarak kullanım ücretlerinin Google Cloud faturası üzerinden ödenmesini mümkün kıldı. Bu entegrasyon, özel modeller, veri setleri ve GPU iş yükleri gibi hizmetlerin şirket içinde daha hızlı ve tek bir faturalama sistemiyle yönetilmesini hedefliyor."
  },
  {
   "date": "2026-12-01",
@@ -3764,7 +3843,8 @@
    "bilim",
    "model"
   ],
-  "mail": true
+  "mail": true,
+  "oz_yok": true
  },
  {
   "date": "2026-12-01",
@@ -3776,7 +3856,8 @@
    "uygulama",
    "güvenlik"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "OpenAI ve AWS ortaklığı, kurumsal güvenlik ve üretim AI çözümlerini Amazon Bedrock üzerinden genişletti. GPT‑6 Cyber ve diğer frontier modelleri, JPMorgan Chase gibi müşterilerin kırmızı takım ve penetrasyon testlerinde kullanılacak. Ayrıca, Bedrock Managed Agents ve Codex gibi araçlar da ön izleme aşamasında."
  },
  {
   "date": "2026-12-01",
@@ -3788,7 +3869,8 @@
    "model",
    "açık-model"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Amazon Ergo, yazılım mühendisliği ve ajan tabanlı iş akışları için hızlı ve maliyet etkin bir açık‑ağırlıklı model sunuyor. Model, satranç kurallarını ve ışık yolunu fiziksel doğrulukla üretebiliyor; performans ölçümleri bağımsız lider tahtalarında açık ağırlıklı modeller arasında en iyileri gösteriyor."
  },
  {
   "date": "2026-12-01",
@@ -3800,7 +3882,8 @@
    "model",
    "ses-görüntü"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Kandinsky-ImageSR-2.0, 4 M parametreli bir görüntü‑üzerine‑görüntü süper çözünürlük modeli. 1024×1024 girişte 1‑4 kat büyütme yapabiliyor ve H100 GPU’da 6,02 saniyelik ortalama sürede çalışıyor. Model, farklı kuantizasyon seçenekleri ve Creative ayarlarıyla detay ve hız arasında denge sağlıyor."
  },
  {
   "date": "2026-12-01",
@@ -3812,7 +3895,8 @@
    "ses-görüntü",
    "araç"
   ],
-  "mail": true
+  "mail": true,
+  "ozet": "Memryoshka, akış VLM'ler için eğitim gerektirmeyen, adaptif‑fidelity bir bellek sistemi sunuyor. Görsel tokenlar, iç içe bit akışları olarak saklanıp gerektiğinde daha yüksek detayla geri getirilebiliyor. Aynı bellek bütçesinde tam‑precision bir sistemin doğruluğunu %100'e yakın bir performansla, sadece 7,2 MB depolama ile sağlıyor."
  },
  {
   "date": "2026-12-01",
@@ -3824,77 +3908,7 @@
    "ses-görüntü",
    "araç"
   ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "The Silent Consensus: AI’nın Toplum Üzerindeki Potansiyel Etkileri",
-  "note": "Gelecekteki AI gelişmelerinin sosyal kontrol ve kurumlar üzerindeki etkileri üzerine stratejik bakış.",
-  "url": "https://openai.com/index/the-silent-consensus",
-  "source": "openai.com",
-  "tags": [
-   "araştırma"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "Anthropic Lattice Kriptografi Bulgularının İlk Değerlendirmesi",
-  "note": "Kuantum‑güvenli kriptografi üzerine yeni bulgular, AI‑güvenlik araştırmalarına yön veriyor.",
-  "url": "https://cirg.org/statements/1/",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "Trend Model: baidu/Unlimited-SVG Görsel‑Metin‑Metin Dönüştürücü",
-  "note": "SVG tabanlı görsel‑metin üretiminde yeni bir standart oluşturuyor, tasarım otomasyonunu güçlendiriyor.",
-  "url": "https://huggingface.co/baidu/Unlimited-SVG",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "Will It Render?: Nesne Varlığı İçin Öğrenilmiş Dikkat Yönlendirme",
-  "note": "Metinden videoya modellerde nesne tutarlılığını artırarak görsel kaliteyi iyileştiriyor.",
-  "url": "https://huggingface.co/papers/2611.40949",
-  "source": "HF günün makalesi",
-  "tags": [
-   "ses-görüntü",
-   "araştırma"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "Hugging Face Açık Kaynak Durumu: Sonbahar 2026 Raporu",
-  "note": "Açık kaynak ekosistemi büyüyor; yeni modeller ve araçlar topluluk katkısını artırıyor.",
-  "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "araç"
-  ],
-  "mail": true
- },
- {
-  "date": "2026-12-01",
-  "title": "NL2Repo-Pro: Çok Dilli Üretim‑Ölçeğinde Kütüphane Geliştirme Benchmarkı",
-  "note": "Kod ajanlarının gerçek repo sorunlarını çözme yeteneği, yazılım geliştirme otomasyonunu ilerletiyor.",
-  "url": "https://huggingface.co/papers/2611.38050",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "uygulama"
-  ],
-  "mail": true
+  "mail": true,
+  "ozet": "Phonon, cihaz içinde çalışan ve internet bağlantısı gerektirmeyen bir metin‑konuşma modeli. 31 M parametreli sürümü Apache 2.0 lisansı altında ücretsiz sunuluyor; diğer sürümler ise ticari olmayan projeler için CC BY‑NC lisansı taşıyor. Model, küçük boyutlu olmasına rağmen yüksek ses kalitesi sağlıyor ve çoklu dil ve ses klonlama desteği sunuyor."
  }
 ]
