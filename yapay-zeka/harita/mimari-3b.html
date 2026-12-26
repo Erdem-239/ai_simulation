@@ -1325,9 +1325,12 @@ function tourPanel(){const st=TOUR[tourIdx],act=ARCHS.filter(A=>A.on),el=$('tour
     '<div class="pk">İstem: '+Object.keys(PROMPTS).map(k=>'<button data-pk="'+k+'" class="'+(PK===k?'on':'')+'">'+esc(PROMPTS[k])+'</button>').join('')+'</div>'+
     act.map(A=>'<div class="r" style="--c2:'+ACOL[A.key]+'"><b>'+esc(A.btn)+':</b> '+fv(st.txt[A.key])+(SOZ[tourIdx][A.key]?'<div class="sz">💬 '+SOZ[tourIdx][A.key]()+'</div>':'')+(SHP[tourIdx][A.key]?'<div class="sh">📐 '+SHP[tourIdx][A.key]()+'</div>':'')+'</div>').join('')+
     '<div class="fk">🔍 <b>Fark:</b> '+fv(st.fark)+'</div>'+
-    '<div class="tc"><button id="tPrev"'+(tourIdx===0?' disabled':'')+'>◀ Geri</button><button id="tNext"'+(tourIdx===TOUR.length-1?' disabled':'')+'>İleri ▶</button><button id="tAuto">'+(tourTimer?'⏸ Durdur':'▶▶ Otomatik')+'</button></div>'+
+    '<div class="tc"><button id="tPrev"'+(tourIdx===0?' disabled':'')+'>◀ Geri</button><button id="tNext"'+(tourIdx===TOUR.length-1?' disabled':'')+'>İleri ▶</button><button id="tAuto">'+(tourTimer?'⏸ Durdur':'▶▶ Otomatik')+'</button><label style="font-size:12px">Hız <select id="tSpd">'+[.5,.75,1,1.5,2,3].map(v=>'<option value="'+v+'"'+(v===tourSpd?' selected':'')+'>'+String(v).replace('.',',')+'×</option>').join('')+'</select></label></div>'+
     '<div class="dots">'+TOUR.map((_,i)=>'<i class="'+(i===tourIdx?'on':'')+'" data-i="'+i+'"></i>').join('')+'</div>';
   el.classList.add('on')}
+let tourSpd=1;
+function tourPlay(){clearInterval(tourTimer);tourTimer=setInterval(()=>{if(tourIdx<TOUR.length-1){tourIdx++;applyTour()}else{clearInterval(tourTimer);tourTimer=null;tourPanel()}},6500/tourSpd)}
+document.addEventListener('change',e=>{if(e.target.id==='tSpd'){tourSpd=+e.target.value;if(tourTimer)tourPlay()}});
 function applyTour(){const st=TOUR[tourIdx];tourParts=ARCHS.filter(A=>A.on).flatMap(A=>(st.ids[A.key]||[]).map(id=>A.byId[id]).filter(Boolean));
   select(null);focusV=null;tourPanel()}
 function setPrompt(k){if(PK===k)return;PK=k;D=k==='B'?DBF:DA;const nw=buildMini(),by={};nw.forEach(p=>by[p.id]=p);
@@ -1346,7 +1349,7 @@ $('tour').addEventListener('click',e=>{
   if(e.target.dataset&&e.target.dataset.pk){setPrompt(e.target.dataset.pk);return}
   if(e.target.id==='tPrev'&&tourIdx>0){tourIdx--;applyTour()}
   else if(e.target.id==='tNext'&&tourIdx<TOUR.length-1){tourIdx++;applyTour()}
-  else if(e.target.id==='tAuto'){if(tourTimer){clearInterval(tourTimer);tourTimer=null}else{tourTimer=setInterval(()=>{if(tourIdx<TOUR.length-1){tourIdx++;applyTour()}else{clearInterval(tourTimer);tourTimer=null;tourPanel()}},6500)}tourPanel()}
+  else if(e.target.id==='tAuto'){if(tourTimer){clearInterval(tourTimer);tourTimer=null}else{tourPlay()}tourPanel()}
   else if(e.target.matches('.dots i')){tourIdx=+e.target.dataset.i;applyTour()}});
 (function(){const el=$('tour');let st=null;
   el.addEventListener('pointerdown',e=>{const hd=e.target.closest('.hd');if(!hd||e.target.closest('.cx'))return;const r=el.getBoundingClientRect();st={dx:e.clientX-r.left,dy:e.clientY-r.top};el.setPointerCapture(e.pointerId);e.preventDefault()});
