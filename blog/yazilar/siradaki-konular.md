@@ -23,7 +23,7 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 
 ## Tüm konular
 
-1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan. [Yazısı hazır](#/rnn)
+1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan. Yazısı hazırlanıyor.
 2. 🟢 **LSTM:** kapılar, hücre durumu, "gradyan otobanı".
 3. 🟢 **Q/K/V:** sorgu, anahtar, değer ve dikkat; neden ayrı üç tablo?
 4. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
