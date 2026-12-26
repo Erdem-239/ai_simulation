@@ -828,8 +828,10 @@ var ORD=['tok','emb','qkv','slice','qk','sm','av','cat','wo','ln2','w1','w2','bl
 var COLS={tok:[0,0],emb:[1,3],qkv:[4,6],slice:[7,7],qk:[8,8],sm:[9,9],av:[10,10],cat:[11,11],wo:[12,13],ln2:[14,14],w1:[15,16],w2:[17,18],blk:null,fln:[19,19],out:[20,20],sel:[21,22],loop:[22,22]};
 var SHORT={tok:"Token'lar",emb:'Embedding',qkv:'LN + Q, K, V',slice:'12 kafaya dilim',qk:'Q·Kᵀ → skor',sm:'maske + softmax',av:'A·V',cat:'12 kafayı yapıştır',wo:'×W_O + residual',ln2:'LayerNorm',w1:'×W₁ + GELU',w2:'×W₂ + residual',blk:'12 blok art arda',fln:'Son LayerNorm',out:'Çıkış katmanı',sel:'Softmax + seçim',loop:'Üretim + KV önbelleği'};
 var CRUMB={tok:"GPT-2 › Girdi › Token'lar → numaralar",emb:'GPT-2 › Girdi › Embedding (wte + wpe)',qkv:'GPT-2 › Blok × 12 › Attention › LayerNorm + W_Q, W_K, W_V → Q, K, V',slice:'GPT-2 › Blok × 12 › Attention › 12 kafaya dilimleme',qk:'GPT-2 › Blok × 12 › Attention › Q·Kᵀ → skor',sm:'GPT-2 › Blok × 12 › Attention › maske + softmax',av:'GPT-2 › Blok × 12 › Attention › A·V',cat:'GPT-2 › Blok × 12 › Attention › 12 kafayı yapıştır',wo:'GPT-2 › Blok × 12 › Attention › ×W_O + residual',ln2:'GPT-2 › Blok × 12 › FFN alt-bloğu › LayerNorm',w1:'GPT-2 › Blok × 12 › FFN alt-bloğu › ×W₁ + GELU',w2:'GPT-2 › Blok × 12 › FFN alt-bloğu › ×W₂ + residual',blk:'GPT-2 › Blok × 12 › 12 blok art arda',fln:'GPT-2 › Çıkış › Son LayerNorm',out:'GPT-2 › Çıkış › Çıkış katmanı (wteᵀ)',sel:'GPT-2 › Çıkış › Softmax + seçim',loop:'GPT-2 › Üretim döngüsü + KV önbelleği'};
-/* ZI: yol haritası ZH sn sabit durur, sonra sahneye erir; HOLD: sahne bitince son kare bekler */
-var ZI=3.4,ZH=2.3,ZO=.9,HOLD=1.2,f3=null,f3ok=false,f3pend=null,f3arch='';
+/* ZI: yol haritası ZH sn sabit durur, SÖNER, sonra sahne belirir (üst üste binmez); HOLD: son kare bekler.
+   SURE: adım adım ilerleyen sahnelerin süresi (sn) = adım sayısı × ~3,5; listede olmayan sahne dur*.55 */
+var SURE={"0a · Token'lar → numaralar": 21, "④ Maske + softmax": 18, "2 · Embedding (konum tablosu yok)": 14, "3 · RMSNorm (attention öncesi)": 14, "5b · GQA nedir? MHA ↔ GQA ↔ MQA": 18, "6 · RoPE'a giriş: iki sayı = bir ok": 25, "6c · Hızlı ve yavaş ibreler (32 çift)": 14, "7 · 64 sorgu / 8 K-V dilimi (GQA)": 16, "7b · Bir K/V grubunu 8 sorgu kafası nasıl paylaşır?": 16, "MoE 2 · MoE nedir? Yoğun FFN ↔ 128 uzman": 14, "16 · Son RMSNorm": 14, "17 · Çıkış tablosu (son satır)": 16, "R4 · Konum = kaç adım döndür (1. çift)": 18, "E1 · Soru → kartlar (encoder girişi)": 11, "D0b · 1. tur: girdi yalnız «<s>» (tek satır)": 18, "K5 · Bir katmanın içi: ✦ yeniler": 32, "K6 · Kapılı GQA: 24 sorgu kafası, 8 K/V grubu": 18, "K8 · Kısa konvolüsyon (çekirdek 4)": 20, "L0 · Bir katman: tablo hangi işlemlerden geçer?": 28, "L2 · Üç turda tablo: hep baştan, ama notla": 21, "L1 · Özet: normal ↔ döngülü transformer": 16, "L5 · Benzer fikirler ve farkı": 18};
+var ZI=4.4,ZH=3.4,ZO=1,HOLD=1.5,f3=null,f3ok=false,f3pend=null,f3arch='';
 function ensure3d(a){a=a||'gpt2';if(f3&&f3arch===a)return;f3arch=a;f3ok=false;
   if(!f3){f3=document.createElement('iframe');f3.id='f3d';f3.title='3B mimari';f3.addEventListener('load',function(){f3ok=true;if(f3pend)f3.contentWindow.postMessage(f3pend,'*')});document.getElementById('arch3d').insertBefore(f3,document.getElementById('f3dBtn'))}
   f3.src='mimari-3b.html?embed=1&arch='+a+'&_='+Date.now()}
@@ -845,8 +847,10 @@ function drawRoute(cur,doneN,cap){var cols=4,cw=222,ch=ORD.length>28?36:44,x0=30
     if(st==='done')txt('✔',cx+cw-20,cy+ch/2+5,12,'#5fcf8a')});
   if(cap)txt(cap,500,458,12,'#9aa3b6','center')}
 
-(function(){TS.push({k:'intro',d:8,s:0});TD=8;
-  SCN.forEach(function(sc,i){var ds=clamp(Math.round(sc.dur*0.5),7,18);TS.push({k:'sc',sc:sc,id:ORD[i],ds:ds,d:ZI+ds+ZO,s:TD});TD+=ZI+ds+ZO});
+/* k=0 görünür, k=1 görünmez: sahneler globalAlpha'yı kendileri değiştirebildiği için bitmiş kare topluca silinerek soldurulur */
+function fade(k,fn){ctx.save();fn();ctx.restore();ctx.save();ctx.globalAlpha=clamp(k,0,1);ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fillRect(0,0,CW,CH);ctx.restore()}
+(function(){TS.push({k:'intro',d:6,s:0});TD=6;
+  SCN.forEach(function(sc,i){var ds=(SURE[sc.tag]||clamp(Math.round(sc.dur*0.55),8,26))+HOLD;TS.push({k:'sc',sc:sc,id:ORD[i],ds:ds,d:ZI+ds+ZO,s:TD});TD+=ZI+ds+ZO});
   TS.push({k:'out',d:6,s:TD});TD+=6})();
 function segAt(t){var tau=clamp(t,0,1)*TD,i=TS.length-1;for(var k=0;k<TS.length;k++)if(tau<TS[k].s+TS[k].d){i=k;break}return {i:i,u:tau-TS[i].s,seg:TS[i]}}
 var tour={dur:TD,tour:true,arch:cfg.arch,tag:cfg.tag,
@@ -856,9 +860,9 @@ var tour={dur:TD,tour:true,arch:cfg.arch,tag:cfg.tag,
   if(sg.k==='intro'){drawRoute(-1,0,cfg.cap1);return}
   if(sg.k==='out'){drawRoute(-1,ORD.length,cfg.capOut);return}
   var idx=a.i-1,tl=clamp((u-ZI)/(sg.ds-HOLD),0,1);
-  if(u<ZI){var f=ease(clamp((u-ZH)/(ZI-ZH),0,1));ctx.save();ctx.globalAlpha=1-f;drawRoute(idx,idx,'📍 '+CRUMB[sg.id]);ctx.restore();ctx.save();ctx.globalAlpha=f;sg.sc.draw(0);ctx.restore();return}
+  if(u<ZI){var f=clamp((u-ZH)/(ZI-ZH),0,1);if(f<.5){fade(f*2,function(){drawRoute(idx,idx,'📍 '+CRUMB[sg.id])})}else fade(2-f*2,function(){sg.sc.draw(0)});return}
   if(u<ZI+sg.ds){sg.sc.draw(tl);return}
-  var g=ease((u-ZI-sg.ds)/ZO);ctx.save();ctx.globalAlpha=1-g;sg.sc.draw(1);ctx.restore();ctx.save();ctx.globalAlpha=g;drawRoute(idx+1,idx+1,'Sıradaki parçaya geçiliyor …');ctx.restore()},
+  var g=clamp((u-ZI-sg.ds)/ZO,0,1);if(g<.5)fade(g*2,function(){sg.sc.draw(1)});else fade(2-g*2,function(){drawRoute(idx+1,idx+1,'📍 '+(ORD[idx+1]?CRUMB[ORD[idx+1]]:'son'))})},
  live:function(t){var a=segAt(t),sg=a.seg,u=a.u;
   if(sg.k==='intro')return cfg.liveIntro;
   if(sg.k==='out')return 'Tur tamamlandı. Üstteki durak düğmeleriyle istediğin yere dönebilirsin.';
