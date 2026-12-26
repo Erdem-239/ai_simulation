@@ -177,6 +177,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
 #skyFound{margin:8px 0 0;padding:0;list-style:none}
 #skyFound li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.07);cursor:pointer;color:#cfd6ea}
 #skyFound li span{color:#7c859c;font-family:"JetBrains Mono",monospace;font-size:11px}
+.sky-card .tag{position:static!important;display:inline-block;margin:0 26px 10px 0}
 .sky-card{position:fixed;top:70px;right:16px;z-index:61;width:320px;max-width:calc(100vw - 32px);background:rgba(10,12,20,.94);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;color:#cfd6ea;font-size:13.5px;line-height:1.55;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:skyIn .5s ease both}
 @keyframes skyIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .sky-card .tag{display:block;width:max-content;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor;margin-bottom:8px}
@@ -326,7 +327,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/sky-data.js?v=202611221400"></script>
+<script src="js/sky-data.js?v=202612261747"></script>
 <script>
 /* ---------- Canlı XOR: 2-2-1 sigmoid ağ, tarayıcıda gerçekten eğitiliyor ---------- */
 (function(){
@@ -869,11 +870,11 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
-    const h=a.getAttribute('href')||'';if(h.indexOf('yapay-zeka/')!==0&&h.indexOf('gezegen.html')!==0&&h.indexOf('blog/')!==0&&h.indexOf('bilgisayar-bilimi/')!==0&&h.indexOf('fizik/')!==0&&h.indexOf('medeniyet/')!==0)return;
+    const h=a.getAttribute('href')||'',sk=a.closest('.sky-card');if(!sk&&h.indexOf('yapay-zeka/')!==0&&h.indexOf('gezegen.html')!==0&&h.indexOf('blog/')!==0&&h.indexOf('bilgisayar-bilimi/')!==0&&h.indexOf('fizik/')!==0&&h.indexOf('medeniyet/')!==0)return;
     if(reduce)return;e.preventDefault();
     const r=a.getBoundingClientRect(),pl=a.classList.contains('pl'),pb=pl?a.querySelector('.pb'):null,rr=pb?pb.getBoundingClientRect():r;
     const col=hex(getComputedStyle(a).getPropertyValue('--c')||'#f0a032');
-    const nm=a.querySelector('.nm'),label=nm?nm.textContent:(h.indexOf('gezegen.html')===0?'Erdem gezegeni':h.indexOf('blog/')===0?'Blog':'Ders sistemi');
+    const nm=a.querySelector('.nm'),label=nm?nm.textContent:sk?sk.querySelector('h4').textContent:(h.indexOf('gezegen.html')===0?'Erdem gezegeni':h.indexOf('blog/')===0?'Blog':'Ders sistemi');
     go(pl?rr.left+rr.width/2:e.clientX||r.left+r.width/2,pl?rr.top+rr.height/2:e.clientY||r.top+r.height/2,col,a.href,label);
   },true);
   addEventListener('pageshow',e=>{if(e.persisted){busy=false;document.querySelectorAll('canvas[style*="z-index:500"]').forEach(c=>c.remove())}});
