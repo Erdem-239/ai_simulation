@@ -406,7 +406,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   let nodes=[],edges=[],glow=null,learnT=1.5;const coreEl=document.querySelector('.core');let sn=null,nextSn=3500;let av=null,nextAv=7000;window.__avalon={get:()=>av,go:()=>{av=null;nextAv=0}};
   // Gökyüzünde saklı nesneler: yalnız ekran konumu açık; içerik ve koordinat şifreli (js/sky-data.js, tools/sky-encrypt.js)
   const SKY=(window.SKY_DATA||[]).map(d=>({fx:d.fx,fy:d.fy,s:d.s,iv:d.iv,c:d.c,g0:0,found:false,info:null,col:'255,255,255'}));
-  window.__sky={list:SKY,pos:o=>[o.fx*W,(((o.fy*H-scrollY*.05)%H)+H)%H],glow:o=>{if(o.g0)return;o.g0=performance.now();if(reduce){const f=()=>{draw(0);if(o.g0)requestAnimationFrame(f)};f()}}};
+  window.__sky={list:SKY,pos:o=>buk(o.fx*W,(((o.fy*H-scrollY*.05)%H)+H)%H),glow:o=>{if(o.g0)return;o.g0=performance.now();if(reduce){const f=()=>{draw(0);if(o.g0)requestAnimationFrame(f)};f()}}};
   function net(){
     const n=W<600?34:60;nodes=[];edges=[];
     for(let i=0;i<n;i++)nodes.push({x:rnd()*1.1-.05,y:rnd()*1.2-.1,p:.02+rnd()*.05,r:1.2+rnd()*2.4});
@@ -459,11 +459,16 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   }
   /* ---- Uzaktaki gök cisimleri: pulsar, mercekleyen kara delik, bulutsu, küme, çift yıldız, kuyruklu yıldız ---- */
   let UZ={},nebS=null,kumS=null,arka=[],kuy=null,nextKuy=9000;
-  window.__gok={yer:k=>UZ[k]&&yer(UZ[k][0],UZ[k][1],0),kuyruklu:()=>{kuy=null;nextKuy=0},kuy:()=>kuy};
+  window.__gok={yer:k=>k==='mer'?[L.x,L.y]:UZ[k]&&yer(UZ[k][0],UZ[k][1],0),kuyruklu:()=>{kuy=null;nextKuy=0},kuy:()=>kuy};
   const yer=(fx,fy,p)=>[fx*W,(((fy*H+60-scrollY*p)%(H+120))+H+120)%(H+120)-60];
   const isik=(x,y,r,c,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+c+','+a+')');q.addColorStop(.3,'rgba('+c+','+a*.35+')');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
+  // mercek (kara delik): görünmez; küçük bir elips üzerinde yavaşça sürüklenir
+  const L={x:-999,y:-999,E:16};
+  function mercekYer(T){const a=T*6.283/UZ.pr-.62,c=yer(UZ.mer[0],UZ.mer[1],.05);L.E=UZ.E;L.x=c[0]+Math.cos(a)*UZ.ax*W;L.y=c[1]+Math.sin(a)*UZ.ay*H}
+  // bir noktanın mercekten geçmiş (birinci) görüntüsü
+  function buk(x,y){const dx=x-L.x,dy=y-L.y,E=L.E,Rl=E*7,d=Math.hypot(dx,dy);if(d>=Rl||d<.01)return [x,y];const k=1+((d+Math.sqrt(d*d+4*E*E))/2/d-1)*Math.min(1,(Rl-d)/(Rl*.35));return [L.x+dx*k,L.y+dy*k]}
   function uzakKur(){
-    const m=W<600;UZ=m?{pul:[.11,.135],kum:[.235,.2],mer:[.85,.165],neb:[.09,.74],cift:[.9,.765],E:13}:{pul:[.085,.16],kum:[.265,.165],mer:[.79,.2],neb:[.065,.86],cift:[.95,.63],E:21};
+    const m=W<600;UZ=m?{pul:[.11,.135],kum:[.235,.2],mer:[.8,.165],neb:[.09,.74],cift:[.9,.765],E:10,ax:.13,ay:.034,pr:95}:{pul:[.085,.16],kum:[.265,.165],mer:[.79,.2],neb:[.065,.86],cift:[.95,.63],E:16,ax:.1,ay:.062,pr:150};
     const sp=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n*2;const x=c.getContext('2d');x.scale(2,2);x.translate(n/2,n/2);f(x);return c};
     // gezegenimsi bulutsu: içte turkuaz oksijen, dışta kırmızı hidrojen, ortada ölen yıldız
     nebS=sp(64,x=>{x.globalCompositeOperation='lighter';x.rotate(-.5);x.scale(1,.78);let q=x.createRadialGradient(0,0,0,0,0,30);
@@ -473,23 +478,22 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     // küresel küme: ortaya doğru sıklaşan yaşlı yıldızlar
     kumS=sp(76,x=>{x.globalCompositeOperation='lighter';const q=x.createRadialGradient(0,0,0,0,0,30);q.addColorStop(0,'rgba(255,225,180,.3)');q.addColorStop(.35,'rgba(255,215,170,.1)');q.addColorStop(1,'rgba(255,210,170,0)');x.fillStyle=q;x.fillRect(-38,-38,76,76);
       for(let i=0;i<300;i++){const a=rnd()*6.283,r=36*Math.pow(rnd(),1.9),z=.35+rnd()*.65;x.fillStyle=(rnd()<.25?'rgba(190,215,255,':'rgba(255,228,190,')+(.35+rnd()*.6)+')';x.fillRect(Math.cos(a)*r,Math.sin(a)*r,z,z)}});
-    // kara deliğin arkasından geçen küçük gökadanın noktaları (E birimiyle)
-    arka=[];for(let i=0;i<110;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.8)*.42;arka.push([Math.cos(a)*r,Math.sin(a)*r*.6,rnd()])}
+    // yolun arkasında SABİT duran üç küçük gökadanın noktaları (E birimiyle): kara delik önlerinden geçerken yaya ve halkaya dönüşürler
+    arka=[[0,.12,.5],[2.1,-.16,-.4],[4.2,.1,.9]].map(k=>{const N=[],co=Math.cos(k[2]),si=Math.sin(k[2]);for(let i=0;i<80;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.9)*.46,X=Math.cos(a)*r,Y=Math.sin(a)*r*.5;N.push([X*co-Y*si,X*si+Y*co,rnd()])}return {a:k[0],o:k[1],N}})
   }
   // Einstein halkası yarıçapı E olan nokta mercek: b uzaklığındaki kaynağın iki görüntüsü (b ± √(b²+4E²))/2
   function uzak(t,s,bx,by,E){
     const T=reduce?0:t/1000,m=W<600,k=m?.72:1;let P;
     g.globalCompositeOperation='lighter';
-    if(by>-E*4&&by<H+E*4){
-      const ph=T*6.283/52+(reduce?1.35:.6),sx=2.7*Math.cos(ph),sy=.16+.1*Math.sin(ph*.5);g.lineCap='round';
-      for(const q of arka){const ux=sx+q[0],uy=sy+q[1],u=Math.max(.02,Math.hypot(ux,uy)),w=Math.sqrt(u*u+4),an=Math.atan2(uy,ux),mu=(u*u+2)/(u*w);
-        for(const sg of [1,-1]){const th=(u+sg*w)/2,al=Math.min(1,Math.abs(mu+sg)*.5);if(al<.03)continue;const d=Math.min(.55,.05/u),A=sg>0?an:an+Math.PI;
-          g.strokeStyle=q[2]<.5?'rgba(255,190,120,'+.11*al+')':'rgba(255,150,170,'+.09*al+')';g.lineWidth=m?1.3:1.9;g.beginPath();g.arc(bx,by,Math.abs(th)*E,A-d,A+d);g.stroke()}}
-      // gölge + foton halkası (bize doğru dönen yan daha parlak)
-      g.globalCompositeOperation='source-over';const r=E*.5;let q=g.createRadialGradient(bx,by,r*.8,bx,by,r*1.25);q.addColorStop(0,'#000');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(bx,by,r*1.25,0,6.283);g.fill();
-      g.globalCompositeOperation='lighter';q=g.createLinearGradient(bx-r,by,bx+r,by);q.addColorStop(0,'rgba(255,225,190,.7)');q.addColorStop(1,'rgba(255,140,80,.2)');g.strokeStyle=q;g.lineWidth=m?.7:1;g.beginPath();g.arc(bx,by,r,0,6.283);g.stroke();}
-    // pulsar: 1,3 sn'de bir dönen iki ışın; ışın bize dönünce çakar
-    P=yer(UZ.pul[0],UZ.pul[1],.1);{const f=T*6.283/1.3+.9,L=30*k,ct=Math.cos(f),vx=Math.sin(f)*L,vy=ct*L*.3,co=Math.cos(-.55),si=Math.sin(-.55),dx=vx*co-vy*si,dy=vx*si+vy*co,fl=Math.pow(Math.max(0,ct),14);
+    {const c=yer(UZ.mer[0],UZ.mer[1],.05);g.lineCap='round';g.lineWidth=m?1.1:1.5;
+      for(const G of arka){const Gx=c[0]+Math.cos(G.a)*(UZ.ax*W+G.o*E),Gy=c[1]+Math.sin(G.a)*(UZ.ay*H+G.o*E),uzk=Math.hypot(Gx-bx,Gy-by)>E*8;
+        for(const q of G.N){const X=Gx+q[0]*E,Y=Gy+q[1]*E,rk=q[2]<.5?'rgba(255,195,130,':'rgba(255,160,170,';
+          if(uzk){g.fillStyle=rk+'.16)';g.fillRect(X-.7,Y-.7,1.5,1.5);continue}
+          const ux=(X-bx)/E,uy=(Y-by)/E,u=Math.max(.02,Math.hypot(ux,uy)),w=Math.sqrt(u*u+4),an=Math.atan2(uy,ux),mu=(u*u+2)/(u*w);
+          for(const sg of [1,-1]){const th=(u+sg*w)/2,al=Math.min(1,(mu+sg)*.5);if(al<.04)continue;const d=Math.min(.55,.05/u),A=sg>0?an:an+Math.PI;
+            g.strokeStyle=rk+.13*al+')';g.beginPath();g.arc(bx,by,Math.abs(th)*E,A-d,A+d);g.stroke()}}}}
+    // pulsar: 3,4 sn'de bir dönen iki ışın; ışın bize dönünce çakar
+    P=yer(UZ.pul[0],UZ.pul[1],.1);{const f=T*6.283/3.4+.9,L=30*k,ct=Math.cos(f),vx=Math.sin(f)*L,vy=ct*L*.3,co=Math.cos(-.55),si=Math.sin(-.55),dx=vx*co-vy*si,dy=vx*si+vy*co,fl=Math.pow(Math.max(0,ct),14);
       for(const sg of [1,-1]){const ex=P[0]+dx*sg,ey=P[1]+dy*sg,n=Math.hypot(dx,dy)||1,ox=-dy/n*2.6*k,oy=dx/n*2.6*k,q=g.createLinearGradient(P[0],P[1],ex,ey);q.addColorStop(0,'rgba(170,205,255,.6)');q.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=q;g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(ex+ox,ey+oy);g.lineTo(ex-ox,ey-oy);g.closePath();g.fill()}
       isik(P[0],P[1],(5+15*fl)*k,'200,222,255',.45+.55*fl);g.fillStyle='rgba(255,255,255,'+(.6+.4*fl)+')';g.beginPath();g.arc(P[0],P[1],1.2,0,6.283);g.fill()}
     // bulutsu ve küme
@@ -593,13 +597,13 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       q.addColorStop(0,'rgba(255,255,255,'+e+')');q.addColorStop(.12,'rgba(255,255,255,'+.85*e+')');q.addColorStop(.35,'rgba(200,220,255,'+.32*e+')');q.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)});
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
     // kara delik: arkasındaki yıldızların görüntüsü kayar, yakındakilerin içte ikinci görüntüsü belirir
-    const E=UZ.E,mP=yer(UZ.mer[0],UZ.mer[1],.05),bx=mP[0],by=mP[1],Rl=E*7;
+    mercekYer(reduce?UZ.pr*.115:t/1000);const E=L.E,bx=L.x,by=L.y,Rl=E*7;
     const PZ=[.05,.12,.25];let lh=-1;
     for(const st of stars){
       let y=(((st.y*H-s*PZ[st.z])%H)+H)%H,x=st.x*W;
       const dx=x-bx,dy=y-by;let i2=0,k2=0;
       if(dx<Rl&&dx>-Rl&&dy<Rl&&dy>-Rl){const d=Math.hypot(dx,dy)||.01;if(d<Rl){const w=Math.sqrt(d*d+4*E*E),kes=Math.min(1,(Rl-d)/(Rl*.35)),u=d/E;k2=(d-w)/2/d;i2=((u*u+2)/(u*Math.sqrt(u*u+4))-1)/2;const k1=1+((d+w)/2/d-1)*kes;x=bx+dx*k1;y=by+dy*k1}}
-      g.globalAlpha=st.al*(.55+.45*Math.sin(t/1000*st.sp+st.ph));if(st.h!==lh){lh=st.h;g.fillStyle=lh===215?'rgb(170,200,255)':lh===28?'rgb(255,215,170)':'#fff'}
+      g.globalAlpha=st.al*(.55+.45*Math.sin(t/1000*st.sp+st.ph))*(1+Math.min(1,i2));if(st.h!==lh){lh=st.h;g.fillStyle=lh===215?'rgb(170,200,255)':lh===28?'rgb(255,215,170)':'#fff'}
       g.fillRect(x,y,st.s,st.s);if(i2>.05){const o=g.globalAlpha;g.globalAlpha=o*Math.min(1,i2);g.fillRect(bx+dx*k2,by+dy*k2,st.s,st.s);g.globalAlpha=o}
       if(st.z===2&&st.s>2.1){g.globalAlpha*=.35;g.fillRect(x-5,y+st.s/2-.3,12,.6);g.fillRect(x+st.s/2-.3,y-5,.6,12)}
     }
