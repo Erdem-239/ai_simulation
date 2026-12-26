@@ -407,7 +407,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   let nodes=[],edges=[],glow=null,learnT=1.5;const coreEl=document.querySelector('.core');let sn=null,nextSn=3500;let av=null,nextAv=7000;window.__avalon={get:()=>av,go:()=>{av=null;nextAv=0}};
   // Gökyüzünde saklı nesneler: yalnız ekran konumu açık; içerik ve koordinat şifreli (js/sky-data.js, tools/sky-encrypt.js)
   const SKY=(window.SKY_DATA||[]).map(d=>({fx:d.fx,fy:d.fy,s:d.s,iv:d.iv,c:d.c,g0:0,found:false,info:null,col:'255,255,255'}));
-  window.__sky={list:SKY,pos:o=>[o.fx*W,(((o.fy*H-scrollY*.05)%H)+H)%H],glow:o=>{if(!o.g0)o.g0=performance.now()}};
+  window.__sky={list:SKY,pos:o=>[o.fx*W,(((o.fy*H-scrollY*.05)%H)+H)%H],glow:o=>{if(o.g0)return;o.g0=performance.now();if(reduce){const f=()=>{draw(0);if(o.g0)requestAnimationFrame(f)};f()}}};
   function net(){
     const n=W<600?34:60;nodes=[];edges=[];
     for(let i=0;i<n;i++)nodes.push({x:rnd()*1.1-.05,y:rnd()*1.2-.1,p:.02+rnd()*.05,r:1.2+rnd()*2.4});
@@ -555,9 +555,12 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
         g.restore()}}
     }
     drawNet(s,Math.min(.05,(t-(drawNet.l||t))/1000));drawNet.l=t;
-    // saklı nesneler: noktanın kendisi aşağıda sıradan bir yıldız gibi çizilir; bulununca yalnız kısa, yumuşak bir ışıma
-    SKY.forEach(o=>{if(!o.g0)return;const p=(t-o.g0)/5200;if(p>=1){o.g0=0;return}if(p<0)return;
-      const P=window.__sky.pos(o),x=P[0]+.5,y=P[1]+.5,e=Math.sin(p*Math.PI),r=9,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+.75*e+')');q.addColorStop(.3,'rgba(235,240,255,'+.25*e+')');q.addColorStop(1,'rgba(235,240,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)});
+    // saklı nesneler: noktanın kendisi aşağıda sıradan bir yıldız gibi çizilir; bulununca birkaç kez çakan bir ışık
+    SKY.forEach(o=>{if(!o.g0)return;const el=performance.now()-o.g0;if(el>6200){o.g0=0;return}
+      // beş kez çakar: hızlı parlama, yavaş sönme (hareketi-azalt modunda tek yumuşak parlama)
+      let e=0;if(reduce)e=.8*Math.sin(el/6200*Math.PI);else for(const T of [250,1250,2250,3250,4250]){const d=el-T;if(d>0)e=Math.max(e,d<90?d/90:Math.exp(-(d-90)/330))}
+      if(e<.01)return;const P=window.__sky.pos(o),x=P[0]+.5,y=P[1]+.5,r=16+50*e,q=g.createRadialGradient(x,y,0,x,y,r);
+      q.addColorStop(0,'rgba(255,255,255,'+e+')');q.addColorStop(.12,'rgba(255,255,255,'+.85*e+')');q.addColorStop(.35,'rgba(200,220,255,'+.32*e+')');q.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)});
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
     // kara delik konumu (yıldızlar çevresinde bükülür)
     const r=Math.max(8,Math.min(W,H)*(W<600?.015:.013)),bx=W*(W<600?.82:.88),by=H*.17+(0-s)*.25,Rl=0;
