@@ -15,7 +15,7 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 
 ## Dizi dizi
 
-- **Sıra modelleme:** RNN → LSTM → Q/K/V
+- **Sıra modelleme:** RNN → LSTM → Attention → Q/K/V
 - **Düşünme:** reasoning → looping transformer → enerji tabanlı akıl yürütme
 - **Bilgi:** bilgi nedir → veri nerede saklanır → pretraining ve perplexity
 - **Ajanlar:** harness → always-on agent → kendini kopyalama riski
@@ -25,28 +25,29 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 
 1. 🟢 **RNN:** zamanda açılmış hücre, BPTT, vanishing/exploding gradyan. Yazısı hazırlanıyor.
 2. 🟢 **LSTM:** kapılar, hücre durumu, "gradyan otobanı".
-3. 🟢 **Q/K/V:** sorgu, anahtar, değer ve dikkat; neden ayrı üç tablo?
-4. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
-5. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
-6. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
-7. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
-8. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
-9. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
-10. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
-11. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
-12. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
-13. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
-14. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
-15. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
-16. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
-17. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
-18. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
-19. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
-20. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
-21. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
-22. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
-23. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
-24. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
+3. 🟢 **Attention:** dikkat neden gerekti? Tek nota sığmayan cümleden "her kelimeye dönüp bak" fikrine; formülsüz.
+4. 🟢 **Q/K/V:** dikkat nasıl hesaplanıyor? Sorgu, anahtar, değer; neden ayrı üç tablo?
+5. 🟢 **Dikkatte konum:** RoPE, mutlak konum ve mesafe.
+6. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
+7. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
+8. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
+9. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
+10. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
+11. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
+12. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
+13. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
+14. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
+15. 🟡 **Pretraining ve perplexity:** perplexity neyi ölçer, neyi ölçmez?
+16. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
+17. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
+18. 🟢 **Ön eğitimden sohbet modeline:** ince ayar, RLHF, DPO.
+19. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
+20. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
+21. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
+22. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
+23. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
+24. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
+25. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
 
 ## Nasıl çalışıyorum?
 
