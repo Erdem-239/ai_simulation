@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratuvar — Erdem Erzurumlu</title>
+<meta name="description" content="Deneme ortamı.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070b;--line:rgba(255,255,255,.1);--tx:#eef0f6;--mut:#8b93a7;--ac:#4fd1b5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 80% -10%,rgba(120,130,255,.14),transparent 60%),radial-gradient(700px 500px at 0% 0%,rgba(255,170,150,.1),transparent 60%),var(--bg);color:var(--tx);font:300 17px/1.7 Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{max-width:760px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.top a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);text-decoration:none;color:#cfd5e6}
+.top a:hover{background:rgba(255,255,255,.1)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 90px}
+h1.t{font:italic 400 clamp(40px,7vw,64px)/1.05 "Instrument Serif",Georgia,serif;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tags button{font:inherit;font-size:13px;color:#c9cfdd;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer}
+.tags button.on{background:#fff;color:#0a0b10}
+.card{display:block;text-decoration:none;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);margin-bottom:14px;transition:.2s}
+.card:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.card h2{font:400 26px/1.2 "Instrument Serif",Georgia,serif;margin-bottom:6px}
+.card p{color:#aab1c4;font-size:15px}
+.meta{font:400 12px "JetBrains Mono",monospace;color:var(--mut);margin-top:10px;display:flex;gap:12px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:30px 0}
+/* laboratuvar şeridi + taslak rozeti */
+.lab{background:rgba(79,209,181,.1);border-bottom:1px solid rgba(79,209,181,.35);color:#bff0e4;font-size:13.5px;line-height:1.5;text-align:center;padding:8px 16px}.lab a{color:#fff}
+.tsl{font:500 11px "JetBrains Mono",monospace;vertical-align:middle;color:#0a0b10;background:var(--ac);border-radius:6px;padding:3px 7px;margin-right:9px}
+/* sekmeler + gündem */
+.tabs{display:flex;gap:8px;margin:0 0 22px}
+.tabs a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:#c9cfdd;background:rgba(255,255,255,.03)}
+.tabs a.on{background:#fff;color:#0a0b10;font-weight:500}
+.day{font:500 12px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.08em;margin:26px 0 10px;text-transform:uppercase}
+.nw{display:flex;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:10px;text-decoration:none;transition:.2s}
+.nw:hover{background:rgba(255,255,255,.07)}
+.nw .pf{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:600 13px Inter;color:#fff}
+.nw>div{min-width:0}.nw h3,.nw p{overflow-wrap:anywhere}.nw h3{font:500 16px/1.35 Inter;margin:0 0 4px}.nw p{font-size:14px;color:#aab1c4;margin:0}
+.nw .src{font:400 12px "JetBrains Mono",monospace;color:var(--mut);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pfl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.note{font-size:13px;color:var(--mut);margin-top:26px}
+/* gündem: geniş ekranda 3 pencere (sol süzgeç · orta akış · sağ özet) */
+.g3{display:block}.side,.rside{display:none}
+@media(min-width:1180px){
+body.wide .top,body.wide main{max-width:1280px}
+.g3{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:32px;align-items:start}
+.side,.rside{display:block;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+.chiprow{display:none}.cen .day:first-child{margin-top:0}}
+.side h4,.rside h4{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.msw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.msw button{font:inherit;font-size:14px;color:#c9cfdd;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}.msw button.on{background:#fff;color:#0a0b10;font-weight:500}
+.nw.tw .src button{font:inherit;font-size:12px;color:#cfe3ff;background:rgba(80,140,255,.15);border:1px solid rgba(120,160,255,.4);border-radius:8px;padding:2px 9px;cursor:pointer}.nw.tw .src a{color:var(--mut)}.twb{margin-top:10px;max-width:550px}
+.pinbox{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:14px 16px;margin:0 0 18px}.pinbox p{font-size:13px;color:var(--mut);margin:4px 0 10px}.pinl{display:flex;flex-wrap:wrap;gap:6px 14px}.pinl label{font-size:14px;color:#d6dbe9;cursor:pointer;white-space:nowrap}.pinl small{color:var(--mut)}.pinact{margin-top:10px;display:flex;gap:8px}.pinact button{font:inherit;font-size:13px;color:#c9cfdd;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}.pinhint{font-size:13px;color:var(--mut);margin:0 0 14px}.msw button[data-pinbtn]{border-style:dashed}
+.nw.nws{cursor:pointer}.nw.nws .nwx{display:none;margin-top:10px;padding:10px 12px;border-left:2px solid var(--ac);background:rgba(240,160,50,.06);border-radius:0 10px 10px 0}.nw.nws.open .nwx{display:block}.nwx .oz{color:#dfe3ef;font-size:14.5px;margin:0 0 8px}.nwx .go{display:inline-block;font:500 13px Inter;color:#0a0b10;background:var(--ac);border-radius:8px;padding:5px 12px;text-decoration:none}.nw.nws .more{margin-left:auto;color:#9cc4ff}.nw.nws:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dsel{width:100%;font:inherit;font-size:14px;color:#e3e7f2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin-bottom:22px;cursor:pointer}.dsel option{background:#10121a;color:#e3e7f2}.chiprow .dsel{width:auto;max-width:100%;margin:0 0 12px}
+.sl{display:flex;flex-direction:column;gap:3px;margin-bottom:22px}
+.sl button{font:inherit;font-size:14px;color:#c9cfdd;background:transparent;border:0;border-radius:9px;padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;text-align:left}
+.sl button:hover{background:rgba(255,255,255,.06)}.sl button.on{background:#fff;color:#0a0b10}
+.sl small{color:var(--mut);font-size:12px}.sl button.on small{color:#555}
+.bx{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:16px 16px 12px;margin-bottom:16px}
+.bx .big{font:italic 400 42px/1 "Instrument Serif",Georgia,serif;margin:0 0 10px}.bx .big small{font:400 13px Inter;color:var(--mut)}
+.bar{display:grid;grid-template-columns:1fr 70px 22px;gap:8px;align-items:center;font-size:13px;color:#c9cfdd;margin:5px 0}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar i{display:block;height:5px;border-radius:3px;background:var(--ac)}.bar b{font:500 12px "JetBrains Mono",monospace;text-align:right;color:var(--mut)}
+.rp{display:block;text-decoration:none;font-size:14.5px;line-height:1.35;margin:0 0 12px;color:#e3e7f2}.rp small{display:block;font:400 11.5px "JetBrains Mono",monospace;color:var(--mut);margin-top:2px}
+/* yazı */
+article h1{font:italic 400 clamp(34px,6vw,52px)/1.08 "Instrument Serif",Georgia,serif;margin:6px 0 10px}
+article h2{font:400 28px/1.2 "Instrument Serif",Georgia,serif;margin:34px 0 10px}
+article h3{font:500 18px Inter;margin:26px 0 8px}
+article p{margin:0 0 16px;color:#d8dcea}
+article ul,article ol{margin:0 0 16px 22px;color:#d8dcea}article li{margin:4px 0}
+article blockquote{border-left:3px solid var(--ac);padding:4px 0 4px 16px;margin:0 0 16px;color:#e9d9b8;font-style:italic}
+article code{font:400 .88em "JetBrains Mono",monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+article pre{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:0 0 16px}article pre code{background:none;padding:0}
+article a{color:#9cc4ff}article img{max-width:100%;border-radius:12px}
+article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+article iframe{width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:0 0 16px}
+.post-meta{font:400 12px "JetBrains Mono",monospace;color:var(--mut)}
+.back{display:inline-block;margin-bottom:6px;color:var(--mut);font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="lab">🧪 Burası deneme ortamı. Yayındaki yazılar <a href="../blog/">blogda</a>.</div>
+<div class="top"><a href="../">← Ana sayfa</a><a href="../yapay-zeka/index.html">Yapay zekâ dersleri</a></div>
+<main id="m"></main>
+<script>
+(function(){
+const m=document.getElementById('m');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+function inl(s){s=esc(s);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img alt="$1" src="$2">').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>');return s}
+function md(src){const L=src.replace(/\r/g,'').split('\n');let h='',i=0;
+  while(i<L.length){const l=L[i];
+    if(!l.trim()){i++;continue}
+    let q;
+    if(q=l.match(/^\{\{iframe\s+(\S+)\s+(\d+)\}\}$/)){h+='<iframe src="'+esc(q[1])+'" height="'+q[2]+'" loading="lazy" title="Canlı simülasyon"></iframe>';i++;continue}
+    if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+='<pre><code>'+esc(c.join('\n'))+'</code></pre>';continue}
+    if(q=l.match(/^(#{1,3})\s+(.*)$/)){h+='<h'+q[1].length+'>'+inl(q[2])+'</h'+q[1].length+'>';i++;continue}
+    if(/^---+$/.test(l.trim())){h+='<hr>';i++;continue}
+    if(/^>\s?/.test(l)){let c=[];while(i<L.length&&/^>\s?/.test(L[i]))c.push(L[i++].replace(/^>\s?/,''));h+='<blockquote>'+inl(c.join(' '))+'</blockquote>';continue}
+    if(/^\s*[-*]\s+/.test(l)){let c=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))c.push('<li>'+inl(L[i++].replace(/^\s*[-*]\s+/,''))+'</li>');h+='<ul>'+c.join('')+'</ul>';continue}
+    if(/^\s*\d+\.\s+/.test(l)){let c=[];while(i<L.length&&/^\s*\d+\.\s+/.test(L[i]))c.push('<li>'+inl(L[i++].replace(/^\s*\d+\.\s+/,''))+'</li>');h+='<ol>'+c.join('')+'</ol>';continue}
+    let c=[];while(i<L.length&&L[i].trim()&&!/^(#{1,3}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\{\{iframe)/.test(L[i]))c.push(L[i++]);h+='<p>'+inl(c.join(' '))+'</p>'}
+  return h}
+const PF={x:['X','#1d9bf0'],youtube:['YT','#e0372f'],reddit:['R','#ff5a1f'],hn:['HN','#f0652f'],arxiv:['ar','#b5342b'],github:['GH','#6e5adf'],linkedin:['in','#2b6cb0'],diger:['↗','#566']};
+function pfOf(u){try{const h=new URL(u).hostname.replace(/^www\./,'');if(/(^|\.)(x|twitter)\.com$/.test(h))return'x';if(/youtube\.com|youtu\.be/.test(h))return'youtube';if(/reddit\.com/.test(h))return'reddit';if(/ycombinator\.com/.test(h))return'hn';if(/arxiv\.org/.test(h))return'arxiv';if(/github\.com/.test(h))return'github';if(/linkedin\.com/.test(h))return'linkedin'}catch(e){}return'diger'}
+let posts=[],news=[],xham=[],twItems=[],feedAll=[],npanel=false,PIN=(()=>{try{return new Set(JSON.parse(localStorage.getItem('lab_gundem_pin')||'[]'))}catch(e){return new Set()}})(),tag='',npf='',ntag='',ndate='',nmode='hepsi',nacc='',allTags=false;
+const tabs=a=>'<div class="tabs"><a href="#/"'+(a==='y'?' class="on"':'')+'>Yazılar</a><a href="#/gundem"'+(a==='g'?' class="on"':'')+'>Haber &amp; gündem</a><a href="../blog/x-akis.html">🐦 X akışı</a></div>';
+async function load(){try{posts=await (await fetch('yazilar/index.json?'+Date.now())).json()}catch(e){posts=[]}posts.sort((a,b)=>b.date.localeCompare(a.date));try{news=await (await fetch('../blog/gundem/index.json?'+Date.now())).json()}catch(e){news=[]}news.sort((a,b)=>b.date.localeCompare(a.date));news=karma(news);try{xham=await (await fetch('../blog/gundem/x-ham.json?'+Date.now())).json()}catch(e){xham=[]}xham.forEach(t=>t._d=new Date(t.created).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}));xham.sort((a,b)=>b.created.localeCompare(a.created));
+  twItems=xham.map(t=>({kind:'t',date:t._d,title:t.author,note:t.ozet||'',url:t.url,source:t.author,tags:[],pf:'x',created:t.created,likes:t.likes}));feedAll=mergeFeed(twItems)}
+/* her günün önce seçilmiş haberleri, sonra verilen tweet'ler */
+function mergeFeed(tw){const byD={};news.forEach(n=>(byD[n.date]=byD[n.date]||{n:[],t:[]}).n.push(n));tw.forEach(t=>(byD[t.date]=byD[t.date]||{n:[],t:[]}).t.push(t));return Object.keys(byD).sort().reverse().flatMap(d=>byD[d].n.concat(byD[d].t))}
+function savePin(){try{localStorage.setItem('lab_gundem_pin',JSON.stringify([...PIN]))}catch(e){}}
+/* Aynı güne ait haberleri önem (p, yoksa 5) ve yeniliğe göre sıralar; aynı kaynak art arda gelmesin diye ardışık kaynağa küçük ceza verir. */
+function karma(all){const gun={};all.forEach(n=>(gun[n.date]=gun[n.date]||[]).push(n));
+  return Object.keys(gun).sort((a,b)=>b.localeCompare(a)).flatMap(d=>{const arr=gun[d],q={};
+    arr.forEach((n,i)=>{const k=n.source||n.pf||pfOf(n.url);(q[k]=q[k]||[]).push({n,i,p:(+n.p)||5})});
+    Object.values(q).forEach(a=>a.sort((x,y)=>y.p-x.p||x.i-y.i));
+    const out=[];let last='';
+    while(out.length<arr.length){let best=null,bk='';for(const k in q){if(!q[k].length)continue;const h=q[k][0],sc=h.p-(k===last?1.5:0);if(!best||sc>best.sc||(sc===best.sc&&h.i<best.h.i)){best={sc,h};bk=k}}out.push(best.h.n);q[bk].shift();last=bk}
+    return out})}
+function list(){document.title='Laboratuvar — Erdem Erzurumlu';
+  const tags=[...new Set(posts.flatMap(p=>p.tags||[]))];
+  let h='<h1 class="t">Laboratuvar</h1><p class="sub">Denemeler, taslaklar ve yarım fikirler. Olgunlaşan yazı bloga taşınır.</p>'+tabs('y');
+  if(tags.length)h+='<div class="tags"><button data-t=""'+(tag?'':' class="on"')+'>Hepsi</button>'+tags.map(t=>'<button data-t="'+esc(t)+'"'+(t===tag?' class="on"':'')+'>'+esc(t)+'</button>').join('')+'</div>';
+  const ps=posts.filter(p=>!tag||(p.tags||[]).includes(tag));
+  h+=ps.length?ps.map(p=>'<a class="card" href="#/'+p.slug+'"><h2>'+(p.taslak?'<span class="tsl">taslak</span>':'')+esc(p.title)+'</h2><p>'+esc(p.summary||'')+'</p><div class="meta"><span>'+fmt(p.date)+'</span>'+(p.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div></a>').join(''):'<p class="empty">İlk yazılar yolda.</p>';
+  m.innerHTML=h;m.querySelectorAll('.tags button').forEach(b=>b.onclick=()=>{tag=b.dataset.t;list()})}
+function twCard(author,ozet,created,likes,url){const u=url.replace(/^https?:\/\/(www\.)?x\.com\//,'https://twitter.com/'),hm=new Date(created).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'});
+  return '<div class="nw tw" data-u="'+esc(u)+'"><span class="pf" style="background:#1d9bf0">X</span><div><h3>'+esc(author)+'</h3>'+(ozet?'<p>'+esc(ozet)+'</p>':'')+'<div class="src"><span>'+hm+'</span>'+(likes?'<span>♥ '+likes+'</span>':'')+'<button class="tws">Tweet\'i göster</button> <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">X\'te aç ↗</a></div><div class="twb"></div></div></div>'}
+function wireTw(){m.querySelectorAll('.nw.tw').forEach(card=>{const b=card.querySelector('.tws'),box=card.querySelector('.twb');b.onclick=()=>{if(box.firstChild){box.innerHTML='';b.textContent='Tweet\'i göster';return}
+    const bq=document.createElement('blockquote');bq.className='twitter-tweet';bq.setAttribute('data-dnt','true');bq.setAttribute('data-theme','dark');const a=document.createElement('a');a.href=card.dataset.u;bq.appendChild(a);box.appendChild(bq);b.textContent='Gizle';loadTw(box)}})}
+const msw=()=>'<div class="msw"><button data-mode="hepsi"'+(nmode==='hepsi'?' class="on"':'')+'>🗞️ Hepsi</button><button data-mode="haber"'+(nmode==='haber'?' class="on"':'')+'>📰 Seçilmiş haberler</button><button data-mode="hesap"'+(nmode==='hesap'?' class="on"':'')+'>🐦 Takip ettiğim hesaplar</button>'+(nmode==='haber'?'<button data-pinbtn="1"'+(npanel?' class="on"':'')+'>⚙️ Hesaplar'+(PIN.size?' ('+PIN.size+')':'')+'</button>':'')+'</div>';
+function rbox(title,n,unit,rows){const tk=Object.keys(rows).sort((a,z)=>rows[z]-rows[a]).slice(0,8),mx=Math.max(1,...tk.map(k=>rows[k]));return '<div class="bx"><h4>'+title+'</h4><div class="big">'+n+' <small>'+unit+'</small></div>'+tk.map(k=>'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+Math.round(rows[k]/mx*100)+'%"></i><b>'+rows[k]+'</b></div>').join('')+'</div>'}
+function postsBox(){return posts.length?'<div class="bx"><h4>Son yazılar</h4>'+posts.slice(0,3).map(p=>'<a class="rp" href="#/'+p.slug+'">'+esc(p.title)+'<small>'+fmt(p.date)+'</small></a>').join('')+'</div>':''}
+function loadTw(el){if(window.twttr&&window.twttr.widgets){window.twttr.widgets.load(el);return}
+  if(!document.getElementById('twjs')){const sc=document.createElement('script');sc.id='twjs';sc.async=true;sc.src='https://platform.twitter.com/widgets.js';sc.onload=()=>{window.twttr&&window.twttr.widgets&&window.twttr.widgets.load(el)};sc.onerror=()=>{document.querySelectorAll('blockquote.twitter-tweet a').forEach(a=>{a.textContent='Tweet\'i X\'te aç →';a.target='_blank';a.rel='noopener'})};document.head.appendChild(sc)}}
+function hesap(){document.title='Takip ettiğim hesaplar — Laboratuvar';
+  const A=xham,dts=[...new Set(A.map(t=>t._d))].sort().reverse(),lastD=dts[0]||'';
+  if(ndate&&ndate!=='son7'&&!dts.includes(ndate))ndate='';
+  const cut7=lastD?(()=>{const d=new Date(lastD+'T00:00:00');d.setDate(d.getDate()-6);return d.toISOString().slice(0,10)})():'';
+  const dm=t=>!ndate||(ndate==='son7'?t._d>=cut7:t._d===ndate),base=A.filter(dm);
+  const dcnt={};A.forEach(t=>dcnt[t._d]=(dcnt[t._d]||0)+1);
+  const dsel='<select class="dsel" data-nd="1" aria-label="Tarih"><option value="">Tüm tarihler</option><option value="son7"'+(ndate==='son7'?' selected':'')+'>Son 7 gün</option>'+dts.map(d=>'<option value="'+d+'"'+(ndate===d?' selected':'')+'>'+fmt(d)+' ('+dcnt[d]+')</option>').join('')+'</select>';
+  const ac={};base.forEach(t=>ac[t.author]=(ac[t.author]||0)+1);const as=Object.keys(ac).sort((a,z)=>ac[z]-ac[a]);
+  if(nacc&&!ac[nacc])nacc='';
+  const asel='<select class="dsel" data-na="1" aria-label="Hesap"><option value="">Tüm hesaplar ('+base.length+')</option>'+as.map(a=>'<option value="'+esc(a)+'"'+(nacc===a?' selected':'')+'>'+esc(a)+' ('+ac[a]+')</option>').join('')+'</select>';
+  const ts=base.filter(t=>!nacc||t.author===nacc);
+  const head='<h1 class="t">Haber &amp; gündem</h1><p class="sub">Takip ettiğim hesaplardan gelen <b>tüm</b> tweet\'ler, süzülmeden. Tweet\'ler X\'in kendi gömmesiyle, tıklayınca açılır; metin bu sitede saklanmaz.</p>'+tabs('g')+msw();
+  let list='';
+  if(!ts.length)list='<p class="empty">'+(A.length?'Bu süzgeçle tweet yok.':'Henüz tweet yok. Bülten bir sonraki çalışmada dolduracak.')+'</p>';
+  else{let d='';for(const t of ts){if(t._d!==d){d=t._d;list+='<div class="day">'+fmt(d)+'</div>'}
+    list+=twCard(t.author,t.ozet,t.created,t.likes,t.url)}}
+  const side='<aside class="side">'+'<h4>Tarih</h4>'+dsel+'<h4>Hesap</h4><div class="sl"><button data-acc=""'+(nacc?'':' class="on"')+'>Tümü<small>'+base.length+'</small></button>'+as.map(a=>'<button data-acc="'+esc(a)+'"'+(nacc===a?' class="on"':'')+'>'+esc(a)+'<small>'+ac[a]+'</small></button>').join('')+'</div></aside>';
+  const ttl=ndate==='son7'?'Son 7 gün':(ndate?fmt(ndate):(lastD?'Tüm kayıtlı günler':'Bugün'));
+  const rside='<aside class="rside">'+rbox(ttl,base.length,'tweet',ac)+postsBox()+'</aside>';
+  m.innerHTML=head+'<div class="g3">'+side+'<section class="cen"><div class="chiprow">'+dsel+asel+'</div>'+list+'<p class="note">Bu liste, hesaplardan gelen tweet\'lerin bağlantılarıdır; içerikler ilgili hesaplara aittir.</p></section>'+rside+'</div>';
+  wire();
+  m.querySelectorAll('select[data-na]').forEach(el=>el.onchange=()=>{nacc=el.value;hesap()});
+  m.querySelectorAll('button[data-acc]').forEach(b=>b.onclick=()=>{nacc=b.dataset.acc;hesap()});
+  wireTw()}
+function pinPanel(){const c={};twItems.forEach(t=>c[t.source]=(c[t.source]||0)+1);const as=Object.keys(c).sort((a,z)=>c[z]-c[a]);
+  return '<div class="pinbox"><b>⚙️ Seçilmiş haberlerde tweet\'lerini görmek istediğim hesaplar</b><p>İşaretlediğin hesapların tweet\'leri bu görünümde haberlerin arasında (özetle) çıkar. Ayar bu tarayıcıda saklanır.</p><div class="pinl">'+as.map(a=>'<label><input type="checkbox" data-pin="'+esc(a)+'"'+(PIN.has(a)?' checked':'')+'> '+esc(a)+' <small>'+c[a]+'</small></label>').join('')+'</div><div class="pinact"><button data-pinall="1">Hepsini seç</button><button data-pinnone="1">Temizle</button></div></div>'}
+function wireNws(){m.querySelectorAll('.nw.nws').forEach(c=>{const t=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o);const mo=c.querySelector('.more');if(mo)mo.textContent=(o?'▴ kapat':(c.querySelector('.oz').textContent.indexOf('ayrıntılı özet yok')<0?'▾ özeti oku':'▾ aç'))};
+  c.addEventListener('click',e=>{if(e.target.closest('a.go'))return;t()});c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();t()}})})}
+function wire(){m.querySelectorAll('button[data-pinbtn]').forEach(b=>b.onclick=()=>{npanel=!npanel;gundem()});
+  m.querySelectorAll('input[data-pin]').forEach(i=>i.onchange=()=>{i.checked?PIN.add(i.dataset.pin):PIN.delete(i.dataset.pin);savePin();gundem()});
+  m.querySelectorAll('button[data-pinall]').forEach(b=>b.onclick=()=>{twItems.forEach(t=>PIN.add(t.source));savePin();gundem()});
+  m.querySelectorAll('button[data-pinnone]').forEach(b=>b.onclick=()=>{PIN.clear();savePin();gundem()});m.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{nmode=b.dataset.mode;nacc='';route()});
+  m.querySelectorAll('select[data-nd]').forEach(el=>el.onchange=()=>{ndate=el.value;nmode==='hesap'?hesap():gundem()})}
+function gundem(){if(nmode==='hesap')return hesap();const src=nmode==='hepsi'?feedAll:(PIN.size?mergeFeed(twItems.filter(t=>PIN.has(t.source))):news);document.title='Haber & gündem — Laboratuvar';
+  /* tarih süzgeci: '' (hepsi) | 'son7' | 'YYYY-MM-DD' — kaynak/konu sayıları da buna göre */
+  const lastD=src.length?src[0].date:'',cut7=lastD?(()=>{const d=new Date(lastD+'T00:00:00');d.setDate(d.getDate()-6);return d.toISOString().slice(0,10)})():'';
+  const dm=n=>!ndate||(ndate==='son7'?n.date>=cut7:n.date===ndate),base=src.filter(dm);
+  const dts=[...new Set(src.map(n=>n.date))],dcnt={};src.forEach(n=>dcnt[n.date]=(dcnt[n.date]||0)+1);
+  const dsel='<select class="dsel" data-nd="1" aria-label="Tarih"><option value="">Tüm tarihler</option><option value="son7"'+(ndate==='son7'?' selected':'')+'>Son 7 gün</option>'+dts.map(d=>'<option value="'+d+'"'+(ndate===d?' selected':'')+'>'+fmt(d)+' ('+dcnt[d]+')</option>').join('')+'</select>';
+  const cnt={};base.forEach(n=>(n.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));const tg=Object.keys(cnt).sort((a,z)=>cnt[z]-cnt[a]);
+  const pfc={};base.forEach(n=>{const k=n.pf||pfOf(n.url);pfc[k]=(pfc[k]||0)+1});const pfs=Object.keys(pfc).sort((a,z)=>pfc[z]-pfc[a]);
+  const PFN={x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Diğer'};
+  const head='<h1 class="t">Haber &amp; gündem</h1><p class="sub">Takip ettiğim yapay zekâ ve teknoloji gelişmelerinden, X ve diğer platformlardan derlediklerim. Her kart özgün kaynağa bağlanır.</p>'+tabs('g')+msw();
+  let chips='<div class="chiprow">'+dsel;
+  if(pfs.length>1)chips+='<div class="tags pfl"><button data-p=""'+(npf?'':' class="on"')+'>Tüm kaynaklar</button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+PFN[x]+'</button>').join('')+'</div>';
+  if(tg.length){const vis=allTags?tg:tg.slice(0,10),more=tg.length>10;chips+='<div class="tags"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi</button>'+vis.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+' <small>'+cnt[t]+'</small></button>').join('')+(more?'<button data-more="1">'+(allTags?'Daha az':'Daha fazla ('+(tg.length-10)+')')+'</button>':'')+'</div>'}
+  chips+='</div>';
+  const ns=base.filter(n=>(!npf||(n.pf||pfOf(n.url))===npf)&&(!ntag||(n.tags||[]).includes(ntag)));
+  let list='';
+  if(!ns.length)list='<p class="empty">'+(src.length?'Bu süzgeçlerle haber yok. Tarihi ya da konuyu değiştirmeyi dene.':'Henüz derleme yok. İlk haberler yolda.')+'</p>';
+  else{let d='';for(const n of ns){if(n.date!==d){d=n.date;list+='<div class="day">'+fmt(d)+'</div>'}const k=n.pf||pfOf(n.url),c=PF[k]||PF.diger;
+    if(n.kind==='t'){list+=twCard(n.source,n.note,n.created,n.likes,n.url);continue}list+='<div class="nw nws" role="button" tabindex="0" aria-expanded="false" data-href="'+esc(n.url)+'"><span class="pf" style="background:'+c[1]+'">'+c[0]+'</span><div><h3>'+esc(n.title)+'</h3>'+(n.note?'<p>'+esc(n.note)+'</p>':'')+'<div class="nwx"><p class="oz">'+esc(n.ozet||'Bu haber için ayrıntılı özet yok; yukarıdaki not kısa özetidir.')+'</p><a class="go" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">Kaynağa git ↗</a></div>'+'<div class="src"><span>'+esc(n.source||({x:'X',youtube:'YouTube',reddit:'Reddit',hn:'Hacker News',arxiv:'arXiv',github:'GitHub',linkedin:'LinkedIn',diger:'Bağlantı'})[k])+'</span>'+(n.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'<span class="more">'+(n.ozet?'▾ özeti oku':'▾ aç')+'</span></div></div></div>'}}
+  /* sol pencere: süzgeçler (geniş ekranda) */
+  const side='<aside class="side">'+'<h4>Tarih</h4>'+dsel+'<h4>Kaynak</h4><div class="sl"><button data-p=""'+(npf?'':' class="on"')+'>Tümü<small>'+base.length+'</small></button>'+pfs.map(x=>'<button data-p="'+x+'"'+(x===npf?' class="on"':'')+'>'+PFN[x]+'<small>'+pfc[x]+'</small></button>').join('')+'</div><h4>Konu</h4><div class="sl"><button data-t=""'+(ntag?'':' class="on"')+'>Hepsi<small>'+base.length+'</small></button>'+tg.map(t=>'<button data-t="'+esc(t)+'"'+(t===ntag?' class="on"':'')+'>'+esc(t)+'<small>'+cnt[t]+'</small></button>').join('')+'</div></aside>';
+  /* sağ pencere: günün özeti + son yazılar (geniş ekranda) */
+  const last=ns.length?ns[0].date:'',sumSet=ndate==='son7'?ns:ns.filter(n=>n.date===last),tc={};
+  /* süzgece uyar; X hesapları tek satırda toplanır (X süzgeci açıkken hesaba göre ayrılır) */
+  sumSet.forEach(n=>{const f=n.pf||pfOf(n.url),k=npf==='x'?(n.source||'X'):(f==='x'?'X':(n.source||PFN[f]||'Diğer'));tc[k]=(tc[k]||0)+1});
+  const rside='<aside class="rside">'+rbox(ndate==='son7'?'Son 7 gün':(last?fmt(last):'Bugün'),sumSet.length,nmode==='hepsi'?'haber + tweet':'haber',tc)+postsBox()+'</aside>';
+  m.innerHTML=head+'<div class="g3">'+side+'<section class="cen">'+(nmode==='haber'&&npanel?pinPanel():'')+(nmode==='haber'&&!PIN.size&&!npanel?'<p class="pinhint">İpucu: ⚙️ Hesaplar düğmesiyle belirli hesapların tweet\'lerini bu görünüme ekleyebilirsin.</p>':'')+chips+list+'<p class="note">Bu sayfa kişisel derlemedir; içerikler ilgili kaynaklara aittir, doğruluğu kaynağa bağlıdır.</p></section>'+rside+'</div>';
+  m.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{npf=b.dataset.p;gundem()});
+  m.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{ntag=b.dataset.t;gundem()});
+  wire();wireTw();wireNws();
+  m.querySelectorAll('button[data-more]').forEach(b=>b.onclick=()=>{allTags=!allTags;gundem()})}
+async function post(slug){const p=posts.find(x=>x.slug===slug);
+  if(!p){m.innerHTML='<a class="back" href="#/">← Tüm yazılar</a><p class="empty">Yazı bulunamadı.</p>';return}
+  document.title=p.title+' — Laboratuvar';
+  m.innerHTML='<a class="back" href="#/">← Tüm yazılar</a><p class="post-meta">'+fmt(p.date)+(p.tags&&p.tags.length?' · '+p.tags.map(t=>'#'+esc(t)).join(' '):'')+'</p><article>…</article>';
+  try{const t=await (await fetch('yazilar/'+slug+'.md?'+Date.now())).text();m.querySelector('article').innerHTML=md(t)}catch(e){m.querySelector('article').innerHTML='<p class="empty">Yazı yüklenemedi.</p>'}
+  scrollTo(0,0)}
+function route(){const s=(location.hash.match(/^#\/(.+)$/)||[])[1];document.body.classList.toggle('wide',s==='gundem');s==='gundem'?gundem():s?post(s):list()}
+addEventListener('hashchange',route);load().then(route);
+})();
+</script>
+</body>
+</html>
