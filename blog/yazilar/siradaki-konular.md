@@ -6,12 +6,12 @@
 
 ## ✅ LinkedIn'de yayınladıklarım
 
-Bunlar yazıldı ve paylaşıldı; her birinin sitede canlı simülasyonu var:
+Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi açılır; her yazının sonunda canlı simülasyonun bağlantısı var:
 
-- **7+5= yazınca ne olur?** Bir dil modelinin sıradaki karakteri nasıl seçtiği. [GPT Test dersi](../yapay-zeka/index.html#ders=gpt) · [Minik GPT adım adım](../yapay-zeka/harita/adim-adim.html)
-- **XOR:** tek nöron neden çözemez, gizli katman ne yapar. [XOR dersi](../yapay-zeka/index.html#ders=xor)
-- **Weight-Space Programming:** ağırlığı eğitmeden düzenlemek; iddia ve iki bağımsız sınama. [İnce Ayar dersi](../yapay-zeka/index.html#ders=ft) (Ekstra bölümü)
-- **Site ve yol haritası tanıtımı:** bu sitenin yapısı. [Yol Haritası](../yapay-zeka/index.html)
+- **[7+5= yazınca ne olur?](#/7-arti-5)** Bir dil modelinin sıradaki karakteri nasıl seçtiği.
+- **[XOR](#/xor):** tek nöron neden çözemez, gizli katman ne yapar.
+- **[Weight-Space Programming](#/weight-space-programming):** ağırlığı eğitmeden düzenlemek; iddia ve iki bağımsız sınama.
+- **[Site ve yol haritası tanıtımı](#/site-ve-yol-haritasi):** bu sitenin yapısı.
 
 ## Dizi dizi
 
