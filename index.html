@@ -407,7 +407,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   let nodes=[],edges=[],glow=null,learnT=1.5;const coreEl=document.querySelector('.core');let sn=null,nextSn=3500;let av=null,nextAv=7000;window.__avalon={get:()=>av,go:()=>{av=null;nextAv=0}};
   // Gökyüzünde saklı nesneler: yalnız ekran konumu açık; içerik ve koordinat şifreli (js/sky-data.js, tools/sky-encrypt.js)
   const SKY=(window.SKY_DATA||[]).map(d=>({fx:d.fx,fy:d.fy,s:d.s,iv:d.iv,c:d.c,g0:0,found:false,info:null,col:'255,255,255'}));
-  window.__sky={list:SKY,pos:o=>[o.fx*W,o.fy*H],glow:o=>{o.g0=performance.now()}};
+  window.__sky={list:SKY,pos:o=>[o.fx*W,(((o.fy*H-scrollY*.05)%H)+H)%H],glow:o=>{if(!o.g0)o.g0=performance.now()}};
   function net(){
     const n=W<600?34:60;nodes=[];edges=[];
     for(let i=0;i<n;i++)nodes.push({x:rnd()*1.1-.05,y:rnd()*1.2-.1,p:.02+rnd()*.05,r:1.2+rnd()*2.4});
@@ -478,8 +478,11 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   }
   function build(){
     W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;docH=document.documentElement.scrollHeight;
-    const n=Math.max(220,Math.round(W*H/2300));stars=[];
-    for(let i=0;i<n;i++){const z=rnd()<.6?0:rnd()<.7?1:2;stars.push({x:rnd(),y:rnd(),z:z,s:z===0?.55+rnd()*.45:z===1?.8+rnd()*.5:1.4+rnd()*.8,ph:rnd()*6.28,sp:.6+rnd()*1.6,h:rnd()<.2?28:rnd()<.5?215:0,al:.35+rnd()*.5})}
+    // sabit tohumlu rastgele dağılım: gökyüzü her açılışta aynı (yenileyince yer değiştirmeyen nokta kendini ele vermesin)
+    let sd=239;const sr=()=>{sd=sd+0x6D2B79F5|0;let q=Math.imul(sd^sd>>>15,1|sd);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
+    const n=Math.max(1100,Math.min(8000,Math.round(W*H/300)));stars=[];
+    for(let i=0;i<n;i++){const b=sr(),z=b<.82?0:b<.97?1:2;stars.push({x:sr(),y:sr(),z:z,s:z===0?.75+sr()*.75:z===1?1.05+sr()*.65:1.5+sr()*.8,ph:sr()*6.28,sp:.6+sr()*1.6,h:sr()<.2?28:sr()<.5?215:0,al:z===0?.3+sr()*.65:.45+sr()*.5})}
+    stars.sort((a,b)=>a.h-b.h);
     const k=W<600?.62:1;
     gals=[
       {sc:.2,cx:.2,cy:.3,size:520*k,tilt:.4,sq:.7,spin:.003,al:.45,p:.15,h:0},
@@ -552,29 +555,22 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
         g.restore()}}
     }
     drawNet(s,Math.min(.05,(t-(drawNet.l||t))/1000));drawNet.l=t;
-    SKY.forEach((o,i)=>{
-      const x=o.fx*W,y=o.fy*H,a=.5+.35*Math.sin(t/800+i*2);
-      g.fillStyle='rgba(235,240,255,'+a*.8+')';g.fillRect(x-.65,y-.65,1.3,1.3);
-      if(o.g0){const el=t-o.g0,p=el/11000;if(p>=1||p<0){if(p>=1)o.g0=0}else{
-        const e=Math.sin(Math.min(1,p*1.1)*Math.PI),tw=.65+.35*Math.sin(el/260),loc=el<6000?Math.min(1,(6000-el)/1200):0;
-        // ilk ~6 sn: konumu gösteren içe kapanan halkalar; sonra yalnız yumuşak ışıma
-        if(loc>0){for(let k=0;k<3;k++){const ph=(el/1200+k/3)%1,r=10+110*(1-ph);g.strokeStyle='rgba(190,215,255,'+(.15+.6*ph)*loc+')';g.lineWidth=1.2;g.beginPath();g.arc(x,y,r,0,6.283);g.stroke()}
-          g.fillStyle='rgba(190,215,255,'+.5*loc+')';g.fillRect(x-60,y-.5,34,1);g.fillRect(x+26,y-.5,34,1);g.fillRect(x-.5,y-60,1,34);g.fillRect(x-.5,y+26,1,34)}
-        const r=(10+5*tw)*(1+.8*loc),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+Math.min(1,.9*e*tw+.3*loc)+')');q.addColorStop(.3,'rgba(235,240,255,'+.35*e*tw+')');q.addColorStop(1,'rgba(235,240,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}}
-    });
+    // saklı nesneler: noktanın kendisi aşağıda sıradan bir yıldız gibi çizilir; bulununca yalnız kısa, yumuşak bir ışıma
+    SKY.forEach(o=>{if(!o.g0)return;const p=(t-o.g0)/5200;if(p>=1){o.g0=0;return}if(p<0)return;
+      const P=window.__sky.pos(o),x=P[0]+.5,y=P[1]+.5,e=Math.sin(p*Math.PI),r=9,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+.75*e+')');q.addColorStop(.3,'rgba(235,240,255,'+.25*e+')');q.addColorStop(1,'rgba(235,240,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)});
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
     // kara delik konumu (yıldızlar çevresinde bükülür)
     const r=Math.max(8,Math.min(W,H)*(W<600?.015:.013)),bx=W*(W<600?.82:.88),by=H*.17+(0-s)*.25,Rl=0;
-    const PZ=[.05,.12,.25];
+    const PZ=[.05,.12,.25];let lh=-1;
     for(const st of stars){
       let y=(((st.y*H-s*PZ[st.z])%H)+H)%H,x=st.x*W;
       const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy);
       if(d<Rl){if(d<r*1.05)continue;const sh=Math.pow(1-d/Rl,2)*Rl*.35;x+=dx/d*sh;y+=dy/d*sh}
-      const a=st.al*(.55+.45*Math.sin(t/1000*st.sp+st.ph));
-      g.fillStyle=st.h===215?'rgba(170,200,255,'+a+')':st.h===28?'rgba(255,215,170,'+a+')':'rgba(255,255,255,'+a+')';
+      g.globalAlpha=st.al*(.55+.45*Math.sin(t/1000*st.sp+st.ph));if(st.h!==lh){lh=st.h;g.fillStyle=lh===215?'rgb(170,200,255)':lh===28?'rgb(255,215,170)':'#fff'}
       g.fillRect(x,y,st.s,st.s);
-      if(st.z===2&&st.s>2.1){g.fillStyle='rgba(255,255,255,'+(a*.35)+')';g.fillRect(x-5,y+st.s/2-.3,12,.6);g.fillRect(x+st.s/2-.3,y-5,.6,12)}
+      if(st.z===2&&st.s>2.1){g.globalAlpha*=.35;g.fillRect(x-5,y+st.s/2-.3,12,.6);g.fillRect(x+st.s/2-.3,y-5,.6,12)}
     }
+    g.fillStyle='#fff';SKY.forEach((o,i)=>{const P=window.__sky.pos(o);g.globalAlpha=.62*(.55+.45*Math.sin(t/1000*(.9+.3*i)+i*2));g.fillRect(P[0],P[1],1.1,1.1)});g.globalAlpha=1;
     // kara delik
     if(false&&by>-r*6&&by<H+r*6){
       const k=r/R0,S=R0*16;g.globalAlpha=.92;g.drawImage(bhSpr,bx-S*k/2,by-S*k/2,S*k,S*k);g.globalAlpha=1;
@@ -801,10 +797,10 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     msg.textContent='Sinyal çözülüyor…';let hit=null,info=null;
     for(const o of S.list){info=await unlock(key,o);if(info){hit=o;break}}
     if(!hit){msg.textContent='Bu koordinatta bir şey görünmüyor.';return}
-    msg.textContent='Sinyal alındı: nesne ekranda işaretlendi.';found[key]=1;save();open(hit,info);scrollTo({top:0,behavior:'smooth'});box.classList.remove('open');S.glow(hit);setTimeout(()=>card(hit),1400)};
+    msg.textContent='Sinyal alındı.';found[key]=1;save();open(hit,info);scrollTo({top:0,behavior:'smooth'});box.classList.remove('open');S.glow(hit);setTimeout(()=>card(hit),1400)};
   // elle bulma: nokta görülür ama içeriği kilitli
   const near=e=>{if(e.target.closest&&e.target.closest('a,button,input,textarea,select,label,.pl,.sky-card,#skyBox'))return null;
-    const co=matchMedia('(pointer:coarse)').matches;let b=null,bd=1e9;S.list.forEach(o=>{const p=S.pos(o),d=Math.hypot(e.clientX-p[0],e.clientY-p[1]),R=o.found?(co?30:24):(co?20:13);if(d<R&&d<bd){bd=d;b=o}});return b};
+    const co=matchMedia('(pointer:coarse)').matches;let b=null,bd=1e9;S.list.forEach(o=>{const p=S.pos(o),d=Math.hypot(e.clientX-p[0],e.clientY-p[1]),R=o.found?(co?24:16):(co?9:5);if(d<R&&d<bd){bd=d;b=o}});return b};
   addEventListener('click',e=>{const o=near(e);if(!o)return;if(o.info)card(o);else{S.glow(o);locked()}});
   renderList();
 })();
