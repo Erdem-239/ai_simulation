@@ -45,7 +45,7 @@
 .fz-chip:hover{border-color:#fff}.fz-chip i{font-style:normal;font-size:10px;opacity:.75}
 .fz-chip.st-done{border-color:#5fd08a;color:#a9f0c3;background:rgba(40,110,70,.25)}
 .fz-chip.st-next{border-color:#ffd36e;color:#ffe3a1;background:rgba(255,211,110,.14);box-shadow:0 0 14px -5px #ffd36e}
-.fz-chip.st-soon{opacity:.5;border-style:dashed}
+.fz-chip.st-soon{opacity:.78;border-style:dashed}
 /* dilimler */
 .fz-sl .fz-rim{stroke-width:1.6;stroke-opacity:.9}.fz-sl .fz-halo{stroke-width:2;stroke-opacity:0;transition:stroke-opacity .3s}
 .fz-sl.sel .fz-rim{stroke:#ffd36e;stroke-width:3}.fz-sl.sel .fz-halo{stroke-opacity:.5;stroke-dasharray:4 5;animation:fzRot 6s linear infinite}

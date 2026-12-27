@@ -1,0 +1,11 @@
+# GitHub Pages: site dosyası olmayanlar yayına çıkmasın (depo yine herkese açıktır)
+exclude:
+  - CLAUDE.md
+  - tools
+  - s_rr0.png
+  - s_rr1.png
+  - s_xm1.png
+  - w1500.png
+  - w21500.png
+  - w2390.png
+  - w390.png

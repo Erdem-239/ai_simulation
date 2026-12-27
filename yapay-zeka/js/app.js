@@ -3427,6 +3427,7 @@ window.__goStage=function(tab, st, sel){
     if(!infoPanel) return;
     const src = document.getElementById('xtsrc-' + key);
     infoPanel.innerHTML = src ? src.innerHTML : PLACEHOLDER_HTML;
+    if(window.MathJax && MathJax.typesetPromise && /\\[(\[]/.test(infoPanel.textContent)) MathJax.typesetPromise([infoPanel]).catch(()=>{});
   }
 
   // hangi MODUL'lerin kendi sahne dali acik (birden fazla olabilir) —

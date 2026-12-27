@@ -16,7 +16,7 @@ h1{letter-spacing:-.3px;color:#f4efff}h1:before{content:"> ";color:var(--accent)
 .sidebar .navbtn{background:#241a4a!important;border:1px solid #4a3a88!important;border-left:3px solid #7a5af0!important;border-radius:4px!important;color:#e0d6ff!important;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;box-shadow:none!important;background-image:none!important;transform:none!important}
 .sidebar .navbtn:hover{background:#33265f!important;border-color:#b79cff!important;color:#fff!important}
 .sidebar .navbtn.active{background:#b79cff!important;color:#120a2a!important;border-color:#b79cff!important;font-weight:700}
-.sidebar .navbtn.soon{opacity:.45}
+.sidebar .navbtn.soon{opacity:.78}
 .sidebar .navbtn::before,.sidebar .navbtn::after{display:none!important}
 .sidebar .sb-note{color:var(--muted)}
 /* harita: devre kartı */
