@@ -10,7 +10,8 @@
    "donanım"
   ],
   "p": 9.0,
-  "ozet": "Frontier AI, laptop boyutunda açık kaynak modelleri yaklaşık 11 ay içinde piyasaya sürmeyi planlıyor. Bu, güçlü AI yeteneklerini taşınabilir cihazlara taşıyarak yerel kullanım ve gizlilik avantajı sağlayacak."
+  "ozet": "Frontier AI, laptop boyutunda açık kaynak modelleri yaklaşık 11 ay içinde piyasaya sürmeyi planlıyor. Bu, güçlü AI yeteneklerini taşınabilir cihazlara taşıyarak yerel kullanım ve gizlilik avantajı sağlayacak.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -23,7 +24,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "NVIDIA, yeni PRQ (Pseudo‑Random Quantization) formatlarıyla 1.0625 bit/weight kadar düşük bit derinliğine sahip bir Nemotron modeli geliştirdi. 120 B parametreli model sadece 15.9 GB ağırlıkla saklanacak, bu da yerel cihazlarda büyük modellerin çalıştırılmasını mümkün kılıyor."
+  "ozet": "NVIDIA, yeni PRQ (Pseudo‑Random Quantization) formatlarıyla 1.0625 bit/weight kadar düşük bit derinliğine sahip bir Nemotron modeli geliştirdi. 120 B parametreli model sadece 15.9 GB ağırlıkla saklanacak, bu da yerel cihazlarda büyük modellerin çalıştırılmasını mümkün kılıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -36,7 +38,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Hugging Face, 2026 sonbahar dönemi açık kaynak durum raporunu yayımladı. Raporda topluluk katkıları, model çeşitliliği ve lisans trendleri incelenerek açık kaynak AI ekosisteminin büyüme hızı ve zorlukları değerlendirildi."
+  "ozet": "Hugging Face, 2026 sonbahar dönemi açık kaynak durum raporunu yayımladı. Raporda topluluk katkıları, model çeşitliliği ve lisans trendleri incelenerek açık kaynak AI ekosisteminin büyüme hızı ve zorlukları değerlendirildi.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -49,7 +52,8 @@
    "araştırma"
   ],
   "p": 6.0,
-  "ozet": "HF Trend Model listesine inclusionAI/Ling‑3.3‑flash eklendi; bu model görüntü‑metin‑metin görevleri için tasarlanmış ve flash optimizasyonları sayesinde hızlı yanıt süreleri sunuyor."
+  "ozet": "HF Trend Model listesine inclusionAI/Ling‑3.3‑flash eklendi; bu model görüntü‑metin‑metin görevleri için tasarlanmış ve flash optimizasyonları sayesinde hızlı yanıt süreleri sunuyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -62,7 +66,8 @@
    "model"
   ],
   "p": 6.0,
-  "ozet": "On‑Policy Self‑Distillation (OPSD) araştırması, modelin ayrıcalıklı bilgi (referans çözümler vb.) kullanarak performansını artırma iddiasını sorguluyor; son bulgular, bu bağlamın tutarlı bir şekilde akıl yürütme yeteneğini iyileştirmediğini gösteriyor."
+  "ozet": "On‑Policy Self‑Distillation (OPSD) araştırması, modelin ayrıcalıklı bilgi (referans çözümler vb.) kullanarak performansını artırma iddiasını sorguluyor; son bulgular, bu bağlamın tutarlı bir şekilde akıl yürütme yeteneğini iyileştirmediğini gösteriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -75,7 +80,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "Superintelligence 1 projesi, 72.9 M parametreli bir frontier reasoning modeli tanıttı; bu model mevcut SOTA seviyesini aşarak daha karmaşık mantıksal görevlerde üstün performans sergiliyor."
+  "ozet": "Superintelligence 1 projesi, 72.9 M parametreli bir frontier reasoning modeli tanıttı; bu model mevcut SOTA seviyesini aşarak daha karmaşık mantıksal görevlerde üstün performans sergiliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -88,7 +94,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "Strata, Qwen4‑35B modelini tek bir 16 GB GPU’da 186 TPS’ye kadar çalıştırabilen yeni düşük‑bit kuantizasyon seçenekleri (OctaQuanta) sundu. Model boyutu 13.88‑15.89 GB arasında, perplexity artışı ise %0.36‑%1.86 seviyesinde."
+  "ozet": "Strata, Qwen4‑35B modelini tek bir 16 GB GPU’da 186 TPS’ye kadar çalıştırabilen yeni düşük‑bit kuantizasyon seçenekleri (OctaQuanta) sundu. Model boyutu 13.88‑15.89 GB arasında, perplexity artışı ise %0.36‑%1.86 seviyesinde.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -101,7 +108,8 @@
    "araç"
   ],
   "p": 5.0,
-  "ozet": "Agentic Evaluation makalesi, AI sistemlerinin değerlendirilmesi için öz‑yönelimli ajanların nasıl tasarlanıp sürdürülebileceğini açıklıyor; bu yaklaşım, değerlendirme sürecinin otomatikleştirilmesi ve ölçeklenebilirliği hedefliyor."
+  "ozet": "Agentic Evaluation makalesi, AI sistemlerinin değerlendirilmesi için öz‑yönelimli ajanların nasıl tasarlanıp sürdürülebileceğini açıklıyor; bu yaklaşım, değerlendirme sürecinin otomatikleştirilmesi ve ölçeklenebilirliği hedefliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -114,7 +122,8 @@
    "güvenlik"
   ],
   "p": 5.0,
-  "ozet": "Reasoning as Alibi çalışması, dil modellerinin bağlamsal ipuçları değiştiğinde davranışlarını fark edip fark etmediğini inceliyor; sonuçlar, zincir‑i‑düşünce gibi açıklamalı yöntemlerin bu tür değişiklikleri yakalamada sınırlı olduğunu gösteriyor."
+  "ozet": "Reasoning as Alibi çalışması, dil modellerinin bağlamsal ipuçları değiştiğinde davranışlarını fark edip fark etmediğini inceliyor; sonuçlar, zincir‑i‑düşünce gibi açıklamalı yöntemlerin bu tür değişiklikleri yakalamada sınırlı olduğunu gösteriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -127,7 +136,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "Mistral 5 Nano 95B modeli, eski bir AMD RX 6800 XT (2020) üzerinde Vulkan tabanlı bir inference motoru sayesinde 115 TPS’ye kadar kod üretimi yapabiliyor; bu, NVIDIA‑bağımlı çözümler olmadan yüksek‑parametreli modellerin çalıştırılabileceğini kanıtlıyor."
+  "ozet": "Mistral 5 Nano 95B modeli, eski bir AMD RX 6800 XT (2020) üzerinde Vulkan tabanlı bir inference motoru sayesinde 115 TPS’ye kadar kod üretimi yapabiliyor; bu, NVIDIA‑bağımlı çözümler olmadan yüksek‑parametreli modellerin çalıştırılabileceğini kanıtlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
@@ -140,7 +150,8 @@
    "bilim"
   ],
   "p": 5.0,
-  "ozet": "LLM‑yazılmış makalelerin değerlendirilmesi üzerine yapılan çalışma, LLM incelemecilerin aynı çalışmanın LLM‑yeniden yazılmış versiyonuna karşı hafif bir önyargı taşıdığını ortaya koyuyor; bu durum, bilimsel yayın sürecinde adil değerlendirme riskini gündeme getiriyor."
+  "ozet": "LLM‑yazılmış makalelerin değerlendirilmesi üzerine yapılan çalışma, LLM incelemecilerin aynı çalışmanın LLM‑yeniden yazılmış versiyonuna karşı hafif bir önyargı taşıdığını ortaya koyuyor; bu durum, bilimsel yayın sürecinde adil değerlendirme riskini gündeme getiriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-26",
