@@ -7,6 +7,8 @@
 <title>Erdem Erzurumlu</title>
 <meta name="description" content="Sayılardan Transformer'a: tarayıcıda çalışan canlı simülasyonlarla öğrenme alanı.">
 <meta name="theme-color" content="#06070b">
+<link rel="canonical" href="https://erdemerzurumlu.dev/"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Erdem Erzurumlu"><meta property="og:title" content="Erdem Erzurumlu"><meta property="og:description" content="Tarayıcıda çalışan canlı simülasyonlarla öğrenme alanı."><meta property="og:url" content="https://erdemerzurumlu.dev/"><meta property="og:image" content="https://erdemerzurumlu.dev/img/paylasim/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -58,7 +60,7 @@ h1 em{font-style:italic;background:linear-gradient(100deg,#ffb454,#ffe0a3 40%,#7
 .pl.soon .pb{filter:saturate(.7) brightness(.85)}
 .pl.soon .nm{color:#aab2c7;font-weight:400}
 .pl:hover .pb,.pl:focus-visible .pb{transform:scale(1.25);box-shadow:0 0 26px var(--c),0 0 80px var(--c)}
-.pl:focus-visible{outline:none}
+.pl:focus-visible{outline:3px solid #ffd45a;outline-offset:4px;border-radius:14px}
 .pcard{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,6px);width:210px;padding:13px 14px;border-radius:16px;background:rgba(12,14,22,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);text-align:left;opacity:0;pointer-events:none;transition:.22s;font-size:13px;color:#aab2c7;line-height:1.45}
 .pcard b{display:block;color:#fff;font-weight:500;font-size:14px;margin-bottom:3px}
 .pcard i{display:block;font-style:normal;margin-top:8px;font-size:12px;color:var(--c);font-weight:500}
@@ -112,7 +114,7 @@ h2 em{font-style:normal;color:#9aa3ba}
 @media(max-width:900px){.fields{grid-template-columns:1fr 1fr}.f-main,.f-blog{grid-column:span 2}}
 @media(max-width:520px){.fields{grid-template-columns:1fr}.f-main,.f-blog{grid-column:span 1}}
 .fcard{border:1px solid var(--line);border-radius:22px;padding:24px;min-height:170px;position:relative;overflow:hidden;background:rgba(255,255,255,.02)}
-.fcard.soon{opacity:.55}
+.fcard.soon{opacity:.86}
 .fcard h3{font-weight:500;font-size:20px}
 .fcard p{color:var(--mut);font-size:14px;margin-top:6px}
 .fcard .st{font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:34px;color:var(--mut);display:flex;gap:8px;align-items:center}
@@ -186,6 +188,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
 .sky-card a{display:inline-block;margin-top:12px;background:#fff;color:#111;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px;font-size:13px}
 .sky-card .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#8b93a7;font-size:18px;cursor:pointer}
 @media(max-width:700px){#skyBox{top:auto;bottom:14px;right:14px}#skyPanel{position:absolute;bottom:46px;right:0;margin:0;width:min(290px,calc(100vw - 28px))}.sky-card{top:auto;bottom:70px;right:14px}}
+@media(max-width:600px){.hero-bot:before{inset:-8px -20px;background:rgba(5,6,11,.72);border-radius:26px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.hero-bot .sub{color:#e6eaf6}}
 </style>
 </head>
 <body>
@@ -639,7 +642,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     {k:'vb',ff:0.78,dp:0.2,n:'Veri bilimi',c:'#46c46a',f:.35,ph:3.2,sz:23,d:'İstatistik, veri hazırlama, modelleri değerlendirme.'},
     {k:'cs',ff:1.05,dp:0.55,n:'Bilgisayar bilimi',c:'#6aa7ff',f:.43,ph:5.0,sz:25,act:1,d:'Hesaplamanın doğuşundan işletim sistemlerine. İlk dersler açık.',href:'bilgisayar-bilimi/',cta:'Derslere git →'},
     {k:'ee',ff:0.66,dp:0.2,n:'Elektrik-elektronik',c:'#ffd24a',f:.51,ph:.2,sz:24,d:'Devreler, sinyaller, işlemciler.'},
-    {k:'fz',ff:1.32,dp:1.0,n:'Fizik',c:'#a98bff',f:.59,ph:2.3,sz:26,act:1,d:'Evrenin doğuşundan günümüze: 28 ders, ilk dersler açık.',href:'fizik/',cta:'Derslere git →'},
+    {k:'fz',ff:1.32,dp:1.0,n:'Fizik',c:'#a98bff',f:.59,ph:2.3,sz:26,act:1,d:'Evrenin doğuşundan günümüze: 28 dersin 18\'i hazır.',href:'fizik/',cta:'Derslere git →'},
     {k:'md',ff:0.95,dp:0.7,n:'Gliese 667 Cc',c:'#ff9d4d',f:.63,ph:4.6,sz:25,lock:1,d:'Kapı şimdilik kilitli. İçerik hazır, açılışı bekliyor.'},
     {k:'bi',hid:1,ff:0.9,dp:0.3,n:'Biyoloji',c:'#5fe0c0',f:.67,ph:4.15,sz:22,d:'Hücreden sinir sistemine.'},
     {k:'fe',hid:1,ff:1.18,dp:0.8,n:'Felsefe',c:'#ff8fb1',f:.75,ph:5.8,sz:24,d:'Mantık, bilinç, etik: büyük sorular.'},

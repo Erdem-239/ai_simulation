@@ -260,7 +260,7 @@
   table.calc td,table.calc th{border:1px solid var(--line); padding:7px 12px; text-align:center}
   table.calc th{background:var(--panel)}
   .footer{color:var(--muted); font-size:12px; margin-top:30px; text-align:center}
-  @media(max-width:720px){ .steps{grid-template-columns:1fr} }
+  @media(max-width:720px){ .steps{grid-template-columns:minmax(0,1fr)} }
 
   /* ---- ders şablonu: hero + hikaye + gerçek hayat örnekleri ---- */
   .lesson-hero{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:20px 22px 18px; margin:4px 0 20px}
@@ -289,7 +289,7 @@
   .scroll-cue .sc-arrow{display:inline-block; animation:scBounce 1.6s ease-in-out infinite}
   @keyframes scBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
   @media(max-width:720px){ .lesson-hero{padding:14px 14px 12px} .ex-grid{grid-template-columns:1fr 1fr} }
-  @media(max-width:480px){ .ex-grid{grid-template-columns:1fr} }
+  @media(max-width:480px){ .ex-grid{grid-template-columns:minmax(0,1fr)} }
 
   /* ---- Yapı Taşları: "Gerçek hayatta nerede" örnek kartları — özel tasarım (sadece bu sayfa, diğer sayfalardaki .ex-card etkilenmez) ---- */
   #model-matematik .ex-grid{gap:14px}
@@ -724,7 +724,7 @@
   #boCellSvg,#bqCellSvg{min-width:620px}
   #bdCellSvg{min-width:760px}
   #bpCellSvg{display:block; width:100%; max-width:760px; height:auto; min-width:0; margin:0 auto; background:#0e1830; border-radius:8px}
-  @media(max-width:900px){ .bp-live-grid{grid-template-columns:1fr} #bpCellSvg{min-width:380px} }
+  @media(max-width:900px){ .bp-live-grid{grid-template-columns:minmax(0,1fr)} #bpCellSvg{min-width:380px} }
   @media(max-width:900px){ .rnn-fwd-cols{flex-direction:column; gap:0; max-width:none; align-items:stretch} .rnn-fc-right{flex:1 1 auto; padding-right:0} .rnn-fc-left{padding-left:0} .rnn-col-resizer{display:none} .cell-diagram{overflow-x:auto} #cellSvg{min-width:380px} }
 
   /* kaydırıcı paneli / hücre diyagramı scroll ile ekrandan çıkınca yüzer, sürüklenebilir */
@@ -1743,7 +1743,7 @@ body.xt-full-lock{overflow:hidden}
 #rnnSimTek .rsim-ugrid .plotbox{max-width:none!important; margin:0}
 #rnnSimTek .rsim-ugrid .steps{margin-top:0!important}
 #rnnSimTek #rcS5Rows{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); column-gap:14px}
-@media(max-width:900px){ #rnnSimTek .rsim-ugrid{grid-template-columns:1fr} #rnnSimTek .rsim-bwd .step-graph-row{flex-wrap:wrap} }
+@media(max-width:900px){ #rnnSimTek .rsim-ugrid{grid-template-columns:minmax(0,1fr)} #rnnSimTek .rsim-bwd .step-graph-row{flex-wrap:wrap} }
 /* Güncelle bloğunu sıkıştır: başlık banner'da, giriş cümlesi gizli, satırlar 3 sütun */
 #rnnSimTek #rsimUpd #gAdim5 > .stephead{display:none}
 #rnnSimTek #rsimUpd #rcS5Upd > div:first-child{display:none}
@@ -1799,7 +1799,7 @@ body.xt-full-lock{overflow:hidden}
 #nnSim .nsim-cols{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:14px; align-items:start}
 #nnSim .nsim-left{position:sticky; top:8px; min-width:0}
 #nnSim .nsim-right{min-width:0}
-@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:1fr} #nnSim .nsim-left{position:static} }
+@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:minmax(0,1fr)} #nnSim .nsim-left{position:static} }
 #nnSim .nsim-ctl{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; margin-bottom:8px}
 #nnSim .nsim-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
 #nnSim .nsim-stat{font-size:11.5px; color:#ccd5e8}
@@ -1825,7 +1825,7 @@ body.xt-full-lock{overflow:hidden}
 #nnSim .nsim-bwd .callout{font-size:11.5px; line-height:1.45; padding:6px 9px}
 #nnSim .step.active{outline:2.5px solid #ff8a6a; box-shadow:0 0 0 4px rgba(255,138,106,.18)}
 #nnSim .nsim-ugrid{display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:10px; align-items:start}
-@media(max-width:700px){ #nnSim .nsim-ugrid{grid-template-columns:1fr} }
+@media(max-width:700px){ #nnSim .nsim-ugrid{grid-template-columns:minmax(0,1fr)} }
 #nnSim .nsim-plotlab{font-size:11.5px; color:var(--muted); margin-bottom:2px}
 #nnSim .nsim-tbl{border-collapse:collapse; font-size:12px; width:100%}
 #nnSim .nsim-tbl th{font-weight:600; color:var(--muted); font-size:11px; text-align:right; padding:2px 6px}
@@ -1861,10 +1861,10 @@ body.xt-full-lock{overflow:hidden}
 /* NN Simülasyon: sol sütun (kontrol + ağ + ileri) sayfanın ~%40'ı */
 #nnSim .nsim-cols{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
 #nnSim .nsim-heat{flex:0 0 160px} #nnSim .nsim-heat canvas{width:160px; height:160px}
-@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 /* NN Simülasyon: sol sütun ~%36, geri yayılım kartları daha büyük/uzun, yazılar okunur */
 #nnSim .nsim-cols{grid-template-columns:minmax(0,9fr) minmax(0,16fr)}
-@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 #nnSim .nsim-bgrid{align-items:stretch; gap:10px}
 #nnSim .nsim-bwd .step{display:flex; flex-direction:column}
 #nnSim .nsim-bwd .stepbody{flex:1; padding:4px 14px 12px}
@@ -1883,7 +1883,7 @@ body.xt-full-lock{overflow:hidden}
 #nnSim .nsim-when{background:#141c30; border:1px solid var(--line); border-left:3px solid #46c46a; border-radius:8px; padding:6px 10px; font-size:12.5px; color:#dbe2f2; margin:0 0 8px; line-height:1.5}
 #nnSim .nsim-note{font-size:12px; color:#ccd5e8; line-height:1.5}
 #nnSim .nsim-cols{grid-template-columns:minmax(0,10fr) minmax(0,17fr)}
-@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #nnSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 #nnSim .nsim-bwd mjx-container{font-size:94%!important; margin:1px 0!important}
 #nnSim .nsim-bwd .eq{margin:3px 0; padding:5px 8px; line-height:1.35}
 #nnSim .nsim-bwd .stephead{padding:7px 12px}
@@ -1891,7 +1891,7 @@ body.xt-full-lock{overflow:hidden}
 #nnSim .nsim-bwd .stepbody{padding:2px 12px 10px}
 #nnSim .nsim-bwd .callout, #nnSim .nsim-upd .callout{font-size:12px; padding:6px 9px; margin-top:6px!important}
 #nnSim .bp4g{display:grid; grid-template-columns:repeat(2,max-content); column-gap:22px}
-@media(max-width:560px){ #nnSim .bp4g{grid-template-columns:1fr} }
+@media(max-width:560px){ #nnSim .bp4g{grid-template-columns:minmax(0,1fr)} }
 #nnSim .nsim-sub{font-size:11.5px; color:var(--muted); margin-top:4px}
 #nnSim .nsim-tbl td,#nnSim .nsim-tbl th{padding:1px 8px}
 #nnSim .nsim-tbl{font-size:12px}
@@ -1907,7 +1907,7 @@ body.xt-full-lock{overflow:hidden}
 #nnSim .nsim-stuck{background:rgba(224,106,106,.07); border:1px solid #7a3a3a; border-left:4px solid #e06a6a; border-radius:8px; padding:8px 10px; margin:0 0 8px; font-size:12.5px; color:#dbe2f2; line-height:1.5}
 #nnSim .nsim-stuck-h{font-weight:700; color:#ffa58a; margin-bottom:4px}
 #nnSim .nsim-stuck-g{display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:start}
-@media(max-width:700px){ #nnSim .nsim-stuck-g{grid-template-columns:1fr} }
+@media(max-width:700px){ #nnSim .nsim-stuck-g{grid-template-columns:minmax(0,1fr)} }
 #nnSim .nsim-stuck ol{margin:0; padding-left:18px} #nnSim .nsim-stuck li{margin:2px 0}
 #nnSim .nsim-stbl{width:auto} #nnSim .nsim-stbl tr.hlr td{background:rgba(255,210,74,.14); color:#ffd24a}
 
@@ -1926,7 +1926,7 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-cols{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:14px; align-items:start}
 #lstmSim .nsim-left{position:sticky; top:8px; min-width:0}
 #lstmSim .nsim-right{min-width:0}
-@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:1fr} #lstmSim .nsim-left{position:static} }
+@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:minmax(0,1fr)} #lstmSim .nsim-left{position:static} }
 #lstmSim .nsim-ctl{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; margin-bottom:8px}
 #lstmSim .nsim-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
 #lstmSim .nsim-stat{font-size:11.5px; color:#ccd5e8}
@@ -1952,7 +1952,7 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-bwd .callout{font-size:11.5px; line-height:1.45; padding:6px 9px}
 #lstmSim .step.active{outline:2.5px solid #ff8a6a; box-shadow:0 0 0 4px rgba(255,138,106,.18)}
 #lstmSim .nsim-ugrid{display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:10px; align-items:start}
-@media(max-width:700px){ #lstmSim .nsim-ugrid{grid-template-columns:1fr} }
+@media(max-width:700px){ #lstmSim .nsim-ugrid{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-plotlab{font-size:11.5px; color:var(--muted); margin-bottom:2px}
 #lstmSim .nsim-tbl{border-collapse:collapse; font-size:12px; width:100%}
 #lstmSim .nsim-tbl th{font-weight:600; color:var(--muted); font-size:11px; text-align:right; padding:2px 6px}
@@ -1979,9 +1979,9 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-loss{font-size:12px}
 #lstmSim .nsim-cols{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
 #lstmSim .nsim-heat{flex:0 0 160px} #lstmSim .nsim-heat canvas{width:160px; height:160px}
-@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-cols{grid-template-columns:minmax(0,9fr) minmax(0,16fr)}
-@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-bgrid{align-items:stretch; gap:10px}
 #lstmSim .nsim-bwd .step{display:flex; flex-direction:column}
 #lstmSim .nsim-bwd .stepbody{flex:1; padding:4px 14px 12px}
@@ -1999,7 +1999,7 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-when{background:#141c30; border:1px solid var(--line); border-left:3px solid #46c46a; border-radius:8px; padding:6px 10px; font-size:12.5px; color:#dbe2f2; margin:0 0 8px; line-height:1.5}
 #lstmSim .nsim-note{font-size:12px; color:#ccd5e8; line-height:1.5}
 #lstmSim .nsim-cols{grid-template-columns:minmax(0,10fr) minmax(0,17fr)}
-@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:1fr} }
+@media(max-width:1000px){ #lstmSim .nsim-cols{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-bwd mjx-container{font-size:94%!important; margin:1px 0!important}
 #lstmSim .nsim-bwd .eq{margin:3px 0; padding:5px 8px; line-height:1.35}
 #lstmSim .nsim-bwd .stephead{padding:7px 12px}
@@ -2007,7 +2007,7 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-bwd .stepbody{padding:2px 12px 10px}
 #lstmSim .nsim-bwd .callout, #lstmSim .nsim-upd .callout{font-size:12px; padding:6px 9px; margin-top:6px!important}
 #lstmSim .bp4g{display:grid; grid-template-columns:repeat(2,max-content); column-gap:22px}
-@media(max-width:560px){ #lstmSim .bp4g{grid-template-columns:1fr} }
+@media(max-width:560px){ #lstmSim .bp4g{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-sub{font-size:11.5px; color:var(--muted); margin-top:4px}
 #lstmSim .nsim-tbl td,#lstmSim .nsim-tbl th{padding:1px 8px}
 #lstmSim .nsim-tbl{font-size:12px}
@@ -2023,13 +2023,13 @@ body.xt-full-lock{overflow:hidden}
 #lstmSim .nsim-stuck{background:rgba(224,106,106,.07); border:1px solid #7a3a3a; border-left:4px solid #e06a6a; border-radius:8px; padding:8px 10px; margin:0 0 8px; font-size:12.5px; color:#dbe2f2; line-height:1.5}
 #lstmSim .nsim-stuck-h{font-weight:700; color:#ffa58a; margin-bottom:4px}
 #lstmSim .nsim-stuck-g{display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:start}
-@media(max-width:700px){ #lstmSim .nsim-stuck-g{grid-template-columns:1fr} }
+@media(max-width:700px){ #lstmSim .nsim-stuck-g{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .nsim-stuck ol{margin:0; padding-left:18px} #lstmSim .nsim-stuck li{margin:2px 0}
 #lstmSim .nsim-stbl{width:auto} #lstmSim .nsim-stbl tr.hlr td{background:rgba(255,210,74,.14); color:#ffd24a}
 #lstmSim .lv-mid{max-width:100%}
 #lstmSim #lstmPipe{min-width:0!important; width:100%; max-width:none; height:auto}
 #lstmSim .lv-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
-@media(max-width:700px){ #lstmSim .lv-cards{grid-template-columns:1fr} }
+@media(max-width:700px){ #lstmSim .lv-cards{grid-template-columns:minmax(0,1fr)} }
 #lstmSim .ls-g4 td,#lstmSim .ls-g4 th{font-size:11.5px; padding:2px 6px}
 #lstmSim .nsim-wbox label input[type=range]{accent-color:var(--accent)}
 
@@ -2045,7 +2045,7 @@ body.xt-full-lock{overflow:hidden}
 .st-ttl{font-weight:700;color:#ffd54a;margin:4px 0 6px;font-size:14px}
 .st-live{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#0e131c;border-radius:6px;padding:6px 8px;margin-top:6px;color:#ccd5e8;overflow-x:auto;white-space:nowrap}
 .st-txt{font-size:13px;margin-top:6px;line-height:1.5}
-@media(max-width:1100px){#sa3d.tour .s3-grid{grid-template-columns:1fr}#sa3d.tour #sa3dfr{height:380px}}
+@media(max-width:1100px){#sa3d.tour .s3-grid{grid-template-columns:minmax(0,1fr)}#sa3d.tour #sa3dfr{height:380px}}
 #sa3d.tour .s3-grid>*{min-width:0;max-width:100%}
 #sa3d .s2s-tour{overflow:hidden}
 
@@ -2060,7 +2060,7 @@ body.xt-full-lock{overflow:hidden}
 #attSim .as-l{font-size:12.5px;color:var(--muted);margin-left:6px}
 #attSim .as-shape{font-size:12.5px;color:#ccd5e8;background:rgba(122,168,255,.07);border:1px solid #2a3552;border-radius:8px;padding:6px 10px;margin-bottom:10px}
 #attSim .as-grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:860px){#attSim .as-grid{grid-template-columns:1fr}}
+@media(max-width:860px){#attSim .as-grid{grid-template-columns:minmax(0,1fr)}}
 #attSim .as-tb{border-collapse:separate;border-spacing:3px;font-size:12.5px}
 #attSim .as-tb td{text-align:center;padding:0}
 #attSim .as-c{width:54px;height:38px;border-radius:6px;color:#e8ebf2;font-weight:600}
@@ -2084,7 +2084,7 @@ body.xt-full-lock{overflow:hidden}
 
 /* Self-Attention 🏛️ makaledeki model (js/lesson-att-extra.js #atSdpa) */
 #atSdpa .sd-wrap{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:center}
-@media(max-width:760px){#atSdpa .sd-wrap{grid-template-columns:1fr}}
+@media(max-width:760px){#atSdpa .sd-wrap{grid-template-columns:minmax(0,1fr)}}
 #atSdpa .sd-f{margin-top:10px;font-size:15px;text-align:center;color:#e9edf8;background:rgba(255,255,255,.03);border:1px solid #2a3552;border-radius:8px;padding:8px}
 #atSdpa .sd-f span{cursor:pointer;font-weight:700}
 #model-attention .sd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -2092,7 +2092,7 @@ body.xt-full-lock{overflow:hidden}
 
 /* Self-Attention tek bakışta (Nedir) + sekmeli Simülasyon */
 #model-attention .at-hap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:900px){#model-attention .at-hap{grid-template-columns:1fr}}
+@media(max-width:900px){#model-attention .at-hap{grid-template-columns:minmax(0,1fr)}}
 #model-attention .at-card{background:rgba(255,255,255,.025);border:1px solid #2a3552;border-radius:10px;padding:10px 12px}
 #model-attention .at-h{font-weight:700;color:#e9edf8;margin-bottom:6px;font-size:14.5px}
 #model-attention .at-t{margin:0;font-size:13px;width:100%}
@@ -2106,7 +2106,7 @@ body.xt-full-lock{overflow:hidden}
 
 /* Multi-Head: aynı tek bakışta + sekmeli düzen */
 #model-multihead .at-hap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:900px){#model-multihead .at-hap{grid-template-columns:1fr}}
+@media(max-width:900px){#model-multihead .at-hap{grid-template-columns:minmax(0,1fr)}}
 #model-multihead .at-card{background:rgba(255,255,255,.025);border:1px solid #2a3552;border-radius:10px;padding:10px 12px}
 #model-multihead .at-h{font-weight:700;color:#e9edf8;margin-bottom:6px;font-size:14.5px}
 #model-multihead .at-t{margin:0;font-size:13px;width:100%}
@@ -2118,12 +2118,12 @@ body.xt-full-lock{overflow:hidden}
 #model-multihead .at-tabs .addbtn{background:var(--panel);color:var(--text);border:1px solid var(--line)}
 #model-multihead .at-tabs .addbtn.on{background:var(--blue);color:#fff}
 #mhBlk .sd-wrap{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;align-items:center}
-@media(max-width:760px){#mhBlk .sd-wrap{grid-template-columns:1fr}}
+@media(max-width:760px){#mhBlk .sd-wrap{grid-template-columns:minmax(0,1fr)}}
 #mhBlk .sd-f{margin-top:10px;font-size:14.5px;text-align:center;color:#e9edf8;background:rgba(255,255,255,.03);border:1px solid #2a3552;border-radius:8px;padding:8px}
 #mhBlk .sd-f span{cursor:pointer;font-weight:700}
 #model-multihead .mh-pos{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
 #model-multihead .mh-pos #posSvg{width:100%;max-width:440px;display:block}
-@media(max-width:900px){#model-multihead .mh-pos{grid-template-columns:1fr}}
+@media(max-width:900px){#model-multihead .mh-pos{grid-template-columns:minmax(0,1fr)}}
 
 /* Transformer Bloğu: sekmeli Simülasyon + 🎬 toplama turu (js/lesson-tf-tour.js) */
 #model-transformer .at-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -2140,7 +2140,7 @@ body.xt-full-lock{overflow:hidden}
 #tfTour .tt-chip{min-width:28px;padding:3px 6px;font-size:12px;border-radius:6px;background:var(--panel);color:var(--text);border:1px solid var(--line);cursor:pointer}
 #tfTour .tt-chip.on{background:#ffd54a;color:#1b2440;border-color:#ffd54a;font-weight:700}
 #tfTour .tt-grid2{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:900px){#tfTour .tt-grid2{grid-template-columns:1fr}#tfTour .tt-left{max-width:340px;margin:0 auto}}
+@media(max-width:900px){#tfTour .tt-grid2{grid-template-columns:minmax(0,1fr)}#tfTour .tt-left{max-width:340px;margin:0 auto}}
 #tfTour .tt-left{position:sticky;top:10px}
 #tfTour .tt-arch{width:100%;display:block}
 #tfTour .tt-right{min-width:0}
@@ -2203,7 +2203,7 @@ body.xt-full-lock{overflow:hidden}
 .hr-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;align-items:start;margin-top:12px}
 .hr-cols .hr-cat{margin:0}
 .hr-cols .hr-tiles{grid-template-columns:1fr}
-@media(max-width:420px){.hr-cols{grid-template-columns:1fr}}
+@media(max-width:420px){.hr-cols{grid-template-columns:minmax(0,1fr)}}
 
 /* derslerden haritaya köprü satırı */
 .hr-bridge{margin:0 0 10px;padding:7px 12px;border-radius:9px;background:rgba(90,160,224,.08);border:1px dashed rgba(90,160,224,.45);font-size:13px;line-height:1.6}
@@ -2227,7 +2227,7 @@ body.tt-full{overflow:hidden}
 .nn-hero2 .nn-cap{font-size:12.5px;color:#9fc8f0;font-weight:700;margin-bottom:4px}
 .nn-hero2 .nn-cap span{font-weight:400;color:#9aa3b6}
 .nn-hero2 svg{width:100%;height:auto}
-@media(max-width:900px){.nn-hero2{grid-template-columns:1fr}}
+@media(max-width:900px){.nn-hero2{grid-template-columns:minmax(0,1fr)}}
 #techSvg{display:block;margin-left:auto;margin-right:auto}
 
 /* Softmax oyuncağı: solda kontroller, sağda öğretmen anlatımı */
@@ -2238,8 +2238,8 @@ body.tt-full{overflow:hidden}
 .sm-teach .th{font-weight:700;font-size:12.5px;margin-bottom:3px;color:#cdd4e4}
 .sm-teach .ts.hd{border-color:#6ea0ff}.sm-teach .ts.cz{border-color:#c77dff}.sm-teach .ts.an{border-color:#ffd54a;background:rgba(255,213,74,.06)}.sm-teach .ts.dk{border-color:#f27a88}
 .sm-teach ul{margin:2px 0 0;padding-left:18px}
-@media(max-width:1100px){.sm-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.sm-sl{grid-template-columns:1fr}}
+@media(max-width:1100px){.sm-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.sm-sl{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- Testler: ders sonu bitirme testi, çağ testi, genel test (js/quiz.js) ---- */
 .tpl-cl[data-stage="q"]{border-color:rgba(255,201,60,.55)}
@@ -2256,7 +2256,7 @@ body.tt-full{overflow:hidden}
 .qz-n{display:inline-block; min-width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:rgba(255,201,60,.18); color:#ffd77a; font-size:12px; font-weight:700; margin-right:8px}
 .qz-tag{font-size:11px; color:#9fb0d0; border:1px solid var(--line); border-radius:10px; padding:1px 7px; margin-left:4px; white-space:nowrap}
 .qz-os{display:grid; grid-template-columns:1fr 1fr; gap:6px}
-@media(max-width:720px){.qz-os{grid-template-columns:1fr}}
+@media(max-width:720px){.qz-os{grid-template-columns:minmax(0,1fr)}}
 .qz-o{text-align:left; font:inherit; font-size:13.5px; color:var(--text); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:8px; padding:7px 10px; cursor:pointer}
 .qz-o:hover:not(:disabled){border-color:rgba(255,201,60,.6)}
 .qz-o:disabled{cursor:default}
@@ -2287,7 +2287,7 @@ body.tt-full{overflow:hidden}
 
 /* ---- Yeni dersler için ortak bileşenler (Optimizer, Aşırı öğrenme, Tokenizasyon, ... ) ---- */
 .nl-hap{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
-@media(max-width:900px){.nl-hap{grid-template-columns:1fr}}
+@media(max-width:900px){.nl-hap{grid-template-columns:minmax(0,1fr)}}
 .nl-card{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13.5px; color:#ccd5e8; line-height:1.6}
 .nl-card h4{margin:0 0 6px; font-size:14px; color:#fff}
 .nl-card ul{margin:4px 0 0 18px; padding:0}
@@ -2339,7 +2339,7 @@ pre.nl-code{background:#0e1424; border:1px solid var(--line); border-radius:8px;
 .bg-tok{cursor:pointer; font:inherit}
 .bg-edge{color:#5a6584; font-family:Consolas,monospace}
 .bg-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:6px}
-@media(max-width:700px){.bg-cols{grid-template-columns:1fr}}
+@media(max-width:700px){.bg-cols{grid-template-columns:minmax(0,1fr)}}
 .bg-col{background:#0e1424; border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:12.5px; color:#dde6f7}
 /* 📜 Makale dersi */
 .pp-go{display:inline-block; font-size:12px; color:#7fb4ff; cursor:pointer; text-decoration:underline; margin:2px 6px 0 0}
@@ -2591,7 +2591,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #mhAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #mhAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #mhAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#mhAnim .mha-grid{grid-template-columns:1fr} #mhAnim .mha-boxes{grid-template-columns:1fr} #mhAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#mhAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #mhAnim .mha-boxes{grid-template-columns:1fr} #mhAnim .mha-bar{flex-wrap:wrap}}
 
 #mhAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #mhAnim .mha-scrw .mha-scr{width:100%; margin:0}
@@ -2619,7 +2619,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #atAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #atAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #atAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#atAnim .mha-grid{grid-template-columns:1fr} #atAnim .mha-boxes{grid-template-columns:1fr} #atAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#atAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #atAnim .mha-boxes{grid-template-columns:1fr} #atAnim .mha-bar{flex-wrap:wrap}}
 #atAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #atAnim .mha-scrw .mha-scr{width:100%; margin:0}
 #atAnim .mha-tk{position:absolute; left:0; right:0; bottom:0; height:14px; pointer-events:none}
@@ -2646,7 +2646,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #tfAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #tfAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #tfAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#tfAnim .mha-grid{grid-template-columns:1fr} #tfAnim .mha-boxes{grid-template-columns:1fr} #tfAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#tfAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #tfAnim .mha-boxes{grid-template-columns:1fr} #tfAnim .mha-bar{flex-wrap:wrap}}
 #tfAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #tfAnim .mha-scrw .mha-scr{width:100%; margin:0}
 #tfAnim .mha-tk{position:absolute; left:0; right:0; bottom:0; height:14px; pointer-events:none}
@@ -2672,7 +2672,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #cnAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #cnAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #cnAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#cnAnim .mha-grid{grid-template-columns:1fr} #cnAnim .mha-boxes{grid-template-columns:1fr} #cnAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#cnAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #cnAnim .mha-boxes{grid-template-columns:1fr} #cnAnim .mha-bar{flex-wrap:wrap}}
 #cnAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #cnAnim .mha-scrw .mha-scr{width:100%; margin:0}
 #cnAnim .mha-tk{position:absolute; left:0; right:0; bottom:0; height:14px; pointer-events:none}
@@ -2699,7 +2699,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #ppAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #ppAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #ppAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#ppAnim .mha-grid{grid-template-columns:1fr} #ppAnim .mha-boxes{grid-template-columns:1fr} #ppAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#ppAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #ppAnim .mha-boxes{grid-template-columns:minmax(0,1fr)} #ppAnim .mha-bar{flex-wrap:wrap}}
 #ppAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #ppAnim .mha-scrw .mha-scr{width:100%; margin:0}
 #ppAnim .mha-tk{position:absolute; left:0; right:0; bottom:0; height:14px; pointer-events:none}
@@ -2726,7 +2726,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 #btAnim .mha-3d iframe{width:100%; height:clamp(300px,45vh,460px); border:1px solid var(--line); border-radius:10px; background:#0b0e14; display:block}
 #btAnim .mha-boxes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
 #btAnim .mha-boxes .mha-box{margin:0; padding:7px 10px; font-size:12px; line-height:1.5}
-@media(max-width:1000px){#btAnim .mha-grid{grid-template-columns:1fr} #btAnim .mha-boxes{grid-template-columns:1fr} #btAnim .mha-bar{flex-wrap:wrap}}
+@media(max-width:1000px){#btAnim .mha-grid{grid-template-columns:minmax(0,1fr)} #btAnim .mha-boxes{grid-template-columns:1fr} #btAnim .mha-bar{flex-wrap:wrap}}
 #btAnim .mha-scrw{position:relative; flex:1; min-width:120px; margin:0 8px; padding-bottom:14px}
 #btAnim .mha-scrw .mha-scr{width:100%; margin:0}
 #btAnim .mha-tk{position:absolute; left:0; right:0; bottom:0; height:14px; pointer-events:none}
@@ -2752,7 +2752,7 @@ body.tt-full #ttBox.tt-pap #ttPapers iframe{height:100%;min-height:0}
 .wl-foot{margin-top:12px; font-size:12px; color:#9d916f}
 .sb-hello{margin:2px 0 8px; width:100%; padding:6px 10px; border-radius:10px; border:1px solid rgba(201,162,74,.5); background:rgba(201,162,74,.08); color:#f3ead2; font-size:12.5px; cursor:pointer; text-align:left}
 body.wl-open{overflow:hidden}
-@media(max-width:640px){.wl-grid{grid-template-columns:1fr}.wl-card{padding:22px 18px 18px}}
+@media(max-width:640px){.wl-grid{grid-template-columns:minmax(0,1fr)}.wl-card{padding:22px 18px 18px}}
 
 #model-harita .hr-off{display:none!important}
 #model-harita .hr-g3{order:-1}
@@ -2770,3 +2770,6 @@ body.wl-open{overflow:hidden}
 #homeFab:hover{background:rgba(201,162,74,.95);color:#1a1204}
 body.tt-full #homeFab{display:none}
 @media(max-width:720px){#homeFab{top:10px;right:10px;padding:7px 11px;font-size:12px}}
+
+@media(max-width:860px){.model table:not(.mxt){max-width:100%} .tk-tbl,.rex-tbl{display:block;overflow-x:auto}}
+#model-embedding .sahne-body>div>*{min-width:0;max-width:100%}
