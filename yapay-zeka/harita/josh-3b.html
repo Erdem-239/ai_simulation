@@ -71,7 +71,9 @@ body.touring #leg{display:none}
 <span class="sp"></span>
 <button id="tw" class="on">Ağırlık bağları</button><button id="tl" class="on">Etiketler</button><button id="rs">⟲ Görünümü sıfırla</button><button id="pk" title="Yatay A4, koyu zemin">🖨️ A4 (koyu)</button><button id="pa" title="Yatay A4, açık zemin">🖨️ A4 (açık)</button>
 </div>
+<script src="panel-3b.js?v=202612271512"></script>
 <script src="../js/vendor/three-0.128.0.min.js?v=1"></script>
+<script>P3B.kur('Solda okuma, sağda yazma; aşağıdan yukarı okunur. Bir kutuya tıkla.')</script>
 <script>
 (function(){
 const fmt=v=>!isFinite(v)?'maske':(Math.abs(v)<0.005?'0,00':(v<0?'−':'')+Math.abs(v).toFixed(2).replace('.',','));
@@ -116,7 +118,7 @@ window.__josh={run};
 const CL={x:'#3fc7c1',q:'#6ea0ff',k:'#e0609a',v:'#46c46a',s:'#ffd54a',w:'#c77dff',o:'#f0a032',f:'#f27a88'};
 const cv=document.getElementById('c'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true}),scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b0e14);const cam=new THREE.PerspectiveCamera(45,1,0.1,300);
-const DEF={yaw:0.22,pitch:0.14,dist:47,t:new THREE.Vector3(12.5,8.6,-0.5)};
+const DEF={yaw:0.22,pitch:0.14,dist:P3B.fit(47),t:new THREE.Vector3(12.5,8.6,-0.5)};
 let yaw=DEF.yaw,pitch=DEF.pitch,dist=DEF.dist,tgt=DEF.t.clone(),tgtGoal=null,distGoal=null;
 let grp=null,parts=[],byId={},lines=[],wlines=[],labels=[],showW=true,showL=true,sel=null,focus=null,SENT=0,M=null;
 const lbEl=document.getElementById('lb');
@@ -475,6 +477,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('
 // ===== KAMERA =====
 let drag=null;const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+P3B.dokun(cv,{dur(){drag=null;tgtGoal=null;distGoal=null},zoom(f){dist=Math.max(4,Math.min(120,dist*f))},kay(dx,dy){const k=dist*0.0016,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}});
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,btn:e.button,sh:e.shiftKey,mv:0};tgtGoal=null;distGoal=null});
 cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=pickAt(e)?'pointer':'grab';return}const dxx=e.clientX-drag.x,dyy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.mv+=Math.abs(dxx)+Math.abs(dyy);
  if(drag.btn===2||drag.sh){const k=dist*0.0016,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dxx*k).addScaledVector(u,dyy*k)}
@@ -536,6 +539,7 @@ document.getElementById('pa').onclick=()=>printA4(cv,()=>ren.render(scene,cam),t
  document.getElementById('wFree').onclick=close;document.getElementById('wGo').onclick=()=>{close();document.getElementById('tn').click()};
  document.getElementById('helpBtn').onclick=e=>{e.preventDefault();alert('Sürükle: döndür · Tekerlek: yakınlaş · Sağ tuş ya da Shift+sürükle: kaydır\nKlavye: oklar kaydır, A/D döndür, W/S yakınlaş, Q/E eğ, H sıfırla\nPageUp/PageDown: anlatımda önceki/sonraki adım\nAlttaki «Etiketler» düğmesi yazıları gizler/gösterir.')}})();
 </script><script>/*home-back*/(function(){try{if(window!==window.top||/[?&]embed=|[?&]snap=/.test(location.search))return}catch(e){return}
+if(document.querySelector('a[data-ev]'))return;
 var a=document.createElement('a');a.href='../../';a.textContent='\u2190 Ana sayfa';a.setAttribute('style','position:fixed;left:10px;bottom:10px;z-index:99999;padding:7px 13px;border-radius:999px;background:rgba(10,12,28,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:500 12.5px Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px)');
 var st=document.createElement('style');st.textContent='@media print{a[href="../../"]{display:none!important}}';document.head.appendChild(st);document.body.appendChild(a)})();</script>
 </body></html>
