@@ -55,7 +55,9 @@ body.emb #info{top:64px;max-height:calc(100vh - 80px);width:300px}
 <span class="sp"></span>
 <button id="tf" class="on">Kamera takip</button><button id="tw" class="on">Ağırlık bağları</button><button id="rs">⟲ Görünüm</button><button id="pk" title="Yatay A4, koyu zemin">🖨️ A4 (koyu)</button><button id="pa" title="Yatay A4, açık zemin">🖨️ A4 (açık)</button>
 </div>
+<script src="panel-3b.js?v=202612271512"></script>
 <script src="../js/vendor/three-0.128.0.min.js?v=1"></script>
+<script>P3B.kur('Solda soruyu okuyan LSTM, sağda cevabı yazan LSTM. Bir hücreye tıkla.')</script>
 <script src="../js/lesson-lstm-cell.js?v=202611172004"></script>
 <script src="../js/lesson-s2s-weights.js?v=202611172004"></script>
 <script>
@@ -86,7 +88,7 @@ const onehot=(t,n)=>Array.from({length:n},(_,i)=>i===t?1:0);
 const CL={x:'#3a7afe',ee:'#f0a032',ed:'#46b0e0',h:'#7ec8ff',c:'#ffd54a',w:'#b592f0',o:'#f27a88',k:'#ffd54a'};
 const cv=document.getElementById('c'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true}),scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b0e14);const cam=new THREE.PerspectiveCamera(45,1,0.1,300);
-const DEF={yaw:0.14,pitch:0.18,dist:innerWidth<600?80:(EMB?34:42),t:new THREE.Vector3(15.6,4.2,-1.2)};
+const DEF={yaw:0.14,pitch:0.18,dist:innerWidth<600?(EMB?80:98):(EMB?34:42),t:new THREE.Vector3(15.6,4.2,-1.2)};
 let yaw=DEF.yaw,pitch=DEF.pitch,dist=DEF.dist,tgt=DEF.t.clone(),tgtGoal=null,distGoal=null;
 let grp=null,parts=[],byId={},wlines=[],flows=[],labels=[],showW=true,follow=true,sel=null;
 const lbEl=document.getElementById('lb');
@@ -237,6 +239,7 @@ addEventListener('keydown',e=>{if(e.key==='PageDown'&&!EMB){e.preventDefault();d
 // ---- kamera
 let drag=null;const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+P3B.dokun(cv,{dur(){drag=null;tgtGoal=null;distGoal=null},zoom(f){dist=Math.max(4,Math.min(120,dist*f))},kay(dx,dy){const k=dist*0.0016,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}});
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,btn:e.button,sh:e.shiftKey,mv:0};tgtGoal=null;distGoal=null});
 cv.addEventListener('pointermove',e=>{if(!drag){cv.style.cursor=pickAt(e)?'pointer':'grab';return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.mv+=Math.abs(dx)+Math.abs(dy);
  if(drag.btn===2||drag.sh){const k=dist*0.0016,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
@@ -282,6 +285,7 @@ document.getElementById('pa').onclick=()=>printA4(cv,()=>ren.render(scene,cam),t
 })();
 </script>
 <script src="print-a4.js?v=202611172004"></script><script>/*home-back*/(function(){try{if(window!==window.top||/[?&]embed=|[?&]snap=/.test(location.search))return}catch(e){return}
+if(document.querySelector('a[data-ev]'))return;
 var a=document.createElement('a');a.href='../../';a.textContent='\u2190 Ana sayfa';a.setAttribute('style','position:fixed;left:10px;bottom:10px;z-index:99999;padding:7px 13px;border-radius:999px;background:rgba(10,12,28,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:500 12.5px Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px)');
 var st=document.createElement('style');st.textContent='@media print{a[href="../../"]{display:none!important}}';document.head.appendChild(st);document.body.appendChild(a)})();</script>
 </body></html>

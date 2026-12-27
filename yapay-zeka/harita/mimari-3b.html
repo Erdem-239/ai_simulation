@@ -181,12 +181,23 @@ body.emb #fam{display:none!important}
 #bar .grid label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mute)}
 #bar #gapy{flex:0 0 110px}
 body.emb .lb.blk small{display:none}
+/* sade yerleşim: ana sayfa bağlantısı üst satırda, telefonda her satır yana kayar */
+#fam .ev{font:700 12.5px var(--sans);height:32px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--line);background:#141923;color:var(--ink);text-decoration:none;padding:0 12px;margin-right:6px;white-space:nowrap}
+#bar{grid-template-columns:1fr 1fr}#bar>.row{grid-column:1/-1}#bar details.sub[open]{grid-column:1/-1}
+@media print{#fam{display:none!important}}
+@media(max-width:760px){
+#fam{left:0;right:0;top:0;padding:8px 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;background:rgba(15,18,24,.94);border-bottom:1px solid var(--line);scrollbar-width:none}#fam button,#fam .ev{flex:none;height:36px;padding:0 11px;font-size:12.5px;margin:0}body.famon #fam{justify-content:flex-start}#famView{top:53px;height:calc(100% - 53px)}
+#top{top:62px}#top h1{font-size:16px}#top p{display:none}
+#bar{padding:8px 10px;gap:6px;width:calc(100vw - 16px);bottom:max(8px,env(safe-area-inset-bottom,0px));max-height:52vh}
+#bar>.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:22px}#bar>.row>*{flex:none}#bar>.row button{height:40px;white-space:nowrap}#bar #sl{flex:0 0 120px}#bar details.sub>summary{padding:7px 0}
+#info{bottom:172px;max-height:40vh}#story,#tour,#cmp{top:62px;left:8px;width:calc(100vw - 16px)}#tour,#cmp{max-height:44vh}#story{max-height:52vh}
+body.nobar #info{bottom:64px}}
 </style>
 </head><body>
 
 <div id="stage"></div>
 <div id="labels"></div>
-<div id="fam"><span class="fl">Mimari ailesi:</span><button data-fam="tr" class="on" title="Minik GPT, GPT-2, Llama, gpt-oss, Qwen3, Inkling 2 Mini, T5">🧠 Transformer</button><button data-fam="oyuncak" title="En küçük Transformer: «let's go» → «vamos», her kelime 2 sayı">🔤 Mini çevirmen</button><button data-fam="rnn" title="Zamanda açılmış RNN">🔁 RNN</button><button data-fam="s2s" title="2 katmanlı LSTM encoder-decoder, 7 + 5 → 12">➡️ Seq2Seq (LSTM)</button></div>
+<div id="fam"><a class="ev" data-ev="1" href="../../">← Ana sayfa</a><span class="fl">Mimari ailesi:</span><button data-fam="tr" class="on" title="Minik GPT, GPT-2, Llama, gpt-oss, Qwen3, Inkling 2 Mini, T5">🧠 Transformer</button><button data-fam="oyuncak" title="En küçük Transformer: «let's go» → «vamos», her kelime 2 sayı">🔤 Mini çevirmen</button><button data-fam="rnn" title="Zamanda açılmış RNN">🔁 RNN</button><button data-fam="s2s" title="2 katmanlı LSTM encoder-decoder, 7 + 5 → 12">➡️ Seq2Seq (LSTM)</button></div>
 <iframe id="famView" title="Mimari"></iframe>
 <div id="top"><h1>Minik GPT: 3B mimari</h1><p>Tek parça bir "motor" gibi başlar. Tekerleği ileri çevirince parçalara ayrılır; her parça gerçek, eğitilmiş modelin sayılarıyla çizili.</p></div>
 <div id="cmp"></div>
@@ -947,6 +958,7 @@ function frame(){
   wt.set(cx,(EMB&&stackSt)?-3.2:0,0).add(panOff);tgt.lerp(foc?focusV.clone().add(panOff):wt,0.14);
   const distEx=Math.max(Lmax*1.12,totH*1.6+4);
   let dist=(foc?(fdim*sc+6+span*(tourOn?2.1:1.7)):(5+(distEx-5)*e));
+  if(!EMB&&!foc&&camera.aspect<.8)dist*=1.45;   // telefonda (dikey ekran) mimarinin iki ucu da görünsün
   if(EMB&&!foc){const asp=camera.aspect||1,need=(Lmax/2*1.25)/(Math.tan(21*Math.PI/180)*asp);dist=Math.max(dist,need*e+dist*(1-e));if(stackSt)dist*=1.22}
   dist*=zoom;
   camPos.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pitch),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(yaw)*Math.cos(pitch));
@@ -1583,5 +1595,6 @@ $('pa').onclick=()=>doPrint(true);
  window.__fam=setFam})();
 </script>
 <script>/*home-back*/(function(){try{if(window!==window.top||/[?&]embed=|[?&]snap=/.test(location.search))return}catch(e){return}
+if(document.querySelector('a[data-ev]'))return;
 var a=document.createElement('a');a.href='../../';a.textContent='\u2190 Ana sayfa';a.setAttribute('style','position:fixed;left:10px;bottom:10px;z-index:99999;padding:7px 13px;border-radius:999px;background:rgba(10,12,28,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font:500 12.5px Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px)');
 var st=document.createElement('style');st.textContent='@media print{a[href="../../"]{display:none!important}}';document.head.appendChild(st);document.body.appendChild(a)})();</script>
