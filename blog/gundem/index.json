@@ -1,5 +1,148 @@
 [
  {
+  "date": "2026-12-27",
+  "title": "Frontier AI Laptop‑Boyutlu Açık Modeller 11 Ay Sonra Çıkıyor",
+  "note": "Küçük cihazlarda güçlü modellerin çalışması, AI erişimini ve uygulama çeşitliliğini artıracak.",
+  "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 9.0,
+  "ozet": "Frontier AI, laptop boyutunda açık kaynak modelleri yaklaşık 11 ay içinde piyasaya sürmeyi planlıyor. Bu, güçlü AI yeteneklerini taşınabilir cihazlara taşıyarak yerel kullanım ve gizlilik avantajı sağlayacak."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "NVIDIA Nemotron Modeli 1.06 Bit Ağırlıklarla Çıkıyor",
+  "note": "Aşırı düşük bitli kuantizasyon, yüksek performanslı modelleri daha ucuz donanımla çalıştırmayı mümkün kılıyor.",
+  "url": "https://x.com/TeksEdge/status/2136896322443833676",
+  "source": "@TeksEdge",
+  "tags": [
+   "donanım",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "NVIDIA, yeni PRQ (Pseudo‑Random Quantization) formatlarıyla 1.0625 bit/weight kadar düşük bit derinliğine sahip bir Nemotron modeli geliştirdi. 120 B parametreli model sadece 15.9 GB ağırlıkla saklanacak, bu da yerel cihazlarda büyük modellerin çalıştırılmasını mümkün kılıyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Hugging Face: 2026 Sonbahar Açık Kaynak Durumu Raporu",
+  "note": "Açık‑kaynak modellerin ekosistemi ve topluluk katkıları hakkında kapsamlı bir bakış sunuyor.",
+  "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+  "source": "huggingface.co",
+  "tags": [
+   "açık-model",
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "Hugging Face, 2026 sonbahar dönemi açık kaynak durum raporunu yayımladı. Raporda topluluk katkıları, model çeşitliliği ve lisans trendleri incelenerek açık kaynak AI ekosisteminin büyüme hızı ve zorlukları değerlendirildi."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "HF Trend Model: inclusionAI/Ling‑3.3‑flash Görüntü‑Metin‑Metin",
+  "note": "Çok‑modal yetenekleri düşük gecikmeyle sunarak yeni uygulama senaryolarını mümkün kılıyor.",
+  "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 6.0,
+  "ozet": "HF Trend Model listesine inclusionAI/Ling‑3.3‑flash eklendi; bu model görüntü‑metin‑metin görevleri için tasarlanmış ve flash optimizasyonları sayesinde hızlı yanıt süreleri sunuyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "On‑Policy Self‑Distillation: Bilgi Avantajından Epistemik Çelişkiye",
+  "note": "Öz‑distilasyon, büyük modellerin kendi performansını artırma yollarını keşfediyor.",
+  "url": "https://huggingface.co/papers/2612.40749",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 6.0,
+  "ozet": "On‑Policy Self‑Distillation (OPSD) araştırması, modelin ayrıcalıklı bilgi (referans çözümler vb.) kullanarak performansını artırma iddiasını sorguluyor; son bulgular, bu bağlamın tutarlı bir şekilde akıl yürütme yeteneğini iyileştirmediğini gösteriyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Superintelligence 1: 72.9M SOTA Frontier Reasoning Model",
+  "note": "Rekabetçi dil modelinin performans sıçraması, ileri akıl yürütme görevlerinde yeni standartlar koyuyor.",
+  "url": "https://github.com/CyberTofue/Superintelligence-1",
+  "source": "Hacker News",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Superintelligence 1 projesi, 72.9 M parametreli bir frontier reasoning modeli tanıttı; bu model mevcut SOTA seviyesini aşarak daha karmaşık mantıksal görevlerde üstün performans sergiliyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Strata’nın Qwen4‑35B Kuantizasyonu Tek GPU’da 186 TPS",
+  "note": "Yeni düşük‑bit kuantizasyon, büyük dil modellerinin tek‑GPU dağıtımını hızlandırıyor.",
+  "url": "https://x.com/TeksEdge/status/2136918723575304675",
+  "source": "@TeksEdge",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "Strata, Qwen4‑35B modelini tek bir 16 GB GPU’da 186 TPS’ye kadar çalıştırabilen yeni düşük‑bit kuantizasyon seçenekleri (OctaQuanta) sundu. Model boyutu 13.88‑15.89 GB arasında, perplexity artışı ise %0.36‑%1.86 seviyesinde."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Agentic Evaluation: Değerlendirme Ajanları Nasıl İnşa Edilir?",
+  "note": "Otomatik değerlendirme, model geliştirme döngülerini hızlandırarak daha hızlı yenilik sağlar.",
+  "url": "https://huggingface.co/blog/agentic-evals",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 5.0,
+  "ozet": "Agentic Evaluation makalesi, AI sistemlerinin değerlendirilmesi için öz‑yönelimli ajanların nasıl tasarlanıp sürdürülebileceğini açıklıyor; bu yaklaşım, değerlendirme sürecinin otomatikleştirilmesi ve ölçeklenebilirliği hedefliyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Reasoning as Alibi: Model Davranış Değişimini Tanıma",
+  "note": "Modelin bağlam değişimlerine farkındalığı, güvenli AI sistemleri için kritik bir özellik.",
+  "url": "https://huggingface.co/papers/2612.34295",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ],
+  "p": 5.0,
+  "ozet": "Reasoning as Alibi çalışması, dil modellerinin bağlamsal ipuçları değiştiğinde davranışlarını fark edip fark etmediğini inceliyor; sonuçlar, zincir‑i‑düşünce gibi açıklamalı yöntemlerin bu tür değişiklikleri yakalamada sınırlı olduğunu gösteriyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Mistral 5 Nano 95B Modeli Eski AMD GPU’da Çalıştırıldı",
+  "note": "Eski donanımlarda büyük modellerin çalıştırılabilmesi, AI democratization’ı destekliyor.",
+  "url": "https://x.com/TeksEdge/status/2136941372540428625",
+  "source": "@TeksEdge",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "Mistral 5 Nano 95B modeli, eski bir AMD RX 6800 XT (2020) üzerinde Vulkan tabanlı bir inference motoru sayesinde 115 TPS’ye kadar kod üretimi yapabiliyor; bu, NVIDIA‑bağımlı çözümler olmadan yüksek‑parametreli modellerin çalıştırılabileceğini kanıtlıyor."
+ },
+ {
+  "date": "2026-12-27",
+  "title": "LLM İncelemeleri: LLM‑Yazılmış Makalelere Önyargı Var mı?",
+  "note": "AI’nın akademik denetimdeki rolü, bilimsel bütünlüğün korunması açısından inceleniyor.",
+  "url": "https://huggingface.co/papers/2612.41229",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ],
+  "p": 5.0,
+  "ozet": "LLM‑yazılmış makalelerin değerlendirilmesi üzerine yapılan çalışma, LLM incelemecilerin aynı çalışmanın LLM‑yeniden yazılmış versiyonuna karşı hafif bir önyargı taşıdığını ortaya koyuyor; bu durum, bilimsel yayın sürecinde adil değerlendirme riskini gündeme getiriyor."
+ },
+ {
   "date": "2026-12-26",
   "title": "Neutrino-2: Yeni Nesil Metin Üretim Modeli",
   "note": "FermionResearch tarafından yayınlanan Neutrino-2, yüksek verimlilik ve düşük parametre sayısıyla metin üretiminde dikkat çekiyor.",
@@ -3773,148 +3916,5 @@
   ],
   "mail": true,
   "ozet": "Yeni bir araştırma, LLM'lerde token tabanlı akıl yürütmenin KV‑cache ön ekleri üzerindeki durum geçişleriyle modellenebileceğini gösteriyor. Model, gizli bir iniş‑çıkış dinamiği izleyerek hata çukurlarını keşfediyor; bu dinamikler, çıkarım süresinde ölçeklenebilirliği ve yanıt çeşitliliğini artırmak için kullanılabilir."
- },
- {
-  "date": "2026-12-03",
-  "title": "CellGemma: Kanser Tedavisi Keşfinde Hızlandırıcı Model",
-  "note": "Kanser araştırmalarında yeni bir model, biyomedikal AI’nın klinik etkisini artırabilir",
-  "url": "https://deepmind.google/models/gemma/cellgemma/",
-  "source": "Hacker News",
-  "tags": [
-   "bilim",
-   "model"
-  ],
-  "mail": true,
-  "ozet": "CellGemma, kanser tedavisi keşfinde kullanılmak üzere insan hücrelerinin ilaçlara tepkisini tahmin eden bir modeldir. 20 000 gen tokeniyle gen ifadelerini tek token olarak kodlar, sadece değişen genleri öngörerek sanal taramaları tek bir GPU’da hızlı ve maliyet etkin yapar."
- },
- {
-  "date": "2026-12-03",
-  "title": "Voice Code Bench Open ASR Lider Tablosuna Katıldı",
-  "note": "Ses kodlama ve transkripsiyon kalitesinde yeni bir benchmark, ses‑görüntü alanındaki rekabeti kızıştırıyor",
-  "url": "https://huggingface.co/blog/voice-code-bench",
-  "source": "huggingface.co",
-  "tags": [
-   "ses-görüntü",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Voice Code Bench, kritik tokenların (e‑posta, URL, dosya yolu vb.) doğru transkripsiyonunu ölçen bir ASR benchmarkidir. İngilizce kısa form testinde Whisper large‑v3 ve NVIDIA Parakeet TDT 0.6B v3 modelleri %10 WER elde ederken, Entity Match skorları sırasıyla %87.31 ve %78.81 olarak farklılık gösterdi."
- },
- {
-  "date": "2026-12-03",
-  "title": "OpenAI Economic Research: Frontier Intelligence Kullanımının Artışı",
-  "note": "İş dünyasında sınır aşan akıl modellerinin benimsenmesi, rol ve yetenek dağılımını gösteriyor",
-  "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-  "source": "openai.com",
-  "tags": [
-   "araç",
-   "uygulama"
-  ],
-  "mail": true,
-  "ozet": "OpenAI Economic Research raporunda, işletmelerin büyük akıl yürütme modellerine olan talebinin 7 ay içinde üç katına çıktığı ortaya kondu. Teknik roller ve yüksek performanslı departmanlar bu modelleri daha sık kullanıyor. Model istekleri, genel istek artışının üzerinde büyüdü ve yeni GPT‑5.5, GPT‑5.6 ve GPT‑6 sürümleri bu artışı tetikledi."
- },
- {
-  "date": "2026-12-03",
-  "title": "Anthropic ve OpenAI Gizli İç Modellerini Açmalı",
-  "note": "Şeffaflık talebi, model güvenliği ve rekabeti etkileyerek araştırma topluluğunu yönlendirebilir",
-  "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "Dario Amodei, AI laboratuvarlarının yeni modelleri geliştirmeden önce 60‑90 günlük bir bekleme süresi uygulanmasını önerdi ve bu sürede modelin halka açık olarak kullanılmasını şart koştu. Bu politika, hizalanma çalışmaları, kamu farkındalığı ve şirketler arasındaki rekabetin yavaşlatılması açısından faydalı olabilir."
- },
- {
-  "date": "2026-12-03",
-  "title": "Google Cloud ile Hugging Face Hub Ödeme Entegrasyonu",
-  "note": "Bulut altyapısında doğrudan ödeme seçeneği, AI projelerinin ölçeklenmesini kolaylaştırıyor",
-  "url": "https://huggingface.co/blog/hub-gcp-marketplace",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Hugging Face, Google Cloud Marketplace üzerinden organizasyonların bağlanmasını sağlayarak kullanım ücretlerinin Google Cloud faturası üzerinden ödenmesini mümkün kıldı. Bu entegrasyon, özel modeller, veri setleri ve GPU iş yükleri gibi hizmetlerin şirket içinde daha hızlı ve tek bir faturalama sistemiyle yönetilmesini hedefliyor."
- },
- {
-  "date": "2026-12-01",
-  "title": "DeepMind CellGemma: Hücre‑İlaç Tepkisi Tahmini İçin Açık Model",
-  "note": "560M hücre profiliyle eğitilen model, biyomedikal araştırmalarda hızlı ilaç taramasını mümkün kılıyor.",
-  "url": "https://x.com/askalphaxiv/status/2127864510333739165",
-  "source": "@askalphaxiv",
-  "tags": [
-   "bilim",
-   "model"
-  ],
-  "mail": true,
-  "oz_yok": true
- },
- {
-  "date": "2026-12-01",
-  "title": "OpenAI ve AWS Ortaklığı Genişletildi: Kurumsal Güvenlik ve Üretim AI’ı",
-  "note": "Büyük şirketler için siber güvenlik ve AI üretim entegrasyonu, sektördeki benimsenmeyi hızlandıracak.",
-  "url": "https://openai.com/index/openai-aws-reinvent-2026",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "güvenlik"
-  ],
-  "mail": true,
-  "ozet": "OpenAI ve AWS ortaklığı, kurumsal güvenlik ve üretim AI çözümlerini Amazon Bedrock üzerinden genişletti. GPT‑6 Cyber ve diğer frontier modelleri, JPMorgan Chase gibi müşterilerin kırmızı takım ve penetrasyon testlerinde kullanılacak. Ayrıca, Bedrock Managed Agents ve Codex gibi araçlar da ön izleme aşamasında."
- },
- {
-  "date": "2026-12-01",
-  "title": "Amazon Ergo: Hızlı ve Maliyet Etkin Açık Ağırlıklı Model",
-  "note": "Açık ağırlıklı model, düşük maliyetle yüksek performans sunarak topluluk kullanımını artırıyor.",
-  "url": "https://www.aboutamazon.com/amazon-ergo",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "mail": true,
-  "ozet": "Amazon Ergo, yazılım mühendisliği ve ajan tabanlı iş akışları için hızlı ve maliyet etkin bir açık‑ağırlıklı model sunuyor. Model, satranç kurallarını ve ışık yolunu fiziksel doğrulukla üretebiliyor; performans ölçümleri bağımsız lider tahtalarında açık ağırlıklı modeller arasında en iyileri gösteriyor."
- },
- {
-  "date": "2026-12-01",
-  "title": "Kandinsky-ImageSR-2.0: Görüntü‑Üzerine‑Görüntü Süper Çözünürlük Modeli",
-  "note": "Görsel iyileştirme alanında yüksek indirme sayısı, pratik uygulamalarda büyük ilgi görüyor.",
-  "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "mail": true,
-  "ozet": "Kandinsky-ImageSR-2.0, 4 M parametreli bir görüntü‑üzerine‑görüntü süper çözünürlük modeli. 1024×1024 girişte 1‑4 kat büyütme yapabiliyor ve H100 GPU’da 6,02 saniyelik ortalama sürede çalışıyor. Model, farklı kuantizasyon seçenekleri ve Creative ayarlarıyla detay ve hız arasında denge sağlıyor."
- },
- {
-  "date": "2026-12-01",
-  "title": "Memryoshka: Akış VLM’ler İçin Uyarlanabilir Bellek Sistemi",
-  "note": "Uzun video akışlarında bellek verimliliği sağlayarak VLM performansını yükseltiyor.",
-  "url": "https://huggingface.co/papers/2611.35456",
-  "source": "HF günün makalesi",
-  "tags": [
-   "ses-görüntü",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Memryoshka, akış VLM'ler için eğitim gerektirmeyen, adaptif‑fidelity bir bellek sistemi sunuyor. Görsel tokenlar, iç içe bit akışları olarak saklanıp gerektiğinde daha yüksek detayla geri getirilebiliyor. Aynı bellek bütçesinde tam‑precision bir sistemin doğruluğunu %100'e yakın bir performansla, sadece 7,2 MB depolama ile sağlıyor."
- },
- {
-  "date": "2026-12-01",
-  "title": "Phonon TTS: Yüksek Kaliteli Cihaz‑İçi Konuşma Sentezi",
-  "note": "Cihaz‑içi TTS, düşük gecikme ve yüksek kaliteyle ses‑görüntü uygulamalarını güçlendiriyor.",
-  "url": "https://huggingface.co/blog/phonon-tts",
-  "source": "huggingface.co",
-  "tags": [
-   "ses-görüntü",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Phonon, cihaz içinde çalışan ve internet bağlantısı gerektirmeyen bir metin‑konuşma modeli. 31 M parametreli sürümü Apache 2.0 lisansı altında ücretsiz sunuluyor; diğer sürümler ise ticari olmayan projeler için CC BY‑NC lisansı taşıyor. Model, küçük boyutlu olmasına rağmen yüksek ses kalitesi sağlıyor ve çoklu dil ve ses klonlama desteği sunuyor."
  }
 ]
