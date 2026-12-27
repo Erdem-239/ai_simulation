@@ -188,7 +188,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
 .sky-card a{display:inline-block;margin-top:12px;background:#fff;color:#111;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px;font-size:13px}
 .sky-card .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#8b93a7;font-size:18px;cursor:pointer}
 @media(max-width:700px){#skyBox{top:auto;bottom:14px;right:14px}#skyPanel{position:absolute;bottom:46px;right:0;margin:0;width:min(290px,calc(100vw - 28px))}.sky-card{top:auto;bottom:70px;right:14px}}
-@media(max-width:600px){.hero-bot:before{inset:-8px -20px;background:rgba(5,6,11,.72);border-radius:26px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.hero-bot .sub{color:#e6eaf6}}
+@media(max-width:600px){.hero-bot:before{inset:-8px -20px;background:rgba(5,6,11,.72);border-radius:26px}.hero-bot .sub{color:#e6eaf6}.card,.fcard,.btn.s,.pill,#skyBtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.fcard{background-color:rgba(12,14,22,.72)}}
 </style>
 </head>
 <body>
@@ -374,7 +374,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     while(acc>=1){loss=step(.12);ep++;acc--}
     if(!loss){loss=Math.LN2}
     window.__loss.v=loss;window.__loss.ep=ep;const H=window.__loss.hist;if(!H.length||performance.now()-H[H.length-1][0]>500){H.push([performance.now(),loss]);if(H.length>60)H.shift()}
-    paint();lEp.textContent=ep;lLo.textContent=loss?loss.toFixed(3):'—';lOk.textContent=ok()+'/4';
+    if(lastT-(frame.y||-999)>200){frame.y=lastT;if(cv.getClientRects().length&&cv.checkVisibility&&cv.checkVisibility({opacityProperty:true}))paint();lEp.textContent=ep;lLo.textContent=loss?loss.toFixed(3):'—';lOk.textContent=ok()+'/4'}
     if(!reduce)requestAnimationFrame(frame);
   }
   if(reduce){for(let i=0;i<3000;i++)loss=step(.12),ep++;window.__loss.v=loss;paint();lEp.textContent=ep;lLo.textContent=loss.toFixed(3);lOk.textContent=ok()+'/4'}else requestAnimationFrame(frame);
@@ -395,7 +395,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   const cv=document.getElementById('cosmos');if(!cv)return;const g=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=Math.random;
   const gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
-  let W=0,H=0,docH=1,dpr=Math.min(devicePixelRatio||1,2),stars=[],gals=[],shoot=null,nextShoot=3500,mw=null;
+  let W=0,H=0,docH=1,MB=innerWidth<=760,dpr=Math.min(devicePixelRatio||1,MB?1.5:2),stars=[],gals=[],shoot=null,nextShoot=3500;
   // Gökada: Andromeda gibi — mor-mavi hale, parlak çekirdek, üstel yoğunluklu disk, halka, toz şeritleri
   function galaxy(S,hue){
     const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=S/2;x.globalCompositeOperation='lighter';
@@ -447,18 +447,6 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       if(e.p>=0){const t=e.rev?1-e.p:e.p,u=1-t,px=u*u*u*ax+3*u*u*t*c1x+3*u*t*t*c2x+t*t*t*bx,py=u*u*u*ay+3*u*u*t*c1y+3*u*t*t*c2y+t*t*t*by;g.drawImage(glow,px-17,py-17,34,34)}
     }
     for(const n of nodes){if(!reduce)n.fl=Math.max(0,(n.fl||0)-.6*dt);const y=n.y*H+sy;if(y<-30||y>H+30)continue;const r=n.r*5+(n.fl||0)*14;g.globalAlpha=Math.min(1,.32+.7*(n.fl||0));g.drawImage(glow,n.x*W-r,y-r,2*r,2*r);g.globalAlpha=1}
-  }
-  // Samanyolu bandı: her şeyin arkasından geçen tek, soluk gökyüzü
-  function milky(){
-    const bw=Math.round(Math.max(W,H)*1.5/2),bh=Math.round(H*.56/2),cy=bh/2;
-    const c=document.createElement('canvas');c.width=bw;c.height=bh;const x=c.getContext('2d');x.globalCompositeOperation='lighter';
-    let gr=x.createLinearGradient(0,0,0,bh);gr.addColorStop(0,'rgba(120,140,200,0)');gr.addColorStop(.5,'rgba(190,175,200,.12)');gr.addColorStop(1,'rgba(120,140,200,0)');x.fillStyle=gr;x.fillRect(0,0,bw,bh);
-    for(let i=0;i<bw*bh/16;i++){const px=rnd()*bw,py=cy+gauss()*bh*.2;x.fillStyle=rnd()<.5?'rgba(255,225,232,'+(.12+rnd()*.5)+')':'rgba(190,205,255,'+(.12+rnd()*.5)+')';x.fillRect(px,py,1,1)}
-    gr=x.createRadialGradient(bw*.58,cy,0,bw*.58,cy,bh*.6);gr.addColorStop(0,'rgba(255,205,150,.22)');gr.addColorStop(1,'rgba(255,205,150,0)');x.fillStyle=gr;x.fillRect(0,0,bw,bh);
-    x.globalCompositeOperation='destination-out';
-    for(let i=0;i<28;i++){const px=rnd()*bw,py=cy+(rnd()-.5)*bh*.26,r=bh*(.05+rnd()*.12),gg=x.createRadialGradient(px,py,0,px,py,r);gg.addColorStop(0,'rgba(0,0,0,.5)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.fillRect(px-r,py-r,2*r,2*r)}
-    const fh=x.createLinearGradient(0,0,bw,0);fh.addColorStop(0,'rgba(0,0,0,1)');fh.addColorStop(.2,'rgba(0,0,0,0)');fh.addColorStop(.8,'rgba(0,0,0,0)');fh.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=fh;x.fillRect(0,0,bw,bh);
-    return c;
   }
   /* ---- Uzaktaki gök cisimleri: pulsar, mercekleyen kara delik, bulutsu, küme, çift yıldız, kuyruklu yıldız ---- */
   let UZ={},nebS=null,kumS=null,arka=[],kuy=null,nextKuy=9000;
@@ -527,19 +515,16 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       {sc:.5,cx:.85,cy:.6,size:600*k,tilt:-.3,sq:.65,spin:-.003,al:.45,p:.15,h:1},
       {sc:.8,cx:.3,cy:.8,size:480*k,tilt:.2,sq:.7,spin:.003,al:.4,p:.15,h:0}
     ];
-    gals.forEach(o=>{o.spr=galaxy(Math.round(o.size),o.h)});
-    mw=milky();
+    gals.forEach((o,i)=>setTimeout(()=>{o.spr=galaxy(Math.round(o.size),o.h)},150+i*220));
     net();uzakKur();
   }
   function draw(t){
     const s=scrollY,maxS=Math.max(1,docH-H);
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
     g.globalCompositeOperation='lighter';
-    // Samanyolu
-    g.save();g.translate(W*.5,H*.42-s*.05);g.rotate(-.34);g.restore();
     // uzak gökadalar
     for(const o of gals){
-      const x=W*o.cx,y=H*o.cy+(o.sc*maxS-s)*o.p;if(y<-o.size||y>H+o.size)continue;
+      const x=W*o.cx,y=H*o.cy+(o.sc*maxS-s)*o.p;if(!o.spr||y<-o.size||y>H+o.size)continue;
       g.save();g.translate(x,y);g.rotate(o.tilt);g.scale(1,o.sq);g.rotate(reduce?0:o.spin*t/1000);g.globalAlpha=o.al;g.drawImage(o.spr,-o.size/2,-o.size/2,o.size,o.size);g.restore();
     }
     {const cr=coreEl.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2,Rg=Math.max(W,H)*1.25,gg=g.createRadialGradient(cx,cy,0,cx,cy,Rg);gg.addColorStop(0,'rgba(150,80,50,.20)');gg.addColorStop(.18,'rgba(130,70,60,.15)');gg.addColorStop(.4,'rgba(80,60,120,.09)');gg.addColorStop(.7,'rgba(40,55,120,.045)');gg.addColorStop(1,'rgba(30,40,100,0)');g.fillStyle=gg;g.fillRect(0,0,W,H)}
@@ -621,10 +606,15 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     }
   }
   build();
-  let ticks=0;
-  function loop(t){draw(t);if(++ticks%120===0)docH=document.documentElement.scrollHeight;requestAnimationFrame(loop)}
+  let ticks=0,sonT=0;
+  /* telefonda saniyede ~30 kare yeter; cihaz yetişemiyorsa çözünürlüğü bir kez düşür */
+  let olc=0,olcT=0;
+  function loop(t){requestAnimationFrame(loop);if(MB&&t-sonT<(window.__yavas?95:30))return;
+    if(MB&&sonT&&dpr>1){olc++;olcT+=t-sonT;if(olc===20){if(olcT/olc>48){dpr=1;cv.width=W;cv.height=H;window.__yavas=true}olc=olcT=0}}
+    sonT=t;draw(t);if(++ticks%120===0)docH=document.documentElement.scrollHeight}
   if(reduce){draw(0);addEventListener('scroll',()=>requestAnimationFrame(()=>draw(0)),{passive:true})}else requestAnimationFrame(loop);
-  addEventListener('resize',()=>{build();if(reduce)draw(0)});
+  /* telefonda adres çubuğu gizlenip açılınca yalnız yükseklik değişir: gökyüzünü baştan kurma */
+  addEventListener('resize',()=>{if(innerWidth===W&&stars.length){H=innerHeight;cv.height=H*dpr;docH=document.documentElement.scrollHeight;draw(reduce?0:performance.now());return}build();if(reduce)draw(0)});
   addEventListener('load',()=>{docH=document.documentElement.scrollHeight;if(reduce)draw(0)});
 })();
 
@@ -633,7 +623,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
   const hero=document.getElementById('top'),cb=document.getElementById('orbBack'),cf=document.getElementById('orbFront'),host=document.getElementById('planets');
   const gb=cb.getContext('2d'),gf=cf.getContext('2d'),toast=document.getElementById('toast');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],mx=0,ty=0,tx=0,my=0,R=0,CX=0,CY=0;
+  let W=0,H=0,MB=innerWidth<=760,dpr=Math.min(devicePixelRatio||1,MB?1.5:2),P=[],mx=0,ty=0,tx=0,my=0,R=0,CX=0,CY=0;
   const ES={f:1.55,a:-.6,w:.05,tr:[]};window.__es=ES;
   const TILT=0,RY=innerWidth<600?.6:.42,ct=Math.cos(TILT),st=Math.sin(TILT);
   const pal=[[255,238,228],[255,205,195],[205,178,255],[155,172,255],[112,150,255]];
@@ -687,7 +677,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     x.strokeStyle=lg;x.lineWidth=R*.06;x.shadowColor='rgba(255,230,225,.9)';x.shadowBlur=12;x.beginPath();x.ellipse(m,m+R*.02,R*5,R*.035,0,0,Math.PI);x.stroke();
   }
   function eyeDraw(c){
-    const S=1400,m=S/2,U=S/2/1.2,rn=Math.random,rs=()=>(rn()+rn()+rn()-1.5)/1.5;c.width=c.height=S;const x=c.getContext('2d');
+    const S=innerWidth<=760?820:1400,m=S/2,U=S/2/1.2,rn=Math.random,rs=()=>(rn()+rn()+rn()-1.5)/1.5;c.width=c.height=S;const x=c.getContext('2d');
     const rad=a=>1+.14*Math.sin(2*a+.7)+.09*Math.sin(3*a+2.1)+.05*Math.sin(5*a+1);
     const blob=(px,py,rr,col,al)=>{const gg=x.createRadialGradient(px,py,0,px,py,rr);gg.addColorStop(0,'rgba('+col+','+al+')');gg.addColorStop(1,'rgba('+col+',0)');x.fillStyle=gg;x.fillRect(px-rr,py-rr,2*rr,2*rr)};
     const at=(a,f)=>[m+Math.cos(a)*f*rad(a)*U,m+Math.sin(a)*f*rad(a)*U];
@@ -717,7 +707,7 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
     for(let i=0;i<110;i++){const a=rn()*6.283,r=(.34+rn()*.81)*U,px=m+Math.cos(a)*r,py=m+Math.sin(a)*r,big=rn()<.12;blob(px,py,big?9:4,rn()<.5?'255,255,255':'255,225,170',big?.85:.5)}
     x.globalCompositeOperation='destination-in';const mk=x.createRadialGradient(m,m,0,m,m,m);mk.addColorStop(0,'#000');mk.addColorStop(.6,'#000');mk.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=mk;x.fillRect(0,0,S,S);
   }
-  eyeDraw(document.getElementById('bhCore'));
+  if(MB)requestAnimationFrame(()=>setTimeout(()=>eyeDraw(document.getElementById('bhCore')),30));else eyeDraw(document.getElementById('bhCore'));
   let MS=1;const MV=reduce?.6:1;/* hareketi azalt açıksa yörünge yine döner, yalnız daha yavaş */function build(){
     const r=hero.getBoundingClientRect();W=r.width;H=r.height;
     [cb,cf].forEach(c=>{c.width=W*dpr;c.height=H*dpr});
@@ -776,9 +766,11 @@ main.wrap,.band,footer,.wrap{position:relative;z-index:1}
       F.el.classList.toggle('sl',q[0]<W*.18);F.el.classList.toggle('sr',q[0]>W*.82);F.el.classList.toggle('below',q[1]<H*.3);
     }
   }
-  function loop(now){draw(now);requestAnimationFrame(loop)}
+  /* ana sahne ekranda değilken çizme; telefonda ~30 kare */
+  let gor=true,sonN=0,haf=false;new IntersectionObserver(l=>gor=l[l.length-1].isIntersecting).observe(hero);
+  function loop(now){requestAnimationFrame(loop);if(!gor||(MB&&now-sonN<(haf?45:30)))return;if(window.__yavas&&!haf){haf=true;dpr=1;[cb,cf].forEach(c=>{c.width=W;c.height=H});P=P.filter((_,i)=>i%2)}sonN=now;draw(now)}
   build();requestAnimationFrame(loop);
-  addEventListener('resize',()=>{build();if(reduce)draw(performance.now())});
+  addEventListener('resize',()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;build();if(reduce)draw(performance.now())});
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
 })();
 
