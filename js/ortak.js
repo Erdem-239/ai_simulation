@@ -1,18 +1,9 @@
-/* Dört ders alanının ortak davranışı: telefonda kapalı ders menüsü, klavyeyle açılan bölüm başlıkları, bulunamayan ders bildirimi. */
+/* Dört ders alanının ortak davranışı: klavyeyle açılan bölüm başlıkları, bulunamayan ders bildirimi. (Telefon menüsü: ders-menu.js) */
 (function(){
   const st=document.createElement('style');st.textContent=
   '.kb-ac:focus-visible,.navbtn:focus-visible{outline:3px solid #ffd45a;outline-offset:3px;border-radius:6px}'
-  +'.m-menu{display:none}.o-bil{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:88vw;background:#10182c;color:#fff;border:1px solid #6b7fb5;border-radius:12px;padding:12px 18px;font-size:14.5px;box-shadow:0 8px 30px #000a}'
-  +'@media(max-width:860px){.applayout .sidebar{position:sticky;top:0;z-index:60;padding:8px;height:auto}.m-menu{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;font:inherit;font-weight:700;font-size:15px;color:inherit;background:none;border:0;padding:4px 8px;cursor:pointer;text-align:left}'
-  +'.m-menu span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m-menu span+span{flex:none}.sidebar .sb-inner{display:block!important;max-height:66vh!important;overflow-y:auto!important;margin-top:8px}.sidebar.m-kapali .sb-inner{display:none!important}.sidebar .sb-toggle,.sidebar .sb-resizer,#homeFab{display:none!important}.tpl-cl,.model{scroll-margin-top:70px}}';
+  +'.o-bil{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:88vw;background:#10182c;color:#fff;border:1px solid #6b7fb5;border-radius:12px;padding:12px 18px;font-size:14.5px;box-shadow:0 8px 30px #000a}';
   document.head.appendChild(st);
-  /* menü */
-  const sb=document.getElementById('sidebar');
-  if(sb){const b=document.createElement('button');b.type='button';b.className='m-menu';b.innerHTML='<span></span><span aria-hidden="true">▾</span>';sb.prepend(b);
-    const ad=()=>{const a=sb.querySelector('.navbtn.active');let t='';if(a){const k=a.cloneNode(true);k.querySelectorAll('span,small,i,b,em').forEach(x=>{if(/^\s*[\d/%✓🔒]+\s*$/u.test(x.textContent))x.remove()});t=k.textContent.replace(/\s+/g,' ').trim()}b.firstChild.textContent='☰ Dersler'+(t?' · '+t:'')};
-    const kur=k=>{sb.classList.toggle('m-kapali',k);b.setAttribute('aria-expanded',String(!k));b.lastChild.textContent=k?'▾':'✕';ad()};
-    kur(true);b.onclick=()=>kur(!sb.classList.contains('m-kapali'));
-    sb.addEventListener('click',e=>{if(e.target.closest('.sb-inner .navbtn'))setTimeout(()=>kur(true),0)});addEventListener('hashchange',()=>setTimeout(ad,100));setTimeout(ad,600)}
   /* başlıklar: metin kısmı düğme gibi odaklanır; başlığın içindeki gerçek düğmelere dokunulmaz */
   const H='.tpl-head,.acc-head,.sahne-head,.afx-head,.sechead.rnn-toggle,.stephead',IC='button,a[href],input,select';
   const acik=h=>h.matches('.acc-head')?h.parentElement.classList.contains('open'):h.matches('.stephead')?!!h.closest('.step')&&h.closest('.step').classList.contains('open'):!h.classList.contains('closed');

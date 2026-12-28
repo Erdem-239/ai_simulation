@@ -2171,7 +2171,7 @@ scInit({svg:'bsCellSvg',fbox:'bsCellFormula',info:'bsCellInfo',step:'bsCellStep'
       b.classList.add('active');
       const el=document.getElementById('model-'+b.dataset.model);
       if(el) el.classList.add('active');
-      window.scrollTo({top:0, behavior:'smooth'});
+      if(!document.getElementById('ilk-ders-gorunumu')) window.scrollTo({top:0, behavior:'smooth'});
     });
   });
 })();
@@ -4538,6 +4538,8 @@ function setupFloatingPanel(ids){
 /* ---- Adres çubuğundan ders aç: index.html#ders=rnn (harita sayfalarından gelen bağlantılar) ---- */
 (function(){
   function go(){ const m=location.hash.match(/^#ders=([\w-]+)/); if(!m) return;
-    const b=document.querySelector('.navbtn[data-model="'+m[1]+'"]'); if(b){ b.click(); scrollTo(0,0); } }
-  window.addEventListener('hashchange',go); setTimeout(go,60);
+    const b=document.querySelector('.navbtn[data-model="'+m[1]+'"]'); if(b){ b.click(); if(!document.getElementById('ilk-ders-gorunumu')) scrollTo(0,0); } }
+  window.addEventListener('hashchange',go);
+  /* ders-menu.js dersi baştan gösterir; betikler bitince gerçek seçime geç */
+  document.addEventListener('DOMContentLoaded',()=>{ go(); document.getElementById('ilk-ders-gorunumu')?.remove(); },{once:true});
 })();

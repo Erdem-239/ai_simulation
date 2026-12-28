@@ -1,0 +1,12 @@
+/* Telefonda kapalı ders menüsü. Sayfa başında yüklenir ki menü açık gelip sonradan kapanmasın. */
+.m-menu{display:none}
+@media (max-width:860px){
+  .applayout .sidebar{position:sticky;top:0;z-index:60;padding:8px;height:auto}
+  .m-menu{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;font:inherit;font-weight:700;font-size:15px;color:inherit;background:none;border:0;padding:4px 8px;cursor:pointer;text-align:left}
+  .m-menu span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-menu span+span{flex:none}
+  .sidebar .sb-inner{display:block!important;max-height:66vh!important;overflow-y:auto!important;margin-top:8px}
+  .sidebar.m-kapali .sb-inner{display:none!important}
+  .sidebar .sb-toggle,.sidebar .sb-resizer,#homeFab{display:none!important}
+  .tpl-cl,.model{scroll-margin-top:70px}
+}
