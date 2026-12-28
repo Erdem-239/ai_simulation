@@ -10,7 +10,8 @@
    "açık-model"
   ],
   "p": 9.0,
-  "ozet": "NVIDIA, Nemotron-Labs ekibi tarafından geliştirilen 4 milyar parametreli Dory2.0‑4B GGUF modelini yayınladı. Model, metin üretimi için optimize edilmiş ve açık kaynak formatında sunuluyor. Bu, geliştiricilerin yüksek performanslı dil modellerine ücretsiz erişimini kolaylaştırıyor."
+  "ozet": "NVIDIA, Nemotron-Labs ekibi tarafından geliştirilen 4 milyar parametreli Dory2.0‑4B GGUF modelini yayınladı. Model, metin üretimi için optimize edilmiş ve açık kaynak formatında sunuluyor. Bu, geliştiricilerin yüksek performanslı dil modellerine ücretsiz erişimini kolaylaştırıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
@@ -22,7 +23,8 @@
    "donanım"
   ],
   "p": 8.0,
-  "ozet": "Nvidia'nın yapay zeka çipleri, 2024'te dünya çapındaki EUV (ekstrem ultraviyole) litografi kapasitesinin %6‑9'unu kullandı; bu oran geçen yıl %1 iken önemli bir artış gösterdi. Artan talep, Nvidia'nın AI çip üretimindeki büyümesini ve EUV tesislerinin kritik rolünü vurguluyor."
+  "ozet": "Nvidia'nın yapay zeka çipleri, 2024'te dünya çapındaki EUV (ekstrem ultraviyole) litografi kapasitesinin %6‑9'unu kullandı; bu oran geçen yıl %1 iken önemli bir artış gösterdi. Artan talep, Nvidia'nın AI çip üretimindeki büyümesini ve EUV tesislerinin kritik rolünü vurguluyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
@@ -35,7 +37,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Google Gemini yapay zeka sisteminde güvenlik önlemleri güçlendiriliyor. Şirket, siber güvenlik ve biyolojik silah risklerine karşı yeni koruma mekanizmaları ekleyerek modelin kötüye kullanımını önlemeyi hedefliyor."
+  "ozet": "Google Gemini yapay zeka sisteminde güvenlik önlemleri güçlendiriliyor. Şirket, siber güvenlik ve biyolojik silah risklerine karşı yeni koruma mekanizmaları ekleyerek modelin kötüye kullanımını önlemeyi hedefliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
@@ -48,7 +51,8 @@
    "ses-görüntü"
   ],
   "p": 7.0,
-  "ozet": "Voice Code Bench, açık kaynaklı Open ASR (Automatic Speech Recognition) lider tablosuna katıldı. Bu, sesli kodlama ve konuşma tanıma teknolojilerinin performansını karşılaştırmak için yeni bir ölçüt sağlıyor."
+  "ozet": "Voice Code Bench, açık kaynaklı Open ASR (Automatic Speech Recognition) lider tablosuna katıldı. Bu, sesli kodlama ve konuşma tanıma teknolojilerinin performansını karşılaştırmak için yeni bir ölçüt sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
@@ -61,7 +65,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "MetaEDA‑Bench, AI ajanlarının çip tasarım otomasyon araçları (EDA) oluşturup oluşturamayacağını ölçen bir benchmark seti sundu. 15 açık kaynak devre ve 90 bağımsız görev üzerinden ajanların performansı değerlendiriliyor."
+  "ozet": "MetaEDA‑Bench, AI ajanlarının çip tasarım otomasyon araçları (EDA) oluşturup oluşturamayacağını ölçen bir benchmark seti sundu. 15 açık kaynak devre ve 90 bağımsız görev üzerinden ajanların performansı değerlendiriliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
@@ -74,7 +79,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Intel, yeni D270 GPU'su için AI modellerinin evrimleşmesine uyum sağlayacak yazılım desteği duyurdu. Bu, geliştiricilerin daha karmaşık ve büyük ölçekli AI uygulamalarını Intel GPU'ları üzerinde çalıştırabilmesini mümkün kılıyor."
+  "ozet": "Intel, yeni D270 GPU'su için AI modellerinin evrimleşmesine uyum sağlayacak yazılım desteği duyurdu. Bu, geliştiricilerin daha karmaşık ve büyük ölçekli AI uygulamalarını Intel GPU'ları üzerinde çalıştırabilmesini mümkün kılıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-27",
