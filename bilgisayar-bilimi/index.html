@@ -16,17 +16,20 @@
 <link rel="stylesheet" href="css/cs.css?v=202612271203">
 <link rel="stylesheet" href="css/theme.css?v=202612271203">
 <style>html.wh-in:before{content:"";position:fixed;inset:0;z-index:99999;pointer-events:none;background:#fff;animation:whin .9s ease forwards}@keyframes whin{to{opacity:0;visibility:hidden}}</style>
+<link rel="stylesheet" href="../css/ders-menu.css?v=202612281642">
 </head>
 <body>
 <div class="applayout">
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-inner">
+  <aside class="sidebar m-kapali" id="sidebar">
+    <button class="m-menu" type="button" aria-expanded="false" aria-controls="dersMenusu"><span>☰ Dersler</span><span aria-hidden="true">▾</span></button>
+    <div class="sb-inner" id="dersMenusu">
       <div class="sb-title">💻 DERSLER</div>
       <a class="sb-hello" href="../" style="display:block;text-decoration:none;margin-bottom:6px">← Ana sayfa</a>
       <div id="navList"></div>
       <div class="sb-note">Önerilen sıra: yukarıdan aşağı. İlerlemeni 🗺️ haritadan işaretle.</div>
     </div>
   </aside>
+  <script src="../js/ders-menu.js?v=202612281642"></script>
   <div class="wrap" id="pages"></div>
 </div>
 <div id="csToast"></div>
@@ -37,6 +40,6 @@
 <script src="lessons-c.js?v=202612271203"></script>
 <script src="lessons-d.js?v=202612271203"></script>
 <script src="js/app.js?v=202612271203"></script>
-<script src="../js/ortak.js?v=202612271203"></script>
+<script src="../js/ortak.js?v=202612281642"></script>
 </body>
 </html>
