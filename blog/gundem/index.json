@@ -1,5 +1,82 @@
 [
  {
+  "date": "2026-12-28",
+  "title": "NVIDIA Nemotron Dory2.0‑4B GGUF Modeli Yayınlandı",
+  "note": "4 B parametreli açık‑kaynak model, düşük bellekli ortamlarda yüksek performans sağlıyor.",
+  "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ],
+  "p": 9.0,
+  "ozet": "NVIDIA, Nemotron-Labs ekibi tarafından geliştirilen 4 milyar parametreli Dory2.0‑4B GGUF modelini yayınladı. Model, metin üretimi için optimize edilmiş ve açık kaynak formatında sunuluyor. Bu, geliştiricilerin yüksek performanslı dil modellerine ücretsiz erişimini kolaylaştırıyor."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Nvidia AI Çipleri Dünya EUV Kapasitesinin %6‑9’unu Kullanıyor",
+  "note": "AI çip üretimindeki hızlı ölçeklenme, çip tedarik zincirinde yeni bir baskı oluşturuyor.",
+  "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+  "source": "Hacker News",
+  "tags": [
+   "donanım"
+  ],
+  "p": 8.0,
+  "ozet": "Nvidia'nın yapay zeka çipleri, 2024'te dünya çapındaki EUV (ekstrem ultraviyole) litografi kapasitesinin %6‑9'unu kullandı; bu oran geçen yıl %1 iken önemli bir artış gösterdi. Artan talep, Nvidia'nın AI çip üretimindeki büyümesini ve EUV tesislerinin kritik rolünü vurguluyor."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Gemini’da Güvenlik Önlemleri Artırılıyor",
+  "note": "Anthropic benzeri siber güvenlik ve biyolojik risk uyarıları, büyük dil modellerinde risk yönetimini güçlendiriyor.",
+  "url": "https://x.com/AlicanKiraz0/status/2137296176340963430",
+  "source": "@AlicanKiraz0",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Google Gemini yapay zeka sisteminde güvenlik önlemleri güçlendiriliyor. Şirket, siber güvenlik ve biyolojik silah risklerine karşı yeni koruma mekanizmaları ekleyerek modelin kötüye kullanımını önlemeyi hedefliyor."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Voice Code Bench Open ASR Lider Tablosuna Katıldı",
+  "note": "Sesli kodlama benchmark’i, açık kaynak ASR sistemlerinin karşılaştırılmasını standartlaştırıyor.",
+  "url": "https://huggingface.co/blog/voice-code-bench",
+  "source": "huggingface.co",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "Voice Code Bench, açık kaynaklı Open ASR (Automatic Speech Recognition) lider tablosuna katıldı. Bu, sesli kodlama ve konuşma tanıma teknolojilerinin performansını karşılaştırmak için yeni bir ölçüt sağlıyor."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "MetaEDA‑Bench: AI Ajansları Çip Tasarım Araçları Oluşturabilir mi?",
+  "note": "Bu benchmark, AI’nın elektronik tasarım otomasyonu (EDA) araçlarını otomatik üretme potansiyelini ölçüyor.",
+  "url": "https://huggingface.co/papers/2612.35130",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "MetaEDA‑Bench, AI ajanlarının çip tasarım otomasyon araçları (EDA) oluşturup oluşturamayacağını ölçen bir benchmark seti sundu. 15 açık kaynak devre ve 90 bağımsız görev üzerinden ajanların performansı değerlendiriliyor."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Intel GPU D270: Evrimleşen AI Modelleri İçin Yazılım Hazır",
+  "note": "Yeni Intel GPU, dinamik model güncellemeleri ve düşük gecikmeli inferans için optimize edildi.",
+  "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+  "source": "Hacker News",
+  "tags": [
+   "donanım",
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "Intel, yeni D270 GPU'su için AI modellerinin evrimleşmesine uyum sağlayacak yazılım desteği duyurdu. Bu, geliştiricilerin daha karmaşık ve büyük ölçekli AI uygulamalarını Intel GPU'ları üzerinde çalıştırabilmesini mümkün kılıyor."
+ },
+ {
   "date": "2026-12-27",
   "title": "Frontier AI Laptop‑Boyutlu Açık Modeller 11 Ay Sonra Çıkıyor",
   "note": "Küçük cihazlarda güçlü modellerin çalışması, AI erişimini ve uygulama çeşitliliğini artıracak.",
@@ -3851,81 +3928,5 @@
   ],
   "mail": true,
   "ozet": "Intentful Dots, kurucu Marina Petrova'ya araştırma, teklif hazırlama ve kritik mesajları önceden tespit etme gibi görevlerde yardımcı olarak zaman kazandırıyor ve iş büyümesini destekliyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "Mistral‑Multimodal‑Embed‑1B: Özellik Çıkarımı Trend Modeli",
-  "note": "Küçük boyutta yüksek kaliteli çok modal gömme vektörleri üretiyor",
-  "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "mail": true,
-  "ozet": "Mistral Multimodal Embed (Clipstral), 1.24 B parametreli çift kodlayıcı, görselleri, videoları ve çok dilli metni 1.024 boyutlu ortak bir alana gömüyor. Sıfır‑shot aramalarda, sınıflandırmada ve veri seti temizliğinde yüksek performans gösteriyor; 4 B parametreye kadar olan modeller arasında en iyi görüntü‑video geri getirme ve ikinci en iyi sınıflandırma sonuçlarını elde ediyor."
- },
- {
-  "date": "2026-12-03",
-  "title": "Nvidia, SpaceX ile Ortaklık Kurarak Uzayda Veri Merkezleri Kuracak",
-  "note": "Uzay ortamında yüksek performanslı AI hesaplamaları, altyapı maliyetlerini ve gecikmeyi azaltabilir",
-  "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
-  "source": "Hacker News",
-  "tags": [
-   "donanım",
-   "model"
-  ],
-  "mail": true,
-  "ozet": "Nvidia, SpaceX ile iş birliği yaparak uzayda veri merkezleri kurma planını duyurdu. Bu girişim, AI altyapısı talebinin artması ve yerel itirazların büyümesi nedeniyle yeni kaynak arayışını gösteriyor; PwC'nin tahminine göre AI altyapı yatırımları bu yıl 800 milyar dolar, 2050'ye kadar 1.8 trilyon dolar olacak."
- },
- {
-  "date": "2026-12-03",
-  "title": "Google CellGemma‑E4B: Yeni Nesil Metin‑Üretim Modeli",
-  "note": "Düşük parametreli ama yüksek verimlilik sunan model, büyük ölçekli dağıtımlarda maliyet avantajı sağlıyor",
-  "url": "https://huggingface.co/google/cellgemma-e4b",
-  "source": "HF trend model",
-  "tags": [
-   "model"
-  ],
-  "mail": true,
-  "ozet": "Google DeepMind'in CellGemma‑E4B modeli, 8 B parametreli Gemma 4 E4B mimarisi üzerine inşa edilmiş, hücresel yanıtları tahmin eden bir modeldir. Tek bir checkpoint tüm veri setlerini kapsar, gen ifadelerini tek token olarak kodlar ve sadece ortalama kayma dışındaki spesifik yanıtları öngörür; bu sayede ilaç ve CRISPR gibi perturbasyonların etkileri hızlıca değerlendirilebilir."
- },
- {
-  "date": "2026-12-03",
-  "title": "MolmoWeb 2: Açık Görsel Web Ajanları için RL ile İlerleme",
-  "note": "Reinforcement learning ile görsel web ajanlarını güçlendirerek yeni nesil çok-modelli uygulamalara zemin hazırlıyor",
-  "url": "https://huggingface.co/blog/allenai/molmoweb2",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "MolmoWeb 2, 2 B parametreli en küçük model olarak 8 GB GPU belleğiyle yerel laptoplarda çalışabiliyor. Görsel web ajanları için ekran görüntülerini işleyerek tıklama, yazma ve kaydırma kararları alıyor. Reinforcement learning sonrası Online‑Mind2Web testinde başarı oranı %45.1'e yükselerek temel Qwen3.5‑2B modelinin %10.3'ünden çok daha iyi performans gösterdi."
- },
- {
-  "date": "2026-12-03",
-  "title": "OpenAI‑Salesforce Ortaklığı: ChatGPT ile İş Akışı Entegrasyonu",
-  "note": "ChatGPT’nin satış ve pazarlama süreçlerine entegrasyonu, kurumsal AI kullanımını genişletecek",
-  "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "OpenAI ve Salesforce, ChatGPT ve Codex'i Salesforce ürünlerine entegre eden bir ortaklık genişletiyor. Güncellenen eklenti, sesli sorgularla müşteri bilgilerine erişim, Marketing Cloud ve Revenue Cloud iş akışlarını ChatGPT içinde yürütme ve \"dots\" adlı kişisel AI ajanlarıyla görev otomasyonu sağlıyor."
- },
- {
-  "date": "2026-12-03",
-  "title": "LLM’lerde Gizli Akıl Dinamikleri: Latent Reasoning Analizi",
-  "note": "Model içi akıl süreçlerinin anlaşılması, daha tutarlı ve açıklanabilir AI sistemleri geliştirecek",
-  "url": "https://huggingface.co/papers/2612.02425",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "Yeni bir araştırma, LLM'lerde token tabanlı akıl yürütmenin KV‑cache ön ekleri üzerindeki durum geçişleriyle modellenebileceğini gösteriyor. Model, gizli bir iniş‑çıkış dinamiği izleyerek hata çukurlarını keşfediyor; bu dinamikler, çıkarım süresinde ölçeklenebilirliği ve yanıt çeşitliliğini artırmak için kullanılabilir."
  }
 ]

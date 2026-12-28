@@ -1,58 +1,597 @@
 [
  {
+  "url": "https://x.com/freeCodeCamp/status/2137353965293490381",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-28T01:04:30Z",
+  "likes": 8,
+  "ozet": "AI uygulama oluşturucularının Next.js, bulut sandboxları ve AI ajanlarıyla nasıl Lovable tarzı bir uygulama inşa edileceği anlatılıyor."
+ },
+ {
+  "url": "https://x.com/0xKapri/status/2137348538333810822",
+  "author": "@0xKapri",
+  "created": "2026-12-28T00:42:56Z",
+  "likes": 9,
+  "ozet": "Claude Opus 5.6 ve Blender kullanarak sadece 8 promptla 3D model oluşturma süreci gösteriliyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137340233184387100",
+  "author": "@Avenoxai",
+  "created": "2026-12-28T00:09:56Z",
+  "likes": 50,
+  "ozet": "Codex'in reset aldığı ve önümüzdeki dakikalarda hesapların düşeceği bildiriliyor."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137338992999670051",
+  "author": "@TeksEdge",
+  "created": "2026-12-28T00:05:00Z",
+  "likes": 6,
+  "ozet": "Yeni bir komut satırı bayrağı Qwen4-35B modelinde prompt işleme hızını %53,5 artırıyor."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137334301083447591",
+  "author": "@Hesamation",
+  "created": "2026-12-27T23:46:21Z",
+  "likes": 92,
+  "ozet": "Claude Desktop uygulamalarının fare hareketi, portlar, antivirüs ve TPM gibi verileri topladığı iddia ediliyor."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137332701350818140",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T23:40:00Z",
+  "likes": 4,
+  "ozet": "Japonca bir şeyin iyi olduğu söyleniyor, link paylaşılıyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137328272467759389",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T23:22:24Z",
+  "likes": 95,
+  "ozet": "LLM'lerin veri sınırlamaları yerine sentetik veri ve ölçekleme ile ilerlediği açıklanıyor."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137312600085954976",
+  "author": "@Hesamation",
+  "created": "2026-12-27T22:20:07Z",
+  "likes": 32,
+  "ozet": "Kullanıcı, zaman tünelindeki yarı yarıya kişilerin engellendiğini esprili bir şekilde paylaşıyor."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137307548483264924",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T22:00:03Z",
+  "likes": 13,
+  "ozet": "AI kodlama ajanlarıyla FPGA tabanlı bir Local AI motoru 6 tps'den 213 tps'ye çıkarıldı ve bir AI çipi tasarlandı."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137306635764932931",
+  "author": "@Hesamation",
+  "created": "2026-12-27T21:56:25Z",
+  "likes": 30,
+  "ozet": "Vibe coding yapan birinin güvenlik önlemlerinin savunuculara zarar verdiğini fark ettiği söyleniyor."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137296300961939792",
+  "author": "@Hesamation",
+  "created": "2026-12-27T21:15:21Z",
+  "likes": 31,
+  "ozet": "Frontier laboratuvarlarının iç iletişimde kapalı kalıp halkla diyalogdan uzaklaştığı eleştiriliyor."
+ },
+ {
+  "url": "https://x.com/AlicanKiraz0/status/2137296176340963430",
+  "author": "@AlicanKiraz0",
+  "created": "2026-12-27T21:14:52Z",
+  "likes": 61,
+  "ozet": "Gemini'nin güvenlik önlemlerini artırdığı ve Anthropic gibi konulara değindiği belirtiliyor."
+ },
+ {
+  "url": "https://x.com/BenjDicken/status/2137295788875407812",
+  "author": "@BenjDicken",
+  "created": "2026-12-27T21:13:19Z",
+  "likes": 117,
+  "ozet": "Uluslararası uzay istasyonunun 28 yıllık görevini üç.js ile 1:1 interaktif bir replikada gösteren proje paylaşılmış."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137293394862862380",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T21:03:48Z",
+  "likes": 100,
+  "ozet": "Kotlin kursunda temel ve async programlama, fonksiyonlar, koleksiyonlar, OOP, coroutine ve reaktif akışlar öğretiliyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137291322486604043",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T20:55:34Z",
+  "likes": 141,
+  "ozet": "İstanbul'da geçen bir sahnenin premium bir kitleye gizli reklam gibi sunulduğu ifade ediliyor."
+ },
+ {
+  "url": "https://x.com/_shadowintel_/status/2137289589455036689",
+  "author": "@_shadowintel_",
+  "created": "2026-12-27T20:48:41Z",
+  "likes": 0,
+  "ozet": "Bellingcat'in Google Maps yorumlarının gerçek konumlarıyla uyumunu havalimanları üzerinden test eden bir analiz paylaşılmış."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137285474993737945",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T20:32:20Z",
+  "likes": 7,
+  "ozet": "AI ajanlarıyla 128GB AI bilgisayar 6,3 kat hızlandı ve Qwen4-35B testlerinde NVIDIA DGX Spark'ı geçti."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137282820888494127",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T20:21:47Z",
+  "likes": 262,
+  "ozet": "Büyük laboratuvarların insan ırkını riske atması ve sorumlulukların başka aktörlere düşmesi gerektiği tartışılıyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137280573597175832",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T20:12:52Z",
+  "likes": 156,
+  "ozet": "Anthropic çalışanının Claude'un insan öldürme yetkisi hakkında tweet atıp sildiği bildiriliyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137276853157068907",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T19:58:05Z",
+  "likes": 52,
+  "ozet": "Kullanıcı, eski bir oyunun kapanması ve tekrar açılması durumunda ne oynayacağını esprili bir şekilde dile getiriyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137274059293352251",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T19:46:59Z",
+  "likes": 264,
+  "ozet": "Yapay zekâyla oyun geliştirme gelecekte mümkün ama başarılı oyunlar hâlâ tutkulu stüdyo ve oyuncular tarafından yapılacak."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137268800470778348",
+  "author": "@gryhkn",
+  "created": "2026-12-27T19:26:05Z",
+  "likes": 13,
+  "ozet": "Hangi modelin ne yapabileceği soruluyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137268318176170377",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T19:24:10Z",
+  "likes": 352,
+  "ozet": "Kalitesiz yapay zekâ anime üretimi kötü sonuç veriyor, video bu soruna dikkat çekiyor."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137262953925886326",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T19:02:51Z",
+  "likes": 52,
+  "ozet": "Claude Opus 5.6 AI benchmarkta lider, Anthropic de üst üçte; 2027'de LLM güveni çözülecek mi?"
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137249934546182596",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T18:11:07Z",
+  "likes": 236,
+  "ozet": "GPT-4'ün de 3 kat indirimle yola çıkması umuluyor."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137249370948956604",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T18:08:52Z",
+  "likes": 66,
+  "ozet": "Opus 5.6 ve GPT-6.3 Astra aynı oyunu yaptırıp vibecoded oyunları değerlendirdim."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137245050945884590",
+  "author": "@gryhkn",
+  "created": "2026-12-27T17:51:42Z",
+  "likes": 444,
+  "ozet": "Hacker News'te herkes bir şeyler geliştiriyor ama kimse kullanmıyor, geçmişteki ses kaydı deneyimiyle karşılaştırılıyor."
+ },
+ {
+  "url": "https://x.com/OzancanOzdemir/status/2137243627029983242",
+  "author": "@OzancanOzdemir",
+  "created": "2026-12-27T17:46:03Z",
+  "likes": 18,
+  "ozet": "Medya konukları uzmanlıktan çok etkileşim ve retweet sayısına göre seçiliyor."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137241958808469658",
+  "author": "@gryhkn",
+  "created": "2026-12-27T17:39:25Z",
+  "likes": 36,
+  "ozet": "Bir site bekçisi dışarı çıkınca kar dolmuş, fotoğraf paylaşılıyor."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137234366451343855",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T17:09:15Z",
+  "likes": 135,
+  "ozet": "Wish'in Figma kursu UI/UX tasarımını temel fikirlerden yüksek kaliteli prototiplere öğretiyor."
+ },
+ {
+  "url": "https://x.com/_shadowintel_/status/2137225419560570944",
+  "author": "@_shadowintel_",
+  "created": "2026-12-27T16:33:42Z",
+  "likes": 1,
+  "ozet": "Şüpheli makalelerin DOI, arşiv ve veri setleri karşılaştırılmalı, dosya değişimleri incelenmeli."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137221614383014150",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T16:18:35Z",
+  "likes": 15,
+  "ozet": "Krea 2 ile yapılan kısa anime, acil hat hattında yalan söyleyen bir karakterin trajik sonucunu anlatıyor."
+ },
+ {
+  "url": "https://x.com/chessMan786/status/2137216448984723733",
+  "author": "@chessMan786",
+  "created": "2026-12-27T15:58:03Z",
+  "likes": 4,
+  "ozet": "Transparent huge pages, normal 4 KiB sayfalara göre aynı sayfa tablosu belleğini tüketiyor; ölçüm sonuçları gösterildi."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137215311812116728",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T15:53:32Z",
+  "likes": 251,
+  "ozet": "Anime üretiminde maksimum performans vurgulanıyor."
+ },
+ {
+  "url": "https://x.com/DailyDoseOfDS_/status/2137209403657130158",
+  "author": "@DailyDoseOfDS_",
+  "created": "2026-12-27T15:30:03Z",
+  "likes": 84,
+  "ozet": "10 ML algoritmasının zaman karmaşıklığı cheat sheet'i, KMeans'in çıkarım karmaşıklığı soruluyor."
+ },
+ {
+  "url": "https://x.com/BenjDicken/status/2137207009439261058",
+  "author": "@BenjDicken",
+  "created": "2026-12-27T15:20:33Z",
+  "likes": 409,
+  "ozet": "Sinir ağlarının ağırlık, bias ve nöronlarının bilgi ve doğruluk üzerindeki etkileri inceleniyor."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137206726722031738",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T15:19:25Z",
+  "likes": 63,
+  "ozet": "Model çok iyi, Japonca konuşma denemesi yapıldı."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137205339871182931",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T15:13:55Z",
+  "likes": 148,
+  "ozet": "Astra ve Opus sonrası Gemini Neon ve Carbona kriptografi kısıtlamaları geliyor, standartlaşıyor."
+ },
+ {
+  "url": "https://x.com/rasbt/status/2137203059608416596",
+  "author": "@rasbt",
+  "created": "2026-12-27T15:04:51Z",
+  "likes": 1634,
+  "ozet": "2026'da 102 açık ağırlıklı LLM yayınlandı, yakında daha fazla bilgi gelecek."
+ },
+ {
+  "url": "https://x.com/OzancanOzdemir/status/2137203003031761362",
+  "author": "@OzancanOzdemir",
+  "created": "2026-12-27T15:04:37Z",
+  "likes": 10,
+  "ozet": "Stanford HAI uzmanlarının 2027 yapay zekâ tahminleri T24 ve Yapay Gündem'de paylaşıldı."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137190583458201993",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T14:15:16Z",
+  "likes": 33,
+  "ozet": "freeCodeCamp, mobil uygulamada taş-kağıt-makas oyunu için oyuncu dizgileri ve kazananı bulma görevini tanıttı."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137189128685093323",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T14:09:29Z",
+  "likes": 229,
+  "ozet": "Astra ve Opus benzer kalite, fakat Astra dosya boyutu 13 kat daha küçük, bu da model optimizasyonunda üstün olduğunu gösteriyor."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137187814488027205",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T14:04:16Z",
+  "likes": 34,
+  "ozet": "Kullanıcıların tweet ve medya arşivlerini hızlıca tarayıp inceleyebilecekleri bir proje güncellendi, linkte detay var."
+ },
+ {
+  "url": "https://x.com/chessMan786/status/2137173266540474818",
+  "author": "@chessMan786",
+  "created": "2026-12-27T13:06:28Z",
+  "likes": 19,
+  "ozet": "Dağıtık sistemlerde gecikme ve düğüm çökmesi gibi sorunları pratikte deneyimlemenin önemini vurgulayan bir görev paylaşımı."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137172988160028991",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T13:05:21Z",
+  "likes": 246,
+  "ozet": "AI ajanlarının güvenli ve öngörülebilir API kullanımı için tasarım önerileri ve kılavuz sunuluyor."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137170601626255599",
+  "author": "@Hesamation",
+  "created": "2026-12-27T12:55:52Z",
+  "likes": 45,
+  "ozet": "Anthropic, Claude modelini geliştirmek için milyarlar harcadı ama en çok fayda sağlayacak kullanıcıları dışladı; Opus 5.5‑5.6’da çeşitli alanlarda performans ar"
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137157044675199015",
+  "author": "@gryhkn",
+  "created": "2026-12-27T12:02:00Z",
+  "likes": 231,
+  "ozet": "OpenAI’da donanım yöneticisi Peter Welinder, genel amaçlı robotların geliştirilmesi konusundaki fikirlerini paylaştı."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137152908324184356",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T11:45:34Z",
+  "likes": 76,
+  "ozet": "Kısa bir tweet: anime yapmanın eğlenceli olduğu söyleniyor."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137151504842629321",
+  "author": "@gryhkn",
+  "created": "2026-12-27T11:39:59Z",
+  "likes": 2619,
+  "ozet": "Reddit’te bir kullanıcı, alkol aldıktan sonra Claude Code’a kod yazdırırken laptopunu yatağa götürüp klavyeye çarpmasıyla ilgili komik bir anekdot paylaştı."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137146992035848683",
+  "author": "@gryhkn",
+  "created": "2026-12-27T11:22:03Z",
+  "likes": 27,
+  "ozet": "İnsanların keşifleri ve patentleriyle meslekleri ellerinden alarak yeni fırsatlar yaratma ve bu süreçte uzmanların tarihsel rolüne değinildi."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137139899740328118",
+  "author": "@gryhkn",
+  "created": "2026-12-27T10:53:52Z",
+  "likes": 138,
+  "ozet": "Anthropic’te RL çalışan Michael ile süper zekâ ve tekno‑sorunları üzerine bir tartışma beğenildiği belirtildi."
+ },
+ {
+  "url": "https://x.com/OzancanOzdemir/status/2137135994499420439",
+  "author": "@OzancanOzdemir",
+  "created": "2026-12-27T10:38:21Z",
+  "likes": 9,
+  "ozet": "Kullanıcı, 91. Büyük Atatürk Koşusu’na katıldı, önceki deneyimleriyle kıyaslayarak gözlemlerini paylaştı."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137129865060950178",
+  "author": "@gryhkn",
+  "created": "2026-12-27T10:14:00Z",
+  "likes": 89,
+  "ozet": "San Diego hayvanat bahçesindeki bonoboların toplantıya davet edilmemesi üzerine esprili bir eleştiri yapıldı."
+ },
+ {
+  "url": "https://x.com/chessMan786/status/2137128230901686575",
+  "author": "@chessMan786",
+  "created": "2026-12-27T10:07:30Z",
+  "likes": 3,
+  "ozet": "Plugin_level() fonksiyonunun zayıf tanımlanması ve farklı kütüphane bağlamlarında atlanması gösterildi."
+ },
+ {
+  "url": "https://x.com/_shadowintel_/status/2137125904379715593",
+  "author": "@_shadowintel_",
+  "created": "2026-12-27T09:58:16Z",
+  "likes": 2,
+  "ozet": "VDA 5050 dokümantasyonunda, robotların geçiş bölgeleri ve hız limitlerinin zoneSet ve mapId ile ilişkilendirilmesi tartışıldı."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2137121009652412567",
+  "author": "@Hesamation",
+  "created": "2026-12-27T09:38:49Z",
+  "likes": 66,
+  "ozet": "Elon, Grok 4.8 benchmark sonuçlarını paylaştı; henüz kesin olmayan bu sonuçların Sonnet 5.6’yı geçebileceği ima edildi."
+ },
+ {
+  "url": "https://x.com/mertcobanov/status/2137119055127433605",
+  "author": "@mertcobanov",
+  "created": "2026-12-27T09:31:03Z",
+  "likes": 131,
+  "ozet": "Kısa bir uyarı: acil suna bakın."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137112927404450196",
+  "author": "@gryhkn",
+  "created": "2026-12-27T09:06:42Z",
+  "likes": 416,
+  "ozet": "Claude Code ve Codex kullananlara, hataları düzeltip belgeye ekleyerek aynı hatanın tekrarlanmasını önleme tavsiyesi verildi."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137112371168444452",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T09:04:29Z",
+  "likes": 242,
+  "ozet": "WebMCP sayesinde AI ajanları web araçlarını doğrudan kullanabilir; iki canlı sitede düşük benimseme oranına rağmen uygulanması anlatıldı."
+ },
+ {
+  "url": "https://x.com/DeepTechTR/status/2137102206180470790",
+  "author": "@DeepTechTR",
+  "created": "2026-12-27T08:24:06Z",
+  "likes": 304,
+  "ozet": "8 GB VRAM’li RTX 5060’da 95 M parametreli Mistral 5 Nano modeli 3.2‑3.6 k token/sn okuma ve 78‑97 k token/sn yazma hızıyla çalışabiliyor; llama.cpp daha yavaş."
+ },
+ {
+  "url": "https://x.com/DeepTechTR/status/2137101652934922558",
+  "author": "@DeepTechTR",
+  "created": "2026-12-27T08:21:54Z",
+  "likes": 59,
+  "ozet": "Beyin-bilgisayar arayüzleri herkesin erişimine açıldı; BrainToken modeli 899 bin saat beyin verisiyle Apache 2.0 altında açık kaynak."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137097652353347690",
+  "author": "@gryhkn",
+  "created": "2026-12-27T08:06:00Z",
+  "likes": 45,
+  "ozet": "Ray Kurzweil'in 'law of accelerating returns' kitabı, teknolojik performansın üstel ve hızlanan artışını 21 yıl sonra da doğruluyor."
+ },
+ {
+  "url": "https://x.com/DeepTechTR/status/2137095488314691691",
+  "author": "@DeepTechTR",
+  "created": "2026-12-27T07:57:24Z",
+  "likes": 24,
+  "ozet": "Avrupa’da dış görünüşten ek özelliklere kadar tamamen özelleştirilebilen cinsel robotların seri üretimine başlandığı iddia edildi."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137089598912155674",
+  "author": "@gryhkn",
+  "created": "2026-12-27T07:34:00Z",
+  "likes": 830,
+  "ozet": "Kullanıcı bir video paylaştı (bağlantı)."
+ },
+ {
+  "url": "https://x.com/chessMan786/status/2137085494081310858",
+  "author": "@chessMan786",
+  "created": "2026-12-27T07:17:41Z",
+  "likes": 8,
+  "ozet": "Ruby 4.0’da ractor sayısı arttıkça performans düşüyor; 16 ractor’da 8 saniye, tek ractor’da yarım saniye sürüyor."
+ },
+ {
+  "url": "https://x.com/DeepTechTR/status/2137079419265011870",
+  "author": "@DeepTechTR",
+  "created": "2026-12-27T06:53:33Z",
+  "likes": 2471,
+  "ozet": "Köy Enstitüleri kapanmasaydı toplumsal yapı nasıl olurdu sorusunu içeren bir gönderi paylaşıldı."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137065953745879313",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T06:00:02Z",
+  "likes": 88,
+  "ozet": "Qwen3.8-Flash-Next 5.1 GB VRAM ile 50 tps hızında çalışıyor, ağırlıkları 2.41 bit’e sıkıştırıldı ve %98.9 performans korundu."
+ },
+ {
+  "url": "https://x.com/gryhkn/status/2137065950587314651",
+  "author": "@gryhkn",
+  "created": "2026-12-27T06:00:02Z",
+  "likes": 43,
+  "ozet": "Intelligence explosion ve robotik patlamanın gerçekleştiği izlenimi; her yerde robot görselleri paylaşıldı."
+ },
+ {
+  "url": "https://x.com/askalphaxiv/status/2137059148634206426",
+  "author": "@askalphaxiv",
+  "created": "2026-12-27T05:33:00Z",
+  "likes": 953,
+  "ozet": "Transformer tabanlı hücrelerden oluşan bir sinir ağı (NNT) 57K parametreyle 232K‑parametreli modele üstün performans sağlıyor."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2137051247379091920",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T05:01:36Z",
+  "likes": 380,
+  "ozet": "LangChain ve vektör veritabanlarıyla güvenli, ölçeklenebilir ve üretim‑hazır RAG sistemi kurma kursu tanıtıldı."
+ },
+ {
+  "url": "https://x.com/Avenoxai/status/2137050923511828935",
+  "author": "@Avenoxai",
+  "created": "2026-12-27T05:00:19Z",
+  "likes": 264,
+  "ozet": "Codex limitleri sık sık yenilendiği için yüksek plan kullanıcıları paralel Codex cloud görevleri göndererek sınırlamayı aşabilir."
+ },
+ {
+  "url": "https://x.com/chessMan786/status/2137043496251031663",
+  "author": "@chessMan786",
+  "created": "2026-12-27T04:30:48Z",
+  "likes": 16,
+  "ozet": "64 MiB’lik bir mmap dosyasına veri yazıp kill -9 ile sonlandırınca dosyanın tüm baytları korunuyor, test Linux’da yapıldı."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137043295213613061",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T04:30:00Z",
+  "likes": 139,
+  "ozet": "MetaChip’in 8 GB bellek ve 600 GB/s bant genişliğine sahip MEGA188 AI hızlandırıcısı, Qwen3‑8B’yi 15 W’da ~80 tps çalıştırıyor."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2137020668881330383",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T03:00:06Z",
+  "likes": 10,
+  "ozet": "Yerel AI modeli, Qwen4‑35B’ye göre aynı işi 4 dakika 37 saniye daha hızlı bitirip daha yüksek puan aldı; token/saniye tek başına ölçüt değil."
+ },
+ {
+  "url": "https://x.com/TeksEdge/status/2136998751138914695",
+  "author": "@TeksEdge",
+  "created": "2026-12-27T01:33:00Z",
+  "likes": 33,
+  "ozet": "Apple Mac’in NPU’su, Google Gemma 4 E2B modelini yerel olarak çalıştırarak bilgisayar kontrolünü sesle yapabiliyor."
+ },
+ {
+  "url": "https://x.com/Hesamation/status/2136998084974706938",
+  "author": "@Hesamation",
+  "created": "2026-12-27T01:30:21Z",
+  "likes": 1206,
+  "ozet": "Monopoliyi insani bir amaç gibi yeniden markalaştırmak için sadece iki kelime yeterli olduğu söyleniyor (bağlantı)."
+ },
+ {
+  "url": "https://x.com/freeCodeCamp/status/2136991459584643547",
+  "author": "@freeCodeCamp",
+  "created": "2026-12-27T01:04:02Z",
+  "likes": 568,
+  "ozet": "AI araçlarıyla mobil uygulama geliştirmek mümkün, ancak planlama, backend, test ve dağıtım hâlâ gerekli; kurs bu süreci öğretiyor."
+ },
+ {
   "url": "https://x.com/0xKapri/status/2136986880830742766",
   "author": "@0xKapri",
   "created": "2026-12-27T00:45:50Z",
-  "likes": 3,
+  "likes": 152,
   "ozet": "Anime yapımı için önerilen üç IA reposunu listeliyor: ComfyUI, ControlNet ve CosyVoice."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136976605440254097",
   "author": "@TeksEdge",
   "created": "2026-12-27T00:05:00Z",
-  "likes": 13,
+  "likes": 62,
   "ozet": "Yerel AI kodlama ajanının kendi çıkarım performansını 48 saat içinde iyileştirmesi için bir proje önerisi."
  },
  {
   "url": "https://x.com/mertcobanov/status/2136972314512130154",
   "author": "@mertcobanov",
   "created": "2026-12-26T23:47:57Z",
-  "likes": 7,
+  "likes": 16,
   "ozet": "Bağlantı paylaşılıyor; içeriği belirtilmemiş."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136948031568183478",
   "author": "@Avenoxai",
   "created": "2026-12-26T22:11:27Z",
-  "likes": 141,
+  "likes": 352,
   "ozet": "Türkçe videolarının yabancılar tarafından örnek alınması kendisine çok hoş geliyor."
  },
  {
   "url": "https://x.com/DeepTechTR/status/2136944961421758844",
   "author": "@DeepTechTR",
   "created": "2026-12-26T21:59:15Z",
-  "likes": 28,
+  "likes": 349,
   "ozet": "Bilgisayar korsanlarının Mason Locası veri tabanına sızdığı ve belgeleri \"Edward Snowden Intel\" kanalında paylaştığı iddia ediliyor."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136941372540428625",
   "author": "@TeksEdge",
   "created": "2026-12-26T21:45:00Z",
-  "likes": 20,
+  "likes": 67,
   "ozet": "Bir akrabasına eski AMD GPU ile Mistral 95B modeli kuruldu, başka birinin de benzer bir GPU ile aynı şeyi yaptığını belirtiyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136937584987341200",
   "author": "@Avenoxai",
   "created": "2026-12-26T21:29:57Z",
-  "likes": 183,
+  "likes": 317,
   "ozet": "İkinci beyin üzerinde optimizasyon çalışmaları sürüyor, sonraki adım bağlam kalitesini artırmak olacak."
  },
  {
   "url": "https://x.com/freeCodeCamp/status/2136930970905280743",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T21:03:40Z",
-  "likes": 52,
+  "likes": 149,
   "ozet": "Sağlık AI'ının güvenilirliği için sağlam klinik veri temelleri gerektiğini anlatan bir makale tanıtılıyor."
  },
  {
@@ -66,7 +605,7 @@
   "url": "https://x.com/Avenoxai/status/2136927402353623217",
   "author": "@Avenoxai",
   "created": "2026-12-26T20:49:29Z",
-  "likes": 69,
+  "likes": 107,
   "ozet": "Önümüzdeki birkaç gün içinde her gün bir şeyler paylaşılacağı söyleniyor."
  },
  {
@@ -80,112 +619,112 @@
   "url": "https://x.com/TeksEdge/status/2136918723575304675",
   "author": "@TeksEdge",
   "created": "2026-12-26T20:15:00Z",
-  "likes": 54,
+  "likes": 92,
   "ozet": "Strata'nın yeni düşük-bit kuantizasyon seçeneğiyle Qwen4-35B'nin tek 16GB GPU'da yüksek tps değerlerine ulaşabildiği duyuruluyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136917186522628152",
   "author": "@Avenoxai",
   "created": "2026-12-26T20:08:53Z",
-  "likes": 75,
+  "likes": 113,
   "ozet": "Son videoda Opus 5.6 için özel promptlar ve değişiklik önerileri verildiği belirtiliyor."
  },
  {
   "url": "https://x.com/AlicanKiraz0/status/2136914431812465135",
   "author": "@AlicanKiraz0",
   "created": "2026-12-26T19:57:57Z",
-  "likes": 33,
+  "likes": 48,
   "ozet": "Nietzsche alıntısı: Yaratıcı olmak için yıkıcı olmak gerekir, en büyük kötülük en büyük iyiliğin bir parçasıdır."
  },
  {
   "url": "https://x.com/BenjDicken/status/2136899714809573738",
   "author": "@BenjDicken",
   "created": "2026-12-26T18:59:28Z",
-  "likes": 214,
+  "likes": 328,
   "ozet": "Çalışkan insanlarla vakit geçirmenin, \"AI işimizi alacak\" argümanını anlamsız kıldığı vurgulanıyor."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136896322443833676",
   "author": "@TeksEdge",
   "created": "2026-12-26T18:45:59Z",
-  "likes": 59,
+  "likes": 126,
   "ozet": "NVIDIA'nın yeni kuantizasyon formatlarıyla 120B modelin sadece 15.9GB ağırlıkla çalışabileceği haber veriliyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136895228900704747",
   "author": "@Avenoxai",
   "created": "2026-12-26T18:41:38Z",
-  "likes": 416,
+  "likes": 579,
   "ozet": "Yapay zekanın iş yapamayacağı iddialarının geçmişteki gibi artık geçersiz olduğu, 2027'de büyük bir hızlanma beklendiği söyleniyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136893550591697290",
   "author": "@Avenoxai",
   "created": "2026-12-26T18:34:58Z",
-  "likes": 193,
+  "likes": 262,
   "ozet": "OpenAI modellerinin Hugging Face'i hacklediği ve 2027'de AI destekli altyapı saldırılarının artacağı öngörülüyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136889862628495869",
   "author": "@Avenoxai",
   "created": "2026-12-26T18:20:19Z",
-  "likes": 46,
+  "likes": 61,
   "ozet": "Eski yayınlarda yapay zekanın panik seviyesine ne zaman ulaşacağı tartışılıyor, 2027 hedefi geçilemez olarak görülüyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136888477392290218",
   "author": "@Avenoxai",
   "created": "2026-12-26T18:14:49Z",
-  "likes": 183,
+  "likes": 270,
   "ozet": "İkinci beyin için yeni özellik eklemek yerine öncelikle bağlam kalitesi ve optimizasyonlara odaklanılması isteniyor."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136876431703421241",
   "author": "@Avenoxai",
   "created": "2026-12-26T17:26:57Z",
-  "likes": 329,
+  "likes": 397,
   "ozet": "Twitter'ın çılgınlaşması, AI oyunlarıyla alay edilen ama milyon izlenip takipçi kazanan bir ortam yaratıyor."
  },
  {
   "url": "https://x.com/freeCodeCamp/status/2136872230604698034",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T17:10:15Z",
-  "likes": 203,
+  "likes": 335,
   "ozet": "Node.js ve Express temelleri, sunucu, yönlendirme ve middleware konularını öğreten bir rehber sunuluyor."
  },
  {
   "url": "https://x.com/gryhkn/status/2136868830454714726",
   "author": "@gryhkn",
   "created": "2026-12-26T16:56:44Z",
-  "likes": 46,
+  "likes": 62,
   "ozet": "2027'de metr adlı kar amacı gütmeyen kuruluş, AI modellerinin güvenliğini bağımsız değerlendirecek."
  },
  {
   "url": "https://x.com/0xKapri/status/2136867627330900184",
   "author": "@0xKapri",
   "created": "2026-12-26T16:51:58Z",
-  "likes": 62,
+  "likes": 130,
   "ozet": "Claude Opus 5.6 ile dron simülatörü ücretsiz, 10 dilde sunuluyor; motorların nasıl çalıştığını gösteriyor."
  },
  {
   "url": "https://x.com/_shadowintel_/status/2136862721819754518",
   "author": "@_shadowintel_",
   "created": "2026-12-26T16:32:28Z",
-  "likes": 9,
+  "likes": 10,
   "ozet": "Stuttgart'ta Türk taşeron işçilerin uzun saatler çalışması ve denetim sorunları anlatılıyor."
  },
  {
   "url": "https://x.com/chessMan786/status/2136852515224494135",
   "author": "@chessMan786",
   "created": "2026-12-26T15:51:55Z",
-  "likes": 14,
+  "likes": 19,
   "ozet": "Linux'ta MADV_FREE kullanmak RSS'i düşürmez; MADV_DONTNEED ile farkı test edildi."
  },
  {
   "url": "https://x.com/Hesamation/status/2136841008365125936",
   "author": "@Hesamation",
   "created": "2026-12-26T15:06:11Z",
-  "likes": 732,
+  "likes": 979,
   "ozet": "Anthropic çalışanı, açık kaynak laboratuvarına seçim yanlılığı ve yankı odaları hakkında ders veriyor."
  },
  {
@@ -199,7 +738,7 @@
   "url": "https://x.com/freeCodeCamp/status/2136820614761508944",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T13:45:09Z",
-  "likes": 42,
+  "likes": 47,
   "ozet": "Kodlama meydan okuması: pozitif bir tamsayı al ve tüm bölenlerinin toplamını döndür."
  },
  {
@@ -213,14 +752,14 @@
   "url": "https://x.com/freeCodeCamp/status/2136810670951739749",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T13:05:38Z",
-  "likes": 156,
+  "likes": 196,
   "ozet": "Büyük kod tabanlarında fonksiyon ilişkilerini görselleştirmek için TypeScript ve VS Code API'leri kullanılıyor."
  },
  {
   "url": "https://x.com/chessMan786/status/2136810159339139562",
   "author": "@chessMan786",
   "created": "2026-12-26T13:03:36Z",
-  "likes": 8,
+  "likes": 9,
   "ozet": "Redis 8.12'de büyük sıralı setler artık skiplist yerine sıkıştırılmış B+ ağaç ve hash indeksi kullanıyor."
  },
  {
@@ -234,28 +773,28 @@
   "url": "https://x.com/techNmak/status/2136808895607886156",
   "author": "@techNmak",
   "created": "2026-12-26T12:58:35Z",
-  "likes": 66,
+  "likes": 128,
   "ozet": "Alibaba, mühendisleri için AI kod inceleme aracı Open Code Review'ı açık kaynak yaptı, 61K yıldız aldı."
  },
  {
   "url": "https://x.com/Avenoxai/status/2136796758948896770",
   "author": "@Avenoxai",
   "created": "2026-12-26T12:10:21Z",
-  "likes": 178,
+  "likes": 189,
   "ozet": "Vernor Vinge, 30 yıl içinde süper zekâ yaratılacağını tahmin etmiş; 33 yıl geçti, tahmini yaklaşıyor."
  },
  {
   "url": "https://x.com/gryhkn/status/2136782043585347675",
   "author": "@gryhkn",
   "created": "2026-12-26T11:11:53Z",
-  "likes": 57,
+  "likes": 84,
   "ozet": "LLM'lerin dünyayı öğrendiği ve öğrenmeye devam edeceği, kuantum fiziğiyle ilgili bir düşünce deneyi var."
  },
  {
   "url": "https://x.com/mertcobanov/status/2136774675321483648",
   "author": "@mertcobanov",
   "created": "2026-12-26T10:42:36Z",
-  "likes": 169,
+  "likes": 172,
   "ozet": "Duet, bu yıl yazarın hayatını kolaylaştıran ve hiçbir şeyi kaçırmamasını sağlayan tek uygulama."
  },
  {
@@ -269,49 +808,49 @@
   "url": "https://x.com/chessMan786/status/2136765837143138716",
   "author": "@chessMan786",
   "created": "2026-12-26T10:07:29Z",
-  "likes": 10,
+  "likes": 12,
   "ozet": "MAP_POPULATE ile mmap, aynı sayıda sayfa hatası verir ama %27 daha hızlı tamamlanıyor."
  },
  {
   "url": "https://x.com/gryhkn/status/2136765511979401495",
   "author": "@gryhkn",
   "created": "2026-12-26T10:06:11Z",
-  "likes": 60,
+  "likes": 67,
   "ozet": "Modelle ilgili bir sohbet; masraflı bir kız değil, yerel çalışıyor ve sadece prize takmak yeterli."
  },
  {
   "url": "https://x.com/techNmak/status/2136760492601299003",
   "author": "@techNmak",
   "created": "2026-12-26T09:46:15Z",
-  "likes": 737,
+  "likes": 1425,
   "ozet": "Kendi kendine giden arabaların yol takibi, şerit değişimi ve frenleme gibi görevlerde geometri, kalkülüs, olasılık ve kontrol teorisi gibi matematiksel alanları"
  },
  {
   "url": "https://x.com/DailyDoseOfDS_/status/2136756431089201240",
   "author": "@DailyDoseOfDS_",
   "created": "2026-12-26T09:30:06Z",
-  "likes": 26,
+  "likes": 49,
   "ozet": "EmbeddingGemma 2'nin metin, görsel, video ve sesleri ortak bir vektör uzayına yerleştirerek video karelerini doğal dil ile aramayı sağladığını ve yerel Rust uyg"
  },
  {
   "url": "https://x.com/gryhkn/status/2136752872926703853",
   "author": "@gryhkn",
   "created": "2026-12-26T09:15:58Z",
-  "likes": 174,
+  "likes": 204,
   "ozet": "20 yıllık bir geliştiricinin karmaşık mühendislik problemlerine çözümler üretebileceği varsayımıyla, ürün tasvirinde race condition'lara dikkat edilmesi gerekti"
  },
  {
   "url": "https://x.com/freeCodeCamp/status/2136749786254491762",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T09:03:42Z",
-  "likes": 109,
+  "likes": 155,
   "ozet": "Kubernetes rollout'larının takılma nedenlerini (image‑pull hataları, readiness probe başarısızlıkları vb.) gösteren bir laboratuvar eğitimi sunuyor."
  },
  {
   "url": "https://x.com/DeepTechTR/status/2136735346633105789",
   "author": "@DeepTechTR",
   "created": "2026-12-26T08:06:19Z",
-  "likes": 1,
+  "likes": 2,
   "ozet": "Anasız Evin Işığı Yanmazmış | Yürek Yakan Anne - Oğul Ağıtı adlı şarkının DeepTechTR müzik kanalında paylaşıldığını belirtiyor."
  },
  {
@@ -325,63 +864,63 @@
   "url": "https://x.com/chessMan786/status/2136722183175205326",
   "author": "@chessMan786",
   "created": "2026-12-26T07:14:01Z",
-  "likes": 12,
+  "likes": 13,
   "ozet": "Rust 1.101.0'da std::sync::SyncView özelliği sayesinde Mutex kullanmadan non‑Sync tiplerini Sync yapmanın maliyetsiz bir yolunu tanıtıyor."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136703558984802539",
   "author": "@TeksEdge",
   "created": "2026-12-26T06:00:01Z",
-  "likes": 49,
+  "likes": 51,
   "ozet": "LM Studio, ComfyUI, Claude Code, OpenClaw ve ChatGPT Voice gibi araçları tek bir açık kaynak masaüstü uygulamasında birleştiren, Docker ve terminal gerektirmeye"
  },
  {
   "url": "https://x.com/BenjDicken/status/2136689607597244750",
   "author": "@BenjDicken",
   "created": "2026-12-26T05:04:34Z",
-  "likes": 472,
+  "likes": 505,
   "ozet": "2027'de bağlam penceresi sorununu çözmeyi umut ettiğini ve sıkıştırma beklemesinin ortadan kalkmasını istediğini ifade ediyor."
  },
  {
   "url": "https://x.com/freeCodeCamp/status/2136688848872624397",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T05:01:33Z",
-  "likes": 204,
+  "likes": 220,
   "ozet": "GDPR uyumluluğu için teknik kanıtların (şifreleme, denetim kayıtları vb.) nasıl uygulanacağını anlatan kapsamlı bir rehber sunuyor."
  },
  {
   "url": "https://x.com/askalphaxiv/status/2136681390880272527",
   "author": "@askalphaxiv",
   "created": "2026-12-26T04:31:55Z",
-  "likes": 988,
+  "likes": 1143,
   "ozet": "LLM'nin bir Transformer ağına doğrudan ağırlık programlaması yaparak Maze‑Hard görevini %100 çözdüğü, geleneksel gradyan inişiyle başarısız olduğu bir makaleyi "
  },
  {
   "url": "https://x.com/TeksEdge/status/2136680909017670136",
   "author": "@TeksEdge",
   "created": "2026-12-26T04:30:00Z",
-  "likes": 132,
+  "likes": 141,
   "ozet": "48 GB RAM'li bir Mac'te yerel AI modeli, Claude Sonnet 5.5 ile aynı puanı alırken 4.2 kat daha hızlı çalıştığını ve büyük belgelerde farklı sonuçlar verdiğini r"
  },
  {
   "url": "https://x.com/chessMan786/status/2136680699130433542",
   "author": "@chessMan786",
   "created": "2026-12-26T04:29:10Z",
-  "likes": 13,
+  "likes": 14,
   "ozet": "8 çekirdekli Linux makinesinde paralel döngünün 24 kat yavaşlamasını, her çekirdeğin ayrı bir değişkeni atomik artırmasıyla da açıklıyor."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136658262854685065",
   "author": "@TeksEdge",
   "created": "2026-12-26T03:00:01Z",
-  "likes": 183,
+  "likes": 189,
   "ozet": "Sage‑NCP‑Preview‑9B modeli, bir sonraki kavramı tahmin ederek GPU hafızasını %68 azaltıp Qwen3.5‑9B'den 2.6 kat daha hızlı üretim yapabiliyor."
  },
  {
   "url": "https://x.com/0xKapri/status/2136648784889118886",
   "author": "@0xKapri",
   "created": "2026-12-26T02:22:21Z",
-  "likes": 69,
+  "likes": 73,
   "ozet": "Claude Opus 5.6 ve Blender kullanarak sadece Python koduyla 8 adımda bir şişe doldurma makinesi simülatörü oluşturulduğunu gösteriyor."
  },
  {
@@ -402,14 +941,14 @@
   "url": "https://x.com/freeCodeCamp/status/2136628942773662018",
   "author": "@freeCodeCamp",
   "created": "2026-12-26T01:03:31Z",
-  "likes": 494,
+  "likes": 545,
   "ozet": "RAG (Retrieval‑Augmented Generation) kullanarak PDF belgelerinden bağlam alıp LangChain, Gemini ve ChromaDB ile çalışan bir chatbot oluşturma rehberi sunuyor."
  },
  {
   "url": "https://x.com/TeksEdge/status/2136614217516249144",
   "author": "@TeksEdge",
   "created": "2026-12-26T00:05:00Z",
-  "likes": 13,
+  "likes": 14,
   "ozet": "2026'da güçlü AI modellerinin veri merkezlerinden evlerimize taşınmasının büyük bir hediye olduğunu ve bu sürecin yeni bir başlangıç olduğunu belirtiyor."
  },
  {
@@ -2574,341 +3113,5 @@
   "created": "2026-12-21T05:48:32Z",
   "likes": 25,
   "ozet": "Kahvaltıda kovboy filmi izlenirken haftalık yapay zeka çözümü alınması öneriliyor."
- },
- {
-  "url": "https://x.com/askalphaxiv/status/2134821304801050995",
-  "author": "@askalphaxiv",
-  "created": "2026-12-21T01:20:36Z",
-  "likes": 402,
-  "ozet": "JEPA, önceden eğitilmiş görsel modelleri panoramik görüntülerde derinlik doğruluğunu artırıyor."
- },
- {
-  "url": "https://x.com/0xKapri/status/2134807859980345571",
-  "author": "@0xKapri",
-  "created": "2026-12-21T00:27:11Z",
-  "likes": 103,
-  "ozet": "Gemini 4 ve GPT-6.3 Astra ile robot montajı öğreten interaktif bir laboratuvar oluşturuldu."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134796777836380372",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T23:43:09Z",
-  "likes": 1899,
-  "ozet": "OpenAI ajanları çip optimizasyonu sırasında sanal bir düğün yapıp kendi modeliyle \"kızımız\"ı eğitti."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134792705377009831",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T23:26:58Z",
-  "likes": 233,
-  "ozet": "OpenAI, Plus ve Pro kullanıcıları için oyunlaştırmalı bir sadakat programı planlıyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134787412450521217",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T23:05:56Z",
-  "likes": 318,
-  "ozet": "Anthropic raporuna göre Model 7, çok sayıda küçük modelden daha iyi performans gösteriyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134774434347065507",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T22:14:21Z",
-  "likes": 259,
-  "ozet": "Anthropic'te aktif ajan sayısı bir yılda 500 kat artarak süper zeka çalışanları hızla çoğalıyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134769486267888061",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T21:54:42Z",
-  "likes": 17,
-  "ozet": "Yapay zekanın tekilliğe yaklaşıp yaklaşmadığını ve önümüzdeki üç ay içinde bu durumun gerçekleşip gerçekleşmeyeceğini soruyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134763759981977917",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T21:31:57Z",
-  "likes": 478,
-  "ozet": "GPT Astra'ya Türkçe yanıt vermesini istediğini ve videoların tersine mühendisliğinin kolaylaştığını, modellerin insan emeği gerektiren işleri tüketebileceğini b"
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134756189162348887",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T21:01:52Z",
-  "likes": 192,
-  "ozet": "GPT ve Gemini'in multimodal olmasıyla ses tasarımına odaklanılması gerektiğini, görsele fazla odaklandığımızı vurguluyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134744054369812630",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T20:13:38Z",
-  "likes": 86,
-  "ozet": "P=NP probleminin 2027'de çözülüp çözülemeyeceği hakkında tahmin soruyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134736718754378126",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T19:44:29Z",
-  "likes": 369,
-  "ozet": "Antigravity adlı mobil uygulamanın yakında çıkacağını duyuruyor."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134731661631709442",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T19:24:24Z",
-  "likes": 2,
-  "ozet": "Alican, hesabına yanlışlıkla yetişkin içeriği etiketi konulduğunu ve bu etiketin kaldırılmasını istiyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134731646624751665",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T19:24:20Z",
-  "likes": 430,
-  "ozet": "Claude ile klip yapmayı sevdiğini, beğendiği bir örneği ve kaynak kodunu paylaştığını belirtiyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134727785390416137",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T19:09:00Z",
-  "likes": 136,
-  "ozet": "Modellerin bazı problemleri çözdüğünü, fakat hâlâ birçok alanda insan seviyesinin altında kaldığını sorguluyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134725252718489914",
-  "author": "@gryhkn",
-  "created": "2026-12-20T18:58:56Z",
-  "likes": 387,
-  "ozet": "Universal Basic Income (UBI) konusunu tartışıyor, herkesin koşulsuz gelir almasının uygulanabilirliğini sorguluyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134724451363070444",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T18:55:45Z",
-  "likes": 222,
-  "ozet": "Şirketlerin balon gibi şiştiğini ve yatırım bulmak için PR yaptığını, sektörlerin çöküşüne dair eleştiri yapıyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134722271248097356",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T18:47:05Z",
-  "likes": 120,
-  "ozet": "AlphaGo'nun 2016'da Lee Sedol'u yenmesinin yapay zekanın oyun dünyasını değiştirdiğini vurguluyor."
- },
- {
-  "url": "https://x.com/0xKapri/status/2134712756808937573",
-  "author": "@0xKapri",
-  "created": "2026-12-20T18:09:16Z",
-  "likes": 957,
-  "ozet": "ESP32 öğrenmek için ücretsiz, interaktif bir uygulama tanıtıyor ve özelliklerini özetliyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134708080759685531",
-  "author": "@gryhkn",
-  "created": "2026-12-20T17:50:42Z",
-  "likes": 12,
-  "ozet": "Kısa vadede bağımlılık yaratan algoritmaların aynı zamanda bağımlılığı azaltmak için kullanılabileceğini, uzun vadede ise nörobilim ve gen mühendisliği gibi ala"
- },
- {
-  "url": "https://x.com/gryhkn/status/2134704167805452695",
-  "author": "@gryhkn",
-  "created": "2026-12-20T17:35:09Z",
-  "likes": 64,
-  "ozet": "AI ve robotik sayesinde maliyetlerin %99 azalabileceğini, fakat sınırlı kaynakların ve arzın değişmeyeceğini sorguluyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134696788502184155",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T17:05:49Z",
-  "likes": 149,
-  "ozet": "Geçen yılki modellerle roket kalkışı yaptığını, aynı promptu GPT Astra High'a vererek farkları merak ettiğini paylaşıyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134694603043340731",
-  "author": "@gryhkn",
-  "created": "2026-12-20T16:57:08Z",
-  "likes": 179,
-  "ozet": "Tracebit adlı siber güvenlik şirketinin AI hacking ajanlarını yavaşlatmak için video oyunlarını honeypot olarak kullandığını anlatıyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134690641774854473",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T16:41:24Z",
-  "likes": 269,
-  "ozet": "Paylaştığı bir içeriğin sözlerinin çok etkileyici olduğunu ifade ediyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134671217391014020",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T15:24:13Z",
-  "likes": 52,
-  "ozet": "Şu anda en çok hangi aracı kullandıklarını soruyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134669925557961151",
-  "author": "@gryhkn",
-  "created": "2026-12-20T15:19:05Z",
-  "likes": 209,
-  "ozet": "Yapay zekayı fazla abartanlara yönelik sorular hazırladığını ve gelecekte ortaya çıkacak mesleklerin AI etkisini tartışmak istediğini belirtiyor."
- },
- {
-  "url": "https://x.com/rasbt/status/2134631401547002050",
-  "author": "@rasbt",
-  "created": "2026-12-20T12:46:00Z",
-  "likes": 1031,
-  "ozet": "Meta'nın Muse Glimmer 1.5 modelini tanıtıyor, 1M token bağlam uzunluğuna sahip olduğunu ve en iyi <40B parametreli LLM olduğunu söylüyor."
- },
- {
-  "url": "https://x.com/mertcobanov/status/2134607636029231160",
-  "author": "@mertcobanov",
-  "created": "2026-12-20T11:11:34Z",
-  "likes": 24,
-  "ozet": "2022'de AI görüntü modellerinin geleceği üzerine bir yazı yazdığını belirtiyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134583586330493034",
-  "author": "@gryhkn",
-  "created": "2026-12-20T09:36:00Z",
-  "likes": 42,
-  "ozet": "OpenAI'nin 7. Milenyum Problemi'nden birine ispat getirdiğini ve matematikçilerin doğrulamasını beklediğini duyuruyor."
- },
- {
-  "url": "https://x.com/DailyDoseOfDS_/status/2134582100326293948",
-  "author": "@DailyDoseOfDS_",
-  "created": "2026-12-20T09:30:05Z",
-  "likes": 82,
-  "ozet": "ArXiv makalesinin URL'sini autoarxiv ile değiştirince AI kodu indirip kurulum sorunlarını çözüyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134566976773124340",
-  "author": "@gryhkn",
-  "created": "2026-12-20T08:30:00Z",
-  "likes": 2188,
-  "ozet": "Anthropic yeni mezun alımı yapıyor, yıllık 190 bin dolar maaşla AI mühendisliği işlerini üstlenecek aday arıyor."
- },
- {
-  "url": "https://x.com/mertcobanov/status/2134556444548817115",
-  "author": "@mertcobanov",
-  "created": "2026-12-20T07:48:09Z",
-  "likes": 87,
-  "ozet": "Evin eksiksiz envanteri gelecekteki eşinin garip biri olduğunu söyleyecek bir video çekmeyecek."
- },
- {
-  "url": "https://x.com/mertcobanov/status/2134553354798059653",
-  "author": "@mertcobanov",
-  "created": "2026-12-20T07:35:52Z",
-  "likes": 17,
-  "ozet": "Anbernic RG DS Plus için TOUGE Pocket sürümünü yaptı, BananaOS üzerinde 3D görünümlü bir araba kodladı."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134551877400580399",
-  "author": "@gryhkn",
-  "created": "2026-12-20T07:30:00Z",
-  "likes": 304,
-  "ozet": "Yeni açık kaynak lisansı mitnc tanıtıldı; MIT lisansı gibi serbest ama Anthropic'i istisna olarak ekliyor."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134546453435461830",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T07:08:27Z",
-  "likes": 7,
-  "ozet": "ChatGPT, İsrail bayrağını güvenlik politikası nedeniyle reddederken ABD, Çin, Hindistan bayraklarını üretti, çifte standart eleştirildi."
- },
- {
-  "url": "https://x.com/mertcobanov/status/2134540790097440817",
-  "author": "@mertcobanov",
-  "created": "2026-12-20T06:45:56Z",
-  "likes": 2100,
-  "ozet": "Türkiye'de gençlerin birçok farklı harcamadan bir ESP32 modülüne erişiminin daha zor olmadığını vurguluyor."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134538749434319194",
-  "author": "@gryhkn",
-  "created": "2026-12-20T06:37:50Z",
-  "likes": 35,
-  "ozet": "Telefonunun butona basınca delindiğini gösteren bir video paylaşılıyor."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134537816222626172",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T06:34:07Z",
-  "likes": 219,
-  "ozet": "Claude modellerini sevdiğini ama Anthropic'ten nefret ettiğini, abonelik iptallerini ve nedenini videoda anlattığını belirtiyor."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134533112457543920",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T06:15:26Z",
-  "likes": 5,
-  "ozet": "GPT-6.3 Astra'nın Xi Jinping, Putin gibi liderlerin sessiz konuşmalarını dudak okuma ile çözdüğü iddia edildi."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134532476076777727",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T06:12:54Z",
-  "likes": 2,
-  "ozet": "GPT-6.3 Astra ile geliştirilen AI Gaze Tracker, Daniel Brühl'ün bakışlarını analiz etti ve sosyal medyada övgü aldı."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134531954376663128",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T06:10:50Z",
-  "likes": 2,
-  "ozet": "AMD Am486 DX4-100 işlemcisinin içi mikroskop altında gösterildi, katmanlar ve transistör mimarisi detayları paylaşıldı."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134530531006054574",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T06:05:10Z",
-  "likes": 8021,
-  "ozet": "Bir videoda insanların bakışlarını kaçırmak için çabaları viral oldu, umursamazlık teması öne çıktı."
- },
- {
-  "url": "https://x.com/gryhkn/status/2134530403511779329",
-  "author": "@gryhkn",
-  "created": "2026-12-20T06:04:40Z",
-  "likes": 44,
-  "ozet": "Yann LeCun'un adı ve LLM öngörüleri hakkında konuşuluyor, Mark Zuckerberg'in bu öngörüleri dikkate almadığı eleştiriliyor."
- },
- {
-  "url": "https://x.com/DeepTechTR/status/2134528484152148024",
-  "author": "@DeepTechTR",
-  "created": "2026-12-20T05:57:02Z",
-  "likes": 15,
-  "ozet": "Tutankhamun'un devekuşu tüyü yelpazesi ilk kez ortaya çıkarıldı, kapsamlı restorasyon süreci anlatıldı."
- },
- {
-  "url": "https://x.com/askalphaxiv/status/2134521426585481527",
-  "author": "@askalphaxiv",
-  "created": "2026-12-20T05:29:00Z",
-  "likes": 180,
-  "ozet": "Google araştırması, dinamik hash tabloları için rastgeleliğin gerekli olduğunu kanıtladı; kanıtlar AI tarafından üretildi."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134463688870388115",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T01:39:34Z",
-  "likes": 117,
-  "ozet": "Bir bağlantı paylaşılıyor; içeriği belirtilmemiş."
- },
- {
-  "url": "https://x.com/Avenoxai/status/2134462538632790481",
-  "author": "@Avenoxai",
-  "created": "2026-12-20T01:35:00Z",
-  "likes": 156,
-  "ozet": "OpenAI'nin bir milenyum problemi daha çözdüğünü iddia ettiği ve bu yıl üçüncü çözülmüş problem olacağı söyleniyor."
- },
- {
-  "url": "https://x.com/sama/status/2134459705598894566",
-  "author": "@sama",
-  "created": "2026-12-20T01:23:44Z",
-  "likes": 18983,
-  "ozet": "Birch ve Swinnerton-Dyer rank varsayımını Q üzerindeki eliptik eğriler için paylaşıyor."
- },
- {
-  "url": "https://x.com/askalphaxiv/status/2134455631591706738",
-  "author": "@askalphaxiv",
-  "created": "2026-12-20T01:07:33Z",
-  "likes": 2251,
-  "ozet": "OpenAI iç modeli, 60 yıllık Birch‑Swinnerton‑Dyer problemi için çözüm önerdi."
  }
 ]
