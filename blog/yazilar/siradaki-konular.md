@@ -34,31 +34,33 @@ Bunlar yazıldı ve paylaşıldı. Başlığa tıklayınca yazının kendisi aç
 8. ⚪ **Bilgi nedir, model bilgiyi nasıl öğrenir?** Veriden ağırlığa sıkıştırma; ezber ve genelleme farkı.
 9. 🟡 **Verinin depolanması:** ağırlıkta mı, dışarıda mı (RAG, vektör deposu, bağlam)?
 10. 🟢 **RAG:** modele bilgiyi dışarıdan getirmek; arama neden modelden daha önemli?
-11. 🟢 **Fine tuning:** modele bilgi mi, davranış mı öğretiyoruz? LoRA; RAG ile farkı.
-12. 🟢 **RLHF ve DPO:** modele insan beğenisini öğretmek; ödül, tercih ve yan etkileri.
-13. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
-14. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
-15. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
-16. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
-17. 🟢 **LLM, RAG, ajan ve agentic AI:** aynı işi dördüne de verince fark ne?
-18. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
-19. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
-20. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
-21. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
-22. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
-23. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
-24. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
-25. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
-26. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
-27. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
-28. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
-29. ⚪ **Karar modelleri:** yazmayan, yalnızca seçen küçük modeller; ne zaman yeter?
-30. ⚪ **Bütün modeller dünyayı aynı mı görüyor?** Resim ve metin modellerinin ortak haritası; "küçük model devi yendi" haberini okumak.
-31. ⚪ **Pekiştirmeli öğrenme bitti mi?** Evrim stratejileri: eğim hesaplamadan, deneyerek eğitmek.
-32. ⚪ **Eğitmeden öğrenen ajan:** modele dokunmadan, hafızayla gelişmek; neyi hatırlamalı, neyi okumamalı?
-33. ⚪ **Kendi deneyini yapan yapay zekâ:** kodu değiştirip modeli tekrar tekrar eğiten ajanlar.
-34. ⚪ **Yapabildiği ile kullanıldığı arasındaki boşluk:** yapay zekâ işlerde gerçekte ne kadar kullanılıyor?
-35. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
+11. 🟢 **Vektör veritabanı:** anlamı adrese çevirip en yakın komşuyu bulmak; raflar ve yaklaşık arama.
+12. 🟢 **Fine tuning:** modele bilgi mi, davranış mı öğretiyoruz? LoRA; RAG ile farkı.
+13. 🟢 **RLHF ve DPO:** modele insan beğenisini öğretmek; ödül, tercih ve yan etkileri.
+14. ⚪ **Reasoning:** chain-of-thought, test-time compute, pekiştirmeli öğrenmeyle akıl yürütme eğitimi.
+15. 🟡 **Looping transformer:** aynı katmanları tekrar çalıştırarak "düşünmek".
+16. ⚪ **Inkling 2 mini:** model ve mimari gelişmeleri.
+17. ⚪ **Energy-Based Reasoners:** tekrarlayan bir akıl yürütücüyü enerji tabanlı model olarak kurmak.
+18. 🟢 **LLM, RAG, ajan ve agentic AI:** aynı işi dördüne de verince fark ne?
+19. 🟢 **Harness:** ajanı saran döngü, araçlar, bağlam yönetimi.
+20. ⚪ **Always-on agent:** sürekli çalışan ajan; bellek, tetikleyici, maliyet, güvenlik.
+21. 🟡 **Yapay zekâ kendini kopyalayabilir mi?** Laboratuvarda ölçülen yetenek ile gerçek dünyadaki risk arasındaki fark.
+22. 🟢 **Değerlendirme:** benchmark'a güvenme, sızıntı, güven aralığı.
+23. 🟢 **Tokenizasyon:** BPE ve Türkçenin token maliyeti.
+24. 🟢 **Üretim stratejileri:** sıcaklık, top-p, beam search.
+25. 🟡 **GQA, MoE ve ucuz çıkarım:** az çalışıp çok bilgi saklayan modeller.
+26. 🟢 **Paralel çıkarım:** aynı anda çok kişiye cevap; toplu işleme, modeli bölmek, taslak yazdırmak.
+27. 🟢 **Yerel model çalıştırma:** donanım ve bellek hesabı rehberi.
+28. 🟢 **Optimizer ve aşırı öğrenme:** Adam'ın her zaman daha iyi olmadığı küçük bir deney.
+29. 🟢 **Diffusion ve yönlendirme:** gürültüden resme, metinden görüntüye.
+30. 🟡 **Kapalı modeller hakkında ne biliyoruz, ne bilmiyoruz?** Mimarisi yayımlanmayanlar için dürüst bir harita.
+31. ⚪ **Karar modelleri:** yazmayan, yalnızca seçen küçük modeller; ne zaman yeter?
+32. ⚪ **Bütün modeller dünyayı aynı mı görüyor?** Resim ve metin modellerinin ortak haritası; "küçük model devi yendi" haberini okumak.
+33. ⚪ **Pekiştirmeli öğrenme bitti mi?** Evrim stratejileri: eğim hesaplamadan, deneyerek eğitmek.
+34. ⚪ **Eğitmeden öğrenen ajan:** modele dokunmadan, hafızayla gelişmek; neyi hatırlamalı, neyi okumamalı?
+35. ⚪ **Kendi deneyini yapan yapay zekâ:** kodu değiştirip modeli tekrar tekrar eğiten ajanlar.
+36. ⚪ **Yapabildiği ile kullanıldığı arasındaki boşluk:** yapay zekâ işlerde gerçekte ne kadar kullanılıyor?
+37. ✅ **Eğitmeden model düzenleme:** ağırlık uzayında nöron düzenleme; alan çok yeni.
 
 ## Nasıl çalışıyorum?
 
