@@ -26,12 +26,14 @@ Eğitim bittiğinde `=` işareti dikkatinin %52'sini 7'ye, %43'ünü 5'e veriyor
 
 ## Öğrendi mi, ezberledi mi?
 
-100 toplamın 20'sini modele hiç göstermedim. Eğitimin sonunda:
+100 toplamın 20'sini eğitim dışında tuttum. Minik GPT'yi 12 farklı başlangıçla 800 epoch eğiten ayrı bir Python ölçümü, bu 20 toplamda şu sonuçları verdi:
 
-- Gördüğü 80 toplamın **80'i** doğru.
-- Hiç görmediği 20 toplamın, rastgele başlangıca göre **12–14'ü** doğru.
+- **12 başlangıcın tümü:** 2 ile 20 arasında doğru, ortalama 10,3, medyan 10.
+- **Eğitimi 80/80 bitiren 9 başlangıç:** yine 2 ile 20 arasında, ortalama 11,9, medyan 14.
 
-Yani yalnızca ezber değil: ezber olsaydı görmediklerinde şans düzeyinde kalırdı. Ama toplamayı tam öğrenmiş de sayılmaz: görmediği her üç sorudan kabaca birinde yanılıyor ve yanıldığını sana söylemiyor.
+Kalan 3 başlangıç, eğitimdeki 80 toplamda bile 51–53 doğruda kaldı. Tarayıcıda yeniden eğittiğinde farklı bir sonuç görebilirsin.
+
+Yani eğitimde tam puan almak yetmiyor: bazı başlangıçlar yeni soruların hepsini çözdü, bazıları yalnızca birkaçını bildi. Bu ölçüm, modelin toplama kuralını her seferinde öğrendiğini söylemek için yetersiz.
 
 > Yüksek yüzde "doğru" demek değil, "eğitimde gördüklerime göre en olası" demek.
 

@@ -22,12 +22,12 @@
 <meta name="twitter:description" content="28 ders, adım adım animasyonlar, 3B mimariler ve canlı simülasyonlarla yapay zekâyı sıfırdan öğren.">
 <meta name="twitter:image" content="https://erdemerzurumlu.dev/yapay-zeka/img/og-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<script src="js/formul-tembel.js?v=202612272319"></script>
-<script async src="js/vendor/mathjax-tex-svg.js?v=202612272319"></script>
+<script src="js/formul-tembel.js?v=202612281638"></script>
+<script async src="js/vendor/mathjax-tex-svg.js?v=202612281638"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612272319">
+<link rel="stylesheet" href="css/style.css?v=202612281638">
 </head>
 <body>
 <div id="welcome" class="wl-ov" hidden role="dialog" aria-modal="true" aria-labelledby="wlT">
@@ -55,7 +55,7 @@
       <div class="sb-title">📚 DERSLER</div>
       <a class="sb-hello" href="../" style="display:block;text-decoration:none;margin-bottom:6px">← Ana sayfa</a>
       <button class="sb-hello" id="wlOpen" title="Karşılama ekranını göster">👋 Hoş geldin</button>
-      <div class="sb-ver" title="Yayınlanan sürüm — canlıda güncellenip güncellenmediğini kontrol et">v2026-12-27 23:19 TR · #763</div>
+      <div class="sb-ver" title="Yayınlanan sürüm — canlıda güncellenip güncellenmediğini kontrol et">v2026-12-28 16:38 TR · #773</div>
       <!-- SIRALAMA = teknoloji ağacının sırası (çağ/tier, sonra ağaçtaki dikey konum).
            js/app.js içindeki applyTreeOrder() bunu her açılışta ağaçtan yeniden doğruluyor,
            yani ağaç değişirse burası elle güncellenmese de sıra kendini düzeltir. -->
@@ -904,7 +904,7 @@ for alfa in (0.001, 0.02, 0.07, 0.08):
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — Tek Hücre</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612272319#rnn" target="_blank" rel="noopener">🔁 RNN 3B mimari</a> <span>— zamanda açılmış hücreler, ortak ağırlıklar, geri yayılım okları</span></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612281638#rnn" target="_blank" rel="noopener">🔁 RNN 3B mimari</a> <span>— zamanda açılmış hücreler, ortak ağırlıklar, geri yayılım okları</span></div>
     <div class="rsim-weights" id="rcWeightsBox">
     <div id="rcSliderAnchor"></div>
     <div class="pts" id="rcSliderPanel" style="border-left:3px solid var(--green); margin:0">
@@ -2373,7 +2373,7 @@ for epoch in range(101):
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — tek LSTM hücresi: ileri, geri, güncelle</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612272319#s2s" target="_blank" rel="noopener">➡️ Seq2Seq 3B</a> <span>— bu dersteki LSTM hücresi, 2 katmanlı bir çevirmenin içinde, gerçek ağırlıklarla</span></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612281638#s2s" target="_blank" rel="noopener">➡️ Seq2Seq 3B</a> <span>— bu dersteki LSTM hücresi, 2 katmanlı bir çevirmenin içinde, gerçek ağırlıklarla</span></div>
 <div id="lstmSim">
   <div class="nsim-what">🎯 <b>Bu simülasyon ne?</b> Tek bir LSTM hücresinin <b>bir zaman adımı</b>: girdi <b>x</b>, önceki çıktı <b>h₋₁</b> ve önceki hafıza <b>c₋₁</b> girer; dört kutu (f, i, c̃, o) hesaplanır, yeni hafıza <b>c</b> ve çıktı <b>h</b> çıkar. Bir <b>hedef y</b> veriyoruz: kayıp <b>L = ½(h − y)²</b>. Üç şey yapabilirsin: hücreyi <b>adım adım</b> çalıştır (İleri ▶ / ◀ Geri), 12 ağırlığı <b>elle değiştir</b>, ya da <b>eğit</b> ve hücrenin h'yi hedefe nasıl yaklaştırdığını izle. Birden çok adımın (cümlenin) hâli 6️⃣ Bütün Resim'de, gerçek bir eğitim görevi 7️⃣ Örnek Çalışmalar'da.</div>
   <div class="nsim-wbox" id="lsWBox">
@@ -6020,10 +6020,10 @@ for T in (3, 10, 30, 50):   # kaynak cümlenin kelime sayısı
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — Self-Attention animasyonlu tur</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612272319#cevirmen" target="_blank" rel="noopener">🔤 Mini çevirmen</a> · <a href="harita/matris-animasyon.html?v=202612272319#temel" target="_blank" rel="noopener">🧱 Matris temelleri</a> <span>— aynı dört adım her kelime 2 sayıyla, elle takip edilir</span></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/mimari-3b.html?v=202612281638#cevirmen" target="_blank" rel="noopener">🔤 Mini çevirmen</a> · <a href="harita/matris-animasyon.html?v=202612281638#temel" target="_blank" rel="noopener">🧱 Matris temelleri</a> <span>— aynı dört adım her kelime 2 sayıyla, elle takip edilir</span></div>
 <div class="at-n" style="margin:6px 0 8px"><b>Self-Attention'ı adım adım izle.</b> Minik bir örnek: <b>«kedi balığı yedi»</b>, tek kafa. Her kelime kendi sorusunu sorar, herkesin etiketine bakar, yüzdeler çıkar ve kelimenin yeni kartı bu yüzdelerle bir <b>karışım</b> olur. Sayılar elle seçildi (öğretmek için); sol: bütün mimari, sağ: adımın ayrıntısı. Çubuğu sürükleyerek 1'den 7'ye gezebilirsin.</div>
-<div id="atAnim" data-3d="harita/att-3b.html?v=202612272319&embed=1"></div>
-<div class="at-n" style="margin-top:6px">Gerçek boyutlu hâli: <a href="harita/matris-animasyon.html?v=202612272319#gpt2" target="_blank" rel="noopener" style="color:#7aa8ff">matris çarpımı animasyonu →</a> · <a href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener" style="color:#7aa8ff">3B mimari →</a></div>
+<div id="atAnim" data-3d="harita/att-3b.html?v=202612281638&embed=1"></div>
+<div class="at-n" style="margin-top:6px">Gerçek boyutlu hâli: <a href="harita/matris-animasyon.html?v=202612281638#gpt2" target="_blank" rel="noopener" style="color:#7aa8ff">matris çarpımı animasyonu →</a> · <a href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener" style="color:#7aa8ff">3B mimari →</a></div>
 
     </div>
   </div>
@@ -6420,10 +6420,10 @@ for d in (4, 16, 64, 256):
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — Multi-Head animasyonlu tur</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612272319#rope" target="_blank" rel="noopener">🌀 RoPE turu</a> · <a href="harita/matris-animasyon.html?v=202612272319#ossturu" target="_blank" rel="noopener">🟢 gpt-oss turu (GQA)</a> · <a href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener">🧩 3B mimari: kafanın içi</a></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612281638#rope" target="_blank" rel="noopener">🌀 RoPE turu</a> · <a href="harita/matris-animasyon.html?v=202612281638#ossturu" target="_blank" rel="noopener">🟢 gpt-oss turu (GQA)</a> · <a href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener">🧩 3B mimari: kafanın içi</a></div>
 <div class="at-n" style="margin:6px 0 8px"><b>Multi-Head'i adım adım izle.</b> Minik bir örnek: <b>«kabarık mavi yaratık»</b>, 2 kafa. Her kafa X'e <b>kendi</b> W'leriyle bakar, kendi dikkat desenini çıkarır; çıktılar yapıştırılıp W<sub>O</sub> ile karıştırılır ve «yaratık» kartı <b>mavi + dokulu</b> hâle gelir. Sayılar elle seçildi (öğretmek için), gerçek model ağırlığı değil. Sahne çiplerine tıkla ya da ◀ ▶ / sürgü ile ilerle.</div>
-<div id="mhAnim" data-3d="harita/mh-3b.html?v=202612272319&embed=1"></div>
-<div class="at-n" style="margin-top:6px">Gerçek boyutlu (GPT-2, 12 kafa) hâli: <a href="harita/matris-animasyon.html?v=202612272319#mh" target="_blank" rel="noopener" style="color:#7aa8ff">Multi-Head turu (3B mimari + matris sahneleri) ↗</a> · <a href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener" style="color:#7aa8ff">3B mimari (kafa kartları) →</a></div>
+<div id="mhAnim" data-3d="harita/mh-3b.html?v=202612281638&embed=1"></div>
+<div class="at-n" style="margin-top:6px">Gerçek boyutlu (GPT-2, 12 kafa) hâli: <a href="harita/matris-animasyon.html?v=202612281638#mh" target="_blank" rel="noopener" style="color:#7aa8ff">Multi-Head turu (3B mimari + matris sahneleri) ↗</a> · <a href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener" style="color:#7aa8ff">3B mimari (kafa kartları) →</a></div>
     </div>
   </div>
 
@@ -6813,9 +6813,9 @@ normalize: (z−μ)/σ = [0.53, −1.32, 1.32, −0.53]
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — Transformer Bloğu animasyonlu tur</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612272319" target="_blank" rel="noopener">🎬 GPT-2 turu</a> · <a href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener">🧩 3B mimari</a> · <a href="harita/mimari-3b.html?v=202612272319#cevirmen" target="_blank" rel="noopener">🔤 Mini çevirmen</a></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612281638" target="_blank" rel="noopener">🎬 GPT-2 turu</a> · <a href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener">🧩 3B mimari</a> · <a href="harita/mimari-3b.html?v=202612281638#cevirmen" target="_blank" rel="noopener">🔤 Mini çevirmen</a></div>
 <div class="at-n" style="margin:6px 0 8px"><b>Bir Transformer bloğunu adım adım izle.</b> Minik örnek: <b>«kedi balığı yedi»</b>. Blok dört iş yapar: konuşma (attention), eski karta not ekleme (residual), ses dengeleme (LayerNorm), tek başına düşünme (FFN). Sayılar elle seçildi (öğretmek için); sol: bütün mimari, sağ: adımın ayrıntısı. Çubuğu sürükleyerek 1'den 7'ye gezebilirsin. Gerçek eğitilmiş ağırlıklı toplama turu ➕ Ekstra'da.</div>
-<div id="tfAnim" data-3d="harita/tf-3b.html?v=202612272319&embed=1"></div>
+<div id="tfAnim" data-3d="harita/tf-3b.html?v=202612281638&embed=1"></div>
 
     </div>
   </div>
@@ -6962,7 +6962,7 @@ print(&quot;en büyük |sonlu fark − elle gradyan| =&quot;, &quot;%.1e&quot; %
   <button class="addbtn" data-t="ln">🧮 LayerNorm hesap makinesi</button>
 </div>
 <div class="at-pane" data-p="tour">
-  <div class="at-n" style="margin:0 0 8px">Bütün parçalar (gömme, konum, self-attention, Add &amp; Norm, FFN, maskeli self-attention, çapraz attention, çıkış katmanı) tek bir görevde, <b>gerçek eğitilmiş ağırlıklarla</b>, adım adım. Görev Seq2Seq dersindeki LSTM'in görevinin aynısı: iki rakamı topla. Soruyu ve modelin eğitim anını değiştirebilirsin. Önce en basit hâlini görmek istersen: <a href="harita/josh-3b.html?v=202612272319" target="_blank" rel="noopener" style="color:#7aa8ff">🔤 Mini çevirmen: «let's go» → «vamos» (StatQuest'in elle hesapladığı en küçük Transformer, 3B) →</a></div>
+  <div class="at-n" style="margin:0 0 8px">Bütün parçalar (gömme, konum, self-attention, Add &amp; Norm, FFN, maskeli self-attention, çapraz attention, çıkış katmanı) tek bir görevde, <b>gerçek eğitilmiş ağırlıklarla</b>, adım adım. Görev Seq2Seq dersindeki LSTM'in görevinin aynısı: iki rakamı topla. Soruyu ve modelin eğitim anını değiştirebilirsin. Önce en basit hâlini görmek istersen: <a href="harita/josh-3b.html?v=202612281638" target="_blank" rel="noopener" style="color:#7aa8ff">🔤 Mini çevirmen: «let's go» → «vamos» (StatQuest'in elle hesapladığı en küçük Transformer, 3B) →</a></div>
   <div id="tfTour"></div>
 </div>
 <div class="at-pane" data-p="res" style="display:none">
@@ -8658,7 +8658,7 @@ BENZERSİZ birleşimiyle "parmak izini" alıyor.</div>
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — okları döndür, benzerliği izle</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612272319#temel" target="_blank" rel="noopener">🧱 Matris temelleri animasyonu</a> <span>— transpoz, satır × sütun, Q·Kᵀ küçük sayılarla</span></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/matris-animasyon.html?v=202612281638#temel" target="_blank" rel="noopener">🧱 Matris temelleri animasyonu</a> <span>— transpoz, satır × sütun, Q·Kᵀ küçük sayılarla</span></div>
 <!-- İNTERAKTİF: nokta çarpım oyuncağı -->
   <div class="sechead">1) 🎯 Oyuncak: okları döndür, benzerliği izle</div>
   <div class="pts" style="border-left:3px solid var(--accent)">
@@ -8819,28 +8819,28 @@ for ad, q in zip([&#x27;kedi&#x27;, &#x27;uyudu&#x27;, &#x27;süt&#x27;], Q):
     <h3>📜 Makaleler</h3>
     <p class="hr-cat-d">Geçmişten bugüne önemli makaleler.</p>
     <div class="hr-tiles">
-      <div class="hr-tile hr-off"><span class="hr-ic">🔦</span><b class="hr-tt">Minik GPT: «7+5=» → «1»</b><span class="hr-l">Sitede eğittiğimiz modelin gerçek sayılarıyla.</span><div class="hr-subs"><a class="hr-sub" href="harita/adim-adim.html?v=202612272319" target="_blank" rel="noopener"><b>Adım adım</b><span>Karakterden cevaba 16 adım.</span><i>Aç →</i></a><a class="hr-sub" href="harita/epoch.html?v=202612272319" target="_blank" rel="noopener"><b>Eğitim günlüğü</b><span>0’dan 800. epoch’a: dikkat nasıl toplandı.</span><i>Aç →</i></a></div></div>
-      <div class="hr-tile hr-off"><span class="hr-ic">🧠</span><b class="hr-tt">Gerçek boyutlu GPT</b><span class="hr-l">Aynı yol büyük modellerde: şekiller gerçek, renkli hücreler şematik.</span><div class="hr-subs"><a class="hr-sub" href="harita/gpt2-adim-adim.html?v=202612272319" target="_blank" rel="noopener"><b>GPT-2, adım adım</b><span>4×768 → 12 kafa → 12 blok → 50.257 puan.</span><i>Aç →</i></a><a class="hr-sub" href="harita/istanbul-onizleme.html?v=202612272319" target="_blank" rel="noopener"><b>Bir cümlenin yolculuğu</b><span>Token, kart, dikkat, tahmin.</span><i>Aç →</i></a></div></div>
-      <div class="hr-tile"><span class="hr-ic">📜</span><b class="hr-tt">Önemli makaleler</b><span class="hr-l">1805'ten bugüne, sitedeki fikirlerin ilk yazıldığı yer.</span><div class="hr-subs"><a class="hr-sub" href="harita/makaleler.html?v=202612272319" target="_blank" rel="noopener"><b>Makaleler zaman çizelgesi</b><span>57 makale, çağlara ve konulara göre; her biri ilgili derse bağlı.</span><i>Aç →</i></a></div></div>
+      <div class="hr-tile hr-off"><span class="hr-ic">🔦</span><b class="hr-tt">Minik GPT: «7+5=» → «1»</b><span class="hr-l">Sitede eğittiğimiz modelin gerçek sayılarıyla.</span><div class="hr-subs"><a class="hr-sub" href="harita/adim-adim.html?v=202612281638" target="_blank" rel="noopener"><b>Adım adım</b><span>Karakterden cevaba 16 adım.</span><i>Aç →</i></a><a class="hr-sub" href="harita/epoch.html?v=202612281638" target="_blank" rel="noopener"><b>Eğitim günlüğü</b><span>0’dan 800. epoch’a: dikkat nasıl toplandı.</span><i>Aç →</i></a></div></div>
+      <div class="hr-tile hr-off"><span class="hr-ic">🧠</span><b class="hr-tt">Gerçek boyutlu GPT</b><span class="hr-l">Aynı yol büyük modellerde: şekiller gerçek, renkli hücreler şematik.</span><div class="hr-subs"><a class="hr-sub" href="harita/gpt2-adim-adim.html?v=202612281638" target="_blank" rel="noopener"><b>GPT-2, adım adım</b><span>4×768 → 12 kafa → 12 blok → 50.257 puan.</span><i>Aç →</i></a><a class="hr-sub" href="harita/istanbul-onizleme.html?v=202612281638" target="_blank" rel="noopener"><b>Bir cümlenin yolculuğu</b><span>Token, kart, dikkat, tahmin.</span><i>Aç →</i></a></div></div>
+      <div class="hr-tile"><span class="hr-ic">📜</span><b class="hr-tt">Önemli makaleler</b><span class="hr-l">1805'ten bugüne, sitedeki fikirlerin ilk yazıldığı yer.</span><div class="hr-subs"><a class="hr-sub" href="harita/makaleler.html?v=202612281638" target="_blank" rel="noopener"><b>Makaleler zaman çizelgesi</b><span>57 makale, çağlara ve konulara göre; her biri ilgili derse bağlı.</span><i>Aç →</i></a></div></div>
     </div>
   </div>
   <div class="hr-cat hr-g2">
     <h3>🏛️ 2 · Gez</h3>
     <p class="hr-cat-d">Mimarileri parçala, kutulara tıkla.</p>
     <div class="hr-tiles">
-      <div class="hr-tile"><span class="hr-ic">🧩</span><b class="hr-tt">3B mimari sayfası</b><span class="hr-l">Bütün mimariler tek sayfada; sayfanın üstündeki «Mimari ailesi» düğmeleriyle geçilir.</span><div class="hr-subs"><a class="hr-sub" href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener"><b>🧩 3B mimari sayfasını aç</b><span>İçinde aileye göre ayrılmış: 🧠 Transformer (Minik GPT, GPT-2, Llama, gpt-oss, Qwen3, Inkling 2 Mini, T5) · 🔤 Mini çevirmen · 🔁 RNN · ➡️ Seq2Seq (LSTM).</span><i>Aç →</i></a></div></div>
-      <div class="hr-tile"><span class="hr-ic">🗂️</span><b class="hr-tt">Şema olarak (2B)</b><span class="hr-l">Bilinen açık modeller aynı çizim diliyle, yan yana tablo.</span><div class="hr-subs"><a class="hr-sub" href="harita/guncel-mimariler.html?v=202612272319" target="_blank" rel="noopener"><b>Örnek mimariler</b><span>DeepSeek-V3, Mixtral, gpt-oss, Gemma 3, Inkling 2 Mini, GPT-2, Minik GPT.</span><i>Aç →</i></a></div></div>
+      <div class="hr-tile"><span class="hr-ic">🧩</span><b class="hr-tt">3B mimari sayfası</b><span class="hr-l">Bütün mimariler tek sayfada; sayfanın üstündeki «Mimari ailesi» düğmeleriyle geçilir.</span><div class="hr-subs"><a class="hr-sub" href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener"><b>🧩 3B mimari sayfasını aç</b><span>İçinde aileye göre ayrılmış: 🧠 Transformer (Minik GPT, GPT-2, Llama, gpt-oss, Qwen3, Inkling 2 Mini, T5) · 🔤 Mini çevirmen · 🔁 RNN · ➡️ Seq2Seq (LSTM).</span><i>Aç →</i></a></div></div>
+      <div class="hr-tile"><span class="hr-ic">🗂️</span><b class="hr-tt">Şema olarak (2B)</b><span class="hr-l">Bilinen açık modeller aynı çizim diliyle, yan yana tablo.</span><div class="hr-subs"><a class="hr-sub" href="harita/guncel-mimariler.html?v=202612281638" target="_blank" rel="noopener"><b>Örnek mimariler</b><span>DeepSeek-V3, Mixtral, gpt-oss, Gemma 3, Inkling 2 Mini, GPT-2, Minik GPT.</span><i>Aç →</i></a></div></div>
     </div>
   </div>
   <div class="hr-cat hr-g3">
     <h3>🎬 İzle</h3>
     <p class="hr-cat-d">Video gibi oynayan turlar.</p>
     <div class="hr-tiles">
-      <div class="hr-tile"><span class="hr-ic">🎞️</span><b class="hr-tt">Animasyon sayfası</b><span class="hr-l">Yedi animasyon tek sayfada; üstteki düğmelerle geçilir.</span><div class="hr-subs"><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319" target="_blank" rel="noopener"><b>🎬 GPT-2 turu</b><span>3B mimari + her parçanın matris işlemi, ~5 dk.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#ossturu" target="_blank" rel="noopener"><b>🟢 gpt-oss turu</b><span>MoE, GQA, kayan pencere, RoPE.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#rope" target="_blank" rel="noopener"><b>🌀 RoPE turu</b><span>Konum bilgisi okların dönmesiyle, 13 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#ed" target="_blank" rel="noopener"><b>🔀 Encoder-decoder turu</b><span>Soru → bellek → çapraz dikkat → cevap, 20 durak, 768 boyutlu hesap.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#ik" target="_blank" rel="noopener"><b>🔁 Inkling 2 Mini turu</b><span>Girdiden başlar: embedding, döngü, mesaj kapısı, GQA, QK-Norm, MoE, bedel; 12 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#lp" target="_blank" rel="noopener"><b>♻️ Looped transformer turu</b><span>Aynı katmanları tekrar çalıştırmak: katmanlar nasıl haberleşir, neden baştan başlar, mesaj kapısı, erken çıkış, önbellek, GLM-5.4; 18 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612272319#temel" target="_blank" rel="noopener"><b>🧱 Matris temelleri</b><span>Transpoz, satır × sütun, Q·Kᵀ, maske, softmax.</span><i>Oynat →</i></a></div></div>
+      <div class="hr-tile"><span class="hr-ic">🎞️</span><b class="hr-tt">Animasyon sayfası</b><span class="hr-l">Yedi animasyon tek sayfada; üstteki düğmelerle geçilir.</span><div class="hr-subs"><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638" target="_blank" rel="noopener"><b>🎬 GPT-2 turu</b><span>3B mimari + her parçanın matris işlemi, ~5 dk.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#ossturu" target="_blank" rel="noopener"><b>🟢 gpt-oss turu</b><span>MoE, GQA, kayan pencere, RoPE.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#rope" target="_blank" rel="noopener"><b>🌀 RoPE turu</b><span>Konum bilgisi okların dönmesiyle, 13 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#ed" target="_blank" rel="noopener"><b>🔀 Encoder-decoder turu</b><span>Soru → bellek → çapraz dikkat → cevap, 20 durak, 768 boyutlu hesap.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#ik" target="_blank" rel="noopener"><b>🔁 Inkling 2 Mini turu</b><span>Girdiden başlar: embedding, döngü, mesaj kapısı, GQA, QK-Norm, MoE, bedel; 12 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#lp" target="_blank" rel="noopener"><b>♻️ Looped transformer turu</b><span>Aynı katmanları tekrar çalıştırmak: katmanlar nasıl haberleşir, neden baştan başlar, mesaj kapısı, erken çıkış, önbellek, GLM-5.4; 18 durak.</span><i>Oynat →</i></a><a class="hr-sub" href="harita/matris-animasyon.html?v=202612281638#temel" target="_blank" rel="noopener"><b>🧱 Matris temelleri</b><span>Transpoz, satır × sütun, Q·Kᵀ, maske, softmax.</span><i>Oynat →</i></a></div></div>
     </div>
   </div>
   </div>
-  <div class="hr-extra hr-off">📎 <b>Ek:</b> <a href="harita/yerel-model-donanim.html?v=202612272319" target="_blank" rel="noopener">🖥️ Yerel çalıştırma rehberi</a> — hangi model kaç GB VRAM / RAM ister, 4 / 8 / 16 bit, tahmini maliyet.</div>
+  <div class="hr-extra hr-off">📎 <b>Ek:</b> <a href="harita/yerel-model-donanim.html?v=202612281638" target="_blank" rel="noopener">🖥️ Yerel çalıştırma rehberi</a> — hangi model kaç GB VRAM / RAM ister, 4 / 8 / 16 bit, tahmini maliyet.</div>
   <p class="hr-note hr-off">⚠️ Minik GPT sayfalarındaki sayılar sabit bir kayıttır (tohum 1, «7+5=»); GPT-2, gpt-oss ve diğer büyük modellerde şekiller gerçek, renkli hücreler şematiktir.</p>
 
   </div>
@@ -8916,7 +8916,7 @@ for ad, q in zip([&#x27;kedi&#x27;, &#x27;uyudu&#x27;, &#x27;süt&#x27;], Q):
   <div style="overflow-x:auto"><table class="rex-tbl" style="font-size:12.5px"><tr><th></th><th>🧮 Sayma modeli</th><th>🧠 Pencereli sinir ağı</th><th>🔦 Minik GPT (attention)</th></tr>
    <tr><td>ne yapar</td><td>son k karakter daha önce görüldüyse, arkasından en çok gelen karakteri seçer</td><td>son 10 karakteri sayılara (embedding) çevirir, gizli katmandan geçirip her karakter için olasılık üretir</td><td>son karaktere "pencerenin neresine bakmalıyım?" diye sorduran <b>attention</b>; bakılan karakterlerin bilgisini toplar, sonra küçük bir ağdan (FFN) geçirir</td></tr>
    <tr><td>öğrenme</td><td>metni bir kez sayar</td><td>geri yayılımla ağırlıkları ayarlar (Neural Network dersindeki gibi)</td><td>gradyan inişi; attention ağırlıkları (W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>) dahil hepsi öğrenilir</td></tr>
-   <tr><td>hiç görmediği bağlamda</td><td>kısa bağlama <b>geri düşer</b> (k küçülür)</td><td>benzer girdilere benzer cevap verebilir (genelleme)</td><td>benzer girdilere benzer cevap; burada görmediği toplamların <b>çoğunu</b> bildi (aşağıda ölçülü)</td></tr></table></div>
+   <tr><td>hiç görmediği bağlamda</td><td>kısa bağlama <b>geri düşer</b> (k küçülür)</td><td>benzer girdilere benzer cevap verebilir (genelleme)</td><td>benzer girdilere benzer cevap verebilir; görmediği toplamlardaki sonuç başlangıca göre değişti (aşağıdaki ölçüm)</td></tr></table></div>
   <p style="font-size:14px; color:#ccd5e8; line-height:1.7"><b>4) Attention pencerenin yerini nasıl alıyor?</b> Pencereli ağ 10 karakteri <b>yan yana dizip</b> tek matrisle çarpar: "7" 3. sıradaysa bir ağırlık takımı, 5. sıradaysa başka bir takım gerekir, her konum ayrı öğrenilir. Attention'da ise son karakter bir <b>sorgu</b> (q) üretir, her karakter bir <b>anahtar</b> (K) taşır; sorguya uyan karakterlere yüzde kaç bakılacağı hesaplanır ve onların <b>değerleri</b> (V) karıştırılır. Aynı W matrisleri bütün konumlarda <b>paylaşılır</b>: "7" nerede olursa olsun aynı işlemden geçer. Ayrıntılı şema Simülasyon bölümünde.</p>
   <p style="font-size:14px; color:#ccd5e8; line-height:1.7"><b>5) Üretim döngüsü.</b> Başlangıç yazılır → model sonraki karakterin olasılıklarını verir → en olası seçilir → başlangıcın sonuna eklenir → tekrar. <code>.</code> gelince dur. Önceki derslerdeki decoder döngüsünün (Seq2Seq) ve ChatGPT'nin yaptığının aynısı.</p>
     </div>
@@ -8925,11 +8925,22 @@ for ad, q in zip([&#x27;kedi&#x27;, &#x27;uyudu&#x27;, &#x27;süt&#x27;], Q):
   <div class="tpl-cl" data-stage="6">
     <div class="tpl-head closed"><span>5️⃣ Simülasyon — üç modeli aynı metinle eğit, üret; minik GPT'nin şeması</span><span class="chev">▸</span></div>
     <div class="tpl-body closed">
-<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/adim-adim.html?v=202612272319" target="_blank" rel="noopener">🔦 Minik GPT adım adım</a> · <a href="harita/epoch.html?v=202612272319" target="_blank" rel="noopener">📒 Eğitim günlüğü</a> · <a href="harita/mimari-3b.html?v=202612272319" target="_blank" rel="noopener">🧩 3B mimari</a> · <a href="harita/gpt2-adim-adim.html?v=202612272319" target="_blank" rel="noopener">🧠 GPT-2 adım adım</a></div>
+<div class="hr-bridge">🧭 <b>Haritada gör:</b> <a href="harita/adim-adim.html?v=202612281638" target="_blank" rel="noopener">🔦 Minik GPT adım adım</a> · <a href="harita/epoch.html?v=202612281638" target="_blank" rel="noopener">📒 Eğitim günlüğü</a> · <a href="harita/mimari-3b.html?v=202612281638" target="_blank" rel="noopener">🧩 3B mimari</a> · <a href="harita/gpt2-adim-adim.html?v=202612281638" target="_blank" rel="noopener">🧠 GPT-2 adım adım</a></div>
 <p style="font-size:14px; color:#ccd5e8; line-height:1.7">🔬 Aşağıda üç model <b>aynı metinden</b> öğreniyor. Önce yukarıdaki başlangıç kutusuna bir şey yaz ya da düğmelerden seç. Denenecekler: (1) sayma modelinde bağlam uzunluğunu 1'den 10'a çıkar, çıktıların nasıl düzeldiğini izle; (2) sinir ağını eğit ve kaybın düşmesiyle çıktıların <b>rastgele harflerden</b> cevaplara dönüşmesini gör; (3) <b>görmediği toplamları</b> ve <b>hiç görmediği soruları</b> (selam&gt;, nasılsınız&gt;) dene (4) <b>Minik GPT</b>'yi eğit (≈30 sn, ▶ eğit) ve altındaki <b>mimari şemasında</b> "7+5=" için dikkatin iki rakama kaymasını izle; <b>İleri ▶</b> ile adım adım ilerle.</p>
   <div id="gtApp"></div>
   <div class="callout" style="margin-top:10px">📉 <b>Kayıp neden sıfıra inmiyor (≈0,56)?</b> Modele her karakteri tahmin ettiriyoruz, soruların kendisini de. Hangi sorunun hangi sırayla geleceği metinde rastgele; bunu kimse tahmin edemez. Cevap kısımları ve toplamlar ise tamamen belirli, onlar kayıp 0'a yaklaşır. Kalan 0,56 "tahmin edilemeyen" kısımdan geliyor, yani ağ bozuk değil.</div>
-  <div class="callout" style="margin-top:8px">🪞 <b>Dürüst sonuç:</b> Sayma modeli ve pencereli ağ eğitim metnindeki cümleleri neredeyse eksiksiz ezberliyor (toplamlar 80/80, diyaloglar 10/10) ama <b>görmediği toplamlarda</b> yalnız şansa yakın doğru bulur (20'de 0–2). <b>Attention'lı minik GPT</b> aynı metinle 800 epoch sonra görmediği 20 toplamın <b>13–18'ini</b> (tohuma göre) doğru buluyor. Bunun nedeni büyük olasılıkla attention'ın aynı rakamı <b>konumdan bağımsız</b> işleyebilmesi, ama bunu ayrıca denemedik; ölçtüğümüz yalnızca sonuç. Yine de model küçük, veri küçük, görev dar: sonuç "toplamayı öğrendi" demek için yetersiz, "ezberden daha fazlası var" demek için yeterli.</div>
+  <div class="callout" style="margin-top:8px">🪞 <b>Dürüst sonuç:</b> Sayma modeli ve pencereli sinir ağı, bu dersteki denemelerde görmedikleri 20 toplamdan 0–2’sini doğru bildi. Pencereli ağın tohum 1, 300 epoch kaydında eğitim sonucu 80/80, görmediği toplamların sonucu 1/20. Aşağıdaki tablo, attention’lı minik GPT’nin <b>ayrı bir Python ölçümünde</b> 12 başlangıçla 800 epoch sonunda verdiği sonuçları gösteriyor. Tarayıcıda yeni bir eğitim farklı sonuç verebilir.
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Minik GPT’nin 12 başlangıçlı ölçümü">
+    <table class="rex-tbl" style="font-size:12.5px">
+    <thead><tr><th scope="col">Görmediği 20 toplamda doğru</th><th scope="col">En az–en çok</th><th scope="col">Ortalama</th><th scope="col">Medyan</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">12 başlangıcın tümü</th><td>2–20</td><td>10,3</td><td>10</td></tr>
+    <tr><th scope="row">Eğitimi 80/80 bitiren 9 başlangıç</th><td>2–20</td><td>11,9</td><td>14</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Kalan 3 başlangıç, 80 eğitim toplamında 51–53 doğru yaptı ve 80/80’e ulaşamadı. Eğitimde aynı puanı alan başlangıçların yeni sorulardaki sonuçları geniş bir aralığa yayıldı.</p>
+  </div>
   <div class="acc"><div class="acc-head"><span class="ac">▸</span> 🐍 Aynı sinir ağı Python'da (numpy, çalıştırıldı)</div><div class="acc-body"><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Sayfadaki "tohum 1, 300 epoch" ile aynı sonucu verir (kayıp, doğru sayıları ve çıktılar birebir). Çıktı: eğitimdeki toplamlar 80/80 · görmediği toplamlar 1/20 · diyaloglar 10/10 · 7+5= → 12 · nasılsın&gt; → iyiyim · hayatın anlamı&gt; → sevmek ve öğrenmek.</div><pre style="background:#0e1424; border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; font-size:12.5px; line-height:1.55"># Minik karakter dili modeli: metinden &quot;sonraki karakteri&quot; öğrenir (numpy gerekir)
 import numpy as np, math
 
@@ -8999,7 +9010,7 @@ print(&quot;eğitimdeki toplamlar:&quot;, dogru(egitim), &quot;/&quot;, len(egit
 print(&quot;GÖRMEDİĞİ toplamlar :&quot;, dogru(sinav), &quot;/&quot;, len(sinav))
 print(&quot;diyaloglar          :&quot;, sum(uret(q + &#x27;&gt;&#x27;) == a for q, a in diyalog), &quot;/&quot;, len(diyalog))
 print(&quot;7+5= -&gt;&quot;, uret(&quot;7+5=&quot;), &quot;| nasılsın&gt; -&gt;&quot;, uret(&quot;nasılsın&gt;&quot;), &quot;| hayatın anlamı&gt; -&gt;&quot;, uret(&quot;hayatın anlamı&gt;&quot;))</pre></div></div>
-  <div class="acc"><div class="acc-head"><span class="ac">▸</span> 🐍 Minik GPT Python'da (numpy, çalıştırıldı)</div><div class="acc-body"><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Sayfadaki "tohum 1, 800 epoch" ile aynı sonucu verir: eğitimdeki toplamlar 80/80 · görmediği toplamlar 14/20 · diyaloglar 10/10 · 7+5= → 12 · nasılsın&gt; → iyiyim · hayatın anlamı&gt; → sevmek ve öğrenmek. Kayıp ilk ~200 epoch'ta 6 haneye kadar aynı; sonra kayan nokta toplama sırası farkı birikir (800. epoch'ta fark ~1e-3), doğru sayıları ve çıktılar aynı kalır. Gradyanlar sonlu farkla doğrulandı.</div><pre style="background:#0e1424; border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; font-size:12.5px; line-height:1.55"># Minik GPT: tek katmanlı, tek kafalı self-attention (decoder-only) karakter modeli (numpy gerekir)
+  <div class="acc"><div class="acc-head"><span class="ac">▸</span> 🐍 Minik GPT Python'da (numpy, çalıştırıldı)</div><div class="acc-body"><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Bu, tek başlangıçlı bir örnek: minik GPT tarayıcıda ve Python’da tohum 1, 800 epoch ile aynı doğru sayılarını verir. Sonuç: eğitimdeki toplamlar 80/80 · görmediği toplamlar 14/20 · diyaloglar 10/10 · 7+5= → 12 · nasılsın&gt; → iyiyim · hayatın anlamı&gt; → sevmek ve öğrenmek. Kayıp ilk ~200 epoch'ta 6 haneye kadar aynı; sonra kayan nokta toplama sırası farkı birikir (800. epoch'ta fark ~1e-3), doğru sayıları ve çıktılar aynı kalır. Gradyanlar sonlu farkla doğrulandı.</div><pre style="background:#0e1424; border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; font-size:12.5px; line-height:1.55"># Minik GPT: tek katmanlı, tek kafalı self-attention (decoder-only) karakter modeli (numpy gerekir)
 import numpy as np, math
 
 # 1) METİN ve KARAKTER -&gt; SAYI (üstteki kutuyla aynı)
@@ -9205,7 +9216,7 @@ print(&quot;en büyük |sonlu fark − elle gradyan| =&quot;, &quot;%.1e&quot; %
    <tr><td>çekirdek ağ</td><td>pencere + tek gizli katman; <b>minik GPT:</b> 1 attention bloğu (1 kafa) + FFN, ≈3.576 parametre</td><td>Transformer (self-attention + FFN) yığını</td></tr>
    <tr><td>seçim</td><td>hep en olası</td><td>olasılığa göre örnekleme + sıcaklık (Softmax dersi)</td></tr>
    <tr><td>sonradan</td><td>yok</td><td>talimat örnekleriyle ince ayar ve insan tercihleriyle eğitim (soru gelince yardımcı cevap yazması buradan)</td></tr></table></div>
-  <div class="callout"><b>🧪 Toplama ne kadar öğrenildi? Neler denendi:</b> sayma modeli ve pencereli ağ 0–9 aralığında görmediği toplamları ezberleyemedi (20'de 0–2), <b>minik GPT</b> 13–18'ini doğru buldu. Ayrı bir denemede (bu sayfada yok) pencereli ağla 0–19 aralığında, 400 toplamdan 80'i saklı tutuldu; görmediği 80'in yalnız 8'ini bildi. Minik GPT'yi 0–19 aralığında denemedik. Daha fazla örnek ve büyük model gerekir; gerçek modellerin aritmetiği çok daha büyük ölçekte öğrenmesi bu yüzden.</div>
+  <div class="callout"><b>🧪 Toplama ne kadar öğrenildi? Neler denendi:</b> Minik GPT’nin 0–9 aralığında görmediği 20 toplam üzerindeki 12 başlangıçlı ölçümü Simülasyon bölümündeki tabloda. Ayrı bir denemede (bu sayfada yok) pencereli sinir ağıyla 0–19 aralığında, 400 toplamdan 80’i saklı tutuldu; ağ görmediği 80 toplamın 8’ini bildi. Minik GPT’yi 0–19 aralığında denemedik.</div>
   <p style="font-size:14px; color:#ccd5e8; line-height:1.7"><b>Gerçek GPT'ye kalan farklar:</b> (1) <b>çok katman:</b> bu blok onlarca kez üst üste dizilir, (2) <b>çok kafa:</b> aynı anda birçok "neye bakmalıyım" sorusu (Multi-Head dersi), (3) <b>LayerNorm</b> ve ölçek ayarları, (4) her konumda tahmin: eğitimde pencerenin <i>her</i> karakteri bir sonrakini tahmin eder (burada yalnız son karakter), (5) alt-kelime parçaları, (6) milyar kat daha çok metin. Yani bu sayfadaki Minik GPT, çekirdek fikrin (attention + artık bağlantı + FFN + softmax + üret-ekle-tekrarla) küçültülmüş ama <b>gerçek</b> hâlidir.</p>
     </div>
   </div>
@@ -9346,8 +9357,8 @@ print(&quot;2+1= (eğitimde YOK) →&quot;, c, &quot;(%.1f%%)&quot; % (pr * 100)
       <div class="acc-body">Yalnız son <b>1 karaktere</b> bakıyor; "=" sonrası hep "1" gelmiş gibi, "i" sonrası "y" gibi. Soru da, toplamın hangi sayı olduğu da pencerenin dışında kalıyor. Bağlam büyüdükçe ("7+5=" tamamı görününce) doğru kalıbı bulabiliyor.</div>
     </div>
     <div class="acc">
-      <div class="acc-head"><span class="ac">▸</span> 3) Eğitimde 80/80 toplamı doğru yapan model, görmediği toplamlarda neden başarısız?</div>
-      <div class="acc-body">Büyük olasılıkla <b>tabloyu ezberledi</b>, toplama kuralını çıkarmadı. Eğitimdeki 80 toplam için doğru cevabı biliyor ama hiç görmediği "0+3=" için karakter örüntüsünden genelleme yapacak kadar veri ve kapasite yok. Ezber ile öğrenme arasındaki fark tam olarak görmediği örneklerde ölçülür.</div>
+      <div class="acc-head"><span class="ac">▸</span> 3) Pencereli sinir ağı eğitimde 80/80 yapıp görmediği toplamlarda 1/20 aldığında bu iki sonuç neyi gösterir?</div>
+      <div class="acc-body">Tohum 1 ile 300 epoch eğitilen <b>pencereli sinir ağı</b>, eğitimdeki toplamların hepsini doğru yanıtladı. Eğitim dışında tutulan 20 toplamdan yalnız birini bildi. Bu fark, ağın gördüğü örnekleri öğrendiğini ve yeni örneklere genellemesinin sınırlı kaldığını gösteriyor. Genellemeyi ölçmek için eğitim dışında tutulan sorulara bakarız.</div>
     </div>
     <div class="acc">
       <div class="acc-head"><span class="ac">▸</span> 4) Kayıp neden 0,56 civarında takılıyor, bozuk mu?</div>
@@ -9684,7 +9695,7 @@ print(f&quot;Adam 200 adım: w1={w[0]:.6f}  w2={w[1]:.6f}&quot;)
   </svg>
   <h1>🎯 Aşırı Öğrenme — ezber mi, öğrenme mi?</h1>
   <p class="sub">Bir model eğitim verisinde mükemmel olup yeni örneklerde çuvallayabilir: <b>ezberlemiştir</b>. Bu ders, ezberi nasıl <b>ölçtüğümüzü</b> (eğitim / doğrulama / test ayrımı) ve nasıl <b>engellediğimizi</b> (daha çok veri, daha küçük model, ağırlık küçültme, dropout, erken durdurma) anlatıyor.</p>
-  <div class="callout">🔗 <b>Kaldığımız yer:</b> GPT Test dersindeki minik model eğitimdeki 80 toplamın hepsini biliyordu ama hiç görmediği 20 toplamdan yalnız 1'ini. Seq2Seq'te de "800. epoch'ta aşırı uyum" notu vardı. Bu ders o gözlemin adını ve çaresini veriyor.</div>
+  <div class="callout">🔗 <b>Kaldığımız yer:</b> GPT Test dersindeki <b>pencereli sinir ağı</b> (tohum 1, 300 epoch) eğitimdeki 80 toplamın hepsini bildi. Görmediği 20 toplamdan yalnızca 1’ini doğru yanıtladı. Seq2Seq'te de "800. epoch'ta aşırı uyum" notu vardı. Bu ders o gözlemin adını ve çaresini veriyor.</div>
     </div>
   </div>
 
@@ -10855,7 +10866,7 @@ for s in Q: print(f&quot;  {s:24s} → {uret(G, s)}&quot;)
     <div class="tpl-body closed">
 
 <div class="at-n" style="margin:6px 0 8px"><b>BERT'i adım adım izle.</b> Minik örnek: <b>«kedi [MASK] yedi»</b> — gizli kelimeyi <b>hem soldan hem sağdan</b> bakarak tahmin etmek. Sayılar elle seçildi (öğretmek için); sol: bütün mimari, sağ: adımın ayrıntısı. Çubuğu sürükleyerek 1'den 7'ye gezebilirsin. Maske tablosu ve boşluk doldurma oyuncağı ➕ Ekstra'da.</div>
-<div id="btAnim" data-3d="harita/bert-3b.html?v=202612272319&embed=1"></div>
+<div id="btAnim" data-3d="harita/bert-3b.html?v=202612281638&embed=1"></div>
 
     </div>
   </div>
@@ -12002,7 +12013,7 @@ print(&quot;Ek — pass@k (10 denemenin 3&#x27;ü doğru):&quot;, [round(gecme(1
     <div class="tpl-body closed">
 
 <div class="at-n" style="margin:6px 0 8px"><b>Bir konvolüsyon ağını adım adım izle.</b> Minik örnek: 6×6 resimde dikey çubuk var mı yatay mı? Filtre resmin üstünde kayar, harita çıkar, ReLU, max-pool, karar. Sayılar elle seçildi (öğretmek için); sol: bütün mimari, sağ: adımın ayrıntısı. Çubuğu sürükleyerek 1'den 7'ye gezebilirsin. Kendi resmini çizebildiğin eski simülasyon ➕ Ekstra'da.</div>
-<div id="cnAnim" data-3d="harita/cnn-3b.html?v=202612272319&embed=1"></div>
+<div id="cnAnim" data-3d="harita/cnn-3b.html?v=202612281638&embed=1"></div>
 
     </div>
   </div>
@@ -13202,7 +13213,7 @@ print(f&quot;  küme başına {s}, dışarıda {uz}, iki kümenin arasında (aç
       <span id="ttHint">➡️ sağa kaydırarak aşamalarda ilerle</span>
     </div>
     <div id="ttTools"><span class="tt-lab">Harita</span><button id="ttV_les" class="on">🗺️ Dersler</button><button id="ttV_pap">📜 Makaleler</button><span class="tt-sep"></span><button id="ttFs">⛶ Tam ekran</button><span class="tt-lesonly" style="display:contents"><span class="tt-sep"></span><span class="tt-lab">Yön</span><button id="ttM_auto">Otomatik</button><button id="ttM_h">↔ Yatay</button><button id="ttM_v">↕ Dikey</button><span class="tt-sep"></span><span class="tt-lab">Boyut</span><button id="ttZm" title="Küçült">−</button><button id="ttZv" title="Varsayılan boyut">%100</button><button id="ttZp" title="Büyüt">+</button></span></div>
-    <div id="ttPapers" hidden><iframe id="ttPapF" title="Makaleler zaman çizelgesi" data-src="harita/makaleler.html?v=202612272319&amp;embed=1" loading="lazy"></iframe></div>
+    <div id="ttPapers" hidden><iframe id="ttPapF" title="Makaleler zaman çizelgesi" data-src="harita/makaleler.html?v=202612281638&amp;embed=1" loading="lazy"></iframe></div>
     <div id="ttScroll" style="overflow-x:auto"><svg id="techSvg" role="img"></svg></div>
     <div id="techInfo" class="callout" style="margin-top:14px">Bir derse tıkla → Keşif Defteri burada açılsın.</div>
   </div>
@@ -13963,102 +13974,102 @@ print(f&quot;  küme başına {s}, dışarıda {uz}, iki kümenin arasında (aç
   </div><!-- /wrap -->
 </div><!-- /applayout -->
 
-<script src="js/lesson-linreg.js?v=202612272319"></script>
-<script src="js/lesson-turev.js?v=202612272319"></script>
-<script src="js/lesson-xor.js?v=202612272319"></script>
-<script src="js/lesson-xor-arch.js?v=202612272319"></script>
-<script src="js/lesson-xor-maps.js?v=202612272319"></script>
-<script src="js/lesson-xor-epoch.js?v=202612272319"></script>
-<script src="js/lesson-nn.js?v=202612272319"></script>
-<script src="js/lesson-trig.js?v=202612272319"></script>
+<script src="js/lesson-linreg.js?v=202612281638"></script>
+<script src="js/lesson-turev.js?v=202612281638"></script>
+<script src="js/lesson-xor.js?v=202612281638"></script>
+<script src="js/lesson-xor-arch.js?v=202612281638"></script>
+<script src="js/lesson-xor-maps.js?v=202612281638"></script>
+<script src="js/lesson-xor-epoch.js?v=202612281638"></script>
+<script src="js/lesson-nn.js?v=202612281638"></script>
+<script src="js/lesson-trig.js?v=202612281638"></script>
 
 <script src="js/vendor/three-0.128.0.min.js?v=1"></script>
-<script src="js/lesson-rnn-soz.js?v=202612272319"></script>
+<script src="js/lesson-rnn-soz.js?v=202612281638"></script>
 <script>(function(){var ids=['rc_Wxh','rc_Whh','rc_b','rc_Why','rc_by'];document.querySelectorAll('#rcPresets .rc-preset').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.p.split(',');ids.forEach(function(id,i){var e=document.getElementById(id);if(e){e.value=v[i];e.dispatchEvent(new Event('input',{bubbles:true}));}});});});})();</script>
-<script src="js/lesson-rnn-ornek.js?v=202612272319"></script>
-<script src="js/lesson-lstm-cell.js?v=202612272319"></script>
-<script src="js/app.js?v=202612272319"></script>
-<script src="js/lesson-opt.js?v=202612272319"></script>
-<script src="js/lesson-ovf.js?v=202612272319"></script>
-<script src="js/lesson-tok.js?v=202612272319"></script>
-<script src="js/lesson-gen.js?v=202612272319"></script>
-<script src="js/lesson-ft.js?v=202612272319"></script>
-<script src="js/lesson-ft-edit.js?v=202612272319"></script>
-<script src="js/lesson-bg.js?v=202612272319"></script>
-<script src="js/lesson-paper.js?v=202612272319"></script>
-<script src="js/lesson-rag.js?v=202612272319"></script>
-<script src="js/lesson-agent.js?v=202612272319"></script>
-<script src="js/lesson-ev.js?v=202612272319"></script>
-<script src="js/lesson-cnn.js?v=202612272319"></script>
-<script src="js/lesson-vae.js?v=202612272319"></script>
-<script src="js/lesson-gan.js?v=202612272319"></script>
-<script src="js/lesson-dif.js?v=202612272319"></script>
-<script src="js/lesson-t2i.js?v=202612272319"></script>
-<script src="js/quiz-data.js?v=202612272319"></script>
-<script src="js/quiz.js?v=202612272319"></script>
-<script src="js/lesson-rnn-wbar.js?v=202612272319"></script>
-<script src="js/lesson-lstm-big.js?v=202612272319"></script>
-<script src="js/lesson-lstm-step.js?v=202612272319"></script>
-<script src="js/lesson-lstm-sim.js?v=202612272319"></script>
-<script src="js/lesson-lstm-size.js?v=202612272319"></script>
-<script src="js/lesson-lstm-m2o.js?v=202612272319"></script>
-<script src="js/lesson-emb-kullan.js?v=202612272319"></script>
-<script src="js/lesson-emb-draco.js?v=202612272319"></script>
-<script src="js/lesson-emb-arch.js?v=202612272319"></script>
-<script src="js/lesson-emb-extra.js?v=202612272319"></script>
-<script src="js/lesson-s2s-weights.js?v=202612272319"></script>
-<script src="js/lesson-s2s-add.js?v=202612272319"></script>
-<script src="js/lesson-s2s-inside.js?v=202612272319"></script>
-<script src="js/lesson-s2s-desen.js?v=202612272319"></script>
-<script src="js/lesson-s2s-anim.js?v=202612272319"></script>
-<script src="js/lesson-att-train.js?v=202612272319"></script>
-<script src="js/lesson-att-extra.js?v=202612272319"></script>
-<script src="js/lesson-att-ornek.js?v=202612272319"></script>
-<script src="js/lesson-mh-big.js?v=202612272319"></script>
-<script src="js/lesson-att-anim.js?v=202612272319"></script>
-<script src="js/lesson-tf-anim.js?v=202612272319"></script>
-<script src="js/lesson-cnn-anim.js?v=202612272319"></script>
-<script src="js/lesson-paper-over.js?v=202612272319"></script>
-<script src="js/lesson-paper-anim.js?v=202612272319"></script>
-<script src="js/lesson-bert-anim.js?v=202612272319"></script>
-<script src="js/lesson-mh-anim.js?v=202612272319"></script>
-<script src="js/lesson-mh-view.js?v=202612272319"></script>
-<script src="js/lesson-mh-gqa.js?v=202612272319"></script>
-<script src="js/lesson-mh-blk.js?v=202612272319"></script>
-<script src="js/lesson-mh-ornek.js?v=202612272319"></script>
-<script src="js/lesson-tf-big.js?v=202612272319"></script>
-<script src="js/lesson-tf-weights.js?v=202612272319"></script>
-<script src="js/lesson-tf-tour.js?v=202612272319"></script>
-<script src="js/lesson-tf-ornek.js?v=202612272319"></script>
-<script src="js/lesson-gpt-tiny.js?v=202612272319"></script>
-<script src="js/lesson-gpt-big.js?v=202612272319"></script>
-<script src="js/lesson-gpt-ornek.js?v=202612272319"></script>
-<script src="js/lesson-rnn-van.js?v=202612272319"></script>
-<script src="js/lesson-s2s-extra.js?v=202612272319"></script>
-<script src="js/lesson-s2s-ornek.js?v=202612272319"></script>
-<script src="js/lesson-emb-ornek.js?v=202612272319"></script>
-<script src="js/lesson-emb-steps.js?v=202612272319"></script>
-<script src="js/lesson-emb-big.js?v=202612272319"></script>
-<script src="js/lesson-sm-ornek.js?v=202612272319"></script>
-<script src="js/lesson-sm-big.js?v=202612272319"></script>
-<script src="js/lesson-sm-akt.js?v=202612272319"></script>
-<script src="js/lesson-lstm-unroll.js?v=202612272319"></script>
-<script src="js/lesson-lstm-seq.js?v=202612272319"></script>
-<script src="js/lesson-lstm-gate.js?v=202612272319"></script>
-<script src="js/lesson-lstm-ornek.js?v=202612272319"></script>
-<script src="js/lesson-gpt.js?v=202612272319"></script>
-<script src="js/lesson-gpt-mini.js?v=202612272319"></script>
-<script src="js/lesson-vektor-ornek.js?v=202612272319"></script>
-<script src="js/lesson-linreg-big.js?v=202612272319"></script>
-<script src="js/lesson-linreg-ornek.js?v=202612272319"></script>
-<script src="js/lesson-act-big.js?v=202612272319"></script>
-<script src="js/lesson-act-ornek.js?v=202612272319"></script>
-<script src="js/lesson-xor-ornek.js?v=202612272319"></script>
-<script src="js/lesson-nn-ornek.js?v=202612272319"></script>
-<script src="js/lesson-nn-net.js?v=202612272319"></script>
-<script src="js/lesson-nn-sim.js?v=202612272319"></script>
-<script src="js/lesson-nn-big.js?v=202612272319"></script>
-<script src="js/welcome.js?v=202612272319"></script>
-<script src="../js/ortak.js?v=202612272319"></script>
+<script src="js/lesson-rnn-ornek.js?v=202612281638"></script>
+<script src="js/lesson-lstm-cell.js?v=202612281638"></script>
+<script src="js/app.js?v=202612281638"></script>
+<script src="js/lesson-opt.js?v=202612281638"></script>
+<script src="js/lesson-ovf.js?v=202612281638"></script>
+<script src="js/lesson-tok.js?v=202612281638"></script>
+<script src="js/lesson-gen.js?v=202612281638"></script>
+<script src="js/lesson-ft.js?v=202612281638"></script>
+<script src="js/lesson-ft-edit.js?v=202612281638"></script>
+<script src="js/lesson-bg.js?v=202612281638"></script>
+<script src="js/lesson-paper.js?v=202612281638"></script>
+<script src="js/lesson-rag.js?v=202612281638"></script>
+<script src="js/lesson-agent.js?v=202612281638"></script>
+<script src="js/lesson-ev.js?v=202612281638"></script>
+<script src="js/lesson-cnn.js?v=202612281638"></script>
+<script src="js/lesson-vae.js?v=202612281638"></script>
+<script src="js/lesson-gan.js?v=202612281638"></script>
+<script src="js/lesson-dif.js?v=202612281638"></script>
+<script src="js/lesson-t2i.js?v=202612281638"></script>
+<script src="js/quiz-data.js?v=202612281638"></script>
+<script src="js/quiz.js?v=202612281638"></script>
+<script src="js/lesson-rnn-wbar.js?v=202612281638"></script>
+<script src="js/lesson-lstm-big.js?v=202612281638"></script>
+<script src="js/lesson-lstm-step.js?v=202612281638"></script>
+<script src="js/lesson-lstm-sim.js?v=202612281638"></script>
+<script src="js/lesson-lstm-size.js?v=202612281638"></script>
+<script src="js/lesson-lstm-m2o.js?v=202612281638"></script>
+<script src="js/lesson-emb-kullan.js?v=202612281638"></script>
+<script src="js/lesson-emb-draco.js?v=202612281638"></script>
+<script src="js/lesson-emb-arch.js?v=202612281638"></script>
+<script src="js/lesson-emb-extra.js?v=202612281638"></script>
+<script src="js/lesson-s2s-weights.js?v=202612281638"></script>
+<script src="js/lesson-s2s-add.js?v=202612281638"></script>
+<script src="js/lesson-s2s-inside.js?v=202612281638"></script>
+<script src="js/lesson-s2s-desen.js?v=202612281638"></script>
+<script src="js/lesson-s2s-anim.js?v=202612281638"></script>
+<script src="js/lesson-att-train.js?v=202612281638"></script>
+<script src="js/lesson-att-extra.js?v=202612281638"></script>
+<script src="js/lesson-att-ornek.js?v=202612281638"></script>
+<script src="js/lesson-mh-big.js?v=202612281638"></script>
+<script src="js/lesson-att-anim.js?v=202612281638"></script>
+<script src="js/lesson-tf-anim.js?v=202612281638"></script>
+<script src="js/lesson-cnn-anim.js?v=202612281638"></script>
+<script src="js/lesson-paper-over.js?v=202612281638"></script>
+<script src="js/lesson-paper-anim.js?v=202612281638"></script>
+<script src="js/lesson-bert-anim.js?v=202612281638"></script>
+<script src="js/lesson-mh-anim.js?v=202612281638"></script>
+<script src="js/lesson-mh-view.js?v=202612281638"></script>
+<script src="js/lesson-mh-gqa.js?v=202612281638"></script>
+<script src="js/lesson-mh-blk.js?v=202612281638"></script>
+<script src="js/lesson-mh-ornek.js?v=202612281638"></script>
+<script src="js/lesson-tf-big.js?v=202612281638"></script>
+<script src="js/lesson-tf-weights.js?v=202612281638"></script>
+<script src="js/lesson-tf-tour.js?v=202612281638"></script>
+<script src="js/lesson-tf-ornek.js?v=202612281638"></script>
+<script src="js/lesson-gpt-tiny.js?v=202612281638"></script>
+<script src="js/lesson-gpt-big.js?v=202612281638"></script>
+<script src="js/lesson-gpt-ornek.js?v=202612281638"></script>
+<script src="js/lesson-rnn-van.js?v=202612281638"></script>
+<script src="js/lesson-s2s-extra.js?v=202612281638"></script>
+<script src="js/lesson-s2s-ornek.js?v=202612281638"></script>
+<script src="js/lesson-emb-ornek.js?v=202612281638"></script>
+<script src="js/lesson-emb-steps.js?v=202612281638"></script>
+<script src="js/lesson-emb-big.js?v=202612281638"></script>
+<script src="js/lesson-sm-ornek.js?v=202612281638"></script>
+<script src="js/lesson-sm-big.js?v=202612281638"></script>
+<script src="js/lesson-sm-akt.js?v=202612281638"></script>
+<script src="js/lesson-lstm-unroll.js?v=202612281638"></script>
+<script src="js/lesson-lstm-seq.js?v=202612281638"></script>
+<script src="js/lesson-lstm-gate.js?v=202612281638"></script>
+<script src="js/lesson-lstm-ornek.js?v=202612281638"></script>
+<script src="js/lesson-gpt.js?v=202612281638"></script>
+<script src="js/lesson-gpt-mini.js?v=202612281638"></script>
+<script src="js/lesson-vektor-ornek.js?v=202612281638"></script>
+<script src="js/lesson-linreg-big.js?v=202612281638"></script>
+<script src="js/lesson-linreg-ornek.js?v=202612281638"></script>
+<script src="js/lesson-act-big.js?v=202612281638"></script>
+<script src="js/lesson-act-ornek.js?v=202612281638"></script>
+<script src="js/lesson-xor-ornek.js?v=202612281638"></script>
+<script src="js/lesson-nn-ornek.js?v=202612281638"></script>
+<script src="js/lesson-nn-net.js?v=202612281638"></script>
+<script src="js/lesson-nn-sim.js?v=202612281638"></script>
+<script src="js/lesson-nn-big.js?v=202612281638"></script>
+<script src="js/welcome.js?v=202612281638"></script>
+<script src="../js/ortak.js?v=202612281638"></script>
 </body>
 </html>

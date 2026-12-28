@@ -75,7 +75,7 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
 
   <section class="card" style="--c:var(--violet)" id="spiker">
     <h2>Tüccarın günlüğü: <span class="mono">7+5=</span> için 800 gün</h2>
-    <p class="q">Biz hâlde mal fiyatlayan bir tüccarız. Her gün (epoch) bir <span class="mono">7+5=</span> malı geliyor, fiyatı bilmiyoruz. Aşamalar: yüzleri tanıma (E), tezgâh sırası (P, x), kime kulak veriyoruz (dikkat), notlarımız (r), fiyat tahminimiz (çıktı). Bütün sayılar ölçüm, anlatım benim. Gün anlatımındaki sayılar <b>tohum 1</b>'e ait; hangi bulgunun tohumdan bağımsız olduğu için "Doğrulama (3 tohum)" kutusuna bak.</p>
+    <p class="q">Biz hâlde mal fiyatlayan bir tüccarız. Her gün (epoch) bir <span class="mono">7+5=</span> malı geliyor, fiyatı bilmiyoruz. Aşamalar: yüzleri tanıma (E), tezgâh sırası (P, x), kime kulak veriyoruz (dikkat), notlarımız (r), fiyat tahminimiz (çıktı). Bütün sayılar ölçüm, anlatım benim. Gün anlatımındaki sayılar <b>tohum 1</b>'e ait; hangi bulgunun tohumdan bağımsız olduğu için "Üç başlangıçlı kayıt ve 12 başlangıçlı ölçüm" kutusuna bak.</p>
     <details class="ch" id="sahne" open style="border-color:var(--violet)"><summary><span class="ep" style="background:var(--violet)">sahne</span>Hâlde ilk gün: ne oluyor, ne öğreneceğiz?</summary><div class="body">
     <p class="voice">Hikâye ile gerçek yan yana: sağdaki "gerçekte" cümleleri ölçüm ya da koddan.</p>
     <table class="hm" style="width:100%">
@@ -93,8 +93,8 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
     <tr><td class="rl">128</td><td class="rl" style="white-space:normal;min-width:0">Fiyatın <b>bu iki isme</b> bağlı olduğunu fark ediyoruz</td><td class="rl" style="white-space:normal;min-width:0">Dikkat 7'ye %35, 5'e %24</td></tr>
     <tr><td class="rl">128–800</td><td class="rl" style="white-space:normal;min-width:0"><b>Bu ikisi yan yana gelince</b> fiyatı hesaplıyoruz (piyasa bilgisinin ikinci katmanı)</td><td class="rl" style="white-space:normal;min-width:0">Muhasebe (FFN) devreye giriyor, payı kimlik kartının 7 katı; "13" → "12"</td></tr></table></div>
   </div></details>
-  <details class="ch" id="dogrulama" style="border-color:var(--red)"><summary><span class="ep" style="background:var(--red)">doğrulama</span>Aynı ölçümler tohum 1, 2 ve 3 ile</summary><div class="body">
-    <p class="voice">Tek eğitim çalıştırmasına güvenmeyelim diye aynı ölçümleri iki farklı rastgele başlangıçla (tohum 2 ve 3) tekrarladım.</p>
+  <details class="ch" id="dogrulama" style="border-color:var(--red)"><summary><span class="ep" style="background:var(--red)">doğrulama</span>Üç başlangıçlı kayıt ve 12 başlangıçlı ölçüm</summary><div class="body">
+    <p class="voice">İlk tablo bu günlüğe ait üç başlangıçlı ölçümü gösteriyor: tohum 1’in kaydını iki farklı rastgele başlangıçla (tohum 2 ve 3) tekrarladım.</p>
     <div class="sc"><table class="hm" style="width:100%">
     <tr><th class="rl" style="cursor:default;min-width:0">Ölçüm</th><th style="cursor:default">tohum 1</th><th style="cursor:default">tohum 2</th><th style="cursor:default">tohum 3</th><th class="rl" style="cursor:default;min-width:90px">Sonuç</th></tr>
     <tr><td class="rl" style="white-space:normal">16, 32 ve 64. günde ilk karakter doğruluğu (100 soruda)</td><td>47 / 47 / 47</td><td>47 / 47 / 47</td><td>47 / 47 / 47</td><td class="rl" style="color:var(--teal)">Her tohumda aynı</td></tr>
@@ -103,8 +103,8 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
     <tr><td class="rl" style="white-space:normal">7 + 5 dikkat payı (0 / 8 / 16 / 32 / 64 / 128 / 256 / 800. gün)</td><td>21 / 12 / 18 / 20 / 11 / 59 / 92 / 95</td><td>20 / 21 / 18 / 12 / 26 / 63 / 77 / 83</td><td>20 / 19 / 18 / 19 / 19 / 75 / 93 / 95</td><td class="rl" style="color:var(--teal)">64'ten sonra toplanma her tohumda</td></tr>
     <tr><td class="rl" style="white-space:normal">Dikkatin önce %20'nin altına düşmesi</td><td>evet (8. ve 64. gün)</td><td>evet (16–32. gün)</td><td>hayır</td><td class="rl" style="color:var(--red)">Tohuma bağlı</td></tr>
     <tr><td class="rl" style="white-space:normal">Ürettiği cevap: 128 / 256 / 800. gün</td><td>11 / 13 / 12</td><td>13 / 12 / 12</td><td>11 / 12 / 12</td><td class="rl" style="color:var(--amber)">Son hâl aynı, yol farklı</td></tr>
-    <tr><td class="rl" style="white-space:normal">Eğitim toplamları doğru (256 / 512 / 800. gün, /80)</td><td>66 / 80 / 80</td><td>80 / 80 / 80</td><td>51 / 79 / 80</td><td class="rl" style="color:var(--amber)">Hepsi 800'de 80, hızı değişiyor</td></tr>
-    <tr><td class="rl" style="white-space:normal">Hiç görmediği toplamlar (800. gün, /20)</td><td>14</td><td>12</td><td>14</td><td class="rl" style="color:var(--amber)">12–14</td></tr>
+    <tr><td class="rl" style="white-space:normal">Eğitim toplamları doğru (256 / 512 / 800. gün, /80)</td><td>66 / 80 / 80</td><td>80 / 80 / 80</td><td>51 / 79 / 80</td><td class="rl" style="color:var(--amber)">Bu üç başlangıç 800. günde 80/80</td></tr>
+    <tr><td class="rl" style="white-space:normal">Hiç görmediği toplamlar (800. gün, /20)</td><td>14</td><td>12</td><td>14</td><td class="rl" style="color:var(--amber)">Bu üç başlangıcın kaydı</td></tr>
     <tr><td class="rl" style="white-space:normal">1. günde soru/etiket defterlerinin hataya etkisi</td><td>≈ 0,0001</td><td>≈ 0,0001</td><td>≈ 0,0001</td><td class="rl" style="color:var(--teal)">Her tohumda aynı</td></tr>
     <tr><td class="rl" style="white-space:normal">64. günde hatanın o gün düşüşü (platoda mı?)</td><td>0,011</td><td>0,009</td><td>0,010</td><td class="rl" style="color:var(--teal)">Her tohumda plato</td></tr>
     <tr><td class="rl" style="white-space:normal">128. günde en etkili ayar grupları</td><td>tezgâh kartı, not çevirme, soru defteri</td><td>soru defteri, not çevirme, tezgâh kartı</td><td>tezgâh kartı, içerik defteri, not çevirme</td><td class="rl" style="color:var(--teal)">Tezgâh kartı üçünde de</td></tr>
@@ -113,8 +113,19 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
     <tr><td class="rl" style="white-space:normal">800. günde bütün ayarların etkisi (en büyüğü)</td><td>0,0004</td><td>0,0035</td><td>0,0029</td><td class="rl" style="color:var(--amber)">Çok küçük, tam sıfır değil</td></tr>
     <tr><td class="rl" style="white-space:normal">1. günde ürettiği cevap</td><td>(boş)</td><td>"10ğa"</td><td>(boş)</td><td class="rl" style="color:var(--red)">Tohuma bağlı</td></tr>
     </table></div>
+    <p class="note">Aşağıdaki 12 başlangıçlı ayrı Python ölçümü, 800. epoch sonunda cevabın tamamının doğru olduğu toplamları sayıyor. Tarayıcıda yeni bir eğitim farklı sonuç verebilir.</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Minik GPT’nin 12 başlangıçlı ölçümü">
+    <table class="hm" style="width:100%">
+    <thead><tr><th scope="col" class="rl" style="cursor:default;white-space:normal;min-width:0">Görmediği 20 toplamda doğru</th><th scope="col">En az–en çok</th><th scope="col">Ortalama</th><th scope="col">Medyan</th></tr></thead>
+    <tbody>
+    <tr><th scope="row" class="rl" style="cursor:default;white-space:normal;min-width:0">12 başlangıcın tümü</th><td>2–20</td><td>10,3</td><td>10</td></tr>
+    <tr><th scope="row" class="rl" style="cursor:default;white-space:normal;min-width:0">Eğitimi 80/80 bitiren 9 başlangıç</th><td>2–20</td><td>11,9</td><td>14</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="note">Kalan 3 başlangıç, 80 eğitim toplamında 51–53 doğru yaptı ve 80/80’e ulaşamadı.</p>
     <div class="tk" style="--c:var(--red);margin-top:10px"><b>Sağlam bulgular (üç tohumda da):</b> 16–64. günde ağın ilk karakter doğruluğu tam olarak "hep 1 de" stratejisinin skoru (47/100; hepsinde "1" dediğini tek tek doğrulamadım); 64. günde "1"in yüzdesi ≈ %46 (cevapların %45'i 1 ile başlıyor); rakam yüzleri 64. güne kadar birbirine yaklaşıyor; dikkat 7 ve 5'e ancak 64. günden sonra toplanıyor (128. günde %59–75). <b>Geri yayılım ve kulak ölçümlerinden:</b> 1. günde soru/etiket defterlerinin etkisi ≈ 0; 64. gün hata düşüşü her tohumda ≈ 0,01 (plato); 128–256. günde tezgâh kartlarının etkisi yükseliyor; 128. günde 5'in tezgâhına kulağı artırmak her tohumda hatayı artırıyor. <b>Tohuma bağlı olanlar:</b> dikkatin önce düşmesi, 1. günkü cevap, hangi günde hangi cevabın çıktığı, 7 ile 5'in yüzleri arasındaki benzerliğin başlangıç düzeyi (tohum 1'de ≈0,2, tohum 2'de −0,2, tohum 3'te 0,5; yani o sayıdan çok "rakam yüzleri" benzerliğine güvenmek daha doğru).</div>
-    <p class="note">Hiç görmediği toplamlar için daha önce site notlarında 13–16 geçiyordu; burada aynı tohumlarla 14, 12 ve 14 ölçtüm (cevabın tam doğru olması kriteriyle). Aradaki farkın nedenini ayrıca araştırmadım. Geri yayılım (gün sonu) ve kulak düğmesi ölçümlerini de üç tohumla tekrarladım; tohum 2 ve 3 ayrıntıları ilgili kutularda ve gün anlatımlarının sonunda. Her gruptan 8 ayar örneklendiği için etki sayıları gürültülü.</p>
+    <p class="note">Geri yayılım (gün sonu) ve kulak düğmesi ölçümlerini de üç tohumla tekrarladım; tohum 2 ve 3 ayrıntıları ilgili kutularda ve gün anlatımlarının sonunda. Her gruptan 8 ayar örneklendiği için etki sayıları gürültülü.</p>
   </div></details>
   <details class="ch" id="hal" style="border-color:var(--amber)"><summary><span class="ep" style="background:var(--amber)">benzetme</span>Hâlde mal fiyatlayan tüccar (ya da dedektif)</summary><div class="body">
     <p class="voice">Tüccar, gelen malın gerçek fiyatını bilmiyor; ama her akşam kayıt defterinden "ne kadar yanıldın" öğreniyor.</p>
@@ -140,7 +151,7 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
     <tr><td class="rl" style="white-space:normal">Kimin yanında kim var?<br><span class="mono">q, K, V</span></td><td class="rl" style="white-space:normal;min-width:0">Mal gelince şunu soruyoruz (<b>q</b>): "bu mala fiyat biçmek için hangi tezgâhlara danışmalıyım?" Her tezgâhın üstünde bir etiket var (<b>K</b>: "ben şu cinsim, beni böyle bul") ve bir de verebileceği asıl bilgi (<b>V</b>). Soru ile etiket uyuşursa o tezgâha kulak veriyoruz (skor, yüzde); sonra onların bilgisini topluyoruz.</td></tr>
     </table></div></details>
   <details class="ch" id="sozluk" style="border-color:var(--amber)"><summary><span class="ep" style="background:var(--amber)">sözlük</span>Mimari parçaları: tüccar dilinde</summary><div class="body">
-    <table class="hm" style="width:100%">
+    <div class="sc"><table class="hm" style="width:100%">
     <tr><th class="rl" style="cursor:default;min-width:170px">Parça</th><th class="rl" style="cursor:default;min-width:0">Tüccar dilinde</th><th class="rl" style="cursor:default;min-width:80px">Şekil</th></tr>
     <tr><td class="rl">E</td><td class="rl" style="white-space:normal;min-width:0">Yüz kartı defteri: karakter başına 16 sayı</td><td class="rl">40×16</td></tr>
     <tr><td class="rl">P</td><td class="rl" style="white-space:normal;min-width:0">Tezgâh numarası defteri: slot başına 16 sayı</td><td class="rl">10×16</td></tr>
@@ -156,7 +167,7 @@ details.ch .body>ul>li b.l{font:700 12.5px var(--sans);color:var(--blue);padding
     <tr><td class="rl">W_out + softmax</td><td class="rl" style="white-space:normal;min-width:0">40 olası cevap için fiyat listesi, sonra yüzdeye çevirme</td><td class="rl">40 yüzde</td></tr>
     <tr><td class="rl">hata = −ln p</td><td class="rl" style="white-space:normal;min-width:0">Akşam hesabı: doğru fiyata ne kadar az yüzde verdik?</td><td class="rl">1 sayı</td></tr>
     <tr><td class="rl">geri yayılım</td><td class="rl" style="white-space:normal;min-width:0">"Bu ayarı oynatsak hata ne olur?" turu ve çizelgeyi düzeltme (aşağıdaki kutu)</td><td class="rl"></td></tr>
-    </table></div></details>
+    </table></div></div></details>
   <details class="ch" id="kulak" style="border-color:var(--teal)"><summary><span class="ep" style="background:var(--teal)">kulak</span>Kime kulak vereceğimizi nasıl öğreniyoruz? (dikkat sezgisi)</summary><div class="body" id="kl"></div></details>
   <details class="ch" id="bpbox" style="border-color:var(--red)"><summary><span class="ep" style="background:var(--red)">gün sonu</span>Geri yayılım: "şu ayarı oynatsak hata ne olur?"</summary><div class="body" id="bp"></div></details>
   <div class="tool"><button id="ch-open">Hepsini aç</button><button id="ch-close">Hepsini kapat</button></div>
@@ -231,7 +242,7 @@ const hap=[
  ['1–32','var(--blue)','Önce <b>sıklık</b> öğreniliyor: <b>1</b> '+pc(sn(1).p1)+' → '+pc(sn(32).p1)+'. Dikkat <b>dolgu slotlarına</b> kayıyor; 7 ve 5 payı (epoch 0→8) '+pc(a68[0],0)+' → '+pc(a68[4],0)+' <b>düşüyor</b> (tohum 1; bu ayrıntı tohuma bağlı, doğrulama kutusuna bak).'],
  ['64','var(--amber)','<b>1</b> '+pc(sn(64).p1)+'. Bu, 100 toplamın '+45+'\'inin cevabının 1 ile başlamasına ('+'%45) yakın. Dikkat 7 ve 5\'te değil (toplam '+pc(a68[7],0)+'), cevap "'+esc(sn(64).gen)+'".'],
  ['128–256','var(--teal)','Dikkat <b>7 ve 5\'e toplanıyor</b>: '+pc(a68[8],0)+' → '+pc(a68[9],0)+'. Cevap "'+esc(sn(128).gen)+'" → "'+esc(sn(256).gen)+'" (hâlâ yanlış), eğitim toplamları '+sn(128).tr+' → '+sn(256).tr+' / 80.'],
- ['512–800','var(--violet)','Cevap "<b>'+esc(sn(512).gen)+'</b>", eğitim toplamları <b>'+sn(512).tr+'/80</b>, hiç görmediği toplamlar <b>'+sn(800).te+'/20</b>. W_Q ve W_K artık duruyor, geri kalanlar güveni artırıyor.']
+ ['512–800','var(--violet)','Cevap "<b>'+esc(sn(512).gen)+'</b>", eğitim toplamları <b>'+sn(512).tr+'/80</b>, hiç görmediği toplamlar <b>'+sn(800).te+'/20</b> (tohum 1). W_Q ve W_K artık duruyor, geri kalanlar güveni artırıyor.']
 ];
 document.getElementById('hap').innerHTML=hap.map(([k,c,t])=>`<li style="--c:${c}"><span>${k}</span><div>${t}</div></li>`).join('');
 document.getElementById('fixbox').innerHTML='<b>Önceki sözümün düzeltmesi:</b> "Dikkat yavaş yavaş 7 ve 5\'e keskinleşir" demiştim. Ölçüm başka şey gösterdi: 7 ve 5\'in toplam payı önce <b>%'+Math.round(a68[0]*100)+'\'den %'+Math.round(a68[4]*100)+'\'ye düşüyor</b>, epoch 64\'te de %'+Math.round(a68[7]*100)+'; asıl yükseliş <b>epoch 64 ile 256 arasında</b> (%'+Math.round(a68[7]*100)+' → %'+Math.round(a68[9]*100)+'). Ağ, 7 ve 5\'e bakmadan önce başka şeyleri (cevabın hangi karakterle başladığı gibi) öğreniyor. <b>Tohum 2 ve 3 ile doğruladım:</b> o düşüşün yeri tohuma göre değişiyor (tohum 2\'de 16–32. gün, tohum 3\'te yok), ama 7 ve 5\'e toplanma üç tohumda da 64. günden sonra; ayrıntı doğrulama kutusunda.';
@@ -277,7 +288,7 @@ const ph=[
  ['0 – 8','var(--blue)','Hata '+f(S[0].avg,2)+' → '+f(S[4].avg,2)+'. 1\'in yüzdesi '+pc(S[0].p1)+' → '+pc(S[4].p1)+'. Ağ hangi karakterlerin cevap olabildiğini ve sıklıklarını öğreniyor; en yüksek tahminler <span class="mono">+</span> ve <span class="mono">.</span>. Dikkat dolgu slotlarına kayıyor.'],
  ['8 – 64','var(--amber)','1\'in yüzdesi '+pc(S[4].p1)+' → '+pc(S[7].p1)+' (cevabın 1 ile başlama oranı %45 ile aynı büyüklükte). Ürettiği cevaplar: "'+esc(S[5].gen)+'", "'+esc(S[6].gen)+'", "'+esc(S[7].gen)+'". Eğitim toplamları 0 → '+S[7].tr+' / 80. Dikkat hâlâ 7 ve 5\'te değil.'],
  ['64 – 256','var(--teal)','<b>Dönüm noktası.</b> 7 ve 5 payı '+pc(a68[7],0)+' → '+pc(a68[8],0)+' → '+pc(a68[9],0)+'. 1\'in yüzdesi '+pc(S[7].p1,0)+' → '+pc(S[9].p1)+'. Cevap "'+esc(S[7].gen)+'" → "'+esc(S[8].gen)+'" → "'+esc(S[9].gen)+'" (ikinci rakam henüz oturmadı). Eğitim toplamları '+S[7].tr+' → '+S[9].tr+' / 80.'],
- ['256 – 800','var(--violet)','Cevap "'+esc(S[10].gen)+'", eğitim toplamları '+S[10].tr+'/80 (epoch 512), görmediği toplamlar '+S[11].te+'/20. W_Q ve W_K duruyor; hata '+f(S[9].avg,2)+' → '+f(S[11].avg,2)+'.']
+ ['256 – 800','var(--violet)','Cevap "'+esc(S[10].gen)+'", eğitim toplamları '+S[10].tr+'/80 (epoch 512), görmediği toplamlar '+S[11].te+'/20 (tohum 1). W_Q ve W_K duruyor; hata '+f(S[9].avg,2)+' → '+f(S[11].avg,2)+'.']
 ];
 document.getElementById('phases').innerHTML=ph.map(([k,c,t])=>`<div class="tk" style="--c:${c};margin:0;display:grid;grid-template-columns:86px 1fr;gap:10px"><b class="mono">${k}</b><div>${t}</div></div>`).join('');
 
@@ -332,13 +343,13 @@ const CH=[
   ['Tezgâh sırası (P, x)',`Tezgâh defteri ${f(d.s.mv.P,2)} oynadı: yüz defterine (${f(d.s.mv.E,2)}) göre az kalem.`],
   ['Kime kulak veriyoruz',`7'ye %${Math.round(d.s.a[6]*100)}, 5'e %${Math.round(d.s.a[8]*100)}, toplam %${Math.round(d.a68*100)}. Skorlar 7 için ${f(d.s.s[6],1)}, 5 için ${f(d.s.s[8],1)}.`],
   ['Notlarımız (r)',`Notlar net: 7 ve 5. Dinleme ayarlarımız (W_Q, W_K) bu günden sonra neredeyse değişmiyor.`],
-  ['Fiyat tahminimiz',`"1" ${pc(d.s.p1)}. Ağzımızdan çıkan: "${esc(d.s.gen)}": birinci rakam doğru, ikincisi yanlış (13, doğrusu 12). İlk karakteri 100 maldan ${d.x.firstOK}'sinde tutturuyoruz, eğitim toplamları ${d.s.tr}/80, hiç görmediğimiz ${d.s.te}/20.`]]],
+  ['Fiyat tahminimiz',`"1" ${pc(d.s.p1)}. Ağzımızdan çıkan: "${esc(d.s.gen)}": birinci rakam doğru, ikincisi yanlış (13, doğrusu 12). İlk karakteri 100 maldan ${d.x.firstOK}'sinde tutturuyoruz, eğitim toplamları ${d.s.tr}/80, hiç görmediğimiz ${d.s.te}/20 (tohum 1).`]]],
  [800,'800. gün: hâlin ustası','Artık mal gelince kayıt defterine bakmadan fiyatı söylüyoruz.',d=>[
   ['Yüzleri tanıma (E)',`Rakam benzerliği ${f(d.x.digCos,3)} (64.–128. günde ${f(X[ix(128)].digCos,3)}'e çıkmış, sonra biraz inmişti; sebebini ölçmedim). 7 ile 5 arası ${f(d.x.cos75,2)}.`],
   ['Tezgâh sırası (P, x)',`Tezgâh defteri ${f(d.s.mv.P,2)} oynadı.`],
   ['Kime kulak veriyoruz',`7'ye %${Math.round(d.s.a[6]*100)}, 5'e %${Math.round(d.s.a[8]*100)}, toplam %${Math.round(d.a68*100)}. + ve = neredeyse hiç (${pc(d.s.a[7],2)} ve ${pc(d.s.a[9],3)}).`],
   ['Notlarımız (r)',`"Yanımda 7 ve 5 var" notu net; FFN bundan "12" yönünde bir sonuç çıkarıyor.`],
-  ['Fiyat tahminimiz',`"1" ${pc(d.s.p1)}. Ağzımızdan çıkan: <b>"${esc(d.s.gen)}"</b>. İlk karakteri 100 maldan ${d.x.firstOK}'sinde tutturuyoruz, eğitim toplamları ${d.s.tr}/80, hiç görmediğimiz ${d.s.te}/20.`]]]
+  ['Fiyat tahminimiz',`"1" ${pc(d.s.p1)}. Ağzımızdan çıkan: <b>"${esc(d.s.gen)}"</b>. İlk karakteri 100 maldan ${d.x.firstOK}'sinde tutturuyoruz, eğitim toplamları ${d.s.tr}/80, hiç görmediğimiz ${d.s.te}/20 (tohum 1).`]]]
 ];
 
 /* geri yayılım kutusu + ek satırlar */
@@ -416,7 +427,7 @@ document.getElementById('ch-close').onclick=()=>document.querySelectorAll('detai
 })();
 /* seçim */
 function sel(j){document.querySelectorAll('table.hm [data-c]').forEach(el=>el.classList.toggle('sel',+el.dataset.c===j));
-  const s=S[j];document.getElementById('det').innerHTML=`<b>Epoch ${s.ep}</b>: en yüksek 5 tahmin: `+s.top.map(t=>`<b>${esc(t.ch)}</b> ${pc(t.p)}`).join(' · ')+`. Ürettiği cevap: <b>"${esc(s.gen)}"</b>. 7+5 dikkat payı: <b>${pc(a68[j],0)}</b>. Eğitim toplamları ${s.tr}/80, görmediği ${s.te}/20.`}
+  const s=S[j];document.getElementById('det').innerHTML=`<b>Epoch ${s.ep} (tohum 1)</b>: en yüksek 5 tahmin: `+s.top.map(t=>`<b>${esc(t.ch)}</b> ${pc(t.p)}`).join(' · ')+`. Ürettiği cevap: <b>"${esc(s.gen)}"</b>. 7+5 dikkat payı: <b>${pc(a68[j],0)}</b>. Eğitim toplamları ${s.tr}/80, görmediği ${s.te}/20.`}
 document.addEventListener('click',e=>{const el=e.target.closest('table.hm th[data-c]');if(el)sel(+el.dataset.c)});
 sel(8);
 </script>
