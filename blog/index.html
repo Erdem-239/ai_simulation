@@ -75,6 +75,7 @@ article blockquote{border-left:3px solid var(--ac);padding:4px 0 4px 16px;margin
 article code{font:400 .88em "JetBrains Mono",monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
 article pre{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:0 0 16px}article pre code{background:none;padding:0}
 article a{color:#9cc4ff}article img{max-width:100%;border-radius:12px}
+.icd{margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}.icd:before{content:"İçindekiler";display:block;padding:11px 16px;font-size:13px;color:var(--mut)}.icd div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--line)}.icd a{text-decoration:none}.icd a:hover{text-decoration:underline}.icd span{color:#d8dcea}@media(max-width:560px){.icd div{grid-template-columns:minmax(0,1fr)}.icd span{font-size:.94em;color:var(--mut)}}
 article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 article iframe{width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:0 0 16px}
 .post-meta{font:400 12px "JetBrains Mono",monospace;color:var(--mut)}
@@ -99,6 +100,7 @@ function md(src){const L=src.replace(/\r/g,'').split('\n');let h='',i=0;
     if(q=l.match(/^\{\{iframe\s+(\S+)\s+(\d+)\}\}$/)){h+='<iframe src="'+esc(q[1])+'" height="'+q[2]+'" loading="lazy" title="Canlı simülasyon"></iframe>';i++;continue}
     if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+='<pre><code>'+esc(c.join('\n'))+'</code></pre>';continue}
     if(q=l.match(/^(#{1,3})\s+(.*)$/)){h+='<h'+q[1].length+'>'+inl(q[2])+'</h'+q[1].length+'>';i++;continue}
+    if(/^\?\s.+\|/.test(l)){let c=[];while(i<L.length&&(q=L[i].match(/^\?\s+(.+?)\s*\|\s*(.+)$/))){c.push('<div><a href="#" data-git="'+q[1].replace(/[*`]/g,'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+inl(q[1])+'</a><span>'+inl(q[2])+'</span></div>');i++}if(c.length){h+='<nav class="icd" aria-label="İçindekiler">'+c.join('')+'</nav>';continue}}
     if(/^---+$/.test(l.trim())){h+='<hr>';i++;continue}
     if(/^>\s?/.test(l)){let c=[];while(i<L.length&&/^>\s?/.test(L[i]))c.push(L[i++].replace(/^>\s?/,''));h+='<blockquote>'+inl(c.join(' '))+'</blockquote>';continue}
     if(/^\s*[-*]\s+/.test(l)){let c=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))c.push('<li>'+inl(L[i++].replace(/^\s*[-*]\s+/,''))+'</li>');h+='<ul>'+c.join('')+'</ul>';continue}
@@ -211,6 +213,8 @@ async function post(slug){const p=posts.find(x=>x.slug===slug);
   try{const t=await (await fetch('yazilar/'+slug+'.md?'+Date.now())).text();m.querySelector('article').innerHTML=md(t)}catch(e){m.querySelector('article').innerHTML='<p class="empty">Yazı yüklenemedi.</p>'}
   scrollTo(0,0)}
 function route(){const s=(location.hash.match(/^#\/(.+)$/)||[])[1];document.body.classList.toggle('wide',s==='gundem');s==='gundem'?gundem():s?post(s):list()}
+/* içindekiler: tıklanan bölüme in (adres #/yazı biçiminde olduğu için sıradan çapa kullanılamaz) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-git]');if(!a)return;e.preventDefault();if(a.closest('.edt'))return;const k=x=>x.replace(/\s+/g,' ').trim(),h=[...a.closest('article').querySelectorAll('h2,h3')].find(x=>k(x.textContent)===k(a.dataset.git));if(h){h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})}});
 addEventListener('hashchange',route);load().then(route);
 })();
 </script>
