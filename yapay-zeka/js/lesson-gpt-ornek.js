@@ -23,7 +23,7 @@
     if(hist.length>1){const lm=Math.max(...hist.map(a=>a[1])),pts=hist.map(([e,l])=>(10+e/MAXEP*280).toFixed(1)+','+(62-l/lm*52).toFixed(1)).join(' ');$('ge1Loss').innerHTML='<polyline points="'+pts+'" fill="none" stroke="#46c46a" stroke-width="2"/>';}else $('ge1Loss').innerHTML='';
     const ho=$('ge1Ho').checked,u=T.next(M,'2+1=');
     $('ge1C').innerHTML=ep===0?'🎯 Eğitimden önce model hiçbir şey bilmiyor: 7 karaktere neredeyse eşit olasılık verir (kayıp ≈ ln 7). ▶ ile eğit ya da 🔧 ile adım adım ilerle.':
-      (ho?(ep>=1000?'🙈 <b>Ezber ↔ öğrenme:</b> model gördüğü üç toplamı biliyor ama <b>"2+1="</b> için "'+u.c+'" diyor (%'+fm(u.p*100,0)+'), doğru "3" olasılığı ≈ '+fm(T.next(M,'2+1=').all[T.IX['3']],3)+'. Toplama kuralını <b>öğrenmedi</b>, gördüğü örnekleri ezberledi; bu, GPT Test simülasyonundaki "görmediği toplamlar şans düzeyi" bulgusunun minik hâli.':'⏳ Eğitim sürüyor; model henüz oturmadı.'):
+      (ho?(ep>=1000?'🙈 <b>Ezber ↔ öğrenme:</b> model gördüğü üç toplamı biliyor ama <b>"2+1="</b> için "'+u.c+'" diyor (%'+fm(u.p*100,0)+'), doğru "3" olasılığı ≈ '+fm(T.next(M,'2+1=').all[T.IX['3']],3)+'. Bu denemedeki <b>küçük pencereli sinir ağı</b>, gördüğü üç toplamdan çıkardığı örüntüyü bu yeni soruya uygulayamadı. GPT Test simülasyonundaki pencereli ağda da eğitim başarısı (80/80) ile görülmemiş toplam başarısı (1/20) ayrışmıştı (tohum 1, 300 epoch).':'⏳ Eğitim sürüyor; model henüz oturmadı.'):
       (ep>=500?'✅ Dört toplamı da doğru tahmin ediyor. Kayıp 0\'a inmez (≈0,23): "1+" sonrası <b>1 mi 2 mi geleceği</b> metinde gerçekten belirsiz (kayıp tabanı), model bunu bilemez, bilmesi de gerekmez. Soldaki kartlara bak: <b>1 ve 2 rakamları</b> ayrışıp yerleşti.':'⏳ Eğitim sürüyor...'));
     window.__gtEx1={ep,loss,M,ho};
   };
