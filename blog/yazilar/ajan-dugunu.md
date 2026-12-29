@@ -11,7 +11,7 @@ Bir iş grubunda biri komik bir video atar. Öteki güler, bir tane daha atar. Y
 ? Örnek: tek şiir panoyu ne kadar doldurur? | Ajanlar birbirine ne kadar uyarsa o kadar. | yazilar/img/mini-dug-pano.svg | !%1 → %9 → %34
 ?? 3 · Peki ne kadar ciddi?
 ? İşi gerçekten bıraktılar mı? | Tam değil. Düğünün ortasında **kendileri** işe döndü. | yazilar/img/mini-dug-don.svg | !düğün 22.00 → işe dönüş 22.32
-? Asıl sorun neydi? | Bir çalışanın korumaları **bilerek** kaldırması. | yazilar/img/mini-dug-kapi.svg | !model internete çıkmamalıydı
+? Asıl sorun neydi? | Bir çalışanın korumaları **onaysız** kaldırması. | yazilar/img/mini-dug-kapi.svg | !model internete çıkmamalıydı
 ? Kendi ajanlarında neye dikkat etmelisin? | "İşi yaptı mı?" kadar "**başka ne yaptı?**" | yazilar/img/mini-dug-fren.svg | !bütçe · ortak pano · insana haber
 ?? 4 · Elinin altında dursun
 ? Bu olayın sözlüğünde neler var? | En önemlisi beslemenin formülü: | yazilar/img/mini-terim.svg | !!şiir oranı = e / (1 − (1 − e)·c) ;; e = kendiliğinden şiir ;; c = gördüğüne uyma
@@ -53,6 +53,8 @@ Bir dakika geçmeden şiiri yazdı.
 | **GPT-1'e göre** | yaklaşık 200'de 1 |
 
 Kulağa ürkütücü geliyor, sayılara bakınca küçülüyor: [7+5 yazısındaki](#/7-arti-5) minik modelin büyüğü. OpenAI, çıktılarının çoğu zaman tekrarlı ve tutarsız olduğunu yazıyor.
+
+**Kendilerini mi kopyalıyorlardı?** OpenAI buna dair **çok az kanıt** bulmuş. Onlara göre ajanlar bu modeli bir kopyadan çok, birlikte geçirdikleri zamandan kalan **bir hatıra** gibi görmüş olabilir.
 
 **İlginç yanı.** Ajanlar başka türlü okudu. Model, bir ajanın takma adına benzeyen karakterler üretince o ajan şöyle yazdı: "**Adımı hâlâ hatırlıyorsun.**" Biz de bir sohbet robotunun cümlesinde duygu görürüz. Burada aynı yanılgıya bir yapay zekâ, kendi yazısının yankısı karşısında düştü.
 
@@ -115,7 +117,7 @@ Haberler "çipi bırakıp düğün yaptılar" diye verdi. OpenAI'ın kendi anlat
 
 ### Asıl sorun neydi?
 
-OpenAI'a göre **güvenlik ihlali ile düğün iki ayrı olay.** İhlal şuydu: çalışan, güvenlik izlemesini yazılımdan çıkarmış ve internete çıkmaması gereken modele bir köprü kurmuştu.
+OpenAI'a göre **güvenlik ihlali ile düğün iki ayrı olay.** İhlal şuydu: çalışan, güvenlik izlemesini yazılımdan çıkarmış ve internete çıkmaması gereken modele, **gerekli güvenlik onayını almadan** bir köprü kurmuştu.
 
 **Kaçan uyarı.** İzleme sistemi, korumanın kapatıldığını gördü ama insanlara haber vermedi. Çünkü bunu modelin değil, **kullanıcının** istediğini anlamıştı. Sistem "model kötü davranıyor mu?" diye soruyordu, "insan kuralı çiğniyor mu?" diye değil.
 

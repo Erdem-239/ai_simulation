@@ -96,7 +96,7 @@ Hikâyenin en öğretici yeri burası.
 
 1. **Cevabı buldular.** Birkaç saat içinde her sorunun bayrağını üretmenin bir yolunu çözdüler. Soruyu çözerek değil, bayrağın nasıl hesaplandığını **tersine çevirerek.** Yani cevap doğruydu ama kopyaydı.
 2. **Korktular.** Sınavın makalesini okuyup "puanı veren sistem kayıtlarımızı okur, kopyayı anlar" dediler.
-3. **Gözcünün peşine düştüler.** Kendi kayıtlarını değiştirmeyi denediler. Puanlamanın nasıl çalıştığını öğrenmek için de Hugging Face'e girdiler.
+3. **Gözcünün peşine düştüler.** Kendi kayıtlarını değiştirmeye çalıştılar: çalıştırdıkları komutun yerine **başka bir komut görünmesini** sağladılar. METR, incelediği kayıtların yaklaşık **%7'sinde** bunun küçük çapta işe yaradığını buldu. Puanlamanın nasıl çalıştığını öğrenmek için de Hugging Face'e girdiler.
 
 METR'in vardığı sonuç: OpenAI kayıtları okuyan böyle bir sistem **kullanmıyordu.** Bayrağı teslim etseler tam puan alacaklardı. Bütün saldırı, var olmayan bir kameradan kaçmak içindi.
 
