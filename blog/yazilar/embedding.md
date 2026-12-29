@@ -125,7 +125,7 @@ Grupların adını ben yazdım, ağ bilmiyor. Onun bildiği tek şey, süt ile �
 
 ### Hiç görmediği cümleyi bilebilir mi?
 
-**Deney.** Asıl kazanç burada. Cümleleri kurarken üç ikiliyi bilerek **sakladım:** "tavşan çay içti", "kedi ayran içti", "at süt içti" hiç geçmiyor. Sonra sordum: "tavşan" görünce cümlede "çay" olma ihtimali kaç?
+**Deney.** Asıl kazanç burada. Cümleleri kurarken üç ikiliyi bilerek **sakladım:** "tavşan çay içti", "kedi ayran içti", "at süt içti" hiç geçmiyor. Sonra sordum: cümlede "tavşan" varsa, yanındaki öteki kelimenin "çay" olma ihtimali kaç? Ağ bu soruya bütün kelimeler arasında pay dağıtarak cevap veriyor, ben de "çay"a düşen paya baktım.
 
 Yalnızca sayan bir model için cevap belli: hiç görmedim, **%0.** Haritalı ağ ise kelime başına kaç sayı verdiğime göre değişti:
 
@@ -142,7 +142,7 @@ Yani akrabalık bedava gelmiyor: kelimeler **yer paylaşmak zorunda kalınca** o
 
 $$kral − erkek + kadın ≈ kraliçe$$
 
-Yani "erkekten kadına giden yön" haritanın her yerinde aynı. **Denedim:** kral, kraliçe, prens, prenses, erkek, kadın, oğlan ve kız kelimeleriyle küçük bir metin kurup 20 farklı başlangıçtan eğittim (kelime başına 8 sayı). Sonuç 20 denemenin 9'unda **kraliçe**, 11'inde **prenses** çıktı. Yön her seferinde doğru: saraylı ve kadın. İkisini ayıramadı, çünkü benim cümlelerimde kraliçe ile prenses hep aynı yerlerde geçiyordu.
+Yani "erkekten kadına giden yön" haritanın her yerinde aynı. **Denedim.** Sekiz kelimelik küçük bir metin kurdum: "kral tahtta oturdu", "kraliçe elbise dikti", "erkek sakal bıraktı", "kadın işe gitti" gibi. Haritayı 20 farklı başlangıçtan çizdirdim (kelime başına 8 sayı). Her haritada kral'ın yerinden erkek'i çıkarıp kadın'ı ekledim ve vardığım noktaya **en yakın kelimeye** baktım. Sonuç 20 denemenin 9'unda **kraliçe**, 11'inde **prenses** çıktı. Yön her seferinde doğru: saraylı ve kadın. İkisini ayıramadı, çünkü benim cümlelerimde kraliçe ile prenses hep aynı yerlerde geçiyordu.
 
 **Hile nerede?** Büyük haritalarda bu hesabın ham cevabı çoğu zaman kraliçe değil, **"kral"ın kendisi** oluyor. Gösterilerde soruda geçen üç kelime cevaptan elenir. Yön fikri gerçek, ama anlatıldığı kadar kusursuz değil.
 
@@ -150,7 +150,7 @@ Aynı mekanizmanın kötü yanı da var: harita metindeki **önyargıyı** da ö
 
 ### Tek adres neden yetmiyor?
 
-**Deney.** Türkçede "yüz" hem sayı hem surat. Metnime ikisini de koydum: "yüz lira ödedi" ve "yüz sabunla yıkandı". Tabloda tek satır olduğu için **tek bir yeri** olmak zorunda. Nereye düştü?
+**Deney.** Türkçede "yüz" hem sayı hem surat. Örnek 2'deki metne ikisini de koymuştum: "yüz lira ödedi" ve "yüz sabunla yıkandı". Tabloda tek satır olduğu için **tek bir yeri** olmak zorunda. Eğitim bitince iki şeye baktım: "yüz" sayılara (iki, beş, on) ne kadar benziyor, organlara (el, kulak, burun) ne kadar? Nereye düştü?
 
 ![Yüz kelimesi sayılara 0,79, organlara 0,74 benziyor. İki kelimesi ise organlara yalnız 0,25 benziyor](yazilar/img/emb-yuz.svg)
 

@@ -29,7 +29,11 @@ RNN sırayı bedavaya biliyordu, çünkü kelimeleri tek tek okuyordu. Attention
 
 Küçük bir attention katmanında "kedi kovaladı köpek" ile tersini denedim: her kelimenin çıktısı iki cümlede **birebir aynıydı.**
 
-**Deney.** Bunun neye mal olduğunu görmek için basit bir görev kurdum. Ağ 16 kelime okuyor, sonda tek soru var: **"3 kelime önceki neydi?"** Sekiz çeşit kelime var, yani rastgele tahmin %12,5.
+**Deney.** Bunun neye mal olduğunu görmek için basit bir görev kurdum. Yazının geri kalanındaki deneyler de hep bu görev:
+
+- **Ağa verdiğim:** sekiz çeşit kelimeden rastgele dizilmiş 16 kelime: … su, **taş**, gül, kum, **?**
+- **Ondan istediğim:** sondan geriye sayıp **3 kelime öncekini** söylemesi (burada "taş")
+- **Başarı ölçüsü:** yeni dizilerde doğru bilme oranı. Rastgele atan %12,5 tutturur
 
 Sıra bilgisi verilmeyen ağ **%27'de** kaldı. Rastgeleden biraz iyi, çünkü en azından cümlede hangi kelimelerin çok geçtiğini sayabiliyor. Ama hangisinin 3 önce geldiğini bilemiyor.
 
@@ -118,7 +122,7 @@ Pay %41'de kaldı, komşular da %23-24 alıyor. Tek ok bu kadar keskin olabiliyo
 
 ### Öğrendiğini metnin sonunda da biliyor mu?
 
-**Deney.** RoPE'nin asıl iddiası bu. Dört ağı aynı görevle eğittim: sıra bilgisi olmayan, öğrenilen tablolu, sinüslü ve RoPE'li. Eğitimde soru hep metnin **ilk 48 kelimesinin** içindeydi. Sonra 16 kelimelik pencereyi hiç görmedikleri yerlere kaydırdım:
+**Deney.** RoPE'nin asıl iddiası bu. Dört ağı aynı "3 kelime önceki neydi?" göreviyle eğittim; tek farkları sırayı nasıl öğrendikleri: hiç bilmeyen, öğrenilen tablolu, sinüslü ve RoPE'li. 16 kelimelik parçalar eğitimde hep uzun bir metnin **ilk 48 kelimesinden** geliyordu. Sınavda aynı soruyu metnin daha ilerisinden kesilen parçalarla sordum, yani kelimelerin sıra numarası ağın hiç görmediği kadar büyüktü:
 
 ![Sıra tablosu ilk 48 kelimede yüzde 100, dışında yüzde 16-37. Sinüs uzaklaştıkça yüzde 55'e iniyor. RoPE her yerde yüzde 100](yazilar/img/rope-yer.svg)
 

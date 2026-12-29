@@ -87,7 +87,7 @@ $$(4; 0)·(1; 0) = 4·1 + 0·0 = 4 ;; (4; 0)·(0; 1) = 4·0 + 0·1 = 0$$
 
 Soldaki uyuyor, sağdaki ilgisiz.
 
-**Neden √d'ye bölüyoruz?** Kart uzadıkça toplanan çarpım sayısı artar ve puanlar büyür. Büyük puanlar da softmax'ı tek kelimeye **kilitler.** Rastgele kartlarla ölçtüm:
+**Neden √d'ye bölüyoruz?** Kart uzadıkça toplanan çarpım sayısı artar ve puanlar büyür. Büyük puanlar da softmax'ı tek kelimeye **kilitler.** **Deney.** Burada eğitim yok. Bir Q ve sekiz K kartını rastgele sayılarla doldurdum, puanları softmax'tan geçirdim ve bunu 4.000 kez tekrarladım. Dikkatin %99'dan fazlası **tek bir** karta gittiyse "kilitlendi" saydım:
 
 ![Kart boyu 4 iken denemelerin yüzde 1'inde, 64'te 36'sında, 256'da 64'ünde, 1024'te 81'inde dikkat tek kelimeye kilitleniyor](yazilar/img/qkv-kok.svg)
 
@@ -173,7 +173,13 @@ Tek adımda "o" iki şey öğrendi: **canlı ara** (birinci sayı arttı), **iç
 
 ### Gerçekten üçü de gerekli mi?
 
-**Deney.** Üç tablo yerine iki ya da bir tablo yetse daha hafif olurdu. Denemek için bir masa oyunu kurdum. 40 isim var ve **herkes belirli bir arkadaşının ne yediğini merak ediyor:** Ali Ayşe'yi, Ayşe Can'ı… Masada 8 kişi, 8 çeşit yemek var. Ağ, "Ali" denince Ayşe'nin yemeğini bulmalı:
+**Deney.** Üç tablo yerine iki ya da bir tablo yetse daha hafif olurdu. Denemek için bir masa oyunu kurdum. 40 isim var ve **herkes belirli bir arkadaşının ne yediğini merak ediyor:** Ali Ayşe'yi, Ayşe Can'ı…
+
+- **Ağa verdiğim:** 8 kişilik rastgele bir masa: kim ne yiyor? Bir de soran kişinin adı, mesela Ali
+- **Ondan istediğim:** Ali'nin merak ettiği kişiyi (Ayşe) masada bulup onun yemeğini söylemesi. Kimin kimi merak ettiğini ona söylemiyorum, yanıldıkça kendisi çıkarıyor
+- **Başarı ölçüsü:** yeni masalarda doğru bilme oranı. 8 çeşit yemek var, rastgele atan %12,5 tutturur
+
+Aynı ağı dört kez kurdum: bir kez üç tablo ayrı, sonra bazı tablolar ortak:
 
 ![Üç tablo ayrıyken yüzde 100. K ile V aynıyken geniş kartta 100, dar kartta 83. Q ile K aynıyken yüzde 39](yazilar/img/qkv-ortak.svg)
 

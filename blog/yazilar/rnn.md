@@ -147,7 +147,7 @@ $$\frac{∂L}{∂W_{hh}} = Σ_t δ_t·h_{t-1} = 0,105 + 0,128 = +0,233$$
 
 Sonuç artı: "$W_{hh}$ büyürse hata da büyür". O hâlde $W_{hh}$ **küçülmeli.** Gözle gördüğümüz sorunu ağ bu sayıyla gördü.
 
-**5. Sonuç.** Bu adımı dört yorumla 100 kez tekrarladı:
+**5. Sonuç.** Ağa dört yorum ve doğru cevapları gösterildi: "kötü ama harika" ve "harika ama harika" olumlu, "harika ama kötü" ve "kötü ama kötü" olumsuz. Dördünü okuyup ağırlıklarını bir kez düzeltmesine **bir tur** diyoruz. 100 tur sonra:
 
 | | Önce | 100 tur sonra |
 |---|---|---|
@@ -193,11 +193,15 @@ Aynı kural, iki zıt sonuç: birinde ağ **unutmayı**, ötekinde **hatırlamay
 
 "Kim uyudu?" sorusunun cevabı en başta.
 
-**Deney.** Aynı "kedi mi, köpek mi?" görevinde araya giderek daha çok **boş kelime** koydum. Boş, çünkü yalnızca mesafenin etkisini görmek istiyorum:
+**Deney.** Örnek 2'deki görevi uzatıyorum: baştaki hayvanla sondaki sorunun arasına giderek daha çok **boş kelime** giriyor. Boş, çünkü yalnızca mesafenin etkisini görmek istiyorum.
+
+- **Ağa verdiğim:** ilk kelimesi kedi ya da köpek, gerisi boş olan cümleler
+- **Ondan istediğim:** sonda, baştaki hayvanı hatırlayıp eşini söylemesi: başta kedi varsa "köpek", köpek varsa "kedi"
+- **Başarı ölçüsü:** doğru cevaba verdiği olasılık. %50 yazı tura, %100 tam emin
 
 ![3, 10, 15 ve 20 kelimelik cümleler: hepsi kedi ile başlıyor, ardından boş kelimeler geliyor, sonda soru var](yazilar/img/rnn-uzat.svg)
 
-Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan yeni bir ağı 1.500 tur eğittim. %50 yazı tura demek:
+Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1.500 tur eğittim. Aşağıda her çizgi bir cümle uzunluğu; yükseliyorsa ağ öğreniyor, %50'de yatıyorsa öğrenemiyor:
 
 ![10 ve 15 kelimede ağ öğreniyor, 20 kelimede 1500 tur boyunca yüzde 50'de kalıyor](yazilar/img/rnn-uzunluk.svg)
 

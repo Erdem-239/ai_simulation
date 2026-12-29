@@ -157,7 +157,7 @@ $$yeni\ v = 0 − 0,5·2 = −1$$
 
 ReLU'nun yaptığı bu: **bazı nöronlar bazı durumlarda susuyor, böylece ağ bir şeyi düzeltirken ötekini bozmuyor.** Işık anahtarları gibi düşün. Bütün lambalar tek anahtara bağlıysa mutfağı söndürürken salonu da karartırsın. (Sigmoid ve tanh tam susturmaz. Ama düz olmadıkları için onlar da iki ucu farklı miktarda oynatabilir.)
 
-**Peki şansa mı bağlı?** "Belki kötü bir başlangıç seçtin" diyebilirsin. O yüzden bu kez **bütün** ağırlıkları serbest bırakıp sekiz nöronlu ağları 20 farklı rastgele başlangıçtan eğittim:
+**Peki şansa mı bağlı?** "Belki kötü bir başlangıç seçtin" diyebilirsin. O yüzden bu kez **bütün** ağırlıkları serbest bıraktım. Sekiz nöronlu ağlara yine aynı dört satırı (iki düğmenin dört hâli) gösterdim ve 20 farklı rastgele başlangıçtan 2.000'er tur eğittim. Dört satırın **dördünü de** doğru bilen ağı "çözdü" sayıyorum:
 
 | Ağ | 20 denemede |
 |---|---|
@@ -183,7 +183,7 @@ XOR'u üç büküm de çözdü. O zaman hangisini seçtiğimiz önemsiz mi? Bu k
 
 Sigmoid ve tanh uçlarda düzleştiği için z büyüdükçe eğim eriyor. Sigmoid en iyi durumda bile uyarının ancak **dörtte birini** geçiriyor. On katmanda bu dörtte birler çarpılınca 0,25¹⁰ ≈ **milyonda bir** kalıyor.
 
-Hesapta ağırlıklar da var, o yüzden gerçek ağlarda da ölçtüm:
+Bu hesapta ağırlıklar yok, o yüzden bir de gerçek ağda ölçtüm. Katman başına 32 nöronlu, henüz eğitilmemiş ağlar kurdum, bir hata verip onu sondan başa taşıdım. Baktığım sayı, **ilk katmana varan uyarının son katmandakine oranı**: 1 ise yolda hiç kısılmamış, 0'a yakınsa sönmüş (20 denemenin ortancası):
 
 ![İlk katmana ulaşan uyarı: ReLU'da 20 katmanda 0,86, tanh'ta 0,2, sigmoid'de trilyonda birden az](yazilar/img/akt-sonme.svg)
 
@@ -191,7 +191,13 @@ Hesapta ağırlıklar da var, o yüzden gerçek ağlarda da ölçtüm:
 
 Bu, [RNN yazısındaki](#/rnn) **kaybolan gradyan**ın ta kendisi. Orada uyarı kelimeden kelimeye sönüyordu, burada katmandan katmana.
 
-**Peki tam kaçıncı katmanda?** Ağlara basit bir görev verdim: bir nokta çemberin içinde mi, dışında mı? Görev bilerek kolay, çünkü zorlanmanın görevden değil derinlikten geldiğini görmek istiyorum. Her derinliği 5 farklı başlangıçtan eğittim:
+**Peki tam kaçıncı katmanda?** Bunun için ağları gerçekten eğittim.
+
+- **Ağa verdiğim:** kâğıda rastgele serpilmiş 200 noktanın yeri (sağa kaç, yukarı kaç)
+- **Ondan istediğim:** nokta ortadaki çemberin içinde mi, dışında mı, onu söylemesi
+- **Başarı ölçüsü:** 200 noktanın %95'inden fazlasını doğru bilen ağa "öğrendi" diyorum
+
+Görev bilerek kolay, çünkü zorlanmanın görevden değil **derinlikten** geldiğini görmek istiyorum. Değişen iki şey var: katman sayısı ve büküm. Her birini 5 farklı başlangıçtan 1.000'er tur eğittim. Şekildeki sayı, 5 denemenin kaçının öğrendiği:
 
 ![Sigmoid 4 katmana kadar 5'te 5, 6 katmanda 2, 8 ve sonrasında 0. Tanh 15 katmana kadar 5'te 5, 20'de 1. ReLU hepsinde 5'te 5](yazilar/img/akt-derin.svg)
 
@@ -201,7 +207,7 @@ Bu, [RNN yazısındaki](#/rnn) **kaybolan gradyan**ın ta kendisi. Orada uyarı 
 
 **ReLU kusursuz mu?** Hayır. Örnek 2'de işimize yarayan susma özelliğinin bir bedeli var. Bir nöron **bütün** örneklerde susarsa eğimi de hep 0 olur. Uyarı almadığı için de **bir daha uyanamaz.** Buna ölü nöron deniyor.
 
-Öğrenme adımını büyüttükçe ne olduğuna baktım, çünkü büyük adım nöronu tek hamlede eksi tarafa fırlatabilir:
+**Deney.** Öğrenme adımı, ağın her hatadan sonra ağırlıklarını ne kadar oynattığı. Adım büyükse nöron tek hamlede eksi tarafa fırlayabilir. Aynı çember görevini, iki ara katmanlı (64'er nöron) bir ReLU ağına üç ayrı adımla öğrettim. Sonra **200 noktanın hiçbirinde** açılmayan nöronları saydım:
 
 | Öğrenme adımı | Ölü nöron, 1. katman | Ölü nöron, 2. katman | Doğruluk |
 |---|---|---|---|

@@ -21,7 +21,7 @@
   ],
   "summary": "Araya küçük bir büküm koymazsan yüz katman tek katman eder. Yanlış bükümü seçersen ağ 8. katmanda pes ediyor.",
   "kapak": "mini-akt-cozdu",
-  "dk": 12
+  "dk": 13
  },
  {
   "slug": "lstm",
@@ -57,7 +57,7 @@
   ],
   "summary": "Ezberleyen garson ile adisyona bakan garson aynı masada. Sonra \"Attention Is All You Need\" ezberleyeni tamamen işten çıkarıyor: neyi attı, neyi korudu?",
   "kapak": "mini-att-cozdu",
-  "dk": 13
+  "dk": 14
  },
  {
   "slug": "qkv",
@@ -81,7 +81,7 @@
   ],
   "summary": "Kelimelere numara vermek yerine onları döndürmek: hiç görmediği 2.000. konumda bile %100. Peki numarası nerede bitiyor?",
   "kapak": "mini-rope-don",
-  "dk": 9
+  "dk": 10
  },
  {
   "slug": "e-sayisi",
