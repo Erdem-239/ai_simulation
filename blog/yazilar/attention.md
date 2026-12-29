@@ -100,6 +100,10 @@ Hesap hep aynı, değişen **kimin kime bakabildiği:**
 
 Puanın hesabı da iki türlü: **additive** (Bahdanau; küçük bir ağla) ve **dot-product** (Luong ve Transformer; çarpıp toplayarak). İkincisi yaygınlaştı, çünkü ekran kartında çok daha hızlı.
 
+**Gerçek mimaride nasıl görünüyor?** Aşağıdaki tur, GPT-2'nin attention bölümünü adım adım geziyor. Üstte mimarinin neresinde olduğumuz, altta o an yapılan hesap var:
+
+{{video ../blog/yazilar/video/attention-tur-kare.mp4 ../blog/yazilar/video/attention-tur-kare.jpg 51 saniye, sessiz. Boyutlar GPT-2'nin, ağırlıklar örnek. Durdurup gezmek için: [Multi-Head turu](../yapay-zeka/harita/matris-animasyon.html#mh)}}
+
 ### Örnek 1: Can'ın hesabı ne kadar?
 
 **Görev.** Fiyatlar 80, 200, 300, 120 lira. Puanlar 0, 1, 4, 0 olsun. Ayşe 1 aldı diyelim, çünkü adı Can'ınkine biraz daha yakın bulundu.
