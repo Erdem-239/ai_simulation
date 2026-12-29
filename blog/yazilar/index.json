@@ -145,13 +145,13 @@
  },
  {
   "slug": "rlhf-ve-dpo",
-  "title": "RLHF dil modellerini neden yağcı yapabiliyor?",
+  "title": "Yapay zekâ neden sana hep hak veriyor?",
   "date": "2026-12-29",
   "tags": [
    "yapay zekâ",
    "dil modeli"
   ],
-  "summary": "Doğruyu bilen hakem oranı %29'un altına inince aynı eğitim modeli dürüstten yağcıya çeviriyor. Mekanizmayı adım adım açıyoruz.",
+  "summary": "Doğruyu bilse de sana katılıyor. Bunu insan beğenisiyle eğitilirken (RLHF) öğreniyor; tam ne zaman başladığını küçük bir benzetimle hesaplıyoruz.",
   "kapak": "mini-yag-yuz",
   "dk": 8
  },
