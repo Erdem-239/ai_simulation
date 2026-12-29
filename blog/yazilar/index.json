@@ -36,6 +36,18 @@
   "dk": 13
  },
  {
+  "slug": "embedding",
+  "title": "Embedding: dil modelleri kelimeleri neden bir haritaya koyuyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "\"Kedi\" hangi sayı olmalı? Kelimeler kendiliğinden gruplara ayrılıyor, ağ hiç görmediği cümleyi tahmin ediyor, \"yüz\" ise iki anlamın ortasında kalıyor.",
+  "kapak": "mini-emb-harita",
+  "dk": 10
+ },
+ {
   "slug": "attention",
   "title": "Attention, dil modellerini ezberlemekten nasıl kurtardı?",
   "date": "2026-12-29",
