@@ -36,7 +36,7 @@
 
 ### Modeller neden ezberlemek zorundaydı?
 
-**O günkü düzen.** 2014'te sinir ağıyla çeviri iki LSTM ile yapılıyordu. Bu düzenin adı **encoder-decoder:**
+**O günkü düzen.** 2014'te sinir ağıyla çeviri iki LSTM ile yapılıyordu. Bu düzenin adı [encoder-decoder](#/encoder-decoder):
 
 - **Encoder** (okuyan): Türkçe cümleyi kelime kelime okur, sonunda defterini **tek bir özete** çevirir.
 - **Decoder** (yazan): yalnızca o özete bakıp İngilizce cümleyi kelime kelime yazar.
