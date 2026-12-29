@@ -95,7 +95,7 @@ Başarı %36'dan **%90'a** çıktı ve toplam iş yalnızca %5 arttı. Asıl şa
 
 ![Düz konuşmada 100 çağrıda 1,5 milyon kelime okunuyor, araya özet girince 350 bin](yazilar/img/har-baglam.svg)
 
-**Çare.** Konuşma 6.000 kelimeye varınca onu 1.000 kelimelik bir **özete** sıkıştırmak: 100 çağrıda 1,5 milyon yerine 350 bin. Bedeli de belli, özetin dışında kalan ayrıntı kayboluyor. Neyin özete gireceği iyi bir harness'ı kötüsünden ayıran kararlardan.
+**Çare.** Konuşma 6.000 kelimeye varınca onu 1.000 kelimelik bir **özete** sıkıştırmak: 100 çağrıda 1,5 milyon yerine 350 bin. (Özeti çıkarırken yapılan okumalar hariç; onlarla yaklaşık 380 bin.) Bedeli de belli, özetin dışında kalan ayrıntı kayboluyor. Neyin özete gireceği iyi bir harness'ı kötüsünden ayıran kararlardan.
 
 ### Gerçek sınavlarda ne kadar fark ediyor?
 
