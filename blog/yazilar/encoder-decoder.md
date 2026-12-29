@@ -62,6 +62,10 @@ $$özet = encoder(x_1, x_2, …, x_n) ;; y_t = decoder(özet, y_{t-1})$$
 
 Burada $x$'ler okunan kelimeler, $y$'ler yazılanlar. Özet ayrı bir şey değil: encoder'ın son kelimeden sonraki **defteri ve notu.** Decoder aynı defterle işe başlıyor. $y_{t-1}$ ise decoder'ın bir önce yazdığı kelime; onu görmezse nerede kaldığını bilemez.
 
+**Aynısını toplama yaparken izle.** Sitedeki 3B gezintiden bir kayıt. Tarif yerine bir soru var: **7 + 5.** Encoder soruyu parça parça okuyor, özet ortadan geçiyor, decoder "1", "2" ve bitiş işaretini yazıyor:
+
+{{video ../blog/yazilar/video/encoder-decoder.mp4 ../blog/yazilar/video/encoder-decoder.jpg 27 saniye, sessiz. Kendin döndürüp gezmek için: [Seq2Seq 3B mimari](../yapay-zeka/harita/s2s-3b.html)}}
+
 **Nasıl öğreniyor?** İki ağ **birlikte** eğitiliyor. Decoder yanlış yazınca uyarı özetten geçip encoder'a kadar geri gidiyor. Encoder neyi özete koyacağını böyle öğreniyor; ona "şunu sakla" diyen kimse yok.
 
 ### Örnek 1: üç dönüş tek sayıya sığar mı?
