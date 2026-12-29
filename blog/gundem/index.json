@@ -1,5 +1,122 @@
 [
  {
+  "date": "2026-12-29",
+  "title": "OpenAI, süper zekâ çağında insan kontrolünü koruma planını açıkladı",
+  "note": "AI araştırmasının insan yönlendirmesinde kalmasını sağlamak, güvenli gelişim için kritik bir strateji.",
+  "url": "https://openai.com/index/preserving-human-understanding",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "OpenAI, süper zekâ çağında insan kontrolünü korumak için AI araştırmalarını insan yönlendirmesi altında tutma planını açıkladı ve tam özyinelemeli kendini geliştirmeyi hedeflemediğini belirtti."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Anthropic mühendisi, Claude Desktop’a trojan yerleştirildiğini doğruladı",
+  "note": "Ürün güvenliği ve tedarik zinciri riskleri, AI yazılımlarının güvenilirliğini sorgulatıyor.",
+  "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ],
+  "p": 9.0,
+  "ozet": "Anthropic mühendislerinden biri, Claude Desktop uygulamasına bir trojan yerleştirildiğini doğruladı; bu durum güvenlik riskleri oluşturuyor."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "TelegramMessenger/TinyASR: Hafif Otomatik Konuşma Tanıma Modeli",
+  "note": "Düşük kaynak tüketimiyle gerçek‑zamanlı ses tanıma, mobil ve kenar cihazlarda yaygınlaşabilir.",
+  "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+  "source": "HF trend model",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "TelegramMessenger/TinyASR, hafif bir otomatik konuşma tanıma modeli olarak tanıtıldı; düşük kaynak tüketimiyle ses metni dönüşümü sağlıyor."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "MinervaE: Açık‑Kaynak Çok Dilli MoE Modeli İki Pivot Dil ile Eğitildi",
+  "note": "Düşük kaynaklı dillerde yüksek performans, küresel AI erişimini genişletecek.",
+  "url": "https://huggingface.co/papers/2612.27322",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araç"
+  ],
+  "p": 8.0,
+  "ozet": "MinervaE, iki pivot dil kullanılarak eğitilen açık kaynak çok dilli MoE (Mixture of Experts) modeli; çok dilli LLM araştırmalarına katkı sağlıyor."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Claude Desktop gizli cihaz kontrolü kullanıcı bilgisayarında çalıştı mı?",
+  "note": "Gizli izleme riskleri, kullanıcı güvenliği ve gizliliği açısından önemli bir uyarı.",
+  "url": "https://github.com/LayoutXML/Umber-Finch-check",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "araç"
+  ],
+  "p": 8.0,
+  "ozet": "Claude Desktop'ın gizli cihaz kontrolünün kullanıcı bilgisayarında çalışıp çalışmadığını kontrol etmek için bir yöntem sunuldu."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "neuphonic/neutts-mini-1: Küçük Boyutta Metin‑Ses Dönüştürücü",
+  "note": "Miniaturizasyon, sesli asistanlar ve IoT cihazları için yüksek kalite ses üretimini mümkün kılıyor.",
+  "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+  "source": "HF trend model",
+  "tags": [
+   "ses-görüntü",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "neuphonic/neutts-mini-1, küçük boyutta bir metin‑ses dönüştürücü model olarak tanıtıldı; düşük hesaplama gereksinimiyle ses üretimi yapıyor."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Basil 1B: Matematik ve Kodlama İçin Kaynak‑Verimli Diffusion Dil Modeli",
+  "note": "Düşük maliyetli büyük ölçekli akıl yürütme modelleri, araştırma ve endüstri için yeni bir yol açıyor.",
+  "url": "https://huggingface.co/papers/2612.37545",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Basil 1B, bir milyar parametreli bir diffusion dil modeli; matematik, kod ve bilimsel sorulara yanıt vermek için 89 milyar token ve 1.500 H200 GPU‑saatlik bir eğitim süreci kullanıldı."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "Geoffrey Hinton, açık ağırlıkların yasaklanmasını istiyor",
+  "note": "Açık model politikaları, güvenlik ve rekabet dengesi açısından tartışma yaratıyor.",
+  "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+  "source": "Hacker News",
+  "tags": [
+   "açık-model",
+   "güvenlik"
+  ],
+  "p": 8.0,
+  "ozet": "Geoffrey Hinton, açık ağırlıkların (open weights) yasaklanmasını talep ediyor; bu, AI güvenliği ve kontrolü açısından tartışma yaratıyor."
+ },
+ {
+  "date": "2026-12-29",
+  "title": "NumericBridge: GPU‑NPU Geçişinde Sayısal Tutarsızlıkları Azaltma",
+  "note": "Donanım platformları arası model taşınabilirliği, büyük ölçekli AI dağıtımını kolaylaştırıyor.",
+  "url": "https://huggingface.co/papers/2612.41334",
+  "source": "HF günün makalesi",
+  "tags": [
+   "donanım",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "NumericBridge, GPU ve NPU platformları arasında büyük dil modellerinin geçişinde ortaya çıkan sayısal tutarsızlıkları azaltmak için bir çözüm sunuyor; altyapı mühendislerinin hata ayıklama süresini kısaltıyor."
+ },
+ {
   "date": "2026-12-28",
   "title": "NVIDIA Nemotron Dory2.0‑4B GGUF Modeli Yayınlandı",
   "note": "4 B parametreli açık‑kaynak model, düşük bellekli ortamlarda yüksek performans sağlıyor.",
@@ -3820,119 +3937,5 @@
   ],
   "mail": true,
   "ozet": "DeepSeek‑V4.1‑Flash 748 M parametreli model, tek bir RTX 4090 ve AMD EPYC 9534 CPU üzerinde çalıştırıldı; 6.862 token'ı 91.6 saniyede üreterek 78.8 token/s ortalama hız sağladı."
- },
- {
-  "date": "2026-12-04",
-  "title": "OpenAI Alignment Ölçüm Yöntemleri Açıklandı",
-  "note": "Model güvenliği ve etik davranışı izlemek için yeni değerlendirme çerçevesi",
-  "url": "https://openai.com/index/how-we-measure-alignment",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "OpenAI, model hizalanmasını ölçmek için statik değerlendirmeler, üretim izleme ve adversarial denetim gibi üç yöntemi tanıttı; her birinin güçlü ve sınırlı yönleri bulunuyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "Seoul World Model 2: Gerçek Şehir Simülasyonu",
-  "note": "Şehir ölçeğinde ajan‑tabanlı senaryolar, politika ve planlama araştırmalarını destekliyor",
-  "url": "https://huggingface.co/papers/2612.05086",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "bilim"
-  ],
-  "mail": true,
-  "ozet": "Seoul World Model 2, sokak seviyesinden havadan izleme ve doğal dil sorgularına dayalı kararlar alabilen bir şehir simülasyonu sunarak önceki SWM1'in sınırlamalarını aşmayı hedefliyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "Amazon-FMR/Ergo: Yeni Metin Üretim Trend Modeli",
-  "note": "Yüksek indirme ve beğeni sayısı, üretken AI’da yeni bir referans",
-  "url": "https://huggingface.co/Amazon-FMR/Ergo",
-  "source": "HF trend model",
-  "tags": [
-   "model"
-  ],
-  "mail": true,
-  "ozet": "Amazon‑Ergo, 1.1 trilyon parametreli bir MoE model olup 55 M aktif parametre ve 1 M token bağlam penceresiyle yüksek hızda (400+ token/sn) ve düşük maliyetle kodlama ve ajan görevlerini yerine getiriyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "MiniMax‑M4: Açık‑Ağırlıklı Çok Modlu MoE Model",
-  "note": "Mixture‑of‑Experts mimarisi, ölçeklenebilir çoklu modalite sunuyor",
-  "url": "https://github.com/MiniMax-AI/MiniMax-M4",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "MiniMax‑M4, 2.74 trilyon toplam parametreli, 66 M aktif parametreli çok modlu MoE modeli; SSD tabanlı KV önbellekleme ve ölçek‑out‑then‑in stratejisiyle uzun‑horizon kodlama ve ajan görevlerinde rekabetçi performans sağlıyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "ChatGPT Plus’da Dots Özelliği Küresel Olarak Yaygınlaştı",
-  "note": "Kullanıcıların günlük görevlerini otomatikleştiren yeni asistan entegrasyonu",
-  "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-  "source": "openai.com",
-  "tags": [
-   "uygulama"
-  ],
-  "mail": true,
-  "ozet": "ChatGPT Plus kullanıcıları artık Dots özelliğine erişebiliyor; bu proaktif asistanlar görevleri otomatik halledebilir, fiyat takibi, randevu düzenleme ve iş geliştirme gibi alanlarda kullanıcıya önceden öneriler sunar."
- },
- {
-  "date": "2026-12-04",
-  "title": "GameStation: Uzun‑Horizon Multimodal Ajan Benchmark’ı",
-  "note": "Oyun ortamlarında ajanların çok modal yeteneklerini ölçen yeni test seti",
-  "url": "https://huggingface.co/papers/2612.05164",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "ses-görüntü"
-  ],
-  "mail": true,
-  "ozet": "GameStation, çok modlu büyük dil modellerini uzun‑horizon video oyun görevlerinde değerlendirmek için 130 görev ve 9 oyun içeren bir benchmark ve GSH adlı genişletilebilir yürütme çerçevesi sunuyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "Qwen4‑35B‑A3B: Görüntü‑Metin‑Metin Modeli Trend",
-  "note": "Multimodal yetenekleriyle çoklu görevlerde yüksek performans gösteriyor",
-  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "mail": true,
-  "ozet": "Qwen4‑35B‑A3B, 57 M parametreli bir görüntü‑metin‑metin modeli; çok‑token tahmin modülü güncellenerek üretim hızı artırıldı ve Qwen Cloud üzerinden yönetilen API hizmeti sağlanıyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "Post‑Kuantum WireGuard v2 ve AI Keşifleri Duyuruldu",
-  "note": "Güvenli ağ protokolleri ve AI araştırmalarındaki son gelişmeler bir arada",
-  "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "mail": true,
-  "oz_yok": true
- },
- {
-  "date": "2026-12-04",
-  "title": "Intentful Dots ile Büyüme İçin Zaman Kazanma",
-  "note": "Küçük işletmelerde görev otomasyonu ve öneri sistemi olarak kullanılabilir",
-  "url": "https://openai.com/business/customer-stories/intentful-dots",
-  "source": "openai.com",
-  "tags": [
-   "uygulama"
-  ],
-  "mail": true,
-  "ozet": "Intentful Dots, kurucu Marina Petrova'ya araştırma, teklif hazırlama ve kritik mesajları önceden tespit etme gibi görevlerde yardımcı olarak zaman kazandırıyor ve iş büyümesini destekliyor."
  }
 ]
