@@ -55,7 +55,7 @@ Ekrandan hemen gidiyor. Şirketin sisteminden gitmesi ise zaman alıyor:
 | **ChatGPT** | evet, kapatabilirsin | 30 gün içinde | güvenlik, yasal zorunluluk, kimliği ayrılmış eğitim verisi |
 | **Claude** | evet, kapatabilirsin | 30 gün içinde | eğitime izin verdiysen kimliği ayrılmış kopya 5 yıla kadar; güvenlik için işaretlenenler |
 | **Gemini** | ayarına bağlı | geçmişten hemen | insan incelediyse **3 yıla kadar**, sen silsen bile |
-| **Copilot** | kapatabilirsin | silinebiliyor | silmezsen varsayılan 18 ay |
+| **Copilot** | kapatabilirsin | silinebiliyor | silmezsen varsayılan 18 ay; kural ihlali şüphesinde insan incelemesi kapatılamıyor |
 
 (Aralık 2026'daki hâli. Bu sayfalar yılda birkaç kez değişiyor.)
 
