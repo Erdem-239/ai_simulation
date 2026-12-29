@@ -185,6 +185,10 @@ Makaledeki ünlü çizimde her kutunun üstünde küçük bir **"Add & Norm"** y
 
 Her katmanda iki ekleme var. [Attention](#/attention) öteki kelimelerden topladığını ekliyor, **FFN** (her kelimeyi tek başına işleyen küçük ağ) kendi bulduğunu ekliyor. İkisi de kelimenin sayılarını silmiyor.
 
+Gerçek boyutlarda adım adım izle. Üstte mimarinin neresinde olduğumuz, altta o an yapılan hesap var:
+
+{{video ../blog/yazilar/video/residual-tur-kare.mp4 ../blog/yazilar/video/residual-tur-kare.jpg 39 saniye, sessiz. Boyutlar GPT-2'nin, ağırlıklar örnek; sondaki sonuç Örnek 2'den. Durdurup gezmek için: [GPT-2 turu](../yapay-zeka/harita/matris-animasyon.html)}}
+
 Bu yüzden Transformer'ı şöyle de okuyabilirsin: her kelimenin **bir satırı** var, katmanlar sırayla o satıra not düşüyor. Kelimenin [embedding](#/embedding)'i en başta yazılan ilk not. Kaynaklarda bu ana yola **residual stream** deniyor.
 
 Boyların hep aynı kalması da buradan geliyor. Toplayabilmek için $x$ ile $F(x)$ aynı uzunlukta olmalı; ilk Transformer'da bu yüzden her şey **512** sayı.
