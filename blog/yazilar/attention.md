@@ -132,9 +132,13 @@ Kural önceki yazılardakiyle aynı: fark artıysa puanı düşür, eksiyse yük
 
 Bir turda %58, 10 turda **%93.** Başta hızlı, sonra yavaş; çünkü pay doğruya yaklaştıkça fark küçülüyor.
 
-**Gerçek bir ağda da böyle mi?** Burada puanları elle oynattık. Gerçek ağ puanı değil, **puanı üreten ağırlıkları** öğrenir; böylece hiç görmediği bir masada da doğru yere bakabilir. Denemek için 40 isim ve 8 yemekle rastgele masalar kurdum. Soru hep aynı: şu kişi ne istedi?
+**Gerçek bir ağda da böyle mi?** Burada puanları elle oynattık. Gerçek ağ puanı değil, **puanı üreten ağırlıkları** öğrenir; böylece hiç görmediği bir masada da doğru yere bakabilir. Bunu görmek için iki ağı aynı işte yarıştırdım.
 
-Aynı masaları LSTM'e ve yalnızca attention kullanan küçük bir ağa verdim, ikisini de 6.000 tur eğittim:
+- **Ağa verdiğim:** rastgele kurulmuş bir masa: "Ali çorba, Ayşe pizza, Can balık…". 40 isim ve 8 yemekten her seferinde yenisi kuruluyor, yani ezberlenecek sabit bir masa yok
+- **Ondan istediğim:** masadaki bir kişinin adı sorulunca ne istediğini söylemesi
+- **Başarı ölçüsü:** hiç görmediği masalarda doğru bilme oranı. 8 yemek olduğu için rastgele atan %12,5 tutturur
+
+Biri LSTM: siparişleri sırayla okuyup defterine sığdırıyor, soruyu en sonda duyuyor. Öteki yalnızca attention: siparişler yerinde duruyor, soru gelince bakıyor. İkisini de 6.000 tur eğittim ve masayı büyüttüm:
 
 ![2 siparişte LSTM yüzde 98, 4'te 72, 8'de 39, 16'da 27. Attention hepsinde yüzde 100](yazilar/img/att-deney.svg)
 
@@ -205,7 +209,7 @@ LSTM gidince ondan bedavaya gelen bir şey de gitti. Kendi masamızda deneyelim:
 
 > Can balık istedi. Ece salata istedi. Yok, Can **pizza** olsun dedi.
 
-Can'ın adı adisyonda iki kez geçiyor. Doğru cevap sonuncusu. Masaların yarısını böyle kurup yeniden eğittim:
+Can'ın adı adisyonda iki kez geçiyor. Doğru cevap sonuncusu. **Deney.** Masaların yarısında sorulan kişi fikrini değiştiriyor. Üç ağı bu masalarla yeniden eğittim, sonra yalnız fikir değiştirilen masalarda ne kadar doğru bildiklerine baktım:
 
 | Ağ | Fikir değişen masalarda doğru |
 |---|---|

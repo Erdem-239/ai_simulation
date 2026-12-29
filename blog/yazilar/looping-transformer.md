@@ -51,7 +51,13 @@ Dikkat et, her bakışta yaptığın iş **aynı:** elindeki ismi bul, yanındak
 
 ### Örnek: hiç görmediği zinciri çözebilir mi?
 
-**Deney.** Bunu ağda denedim. İki model kurdum, ikisi de en çok **4 halkalı** zincirlerle eğitildi:
+**Deney.** Bunu ağda denedim. Sekiz kişilik masalar kurdum; bazıları yemek söylüyor, bazıları başkasını gösteriyor:
+
+- **Ağa verdiğim:** "Ali: Ayşe'nin aynısından. Ayşe: Can'ın aynısından. Can: balık." gibi bir masa. Bu, 3 halkalı bir zincir
+- **Ondan istediğim:** "Ali ne yiyor?" diye sorulunca zinciri sonuna kadar izleyip "balık" demesi
+- **Başarı ölçüsü:** yeni masalarda doğru bilme oranı. 8 çeşit yemek var, rastgele atan %12,5 tutturur
+
+İki model kurdum, ikisi de en çok **4 halkalı** zincirlerle eğitildi:
 
 | Ağ | Nasıl kuruldu? |
 |---|---|

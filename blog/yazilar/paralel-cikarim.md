@@ -45,7 +45,7 @@ Peki model bir kelime yazarken ekran kartı ne yapıyor? Çoğunlukla **bekliyor
 
 ### 200 müşteriyle ne oluyor?
 
-**Deney.** Yedi kişi az. 200 hayalî istek ve 8 yerle de denedim, cevap uzunlukları gerçekteki gibi çok farklıydı:
+**Deney.** Yedi kişi az. Aynı lokantayı bilgisayarda 200 hayalî müşteri ve 8 yerle çalıştırdım. Her müşterinin cevabı başka uzunlukta; bir **adım**, oturan herkese birer kelime yazılması. Baktığım iki sayı var: 200 müşterinin hepsi kaç adımda bitti ve yerler ortalama ne kadar dolu kaldı:
 
 | Düzen | Adım | Yerlerin doluluğu |
 |---|---|---|

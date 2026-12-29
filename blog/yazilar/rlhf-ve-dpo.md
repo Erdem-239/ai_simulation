@@ -114,7 +114,12 @@ Yöntem aynı, veri aynı biçimde. Sonucu belirleyen, seçimi yapanların **o s
 
 ### Hakemi fazla dinleyince ne oluyor?
 
-**Deney.** Yağcılık daha genel bir derdin tek yüzü. Hakemin herhangi bir zaafı olsun, mesela uzun cevaba biraz fazla puan versin. Çok sayıda cevap üretip hakemin en beğendiğini seçtim:
+**Deney.** Yağcılık daha genel bir derdin tek yüzü. Hakemin herhangi bir zaafı olsun, mesela uzun cevaba biraz fazla puan versin. Bunu bir benzetimle kurdum; burada eğitilen bir ağ yok, yalnızca sayılar var:
+
+1. Her cevaba rastgele bir **kalite** ve rastgele bir **uzunluk** verdim.
+2. Hakem ikisini topluyor: kaliteyi de uzunluğu da beğeniyor.
+3. Gerçekte biraz uzunluk işe yarıyor, fazlası zarar veriyor. O yüzden **gerçek değerden** aşırı uzunluğun cezasını düştüm; hakem bu cezayı görmüyor.
+4. Her seferinde birkaç aday üretip **hakemin en beğendiğini** seçtim, sonra seçilenin gerçek değerine baktım. Aday sayısı arttıkça hakemi daha çok dinlemiş oluyoruz:
 
 ![Aday sayısı arttıkça hakemin puanı sürekli yükseliyor, gerçek değer 16 adayda en yükseğe çıkıp düşüyor](yazilar/img/yag-hakem.svg)
 

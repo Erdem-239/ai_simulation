@@ -144,7 +144,13 @@ Ağı rastgele listelerle 12.000 tur eğittim. Ona "armudu atla" ya da "yeni lis
 
 RNN'in zorlandığı tam olarak buydu: **boşta tutmak, önemlide yazmak.** Kapı kelimeye baktığı için ikisi aynı ağda yan yana durabiliyor.
 
-**Peki daha uzun listede?** Daha zor bir denemede 40 sayı okuttum, yalnızca ikisi işaretliydi ve sonda o ikisinin toplamı soruldu. RNN ile LSTM'e yaklaşık aynı sayıda ağırlık (1.250) verdim, ikisini de 10 farklı başlangıçtan eğittim:
+**Peki daha uzun listede?** İşi zorlaştırdım:
+
+- **Ağa verdiğim:** 40 sayılık bir liste. Yalnızca ikisi işaretli: 0,3 · 0,8 · **0,5** · 0,1 · … · **0,2** · 0,9
+- **Ondan istediğim:** sonda, işaretli iki sayının toplamını söylemesi (burada 0,7), öteki 38'ini atlaması
+- **Başarı ölçüsü:** hatası, listeye hiç bakmadan hep aynı cevabı vermekten açıkça küçükse "öğrendi"
+
+RNN ile LSTM'e yaklaşık aynı sayıda ağırlık (1.250) verdim ki yarış adil olsun, ikisini de 10 farklı başlangıçtan eğittim:
 
 - **LSTM:** 10 denemenin **10'unda** öğrendi.
 - **RNN: 0'ında.** Hatası, listeye hiç bakmadan hep aynı cevabı vermekle aynıydı.
@@ -173,7 +179,11 @@ RNN yazısındaki kuralın aynısı: sonuç artıysa küçült, eksiyse büyüt.
 
 İlk 100 turda "yeni liste"deki tut 0,64'ten 0,23'e düştü, 1.000 turda 0,016'ya, sonunda 0,001'e indi. **Unutmayı öğrenmek** işte bu: silmeyi değil, **ne zaman silineceğini** öğrenmek.
 
-**Unutma kapısı olmasaydı?** Kapıyı söküp 1997'deki hâliyle, bir de RNN ile denedim. Üçünün ağırlık sayısı birbirine yakın (22-25). Hepsini 8 kelimelik listelerle eğittim, sonra daha uzunlarını sordum:
+**Unutma kapısı olmasaydı?** Üç ağı aynı elma işinde yarıştırdım: bugünkü LSTM, silme kapısı sökülmüş LSTM (1997'deki hâli) ve RNN. Ağırlık sayıları birbirine yakın (22-25).
+
+- **Ağa verdiğim:** içinde ara ara "yeni liste" geçen alışveriş listeleri. Eğitimde hep 8 satırlık, sınavda 8, 40 ve 200 satırlık
+- **Ondan istediğim:** sonda, **son listede** kaç elma olduğunu söylemesi
+- **Başarı ölçüsü:** ortalama kaç elma şaştığı. 0 kusursuz demek
 
 ![8, 40 ve 200 kelimede ortalama hata. LSTM 0,1 ile 0,2 arasında, RNN 0,4'ten 0,8'e, 1997'deki LSTM 0,8'den 1,9'a](yazilar/img/lstm-uzun.svg)
 
@@ -185,7 +195,7 @@ Unutma kapısı olan ağ 200 kelimede bile elmanın **beşte biri** kadar şaş�
 
 LSTM uyarının sönmesini çözdü mü? **Kapı açıksa evet.** Peki ya eğitimin başında kapı yarı kapalıysa?
 
-**Birinci engel: kapı yarı açık başlarsa.** RNN'i takıldığı soruya geri götürdüm: "Başta kedi mi vardı, köpek mi?" Araya giderek daha çok boş kelime koydum ve tut kapısını farklı açıklıklardan başlattım, çünkü uyarının yolda ne kadar kısılacağını o belirliyor:
+**Birinci engel: kapı yarı açık başlarsa.** RNN'in takıldığı soruyu bu kez LSTM'e sordum: ilk kelime kedi ya da köpek, ardından boş kelimeler, sonda "başta hangisi vardı?" Değiştirdiğim tek şey tut kapısının eğitime ne kadar açık **başladığı**, çünkü uyarının yolda ne kadar kısılacağını o belirliyor. Şekildeki sayı, 1.500 turda öğrenemediği ilk cümle uzunluğu:
 
 ![Tut 0,50 ile başlayınca 13 kelimede, 0,73 ile 29'da, 0,88 ile 80-85 arasında takılıyor. 0,98 ile 300 kelimede hâlâ öğreniyor](yazilar/img/lstm-esik.svg)
 
