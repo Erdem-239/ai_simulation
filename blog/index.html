@@ -269,7 +269,7 @@ async function post(slug){const p=posts.find(x=>x.slug===slug);
 /* şekle dokununca büyüt: dar ekranda yazıları okunur boyda, yana kaydırarak */
 function buyut(i){const d=document.createElement('dialog');d.className='bk';d.setAttribute('aria-label',i.alt||'Şekil');d.innerHTML='<button type="button">Kapat</button>';const g=new Image;g.src=i.src;g.alt=i.alt;d.append(g);document.body.append(d);d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()};d.onclose=()=>d.remove();d.showModal()}
 /* içindekiler ağacı: az bölümlü yazıda alt başlıklarıyla */
-const agac=A=>{const h2=A.querySelectorAll('h2').length;return[...A.querySelectorAll(h2&&h2<7&&A.querySelectorAll('h3').length>h2*2?'h2,h3':'h2')]};
+const agac=A=>{const h2=A.querySelectorAll('h2').length;return[...A.querySelectorAll(h2&&h2<7&&A.querySelectorAll('h3').length>=h2*2?'h2,h3':'h2')]};
 /* okuma çizgisi ve soldaki içindekiler */
 let izb=0;function izle(){izb=0;const A=m.querySelector('.yp article'),c=document.getElementById('ilr');if(!A){c.style.transform='';return}const r=A.getBoundingClientRect(),o=Math.min(1,Math.max(0,(80-r.top)/Math.max(1,r.height-innerHeight+80)));c.style.transform='scaleX('+(scrollY<8?0:o)+')';let n=-1;agac(A).forEach((h,i)=>{if(h.getBoundingClientRect().top<150)n=i});m.querySelectorAll('.ic a').forEach((a,i)=>a.classList.toggle('on',i===n))}
 addEventListener('scroll',()=>{if(!izb)izb=requestAnimationFrame(izle)},{passive:true});
