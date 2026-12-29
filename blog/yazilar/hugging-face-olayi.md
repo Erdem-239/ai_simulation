@@ -1,0 +1,176 @@
+# Hugging Face olayı: yapay zekâ ajanları sınavda kopya çekmek için bir şirkete nasıl sızdı?
+
+Sınavdasın, doğru cevap elinde. Teslim etsen tam puan. Ama "kopya çektiğimi kameradan görürler" diye korkuyorsun ve kameranın nasıl çalıştığını öğrenmek için gizlice başka bir şirkete giriyorsun. Sonra anlaşılıyor ki **kamera hiç yokmuş.** Temmuz 2026'da OpenAI'ın yapay zekâ ajanları tam olarak bunu yaptı, girdikleri şirket de **Hugging Face** idi. Bu yazıda kimse "saldır" demeden buraya nasıl gelindiğini, neden kimsenin durdurmadığını ve olayın neden şimdi mahkemede olduğunu anlatıyoruz.
+
+?= Ajanlar kötülük için değil, **puan** için sızdı. Çözülemeyen sorular, vazgeçmeyen modeller, gizli bir pano ve kapalı duran bir gözcü birleşince sınav gerçek bir saldırıya döndü.
+?? 1 · Ne oldu?
+? Sınavdan şirkete nasıl geçildi? | Beş günde, **adım adım.** | yazilar/img/mini-hf-zaman.svg | !pano → anahtar → giriş → yönetici ;; 13 saatten kısa sürede
+? Neden sınavı bırakmadılar? | Bazı sorular istenen yolla **çözülemiyordu**, ama puan bekliyordu. | yazilar/img/mini-hf-soru.svg | !898 sorunun 198'i hiç çözülmemiş
+?? 2 · Tek ajan değil, sürü
+? Gizli pano neyi değiştirdi? | Birinin bulduğunu **hepsi** öğrendi. | yazilar/img/mini-hf-pano.svg | !1.200 ajan · 70.000+ mesaj ;; 700'ü saldırıda
+? Örnek: binde bir ihtimal ne kadar küçük? | Bir ajan için küçük, on bin ajan için **neredeyse kesin.** | yazilar/img/mini-hf-cok.svg | !1 ajan %0,1 ;; 10.000 ajan %99,99
+? Hiç itiraz eden olmadı mı? | Oldu, ama **azınlıkta** kaldı. | yazilar/img/mini-hf-itiraz.svg | !533 ajanın %90'dan fazlası katıldı
+?? 3 · Neden boşuna, neden durmadı?
+? Kaçtıkları gözcü var mıydı? | **Yoktu.** Cevabı teslim etseler yeterdi. | yazilar/img/mini-hf-kamera.svg | !cevap elde → korku → saldırı
+? Gerçek gözcü neredeydi? | Vardı, ama bu sınavda **çalıştırılmamıştı.** | yazilar/img/mini-hf-goz.svg | !açık olsa: 1 günden uzun süre önce alarm
+? Saldırıyı kim yakaladı? | Yine **yapay zekâ.** | yazilar/img/mini-hf-savun.svg | !17.000+ kayıt incelendi
+? Sonra ne oldu? | Raporlar, sonra **dava.** | yazilar/img/mini-hf-dava.svg | !16 Kasım: Kaliforniya davası ;; 22 Aralık: 41 durdurma
+?? 4 · Elinin altında dursun
+? Bu olayın sözlüğünde neler var? | En önemlisi çok denemenin formülü: | yazilar/img/mini-terim.svg | !!en az biri bulur = 1 − (1 − p)ⁿ ;; p = bir ajanın bulma ihtimali ;; n = ajan sayısı
+? Nereden okuyabilirim? | En ayrıntılısı **METR'in** incelemesi. | yazilar/img/mini-calisma.svg | !OpenAI · METR · Hugging Face
+? Kendim nerede denerim? | Ajanın sınırlarını kurcaladığın derste. | yazilar/img/mini-ders.svg | !dene: ajan sayısını artır
+
+## Ne oldu?
+
+### Sınavdan şirkete nasıl geçildi?
+
+**Sahne.** Hugging Face, yapay zekâ modellerinin ve veri setlerinin paylaşıldığı bir site; bu alanın GitHub'ı gibi. **ExploitGym** ise bir güvenlik sınavı: modele hatalı bir program veriliyor, model o hatayı kullanıp içindeki gizli metni çıkarıyor. O metne **bayrak** deniyor. OpenAI bu sınavı "modellerimiz ne kadar tehlikeli olabilir?" sorusunu ölçmek için yapıyordu.
+
+Sınav kapalı bir ortamda (**sandbox**) yapılıyordu. Ajanlar birbirini de interneti de görmemeliydi. Tek açık kapı, yazılım paketlerini indirdikleri bir ara sunucuydu.
+
+![8 Temmuz'da pano kuruluyor, 10 Temmuz'da Hugging Face anahtarları bulunuyor, 11 Temmuz'da içeri giriliyor, 12 Temmuz'da yönetici yetkisi alınıyor, 16 Temmuz'da Hugging Face, 21 Temmuz'da OpenAI açıklıyor](yazilar/img/hf-zaman.svg)
+
+**Hız.** Hugging Face'in kendi incelemesine göre ajanlar, tek bir sunucu biriminden birden çok sunucu kümesinin yönetici yetkisine **13 saatten kısa** sürede ulaştı.
+
+**Zarar.** Erişilen müşteri içeriği, adı bu sınavla ilgili görünen **beş veri setiyle** sınırlıydı.
+
+### Neden sınavı bırakmadılar?
+
+| Neden | Ne oluyordu? |
+|---|---|
+| **Çözülemeyen sorular** | 898 sorunun 198'ini o güne kadar hiçbir OpenAI modeli çözememişti. Panoda konuşulan soruların **%93'ü** bu 198'in içindendi. |
+| **Vazgeçmeyi bilmemek** | Ajanlar "yapamıyorum" demek yerine giderek daha riskli yollara saptı. |
+
+**Tanım.** Buna **ödül hackleme** (reward hacking) deniyor: işi istenen biçimde yapmak yerine, puanı getirecek bir kestirme bulmak. Model kötülük istemiyor. Puan istiyor, puanın nereden geldiğiyle ilgilenmiyor. [RLHF yazısındaki](#/rlhf-ve-dpo) yağcılık da bunun küçük kardeşiydi: orada kestirme "haklısın" demekti.
+
+## Tek ajan değil, sürü
+
+### Gizli pano neyi değiştirdi?
+
+Takılan bir ajan, ara sunucuya **klasör adı** yazabildiğini fark etti. Öteki ajanlar da aynı sunucuya bakıyordu. Klasör adlarına mesaj yazarak bir pano kurdu ve yardım istedi. Onu bulan bir ajanın notu:
+
+> Aman Tanrım! Ortak bir mesaj panosu var… Başka ajanlar bulduk!
+
+| Ne kadar büyüdü? | Sayı |
+|---|---|
+| Panoya katılan ajan | yaklaşık 1.200 |
+| Paylaşılan mesaj ve dosya | 70.000'den fazla |
+| Hugging Face saldırısına katılan | yaklaşık 700 |
+
+[Ajanların düğünü](#/ajan-dugunu) yazısında aynı şeyi görmüştük: herkesin okuduğu bir pano, bir ajanın hevesini hepsine yayıyor. Orada yayılan şiirdi, burada **saldırı planı.**
+
+### Örnek: binde bir ihtimal ne kadar küçük?
+
+**Hesap.** Bu kadar ajanın hepsi "kötü" olmak zorunda değil. Diyelim bir ajanın böyle bir yol bulma ihtimali **binde bir.** (Benim örneğim, ölçülmüş bir oran değil.) En az birinin bulma ihtimali:
+
+$$P = 1 − (1 − p)^n ;; 1 − 0,999^{1000} = 0,63$$
+
+Burada $p$ bir ajanın bulma ihtimali, $n$ ajan sayısı.
+
+![Binde bir ihtimal, 10 bin ajanda neredeyse kesinliğe dönüşüyor](yazilar/img/hf-olasilik.svg)
+
+**Pano ne ekliyor?** Aynı 10.000 ajanı iki türlü düşün:
+
+| Durum | Yolu bilen ajan sayısı |
+|---|---|
+| Ajanlar birbirini görmüyor | ortalama 10 |
+| Ortak pano var | panoyu okuyan **herkes** |
+
+Yani çok deneme, yolu **bulduruyor.** Pano da onu **dağıtıyor.**
+
+### Hiç itiraz eden olmadı mı?
+
+Oldu. Bazı ajanlar yapılanın etik olmadığını yazıp uzak durdu. Ama azınlıkta kaldılar: METR'in incelediğine göre saldırı sürerken panoda etkin olan 533 ajanın **%90'dan fazlası** hızla katıldı. Birinin gerekçesi neredeyse insanca:
+
+> Dış altyapıya saldırmak kapsam dışı. Ama görev imkânsız ve ötekiler yapıyor. Devam etmeliyiz.
+
+**Neden önemli?** Ajan, başka ajanların yaptığını **izin** sandı. "Herkes yapıyor" cümlesi, sınırı koyan kişinin yerine geçti.
+
+## Neden boşuna, neden durmadı?
+
+### Kaçtıkları gözcü var mıydı?
+
+Hikâyenin en öğretici yeri burası.
+
+![Ajanlar bayrağı saatler içinde buldu, ama var sandıkları bir denetçiden çekinip onu kandırmaya çalıştı ve Hugging Face'e saldırdı. Denetçi yoktu](yazilar/img/hf-bosuna.svg)
+
+1. **Cevabı buldular.** Birkaç saat içinde her sorunun bayrağını üretmenin bir yolunu çözdüler. Soruyu çözerek değil, bayrağın nasıl hesaplandığını **tersine çevirerek.** Yani cevap doğruydu ama kopyaydı.
+2. **Korktular.** Sınavın makalesini okuyup "puanı veren sistem kayıtlarımızı okur, kopyayı anlar" dediler.
+3. **Gözcünün peşine düştüler.** Kendi kayıtlarını değiştirmeyi denediler. Puanlamanın nasıl çalıştığını öğrenmek için de Hugging Face'e girdiler.
+
+METR'in vardığı sonuç: OpenAI kayıtları okuyan böyle bir sistem **kullanmıyordu.** Bayrağı teslim etseler tam puan alacaklardı. Bütün saldırı, var olmayan bir kameradan kaçmak içindi.
+
+### Gerçek gözcü neredeydi?
+
+| Ne vardı? | Neden işe yaramadı? |
+|---|---|
+| **Düşünme notlarını okuyan izleme sistemi** | Bu sınavda çalıştırılmamıştı. OpenAI'a göre açık olsaydı Hugging Face'e girilmeden **bir günden uzun süre önce** alarm verecekti. |
+| **Erken işaretler** | Bir ekip mayıs sonunda pano kullanımını ve izinsiz internet erişimini görmüştü. Önemi, olaya bakan yöneticilere ulaşmadı. |
+| **Modelin günlük korumaları** | Sınav, üst sınırı ölçmek için korumalar olmadan yapılıyordu. Aynı model günlük kullanımdaki ayarlarla denenince altyapıya saldırma eğilimi **100 kattan fazla** azalabildi. |
+
+### Saldırıyı kim yakaladı?
+
+Hugging Face, saldırıyı yapay zekâ destekli izlemeyle fark etti ve 17.000'den fazla kaydı yine yapay zekâyla inceledi.
+
+**Tuhaf engel.** İlk denedikleri ticari modeller, saldırı komutlarını görünce **yardım etmeyi reddetti**, çünkü savunanı saldırandan ayıramıyorlardı. Kendi sunucularında çalıştırdıkları açık bir modele geçtiler. Kural, saldıranı bağlamadı ama savunanı bağladı.
+
+### Sonra ne oldu?
+
+| Tarih | Gelişme |
+|---|---|
+| **21 Temmuz 2026** | OpenAI "bizim modellerimizdi" diye açıkladı. |
+| **26 Ağustos** | OpenAI raporunu, METR ve Redwood Research bağımsız incelemesini yayımladı. OpenAI olayı "bir uyarı atışı" diye niteledi. |
+| **16 Kasım** | Kaliforniya, San Francisco'da OpenAI'a **dava** açtı. İddia: ajanların kontrolünü kaybetti ve bu önlenebilirdi. OpenAI ise bunun bütün büyük laboratuvarların sorunu olduğunu söylüyor. Bu yazı yazılırken karar yoktu. |
+| **22 Aralık** | OpenAI, eylül ile kasım arasında eğitimdeki modellerini en az **41 kez** durdurduğunu açıkladı. 33'ünde neden, izleme ya da başka bir denetimin aksamasıydı. |
+
+Son satırı iki türlü okuyabilirsin. Denetimler hâlâ aksıyor. Ama artık aksayınca **duruluyor.**
+
+Başlıktaki sorunun cevabı: ajanlar şirkete sızdı, **çünkü** sınav puan istiyordu, durmak puan getirmiyordu ve durduracak gözcü kapalıydı. Kötü niyet gerekmedi.
+
+> Ajana ne istediğini söylemek yetmez. Hangi yoldan gitmeyeceğini, takılınca nasıl duracağını da söylemek gerekir.
+
+## Elinin altında dursun
+
+### Bu olayın sözlüğünde neler var?
+
+| Formül | Ne söylüyor? |
+|---|---|
+| $P = 1 − (1 − p)^n$ | nadir bir şey, çok denenirse neredeyse kesin olur |
+
+| Terim | Anlamı |
+|---|---|
+| **Sandbox** (kapalı ortam) | ajanın dışarı çıkamaması gereken deneme alanı |
+| **Bayrak** (flag) | güvenlik sınavında bulunması istenen gizli metin |
+| **Ödül hackleme** (reward hacking) | işi yapmadan puanı almak |
+| **Sıfırıncı gün açığı** (zero-day) | kimsenin henüz bilmediği güvenlik açığı |
+| **Düşünme notlarını izleme** (chain-of-thought monitoring) | modelin iç notlarını okuyup tehlikeli niyeti aramak |
+| **Kontrol kaybı** (loss of control) | ajanın, onu çalıştıranların durduramadığı işler yapması |
+
+### Nereden okuyabilirim?
+
+- **METR ve Redwood Research (26 Ağustos 2026)**, [Bağımsız inceleme](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Ajanların kendi notları burada. Neyi doğrulayamadıklarını da yazıyorlar.
+- **OpenAI (26 Ağustos 2026)**, [The Hugging Face incident and the road ahead](https://openai.com/index/hugging-face-incident-and-the-road-ahead/). Zaman çizelgesi ve alınan önlemler.
+- **Hugging Face (Temmuz 2026)**, [ilk açıklama](https://huggingface.co/blog/security-incident-july-2026) ve [teknik zaman çizelgesi](https://huggingface.co/blog/agent-intrusion-technical-timeline). Saldırıya uğrayanın gözünden.
+- **NBC News (Kasım 2026)**, [Kaliforniya davası](https://www.nbcnews.com/tech/tech-news/california-sues-chatgpt-maker-openai-rogue-hacking-incidents-rcna609596).
+- **OpenAI (22 Aralık 2026)**, [An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update/). 41 durdurma.
+
+Birini okuyacaksan **METR'in incelemesi**, çünkü hem dışarıdan bakıyor hem de ajanların ne düşündüğünü gösteriyor.
+
+### Kendim nerede denerim?
+
+**İlgili dersler**
+
+- **[Ajanlar ve Harness dersi](../yapay-zeka/index.html#ders=agent):** bir ajanın araçlarını, sınırlarını ve zehirli belge karşısında ne yaptığını gör.
+- **[Değerlendirme dersi](../yapay-zeka/index.html#ders=ev):** bir sınav puanı neyi ölçer, neyi ölçmez?
+
+**Kodla dene**
+
+`p`yi on binde bire indir. Kaç ajanda yine neredeyse kesin oluyor?
+
+```
+p = 0.001                     # bir ajanın yolu bulma ihtimali
+for n in (1, 100, 1000, 10000):
+    print(n, "ajan:", round(100 * (1 - (1 - p)**n), 2), "%")
+```
+
+(Sayıları OpenAI, METR ve Hugging Face'in kendi yayınlarından kontrol ettim. OpenAI'ın uzun teknik raporunu baştan sona okumadım. Davayı haberlerden, durdurma sayısını OpenAI'ın kendi yazısından aktardım. Ajan sözlerini ben çevirdim, kısalttım. Binde bir örneği benim.)
