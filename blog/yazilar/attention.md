@@ -57,7 +57,11 @@ Dzmitry Bahdanau ve arkadaşları 2014'te araya **attention** koydu. Okuyan tara
 | **Ne zaman seçiyor?** | okurken, soruyu bilmeden | **soru gelince** |
 | **Cümle uzayınca** | özet bulanıklaşır | not sayısı artar |
 
-En önemli fark ikinci satır: karar **soru geldikten sonra** veriliyor. "Drank" yazarken "içti"ye, "milk" yazarken "süt"e bakabiliyor.
+İki garsonu yan yana izle:
+
+{{video ../blog/yazilar/video/attention.mp4 ../blog/yazilar/video/attention.jpg 32 saniye, sessiz. Yüzdeler Örnek 1’den, sondaki çubuklar Örnek 2’deki deneyden.}}
+
+En önemli fark tablonun ikinci satırı: karar **soru geldikten sonra** veriliyor. "Drank" yazarken "içti"ye, "milk" yazarken "süt"e bakabiliyor.
 
 Dikkat: LSTM benzeri sıralı ağlar hâlâ yerinde. Attention burada onların **yardımcısı.** Bunun neden yetmediğini örneklerden sonra göreceğiz.
 
