@@ -1,12 +1,12 @@
 # Döngülü Transformer: dil modelini büyütmeden güçlendirmek
 
-Bir modeli güçlendirmenin bilinen iki yolu var: **büyütmek** ya da cevaptan önce **daha uzun yazdırmak.** Şimdi üçüncüsü konuşuluyor: aynı katmanları **tekrar tekrar kullanmak.** Kulağa bedavadan güç gibi geliyor. Bu yazıda bunu küçük bir ağda sınıyoruz: aynı ağırlıklarla daha çok dönen ağ, **hiç görmediği uzunlukta bir zinciri çözebilir mi?** Sonuç bizi de şaşırttı. Ardından bedelini ve düz tekrarın neden bozulduğunu görüyoruz.
+Bir modeli güçlendirmenin bilinen iki yolu var: **büyütmek** ya da cevaptan önce **daha uzun yazdırmak.** Şimdi üçüncüsü konuşuluyor: aynı katmanları **tekrar tekrar kullanmak.** Kulağa bedavadan güç gibi geliyor. Bu yazıda bunu küçük bir ağda sınıyoruz: aynı ağırlıklarla daha çok dönen ağ, **eğitimde gördüğünden uzun bir hazine avını bitirebilir mi?** Sonuç bizi de şaşırttı. Ardından bedelini ve düz tekrarın neden bozulduğunu görüyoruz.
 
 ?= Aynı katmanları **birkaç kez** çalıştırmak: bellek artmadan derinlik artıyor. Yeni bilgi eklemiyor, bilinen kuralı daha çok kez uyguluyor.
 ?? 1 · Fikir
 ? Büyütmeden güçlendirmek ne demek? | Orta katmanlar **üç kez** kullanılıyor. | yazilar/img/mini-dl-nasil.svg | !2 + 4·3 + 2 = 16 geçiş ;; bellekte 8 katman
-? Bir katmanı iki kez kullanmak neden işe yarasın? | Bazı sorular **aynı işi art arda** yapmayı istiyor. | yazilar/img/mini-dl-zincir.svg | !Ali → Ayşe → Can → Ece → balık
-? Örnek: hiç görmediği zinciri çözebilir mi? | Evet, tek bir kuralı öğrendiği için **daha çok dönmesi** yetti. | yazilar/img/mini-dl-fazla.svg | !!4 halkayla eğitildi ;; 7 tur → 7 halka %100 ;; 4 ayrı katman: 5'te %14
+? Bir katmanı iki kez kullanmak neden işe yarasın? | Bazı sorular **aynı işi art arda** yapmayı istiyor. | yazilar/img/mini-dl-zincir.svg | !kapı → çekmece → saksı → dolap → çikolata
+? Örnek: daha uzun bir hazine avını bitirebilir mi? | Evet, tek bir kuralı öğrendiği için **daha çok dönmesi** yetti. | yazilar/img/mini-dl-fazla.svg | !!4 durakla eğitildi ;; 7 tur → 7 durak %100 ;; 4 ayrı katman: 5'te %14
 ?? 2 · Zorluğu ve çaresi
 ? Düz tekrar neden bozuluyor? | Her tur öncekinin **üstüne ekliyor.** | yazilar/img/mini-dl-duz.svg | !8 turda 33 kat
 ? Çaresi ne? | Her turda **asıl girdiye dönmek**, önceki notu küçük kapıdan almak. | yazilar/img/mini-dl-uc.svg | !33 kat yerine 1,35 kat
@@ -17,7 +17,7 @@ Bir modeli güçlendirmenin bilinen iki yolu var: **büyütmek** ya da cevaptan 
 ?? 4 · Elinin altında dursun
 ? Döngünün sözlüğünde neler var? | Parçaların adları: | yazilar/img/mini-terim.svg | !!prelude / core / coda = giriş / dönen çekirdek / çıkış ;; etkin derinlik = metnin geçtiği katman sayısı ;; weight tying = iki yerde aynı ağırlık ;; latent reasoning = yazmadan, sayılarla akıl yürütme ;; halting = kaç tur yeter?
 ? Fikir nereden geldi, nereye gidiyor? | Önce **görsel rehber**, **çünkü** turların içini çizimle açıyor. | yazilar/img/mini-calisma.svg | !2018 Universal Transformers ;; → 2025-2026 büyük modeller
-? Zinciri kendim nerede döndürürüm? | Garsonun zincirini döndürdüğün simülasyonda ve animasyonda. | yazilar/img/mini-ders.svg | !dene: 7 halka, turu artır
+? Avı kendim nerede oynarım? | Not not ilerlediğin simülasyonda ve animasyonda. | yazilar/img/mini-ders.svg | !dene: 7 durak, turu artır
 
 ## Fikir
 
@@ -41,41 +41,41 @@ $$saklanan = 2 + 4 + 2 = 8 ;; geçiş = 2 + 4·3 + 2 = 16$$
 
 ### Bir katmanı iki kez kullanmak neden işe yarasın?
 
-**Görev.** [Attention yazısındaki](#/attention) garsona dönelim. Bu kez müşteriler tembel:
+**Görev.** Evde bir hazine avı düşün. Her durakta bir not var, not seni sıradaki yere yolluyor:
 
-![Ali Ayşe'ninkinden, Ayşe Can'ınkinden, Can Ece'ninkinden istiyor, Ece balık istedi](yazilar/img/dl-aynisi.svg)
+![Kapıdaki not çekmeceye, çekmecedeki saksıya, saksıdaki dolaba yolluyor. Dolapta çikolata var](yazilar/img/dl-aynisi.svg)
 
-"Ali ne yiyecek?" sorusunu adisyona **bir kez** bakarak cevaplayamazsın. Ali'nin satırına bak: Ayşe. Ayşe'nin satırına bak: Can. Can: Ece. Ece: balık. Dört bakış.
+Hediyeyi kapıdaki nota **bir kez** bakarak bulamazsın. Kapıdaki not "çekmeceye bak" diyor. Çekmecedeki "saksıya bak". Saksıdaki "dolaba bak". Dolapta çikolata var. Dört durak.
 
-Dikkat et, her bakışta yaptığın iş **aynı:** elindeki ismi bul, yanındakini oku. Yalnızca elindeki isim değişti. O zaman bu iş için dört ayrı garson eğitmeye ne gerek var? **Aynı garson dört kez baksın.**
+Dikkat et, her durakta yaptığın iş **aynı:** notu oku, yazan yere git. Yalnızca bulunduğun yer değişti. O zaman bu iş için dört ayrı kişi eğitmeye ne gerek var? **Aynı kişi, aynı işi dört kez yapsın.**
 
-### Örnek: hiç görmediği zinciri çözebilir mi?
+### Örnek: daha uzun bir hazine avını bitirebilir mi?
 
-**Deney.** Bunu ağda denedim. Sekiz kişilik masalar kurdum; bazıları yemek söylüyor, bazıları başkasını gösteriyor:
+**Deney.** Bunu ağda denedim. Sekiz yerli oyunlar kurdum; bazı yerlerde hediye var, bazılarında başka bir yeri gösteren bir not:
 
-- **Ağa verdiğim:** "Ali: Ayşe'nin aynısından. Ayşe: Can'ın aynısından. Can: balık." gibi bir masa. Bu, 3 halkalı bir zincir
-- **Ondan istediğim:** "Ali ne yiyor?" diye sorulunca zinciri sonuna kadar izleyip "balık" demesi
-- **Başarı ölçüsü:** yeni masalarda doğru bilme oranı. 8 çeşit yemek var, rastgele atan %12,5 tutturur
+- **Ağa verdiğim:** "Kapı: çekmeceye bak. Çekmece: saksıya bak. Saksı: çikolata." gibi bir oyun. Bu, 3 duraklı bir av
+- **Ondan istediğim:** "Kapıdan başla, ne bulursun?" diye sorulunca notları sonuna kadar izleyip "çikolata" demesi
+- **Başarı ölçüsü:** yeni oyunlarda doğru bilme oranı. 8 çeşit hediye var, rastgele atan %12,5 tutturur
 
-İki model kurdum, ikisi de en çok **4 halkalı** zincirlerle eğitildi:
+İki model kurdum, ikisi de en çok **4 duraklı** oyunlarla eğitildi:
 
 | Ağ | Nasıl kuruldu? |
 |---|---|
 | **Ayrı katmanlı** | dört bakış için dört ayrı katman, 9.984 ağırlık |
 | **Döngülü** | tek bir bakış katmanı, dört kez dönüyor, **3.840 ağırlık.** |
 
-4 halkaya kadar ikisi de %100. Sonra hiç görmedikleri 5, 6 ve 7 halkalı zincirleri sordum. Döngülü modele bir de şu izni verdim: istersen **daha çok dön.** Ağırlıklarına hiç dokunmadım:
+4 durağa kadar ikisi de %100. Sonra hiç görmedikleri 5, 6 ve 7 duraklı oyunları sordum. Döngülü modele bir de şu izni verdim: istersen **daha çok dön.** Ağırlıklarına hiç dokunmadım:
 
-![Dört ayrı katman 5 halkada yüzde 14. Döngülü model 5 turda 5 halkayı, 7 turda 7 halkayı yüzde 100 çözüyor](yazilar/img/dl-tur.svg)
+![Dört ayrı katman 5 durakta yüzde 14. Döngülü model 5 turda 5 durağı, 7 turda 7 durağı yüzde 100 çözüyor](yazilar/img/dl-tur.svg)
 
-- **Ayrı katmanlı ağ** 5 halkada rastgeleye düştü. Beşinci bakış için katmanı yok, ekleyemezsin de; yeniden eğitmen gerekir.
-- **Döngülü ağ** 5 turla 5 halkayı, 7 turla 7 halkayı **%100** çözdü. 12 tur döndürmek de bozmadı.
+- **Ayrı katmanlı ağ** 5 durakta rastgeleye düştü. Beşinci durak için katmanı yok, ekleyemezsin de; yeniden eğitmen gerekir.
+- **Döngülü ağ** 5 turla 5 durağı, 7 turla 7 durağı **%100** çözdü. 12 tur döndürmek de bozmadı.
 
-Üstelik 2,6 kat **daha az** ağırlıkla. Çünkü dört ayrı şey değil, tek bir şey öğrendi: "ismi bul, yanındakini oku." Kaç kez yapacağı artık bir **ayar.**
+Üstelik 2,6 kat **daha az** ağırlıkla. Çünkü dört ayrı şey değil, tek bir şey öğrendi: "notu oku, yazan yere git." Kaç kez yapacağı artık bir **ayar.**
 
 > Büyük model daha çok kural bilir. Döngülü model bildiği kuralı daha çok kez uygular.
 
-(Bu görev döngüye çok uygun; her adımı aynı. Ayrıca yemeği bulan garsonun orada **durmasını** kolaylaştıran bir düzen kurdum: "balık"ın satırında yine balık yazıyor. Gerçek dilde adımlar bu kadar aynı değil, kazanç da bu kadar temiz olmaz.)
+(Bu görev döngüye çok uygun; her adımı aynı. Ayrıca hediyeyi bulan ağın orada **durmasını** kolaylaştıran bir düzen kurdum: "çikolata"nın satırında yine çikolata yazıyor. Gerçek dilde adımlar bu kadar aynı değil, kazanç da bu kadar temiz olmaz.)
 
 ## Zorluğu ve çaresi
 
@@ -170,11 +170,11 @@ Birini okuyacaksan **görsel rehber**, çünkü turların içini çizimle açıy
 
 Bu fikri büyük ölçekte uygulayan somut bir model var: 24 katmanla 48 katmanlık iş yapan **Inkling 2 Mini.** Onu ayrı bir yazıda açıyoruz.
 
-### Zinciri kendim nerede döndürürüm?
+### Avı kendim nerede oynarım?
 
 {{iframe ../blog/sim/index.html#dongu 490}}
 
-Zinciri 7 halkaya çıkar, tur sayısını 1'den başlatıp artır. Garson her turda bir halka ilerliyor. "Ayrı katmanlı" düğmesine basınca 4'ten sonra duvara çarpıyor.
+Oyunu 7 durağa çıkar, tur sayısını 1'den başlatıp artır. Her turda bir durak ilerliyorsun. "Ayrı katmanlı" düğmesine basınca 4'ten sonra duvara çarpıyor.
 
 **İlgili dersler**
 
@@ -186,12 +186,12 @@ Zinciri 7 halkaya çıkar, tur sayısını 1'den başlatıp artır. Garson her t
 `tur`u değiştir. Kural hep aynı satır:
 
 ```
-adisyon = {"Ali": "Ayşe", "Ayşe": "Can", "Can": "Ece",
-           "Ece": "balık", "balık": "balık"}
-elde, tur = "Ali", 4
+notlar = {"kapı": "çekmece", "çekmece": "saksı", "saksı": "dolap",
+          "dolap": "çikolata", "çikolata": "çikolata"}
+yer, tur = "kapı", 4
 for t in range(tur):
-    elde = adisyon[elde]           # aynı iş, her turda
-    print(t + 1, elde)
+    yer = notlar[yer]              # aynı iş, her turda
+    print(t + 1, yer)
 ```
 
-(Zincir deneyi bu yazı için yapıldı, iki başlangıçta da aynı sonuç çıktı; küçük bir ağ ve döngüye uygun bir görev. Şişme deneyi rastgele kurulmuş bir katmanla yapıldı. Makalelerin adları doğrulandı, ama tamamı okunmadı; ne getirdikleri özetlerinden ve genel bilgiden aktarıldı.)
+(Hazine avı deneyi bu yazı için yapıldı, iki başlangıçta da aynı sonuç çıktı; küçük bir ağ ve döngüye uygun bir görev. Şişme deneyi rastgele kurulmuş bir katmanla yapıldı. Makalelerin adları doğrulandı, ama tamamı okunmadı; ne getirdikleri özetlerinden ve genel bilgiden aktarıldı.)
