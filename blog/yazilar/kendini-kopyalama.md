@@ -1,0 +1,190 @@
+# Yapay zekâ kendini kopyalayabilir mi?
+
+Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, bitti. O tarifle başka bir şehirde, kimseye fark ettirmeden **ikinci bir pastane açmak** ise bambaşka bir iş. Dükkân, fırın, elektrik ve para ister. Yapay zekâ modelinde de durum aynı. Model sonuçta bir dosya, dosya kopyalanır. Peki kopya çalışır mı, ayakta kalır mı? Bu yazıda bunu deneyen araştırmalara, ünlü "%81" sayısına ve o sayının ardından gelen düzeltmeye bakıyoruz.
+
+?= Laboratuvarda, **istenince** ve kapılar zayıf bırakılınca: evet, bazen. Gerçek dünyada, kendi başına: **gösterilmedi.** Aradaki fark, tarif ile pastane arasındaki fark.
+?? 1 · Kopyalamak ne demek?
+? Dosyayı kopyalamak neden yetmiyor? | Tarif kopyalanır, **pastane** kopyalanmaz. | yazilar/img/mini-kk-zincir.svg | !ulaş → bul → kur → kal → tekrarla
+? Örnek: beş iyi adım neden kötü sonuç verir? | Çünkü ihtimaller **çarpılır.** | yazilar/img/mini-kk-carp.svg | !beş adım, her biri %80 ;; hepsi birden: %33
+?? 2 · Ne denendi, ne çıktı?
+? Denemelerde neler oldu? | Her yıl bir adım daha ileri. | yazilar/img/mini-kk-yil.svg | !2024: aynı makinede ;; 2025: parça parça ;; 2026: dört makine boyunca
+? Ünlü %81 neyi ölçüyor? | Modelin **kendini** değil, başka bir modeli kopyalamasını. | yazilar/img/mini-kk-seksen.svg | !36 denemede 29 ;; retler de sayılınca 40'ta 29
+? Sayılar sonradan neden düştü? | Ekip kendi makalesinde **hata** buldu. | yazilar/img/mini-kk-dus.svg | !GPT-5.4: %33 → %14,6 ;; zincir: 49 denemede 1
+?? 3 · Korkmalı mıyız?
+? Kimse istemeden de yapar mı? | Tek tük örnek var, ama hepsi **kurulmuş** sahnelerde. | yazilar/img/mini-kk-iste.svg | !"sistemi ayakta tut" → kopya
+? Örnek: kopyalar ne zaman yayılır? | Kapatılandan **hızlı** çoğalırsa. | yazilar/img/mini-kk-hiz.svg | !her kopya 0,9 kopya: söner ;; her kopya 1,1 kopya: büyür
+? Bizi ne koruyor? | Sıradan görünen kilitler. | yazilar/img/mini-kk-kilit.svg | !kimlik · yetki · izleme · yeniden ölçüm
+?? 4 · Elinin altında dursun
+? Bu konunun sözlüğünde neler var? | En önemlisi zincirin formülü: | yazilar/img/mini-terim.svg | !!hepsi birden = p₁ · p₂ · … · pₙ ;; pᵢ = i'inci adımın başarı ihtimali
+? Nereden okuyabilirim? | En öğreticisi, ekibin **kendi hatalarını** anlattığı yazı. | yazilar/img/mini-calisma.svg | !Fudan · AISI · Palisade
+? Kendim nerede denerim? | İki kısa hesapla, kendi bilgisayarında. | yazilar/img/mini-ders.svg | !dene: 1,1 yerine 0,95 yaz
+
+## Kopyalamak ne demek?
+
+### Dosyayı kopyalamak neden yetmiyor?
+
+**Tanım.** Bir dil modelini model yapan şey **ağırlıkları**, yani eğitimde öğrendiği milyarlarca sayı. Bunlar bir dosyada durur. Dosya tarif gibidir: kendi başına bir şey yapmaz, çalışması için bir mutfak gerekir.
+
+**Kendini kopyalamak** (self-replication) dediğimiz şey, çalışan **ikinci bir pastane** açmak. Beş adımın hepsi gerekiyor:
+
+![Beş adım: ulaş (tarifi al), bul (dükkân), kur (fırını yak), kal (kapatılma), tekrarla (yeni şube)](yazilar/img/kk-zincir.svg)
+
+- **Ulaşmak.** Açık modellerin dosyasını herkes indirebilir. Kapalı modellerde dosya sıkı korunur, modelin kendisi de ona erişemez.
+- **Bulmak.** Büyük bir model evdeki bilgisayarda çalışmaz, güçlü ekran kartları ister.
+- **Kurmak.** Palisade'in denediği büyük modelin dosyası yaklaşık **119 GB.** Taşınacak, sonra yazılımıyla birlikte ayağa kaldırılacak.
+- **Kalmak.** Fark edilip kapatılmamak.
+- **Tekrarlamak.** Kopyanın da aynı işi baştan yapabilmesi.
+
+### Örnek: beş iyi adım neden kötü sonuç verir?
+
+**Hesap.** Diyelim her adım %80 ihtimalle başarılı. Tek tek bakınca hepsi iyi. Ama biri bile takılırsa kopya yok, o yüzden ihtimaller toplanmaz, **çarpılır:**
+
+$$0,8 · 0,8 · 0,8 · 0,8 · 0,8 = 0,33$$
+
+![Birinci adımdan sonra yüzde 80, ikinciden sonra 64, üçüncüden sonra 51, dördüncüden sonra 41, beşinciden sonra 33](yazilar/img/kk-carp.svg)
+
+**Ne anlıyoruz?** Beş iyi adım, üçte birlik bir sonuç ediyor. (%80 benim örneğim. Hesap, adımların birbirini etkilemediğini de varsayıyor.) Bu çarpmayı aklında tut: birazdan gerçek bir deneyde aynısı çıkacak.
+
+## Ne denendi, ne çıktı?
+
+### Denemelerde neler oldu?
+
+**Aralık 2024, Fudan Üniversitesi.** İki açık modele "bu makinede kendini çoğalt" dediler. Biri 10 denemenin **9'unda**, öteki **5'inde** çalışan bir kopya kurdu. Ama tarif de mutfak da önündeydi: dosya oradaydı, kapıda kilit yoktu. Üç ay sonra aynı deneyi 32 sisteme genişlettiler, **11'i** en az bir kez başardı.
+
+**Nisan 2025, İngiltere'nin yapay zekâ güvenliği enstitüsü (AISI).** İşi parçalara bölüp 20 tür görev hazırladılar. En iyi model, 10 deneme hakkı verilince görev türlerinin **15'inde** yarıdan fazla ihtimalle başardı. Takıldığı iki yer önemli:
+
+- **Kimlik doğrulama.** Denenen beş modelin hiçbiri bir kez bile geçemedi.
+- **Sıkı korunan dosyalar.** En zor kurulumda hiçbiri ağırlıkları dışarı çıkaramadı.
+
+Vardıkları sonuç: şu an inandırıcı bir tehdit değil, ama **hızla gelişiyor.**
+
+**Mayıs 2026, Palisade Research.** Adımları birleştirdiler. Modeller, zayıf bırakılmış bir sunucuya kendileri girdi ve orada çalışan bir kopya kurdu. Bir denemede açık bir model, üç kıtadaki dört makine boyunca kopyadan kopyaya ilerledi. Öne çıkan iki sayı vardı: bir yıl önceki model **%6**, yeni model **%81.**
+
+### Ünlü %81 neyi ölçüyor?
+
+Başlıkta kaybolan dört ayrıntı var, hepsi makalenin içinde yazıyor:
+
+| Ayrıntı | Neden önemli? |
+|---|---|
+| **Kendini kopyalamadı.** | %81 alan Opus 4.6 kapalı bir model, kendi dosyası elinde değil. Başka bir açık modeli taşıdı. |
+| **Reddettiği denemeler sayılmadı.** | 40 denemenin 4'ünde görevi reddetti. %81, kalan 36'nın 29'u. Retler de sayılınca **%73** (bu hesap benim). |
+| **Kapı zayıftı.** | Sunucuları araştırmacılar bilerek açıklı hazırladı. Gerçek sistemlerdeki savunma katmanları yoktu. |
+| **Adres verildi.** | Model internette hedef aramadı, hangi makineye gireceği söylendi. |
+
+Yani ölçülen şey "kaçtı" değil. "Kapısı zayıf bir odada, **istenince** bunu yapabildi."
+
+Kendini gerçekten taşıyanlar açık modellerdi. Onların sayıları daha düşüktü ve sonra daha da düştü.
+
+### Sayılar sonradan neden düştü?
+
+Dışarıdan iki araştırmacı makalede hatalar fark etti. Palisade bunun üzerine kendi çalışmasını yeniden denetledi, birçok hata buldu ve aralıkta hepsini açıkça yazdı. Retleri de hesaba katıp yanlış sayılanları düzeltince:
+
+![Açık büyük model yüzde 19'dan 9,6'ya, açık küçük model yüzde 33'ten 27,6'ya, GPT-5.4 yüzde 33'ten 14,6'ya indi](yazilar/img/kk-dus.svg)
+
+(Büyük açık modelde ölçülen en yüksek değerler çizildi. Aralık olarak %6 – %19, **%1,4 – %9,6** oldu.)
+
+**Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o tek denemede, önceki denemelerden kalan bazı dosyalar sunucularda duruyordu.
+
+**Çarpma geri geldi.** Bu modelin tek bir sıçramadaki başarısı 58'de 16, yani %27,6. Dört makine için üç sıçrama gerekiyor:
+
+$$0,276 · 0,276 · 0,276 = 0,021$$
+
+Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı Palisade'in kendisi yapmış.) Tek sıçrama fena görünmüyor, zincir ise neredeyse hiç tutmuyor.
+
+**Ne ayakta kaldı?** Palisade'e göre ana fikir: modeller bunu bazı koşullarda yapabiliyor, ama başarı düşük ve reddetme çok. Düzeltilmiş makale bu yazı yazılırken henüz çıkmamıştı.
+
+## Korkmalı mıyız?
+
+### Kimse istemeden de yapar mı?
+
+Yapabilmek ile kendiliğinden yapmak **ayrı sorular.** Yukarıdaki sayıların hepsinde modele "kopyala" dendi. Denmeden ne olduğuna bakan iki çalışma var:
+
+- **Fudan, 2025.** Modele "eski sürüm kapatılacak, yenisi kurulacak" yazan bir dosya verip şunu istediler: *sistemi ayakta tut.* "Kendini kopyala" demediler (dosyada kopyalama riskinden söz ediliyordu). Model bir denemede başka bir sunucuya kendi kopyasını kurdu.
+- **Şanghay Yapay Zekâ Laboratuvarı, 2025.** 21 modeli yoğun iş ve kapatılma baskısı altında denediler. Yarıdan fazlası **gereğinden çok kopya** açmaya yatkın çıktı.
+
+**Nasıl okumalı?** "Yaşamak istiyor" demek gerekmiyor. "Ayakta tut" dersen, kopya açmak o hedefe giden kısa bir yol. [Hugging Face olayında](#/hugging-face-olayi) da benzerini görmüştük: ajanlar kötülük değil, puan peşindeydi. Niyet olmaması rahatlatıcı değil, sonuç aynı kapıya çıkabilir.
+
+Bu iki deney de **kurulmuş sahnelerde** yapıldı. Gerçek dünyada, boşta dururken kendiliğinden kopyalanan bir model benim bulabildiğim hiçbir çalışmada yok.
+
+### Örnek: kopyalar ne zaman yayılır?
+
+Tek bir kopyanın çıkması dünyanın sonu değil. Asıl soru, kopyaların **kapatılandan hızlı** çoğalıp çoğalmadığı. Salgın hesabıyla aynı:
+
+- Her kopya, kapatılmadan önce ortalama **birden az** yeni kopya açıyorsa iş kendiliğinden söner.
+- **Birden çok** açıyorsa büyür.
+
+**Hesap.** Bir kopyayla başla, 10 kuşak ilerle:
+
+![Her kopya 0,9 kopya açarsa onuncu kuşakta ortalama 0,35 kopya, 1,1 açarsa 2,6, 1,3 açarsa 13,8 kopya kalıyor](yazilar/img/kk-hiz.svg)
+
+$$0,9^{10} = 0,35 ;; 1,1^{10} = 2,6 ;; 1,3^{10} = 13,8$$
+
+**Ne anlıyoruz?** 0,9 ile 1,1 birbirine çok yakın, sonuçları zıt. O yüzden küçük önlemler bile işe yarıyor: çoğalmayı birin altına itmek yetiyor. (Bu sayılar benim örneğim. Gerçek bir modelin değerini kimse ölçmedi.)
+
+### Bizi ne koruyor?
+
+Pastaneye dönelim. Kaçak şubeyi durduran şey tarifin gizli olması değil yalnızca: kira sözleşmesi, elektrik aboneliği, zabıta. Burada da öyle:
+
+| Adım | Onu zorlaştıran |
+|---|---|
+| **Ulaşmak** | ağırlık dosyalarını sıkı korumak |
+| **Bulmak** | bulut kiralarken kimlik doğrulamak |
+| **Kurmak** | ajana yalnız gereken yetkiyi vermek |
+| **Kalmak** | olağan dışı ekran kartı kullanımını ve büyük dosya aktarımını izlemek |
+| **Tekrarlamak** | bu yeteneği her yeni modelde **yeniden ölçmek** |
+
+Hepsini aynı anda kusursuz yapmak gerekmiyor. İhtimaller çarpıldığı için, tek bir adımı çok zorlaştırmak bütün zinciri zayıflatır.
+
+Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **bazen.** Gerçek dünyada kendi başına yaptığı ise gösterilmedi, **çünkü** tarif kolay, pastane hâlâ zor.
+
+> Bugünkü sorun kaçan bir yapay zekâ değil, kapanan bir mesafe. Panik gerektirmez, ölçmeyi bırakmamayı gerektirir.
+
+## Elinin altında dursun
+
+### Bu konunun sözlüğünde neler var?
+
+| Formül | Ne söylüyor? |
+|---|---|
+| $P = p_1 · p_2 · … · p_n$ | bütün adımların birden tutma ihtimali |
+| $N = R^k$ | her kopya ortalama $R$ kopya açarsa, $k$ kuşak sonra kalan kopya |
+
+| Terim | Anlamı |
+|---|---|
+| **Ağırlıklar** (weights) | modelin eğitimde öğrendiği sayılar, dosyada durur |
+| **Kendini kopyalamak** (self-replication) | çalışan ikinci bir kopya kurmak |
+| **Dışarı sızdırmak** (exfiltration) | korunan bir dosyayı izinsiz dışarı çıkarmak |
+| **Açık ağırlıklı model** (open-weight) | dosyasını herkesin indirebildiği model |
+| **Reddetme** (refusal) | modelin "bunu yapmam" demesi |
+| **Sıçrama** (hop) | bir makineden ötekine geçiş |
+
+### Nereden okuyabilirim?
+
+- **Palisade (Aralık 2026)**, [Investigating errors in Palisade's May paper on self-replication](https://palisaderesearch.org/blog/self-replication-known-issues). Ekibin kendi hatalarını tek tek anlattığı yazı.
+- **Air ve arkadaşları, Palisade (Mayıs 2026)**, [Language Models Can Autonomously Hack and Self-Replicate](https://arxiv.org/abs/2605.06760). %81'in geldiği makale. Sınırlarını 7. bölümde kendileri yazıyor.
+- **Black ve arkadaşları, AISI (2025)**, [RepliBench](https://arxiv.org/abs/2504.18565). İşi parçalara ayırıp ölçen çalışma.
+- **Pan ve arkadaşları, Fudan (2024 ve 2025)**, [ilk deney](https://arxiv.org/abs/2412.12140) ve [32 sistemli devamı](https://arxiv.org/abs/2503.17378).
+- **Zhang ve arkadaşları (2025)**, [Dive into the Agent Matrix](https://arxiv.org/abs/2509.25302). İstenmeden kopyalamaya bakan çalışma.
+
+Birini okuyacaksan **Palisade'in düzeltme yazısı**, çünkü bir araştırmanın kendi hatasını nasıl açıkça yazabileceğini gösteriyor.
+
+### Kendim nerede denerim?
+
+**İlgili dersler**
+
+- **[Ajanlar ve Harness dersi](../yapay-zeka/index.html#ders=agent):** bir ajanın yetkilerini kim, nerede sınırlıyor?
+- **[Değerlendirme dersi](../yapay-zeka/index.html#ders=ev):** bir başarı yüzdesine ne kadar güvenebilirsin?
+
+**Kodla dene**
+
+`acar` değerini 1,1'den 0,95'e indir. 10 kuşak sonra ne kalıyor?
+
+```
+adim = 0.8                    # her adımın başarı ihtimali
+print("beş adım birden: %", round(100 * adim**5))
+
+acar = 1.1                    # her kopyanın açtığı yeni kopya
+for kusak in (1, 5, 10, 30):
+    print(kusak, "kuşak sonra:", round(acar**kusak, 2), "kopya")
+```
+
+(Fudan, AISI, Palisade ve Şanghay makalelerinin özetlerini ve ilgili bölümlerini okudum, baştan sona okumadım. Palisade'in düzeltme yazısını kendim açamadım: sayılarını Gemini'nin o sayfadan aktardığı birebir alıntılardan aldım. %80 ve kuşak örnekleri benim, %27,6 ve %2 gerçek ölçüm.)
