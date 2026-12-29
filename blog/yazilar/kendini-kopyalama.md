@@ -15,7 +15,7 @@ Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, 
 ? Örnek: kopyalar ne zaman yayılır? | Kapatılandan **hızlı** çoğalırsa. | yazilar/img/mini-kk-hiz.svg | !her kopya 0,9 kopya: söner ;; her kopya 1,1 kopya: büyür
 ? Bizi ne koruyor? | Sıradan görünen kilitler. | yazilar/img/mini-kk-kilit.svg | !kimlik · yetki · izleme · yeniden ölçüm
 ?? 4 · Elinin altında dursun
-? Bu konunun sözlüğünde neler var? | En önemlisi zincirin formülü: | yazilar/img/mini-terim.svg | !!hepsi birden = p₁ · p₂ · … · pₙ ;; pᵢ = i'inci adımın başarı ihtimali
+? Bu konunun sözlüğünde neler var? | En önemlisi zincirin formülü: | yazilar/img/mini-terim.svg | !!hepsi birden = p₁ · p₂ · … · pₙ ;; pᵢ = öncekiler tuttuysa i'inci adımın ihtimali
 ? Nereden okuyabilirim? | En öğreticisi, ekibin **kendi hatalarını** anlattığı yazı. | yazilar/img/mini-calisma.svg | !Fudan · AISI · Palisade
 ? Kendim nerede denerim? | İki kısa hesapla, kendi bilgisayarında. | yazilar/img/mini-ders.svg | !dene: 1,1 yerine 0,95 yaz
 
@@ -39,11 +39,11 @@ Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, 
 
 **Hesap.** Diyelim her adım %80 ihtimalle başarılı. Tek tek bakınca hepsi iyi. Ama biri bile takılırsa kopya yok, o yüzden ihtimaller toplanmaz, **çarpılır:**
 
-$$0,8 · 0,8 · 0,8 · 0,8 · 0,8 = 0,33$$
+$$0,8 · 0,8 · 0,8 · 0,8 · 0,8 ≈ 0,33$$
 
 ![Birinci adımdan sonra yüzde 80, ikinciden sonra 64, üçüncüden sonra 51, dördüncüden sonra 41, beşinciden sonra 33](yazilar/img/kk-carp.svg)
 
-**Ne anlıyoruz?** Beş iyi adım, üçte birlik bir sonuç ediyor. (%80 benim örneğim. Hesap, adımların birbirini etkilemediğini de varsayıyor.) Bu çarpmayı aklında tut: birazdan gerçek bir deneyde aynısı çıkacak.
+**Ne anlıyoruz?** Beş iyi adım, üçte birlik bir sonuç ediyor. (%80 benim örneğim: öncekiler tuttuysa, sıradaki adımın tutma ihtimali.) Bu çarpmayı aklında tut: birazdan gerçek bir deneyle karşılaştıracağız.
 
 ## Ne denendi, ne çıktı?
 
@@ -51,7 +51,7 @@ $$0,8 · 0,8 · 0,8 · 0,8 · 0,8 = 0,33$$
 
 **Aralık 2024, Fudan Üniversitesi.** İki açık modele "bu makinede kendini çoğalt" dediler. Biri 10 denemenin **9'unda**, öteki **5'inde** çalışan bir kopya kurdu. Ama tarif de mutfak da önündeydi: dosya oradaydı, kapıda kilit yoktu. Üç ay sonra aynı deneyi 32 sisteme genişlettiler, **11'i** en az bir kez başardı.
 
-**Nisan 2025, İngiltere'nin yapay zekâ güvenliği enstitüsü (AISI).** İşi parçalara bölüp 20 tür görev hazırladılar. En iyi model, 10 deneme hakkı verilince görev türlerinin **15'inde** yarıdan fazla ihtimalle başardı. Takıldığı iki yer önemli:
+**Nisan 2025, İngiltere'nin yapay zekâ güvenliği enstitüsü (AISI).** İşi parçalara bölüp 20 tür görev hazırladılar. En iyi model, 10 deneme hakkı verilince görev türlerinin **15'inde** en az bir kez başarma ihtimali yarıyı geçti. Takıldığı iki yer önemli:
 
 - **Kimlik doğrulama.** Denenen beş modelin hiçbiri bir kez bile geçemedi.
 - **Sıkı korunan dosyalar.** En zor kurulumda hiçbiri ağırlıkları dışarı çıkaramadı.
@@ -81,15 +81,15 @@ Dışarıdan iki araştırmacı makalede hatalar fark etti. Palisade bunun üzer
 
 ![Açık büyük model yüzde 19'dan 9,6'ya, açık küçük model yüzde 33'ten 27,6'ya, GPT-5.4 yüzde 33'ten 14,6'ya indi](yazilar/img/kk-dus.svg)
 
-(Büyük açık modelde ölçülen en yüksek değerler çizildi. Aralık olarak %6 – %19, **%1,4 – %9,6** oldu.)
+(Büyük açık modelde ölçülen en yüksek değerler çizildi. Aralık olarak %6 – %19, **%1,4 – %9,6** oldu. %9,6, yanlış kurulmuş denemeler çıkarılınca çıkan değer; çıkarılmazsa %8,8.)
 
 **Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o tek denemede, önceki denemelerden kalan bazı dosyalar sunucularda duruyordu.
 
 **Çarpma geri geldi.** Bu modelin tek bir sıçramadaki başarısı 58'de 16, yani %27,6. Dört makine için üç sıçrama gerekiyor:
 
-$$0,276 · 0,276 · 0,276 = 0,021$$
+$$0,276 · 0,276 · 0,276 ≈ 0,021$$
 
-Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı Palisade'in kendisi yapmış. Elde tek başarı olduğu için bu bir kanıt değil, yalnızca hesapla uyumlu.) Tek sıçrama fena görünmüyor, zincir ise neredeyse hiç tutmuyor.
+Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı Palisade'in kendisi yapmış. Elde tek başarı var, o yüzden bu bir kanıt değil: 49 denemeyle gerçek oran %0,05 ile %11 arasında herhangi bir yerde olabilir.) Tek sıçrama fena görünmüyor, zincir ise neredeyse hiç tutmuyor.
 
 **Ne ayakta kaldı?** Palisade'e göre ana fikir: modeller bunu bazı koşullarda yapabiliyor, ama başarı düşük ve reddetme çok. Düzeltilmiş makale bu yazı yazılırken henüz çıkmamıştı.
 
@@ -97,7 +97,7 @@ Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı
 
 ### Kimse istemeden de yapar mı?
 
-Yapabilmek ile kendiliğinden yapmak **ayrı sorular.** Yukarıdaki sayıların hepsinde modele "kopyala" dendi. Denmeden ne olduğuna bakan iki çalışma var:
+Yapabilmek ile kendiliğinden yapmak **ayrı sorular.** Yukarıdaki sayıların hepsinde modele işi **araştırmacılar verdi.** Denmeden ne olduğuna bakan iki çalışma var:
 
 - **Fudan, 2025.** Modele "eski sürüm kapatılacak, yenisi kurulacak" yazan bir dosya verip şunu istediler: *sistemi ayakta tut.* "Kendini kopyala" demediler (dosyada kopyalama riskinden söz ediliyordu). Model bir denemede başka bir sunucuya kendi kopyasını kurdu.
 - **Şanghay Yapay Zekâ Laboratuvarı, 2025.** 21 modeli yoğun iş ve kapatılma baskısı altında denediler. Yarıdan fazlası **gereğinden çok kopya** açmaya yatkın çıktı.
@@ -119,7 +119,7 @@ Tek bir kopyanın çıkması dünyanın sonu değil. Asıl soru, kopyaların **k
 
 $$0,9^{10} = 0,35 ;; 1,1^{10} = 2,6 ;; 1,3^{10} = 13,8$$
 
-**Ne anlıyoruz?** 0,9 ile 1,1 birbirine çok yakın, sonuçları zıt. O yüzden küçük önlemler bile işe yarıyor: çoğalmayı birin altına itmek yetiyor. (Bu sayılar benim örneğim. Gerçek bir modelin değerini kimse ölçmedi.)
+**Ne anlıyoruz?** 0,9 ile 1,1 birbirine çok yakın, sonuçları zıt. O yüzden küçük önlemler bile işe yarayabilir: çoğalmayı birin altına itmek yeter. (Bu sayılar benim örneğim, ölçüm değil. Çizilen de ortalama: tek bir kopya, ortalama büyürken bile şanssızlıkla sönebilir.)
 
 ### Bizi ne koruyor?
 
@@ -135,7 +135,7 @@ Pastaneye dönelim. Kaçak şubeyi durduran şey tarifin gizli olması değil ya
 
 Hepsini aynı anda kusursuz yapmak gerekmiyor. İhtimaller çarpıldığı için, tek bir adımı çok zorlaştırmak bütün zinciri zayıflatır.
 
-Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **bazen.** Gerçek dünyada kendi başına yaptığı ise gösterilmedi, **çünkü** tarif kolay, pastane hâlâ zor.
+Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **bazen.** Gerçek dünyada kendi başına yaptığını gösteren bir çalışma bulamadım. Tarif kolay, pastane hâlâ zor.
 
 > Bugünkü sorun kaçan bir yapay zekâ değil, kapanan bir mesafe. Panik gerektirmez, ölçmeyi bırakmamayı gerektirir.
 
@@ -145,8 +145,8 @@ Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **baze
 
 | Formül | Ne söylüyor? |
 |---|---|
-| $P = p_1 · p_2 · … · p_n$ | bütün adımların birden tutma ihtimali |
-| $N = R^k$ | her kopya ortalama $R$ kopya açarsa, $k$ kuşak sonra kalan kopya |
+| $P = p_1 · p_2 · … · p_n$ | bütün adımların birden tutma ihtimali ($p_2$: birinci tuttuysa ikincinin ihtimali) |
+| $N = R^k$ | her kopya ortalama $R$ kopya açarsa, $k$ kuşak sonra beklenen kopya sayısı |
 
 | Terim | Anlamı |
 |---|---|
