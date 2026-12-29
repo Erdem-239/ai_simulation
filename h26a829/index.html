@@ -31,9 +31,9 @@ button{background:#fff;color:#111;border:0;border-radius:12px;font:500 15px Inte
   function canon(str){const t=str.replace(/[−–—]/g,'-'),m=t.match(/[-+]?\d+(?:[.,]\d+)?/g)||[];if(m.length<5)return null;
     const n=m.slice(0,5).map(v=>Math.round(parseFloat(v.replace(',','.')))),sg=/^-/.test(m[3])?'-':'+',p=x=>String(Math.abs(x)).padStart(2,'0');
     return [p(n[0]),p(n[1]),p(n[2]),sg+p(n[3]),p(n[4])].join('|')}
-  async function coz(key){try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']),
-      k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(kasa.s),iterations:kasa.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(kasa.iv)},k,b64(kasa.c))))}catch(e){return null}}
+  async function coz(key,q=kasa){try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']),
+      k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(q.s),iterations:q.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+      const a=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(q.iv)},k,b64(q.c));return JSON.parse(q.z?await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(a))}catch(e){return null}}
   const MIME={svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',html:'text/html;charset=utf-8',css:'text/css',js:'text/javascript',json:'application/json',mp4:'video/mp4'};
   function ac(D,key){const url={};
     const KASA={dosyalar:D,
@@ -42,6 +42,8 @@ button{background:#fff;color:#111;border:0;border-radius:12px;font:500 15px Inte
         if(u==='html')v='<base href="'+location.href.split('#')[0]+'">'+KASA.metin(p);url[p]=URL.createObjectURL(new Blob([v],{type:MIME[u]||'application/octet-stream'}))}return url[p]},
       // yazıdaki yerel görsel/iframe adreslerini şifresi çözülmüş kopyaya çevirir
       html:h=>h.replace(/(<(?:img|iframe|video|source)\b[^>]*?\ssrc=")([^"]+)"/g,(_,a,p)=>a+KASA.url(p)+'"'),
+      // büyük ekler ayrı şifreli dosyada durur, yalnız istenince iner
+      ek:async f=>{const D=await coz(key,await (await fetch(f+'?'+Date.now())).json());if(!D)throw new Error('açılmadı');return D},
       kilitle:()=>{const o=oku();delete o[key];yaz(o);location.replace(location.pathname)}};
     const h=KASA.metin('index.html');window.KASA=KASA;document.open();document.write(h);document.close()}
   async function dene(key){const D=await coz(key);if(!D)return false;const o=oku();if(!o[key]){o[key]=1;yaz(o)}ac(D,key);return true}

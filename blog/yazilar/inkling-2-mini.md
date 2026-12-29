@@ -31,6 +31,10 @@ $$saklanan = 6 + 12 + 6 = 24 ;; geçiş = 6 + 12·3 + 6 = 48$$
 
 **Ablasıyla karşılaştır.** Aynı ailede döngüsüz bir abla var: Inkling 2 Small. O da 48 katmanlı, ama **594 milyar** ağırlığı var. Mini'ninki 26,4 milyar. Aradaki farkın tek nedeni döngü değil elbette, ama fikri iyi anlatıyor: derinliği saklamadan **yaşamak.**
 
+Bir kelime parçasının bu yolu nasıl geçtiğini izle. Üstte mimarinin neresinde olduğumuz, altta o an olan iş var:
+
+{{video ../blog/yazilar/video/inkling-tur-kare.mp4 ../blog/yazilar/video/inkling-tur-kare.jpg 42 saniye, sessiz. Şekiller yayımlanan şemadan, tablolardaki sayılar örnek. Durdurup gezmek için: [Inkling 2 Mini turu](../yapay-zeka/harita/matris-animasyon.html#inkling)}}
+
 ### Modelin kimlik kartında ne yazıyor?
 
 | Özellik | Değeri |
