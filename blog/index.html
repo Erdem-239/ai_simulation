@@ -126,6 +126,7 @@ article .ks .oz{grid-column:1/-1;margin:0;padding:13px 16px;border-radius:14px;b
 .fm{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:center;margin:24px 0}.fm>span{border:1.5px solid rgba(242,163,58,.7);border-radius:8px;padding:11px 18px;font-size:20px;line-height:1.5;color:#fff;overflow-x:auto;max-width:100%;white-space:nowrap}@media(max-width:560px){.fm>span{font-size:16.5px;padding:10px 12px}}
 .ko{font-family:Inter,system-ui,sans-serif;font-size:.85em;margin:0 .15em}.kes{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.35;margin:0 3px}.kes>span+span{border-top:1.5px solid currentColor}
 article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+article .vd{margin:0 0 18px}article .vd video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#0b0e14}article .vd figcaption{font-size:14px;color:var(--mut,#95a2c2);margin-top:8px}
 article iframe{scroll-margin-top:90px;width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:0 0 16px}
 .back{color:var(--mut);font-size:15px;text-decoration:none}.back:hover{color:var(--tx)}
 .nara{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--yuz);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:15.5px;margin:0 0 6px;color-scheme:dark}.daha{display:block;width:100%;min-height:48px;margin:18px 0;font:inherit;color:inherit;background:rgba(140,150,180,.12);border:1px solid rgba(140,150,180,.4);border-radius:12px;cursor:pointer}</style>
@@ -155,6 +156,7 @@ function md(src){const L=src.replace(/\r/g,'').split('\n');let h='',i=0;
   while(i<L.length){const l=L[i];
     if(!l.trim()){i++;continue}
     let q;
+    if(q=l.match(/^\{\{video\s+(\S+)\s+(\S+)\s+(.+)\}\}$/)){h+='<figure class="vd"><video src="'+esc(q[1])+'" poster="'+esc(q[2])+'" controls muted loop playsinline preload="none" aria-label="Kısa video"></video><figcaption>'+inl(q[3])+'</figcaption></figure>';i++;continue}
     if(q=l.match(/^\{\{iframe\s+(\S+)\s+(\d+)\}\}$/)){h+='<iframe src="'+esc(q[1])+'" height="'+q[2]+'" loading="lazy" title="Canlı simülasyon"></iframe>';i++;continue}
     if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+='<pre><code>'+esc(c.join('\n'))+'</code></pre>';continue}
     if(q=l.match(/^(#{1,3})\s+(.*)$/)){h+='<h'+q[1].length+'>'+inl(q[2])+'</h'+q[1].length+'>';i++;continue}
@@ -165,7 +167,7 @@ function md(src){const L=src.replace(/\r/g,'').split('\n');let h='',i=0;
     if(/^>\s?/.test(l)){let c=[];while(i<L.length&&/^>\s?/.test(L[i]))c.push(L[i++].replace(/^>\s?/,''));h+='<blockquote>'+inl(c.join(' '))+'</blockquote>';continue}
     if(/^\s*[-*]\s+/.test(l)){let c=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))c.push('<li>'+inl(L[i++].replace(/^\s*[-*]\s+/,''))+'</li>');h+='<ul>'+c.join('')+'</ul>';continue}
     if(/^\s*\d+\.\s+/.test(l)){let c=[];while(i<L.length&&/^\s*\d+\.\s+/.test(L[i]))c.push('<li>'+inl(L[i++].replace(/^\s*\d+\.\s+/,''))+'</li>');h+='<ol>'+c.join('')+'</ol>';continue}
-    let c=[];while(i<L.length&&L[i].trim()&&!/^(#{1,3}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\{\{iframe|\||\$\$)/.test(L[i]))c.push(L[i++]);h+='<p>'+inl(c.join(' '))+'</p>'}
+    let c=[];while(i<L.length&&L[i].trim()&&!/^(#{1,3}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\{\{(?:iframe|video)|\||\$\$)/.test(L[i]))c.push(L[i++]);h+='<p>'+inl(c.join(' '))+'</p>'}
   return h}
 const PF={x:['X','#1d9bf0'],youtube:['YT','#e0372f'],reddit:['R','#ff5a1f'],hn:['HN','#f0652f'],arxiv:['ar','#b5342b'],github:['GH','#6e5adf'],linkedin:['in','#2b6cb0'],diger:['↗','#566']};
 function pfOf(u){try{const h=new URL(u).hostname.replace(/^www\./,'');if(/(^|\.)(x|twitter)\.com$/.test(h))return'x';if(/youtube\.com|youtu\.be/.test(h))return'youtube';if(/reddit\.com/.test(h))return'reddit';if(/ycombinator\.com/.test(h))return'hn';if(/arxiv\.org/.test(h))return'arxiv';if(/github\.com/.test(h))return'github';if(/linkedin\.com/.test(h))return'linkedin'}catch(e){}return'diger'}
