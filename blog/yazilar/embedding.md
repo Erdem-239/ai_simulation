@@ -1,19 +1,19 @@
 # Embedding: dil modelleri kelimeleri neden bir haritaya koyuyor?
 
-Bir dil modeli harf görmez, kelime de görmez. Gördüğü tek şey sayılar. O hâlde "kedi" hangi sayı olmalı? Sıradan bir numara verirsen model kedi ile köpeğin akraba olduğunu bilemez. Bu yüzden her kelimeye bir numara değil, bir **haritada yer** veriliyor: benzer kelimeler yakın, ilgisizler uzak. Bu haritanın adı **embedding.** Bu yazıda haritayı kimin çizdiğine, ne kazandırdığına ve **tek bir yerin neden yetmediğine** bakıyoruz.
+Bir dil modeli harf görmez, kelime de görmez. Gördüğü tek şey sayılar. O hâlde "çay" hangi sayı olmalı? Sıradan bir numara verirsen model çay ile kahvenin birbirine benzediğini bilemez. Bu yüzden her kelimeye bir numara değil, bir **haritada yer** veriliyor: benzer kelimeler yakın, ilgisizler uzak. Bu haritanın adı **embedding.** Bu yazıda haritayı kimin çizdiğine, ne kazandırdığına ve **tek bir yerin neden yetmediğine** bakıyoruz.
 
 ?= Embedding, her kelimeyi bir sayı listesine çeviren tablo. Benzer yerlerde geçen kelimeler **yakın** düşer, model de birinden öğrendiğini ötekine taşır.
 ?? 1 · Neden gerekti?
-? Model "kedi"yi nasıl okuyor? | Metin parçalara bölünür, her parçaya bir **numara**, numaraya da bir **satır** düşer. | yazilar/img/mini-emb-oku.svg | !"kedi" → 3 → [0,8  −0,2]
-? Numara vermek neden yetmedi? | Numara **akrabalık söylemez**: herkes herkese aynı uzaklıkta. | yazilar/img/mini-emb-numara.svg | !benzerlik(kedi, köpek) = 0 ;; benzerlik(kedi, tren) = 0
+? Model "çay"ı nasıl okuyor? | Metin parçalara bölünür, her parçaya bir **numara**, numaraya da bir **satır** düşer. | yazilar/img/mini-emb-oku.svg | !"çay" → 3 → [0,8  −0,2]
+? Numara vermek neden yetmedi? | Numara **akrabalık söylemez**: herkes herkese aynı uzaklıkta. | yazilar/img/mini-emb-numara.svg | !benzerlik(çay, kahve) = 0 ;; benzerlik(çay, tren) = 0
 ? Adres vermek neyi değiştirdi? | Artık **uzaklık** ölçülebiliyor, çünkü her kelime haritada bir nokta. | yazilar/img/mini-emb-adres.svg | !kosinüs: 1 aynı yön · 0 ilgisiz
 ?? 2 · Haritayı kim çiziyor?
-? Örnek 1: iki kelime nasıl yaklaşıyor? | Aynı komşuyla görülünce ikisi de **aynı yöne** çekilir. | yazilar/img/mini-emb-cek.svg | !kedi ~ köpek: −0,74 → 0,68
-? Örnek 2: ağ grupları kendisi bulur mu? | Evet, 20 turda. Kimse "bunlar hayvan" demedi. | yazilar/img/mini-emb-harita.svg | !aynı grup: 0 → 0,95 ;; farklı grup: 0 → −0,07
+? Örnek 1: iki kelime nasıl yaklaşıyor? | Aynı komşuyla görülünce ikisi de **aynı yöne** çekilir. | yazilar/img/mini-emb-cek.svg | !çay ~ kahve: −0,74 → 0,68
+? Örnek 2: ağ grupları kendisi bulur mu? | Evet, 20 turda. Kimse "bunlar içecek" demedi. | yazilar/img/mini-emb-harita.svg | !aynı grup: 0 → 0,95 ;; farklı grup: 0 → −0,08
 ?? 3 · Ne kazandırıyor?
 ? Hiç görmediği cümleyi bilebilir mi? | Küçük haritada evet, **çünkü** kelimeler yer paylaşır. Büyükte ezberler. | yazilar/img/mini-emb-yeni.svg | !sayarak %0 ;; 2 sayılı harita %6 · 8 sayılı %0
 ? Yönlerin de anlamı var mı? | Çoğu zaman. Ama ünlü örnekte küçük bir **hile** var. | yazilar/img/mini-emb-yon.svg | !kral − erkek + kadın ≈ kraliçe
-? Tek adres neden yetmiyor? | "Yüz" hem sayı hem surat. Harita ona **ortada** bir yer veriyor. | yazilar/img/mini-emb-yuz.svg | !sayılara 0,79 · organlara 0,74
+? Tek adres neden yetmiyor? | "Yüz" hem sayı hem surat. Harita ona **ortada** bir yer veriyor. | yazilar/img/mini-emb-yuz.svg | !sayılara 0,75 · organlara 0,70
 ? Bugünkü modellerde nerede duruyor? | En girişte. Sonrasını **attention** düzeltiyor. | yazilar/img/mini-emb-bugun.svg | !Transformer 512 · GPT-2 768 ;; GPT-3 12.288
 ?? 4 · Elinin altında dursun
 ? Haritayı okumak için hangi terimler yeter? | En önemlisi kosinüs, **çünkü** yakınlığı o ölçüyor. | yazilar/img/mini-terim.svg | !!x = E[numara] ;; kosinüs = a·b / (a'nın boyu · b'nin boyu)
@@ -22,11 +22,11 @@ Bir dil modeli harf görmez, kelime de görmez. Gördüğü tek şey sayılar. O
 
 ## Neden gerekti?
 
-### Model "kedi"yi nasıl okuyor?
+### Model "çay"ı nasıl okuyor?
 
 **Tanım.** Embedding (gömme), bir kelimeyi sayı listesine çeviren **tablo.** Her kelimenin tabloda bir satırı var, o satır da kelimenin haritadaki yeri. Model metni üç adımda sayıya çeviriyor:
 
-![kedi süt içti cümlesi parçalara ayrılıyor, her parçaya numara veriliyor, numara tablodaki satırı seçiyor](yazilar/img/emb-oku.svg)
+![doktor çay içti cümlesi parçalara ayrılıyor, her parçaya numara veriliyor, numara tablodaki satırı seçiyor](yazilar/img/emb-oku.svg)
 
 1. **Böl.** Metin parçalara ayrılır. Parça her zaman tam kelime değildir: uzun ya da nadir kelimeler bölünür, çünkü bütün kelimeleri tek tek tutmaya liste yetmez. Bu işin adı tokenization. Biz bu yazıda kolaylık olsun diye her kelimeyi bir parça sayıyoruz.
 2. **Numara ver.** Her parçanın listede bir sırası var.
@@ -40,19 +40,19 @@ Burada $E$ tablo: satır sayısı kelime sayısı, sütun sayısı her kelimeye 
 
 ### Numara vermek neden yetmedi?
 
-**Deneme.** Tabloyu atıp numaranın kendisini versek? kedi = 3, köpek = 900, tren = 4. Model için kedi trene çok yakın, köpeğe çok uzak olurdu. Oysa numaraları biz rastgele dağıttık.
+**Deneme.** Tabloyu atıp numaranın kendisini versek? çay = 3, kahve = 900, tren = 4. Model için çay trene çok yakın, kahveye çok uzak olurdu. Oysa numaraları biz rastgele dağıttık.
 
 Bunu önlemek için eskiden **one-hot** kullanılırdı: kelime sayısı kadar uzun bir liste, yalnız kelimenin sırasında 1, gerisi 0. Sahte yakınlık kalktı, ama **gerçek yakınlık da:**
 
-![One-hot'ta kedi, köpek ve tren birbirine aynı uzaklıkta. Embedding'de kedi ile köpek yan yana, tren uzakta](yazilar/img/emb-onehot.svg)
+![One-hot'ta çay, kahve ve tren birbirine aynı uzaklıkta. Embedding'de çay ile kahve yan yana, tren uzakta](yazilar/img/emb-onehot.svg)
 
 |  | One-hot | Embedding |
 |---|---|---|
-| **kedi ile köpek** | benzerlik 0 | yakın |
-| **kedi ile tren** | benzerlik 0 | uzak |
+| **çay ile kahve** | benzerlik 0 | yakın |
+| **çay ile tren** | benzerlik 0 | uzak |
 | **Listenin boyu** | kelime sayısı kadar, on binlerce | birkaç yüz ya da birkaç bin |
 
-Bunun bedeli büyük. "Kedi mama yedi" cümlesinden öğrenilen hiçbir şey "köpek mama yedi"ye yaramaz, çünkü model için ikisi iki yabancı. Her kelimeyi **sıfırdan** öğrenmesi gerekir.
+Bunun bedeli büyük. "Sabah çay içti" cümlesinden öğrenilen hiçbir şey "sabah kahve içti"ye yaramaz, çünkü model için ikisi iki yabancı. Her kelimeyi **sıfırdan** öğrenmesi gerekir.
 
 ### Adres vermek neyi değiştirdi?
 
@@ -68,17 +68,17 @@ Burada $a·b$ sayıları karşılıklı çarpıp toplamak, $boy_a$ okun uzunluğ
 
 ### Örnek 1: iki kelime nasıl yaklaşıyor?
 
-**Fikir.** Dilbilimci J. R. Firth 1957'de şöyle yazmıştı: bir kelimeyi yanında gezdiği kelimelerden tanırsın. "___ bahçede uyudu" boşluğuna kedi de girer, köpek de; tren girmez. Demek ki aynı boşluğa giren kelimeler birbirine benziyor.
+**Fikir.** Dilbilimci J. R. Firth 1957'de şöyle yazmıştı: bir kelimeyi yanında gezdiği kelimelerden tanırsın. "Bir bardak ___ içti" boşluğuna çay da girer, kahve de; tren girmez. Demek ki aynı boşluğa giren kelimeler birbirine benziyor.
 
-**Görev.** Üç kelimeye rastgele ikişer sayı verelim. Metinde hem "kedi uyudu" hem "köpek uyudu" geçiyor:
+**Görev.** Üç kelimeye rastgele ikişer sayı verelim. Metinde hem "çay içti" hem "kahve içti" geçiyor:
 
 | Kelime | Başta |
 |---|---|
-| kedi | (0,8  −0,2) |
-| köpek | (−0,4  0,6) |
-| uyudu | (0,5  0,9) |
+| çay | (0,8  −0,2) |
+| kahve | (−0,4  0,6) |
+| içti | (0,5  0,9) |
 
-Kedi ile köpeğin kosinüsü **−0,74**, neredeyse ters yöndeler.
+Çay ile kahvenin kosinüsü **−0,74**, neredeyse ters yöndeler.
 
 **Kural.** Yan yana görülen iki kelimenin puanı ($a·b$) yükselsin. Yükseltmenin yolu, kelimeyi komşusuna doğru biraz itmek:
 
@@ -87,37 +87,37 @@ $$yeni = eski + 0,5·(1 − p)·komşu ;; p = σ(eski·komşu)$$
 Burada $p$, modelin bu ikiliye verdiği "yan yana gelir" ihtimali. İhtimal zaten yüksekse itme küçük kalır, çünkü düzeltilecek bir şey yoktur. İlk tur:
 
 ```
-kedi    puan = 0,8·0,5 − 0,2·0,9  =  0,22    p = 0,555
+çay     puan = 0,8·0,5 − 0,2·0,9  =  0,22    p = 0,555
         yeni = (0,8  −0,2) + 0,5·0,445·(0,5  0,9)  =  (0,91  0,00)
 
-köpek   puan = −0,4·0,5 + 0,6·0,9 =  0,34    p = 0,584
+kahve   puan = −0,4·0,5 + 0,6·0,9 =  0,34    p = 0,584
         yeni = (−0,4  0,6) + 0,5·0,416·(0,5  0,9)  =  (−0,30  0,79)
 ```
 
-![Kedi ve köpek okları uyudu okuna doğru adım adım dönüyor, on turda birbirine yaklaşıyor](yazilar/img/emb-cek.svg)
+![Çay ve kahve okları "içti" okuna doğru adım adım dönüyor, on turda birbirine yaklaşıyor](yazilar/img/emb-cek.svg)
 
-| Tur | kedi ile köpeğin kosinüsü |
+| Tur | çay ile kahvenin kosinüsü |
 |---|---|
 | 0 | −0,74 |
 | 1 | −0,35 |
 | 5 | 0,43 |
 | 10 | **0,68** |
 
-Dikkat: kimse "kedi köpeğe benzer" demedi. İkisi yan yana bile gelmedi. **Aynı komşuya** çekildikleri için yolda buluştular.
+Dikkat: kimse "çay kahveye benzer" demedi. İkisi yan yana bile gelmedi. **Aynı komşuya** çekildikleri için yolda buluştular.
 
 Yalnız çekersek bir sorun çıkar: herkes aynı yere toplanır. Bu yüzden birlikte görülmeyen kelimeler de birbirinden **itilir.** Harita bu çekme ve itmenin dengesi.
 
 ### Örnek 2: ağ grupları kendisi bulur mu?
 
-**Görev.** Şimdi elle değil, gerçekten eğitelim. 140 kısa cümle kurdum: "kedi süt içti", "tren yola çıktı", "beş lira ödedi", "el sabunla yıkandı" gibi. Toplam 36 farklı kelime. Ağa gruplardan hiç söz etmedim; tek işi, bir kelimeye bakıp **aynı cümledeki öteki kelimeleri** tahmin etmek.
+**Görev.** Şimdi elle değil, gerçekten eğitelim. 140 kısa cümle kurdum: "doktor kahve içti", "tren yola çıktı", "beş lira ödedi", "el sabunla yıkandı" gibi. Toplam 36 farklı kelime. Ağa gruplardan hiç söz etmedim; tek işi, bir kelimeye bakıp **aynı cümledeki öteki kelimeleri** tahmin etmek.
 
 ![Aynı gruptaki kelimelerin benzerliği 20 turda 0'dan 0,95'e çıkıyor, farklı gruptakilerinki sıfırın biraz altında kalıyor](yazilar/img/emb-ogren.svg)
 
-Başta gruplar yok, benzerlik ortalaması 0. **20 turda** aynı gruptakiler 0,95'e çıkıyor, farklı gruptakiler −0,07'de kalıyor (kelime başına 4 sayı, 5 başlangıcın ortalaması). Kelime başına iki sayı verip kâğıda dökünce harita gözle görülüyor:
+Başta gruplar yok, benzerlik ortalaması 0. **20 turda** aynı gruptakiler 0,95'e çıkıyor, farklı gruptakiler −0,08'de kalıyor (kelime başına 4 sayı, 5 başlangıcın ortalaması). Kelime başına iki sayı verip kâğıda dökünce harita gözle görülüyor:
 
-![Eğitilmiş haritada içecekler, taşıtlar, sayılar ve organlar ayrı köşelerde, hayvanlar ortada toplanmış](yazilar/img/emb-harita.svg)
+![Eğitilmiş haritada içecekler, taşıtlar, sayılar ve organlar ayrı köşelerde, meslekler ortada toplanmış](yazilar/img/emb-harita.svg)
 
-Grupların adını ben yazdım, ağ bilmiyor. Onun bildiği tek şey, süt ile çayın aynı cümlelere girdiği.
+Grupların adını ben yazdım, ağ bilmiyor. Onun bildiği tek şey, çay ile kahvenin aynı cümlelere girdiği.
 
 > Embedding'e anlamı kimse yazmıyor. Anlam dediğimiz şey, kelimenin kimlerle gezdiğinden kalan iz.
 
@@ -125,13 +125,13 @@ Grupların adını ben yazdım, ağ bilmiyor. Onun bildiği tek şey, süt ile �
 
 ### Hiç görmediği cümleyi bilebilir mi?
 
-**Deney.** Asıl kazanç burada. Cümleleri kurarken üç ikiliyi bilerek **sakladım:** "tavşan çay içti", "kedi ayran içti", "at süt içti" hiç geçmiyor. Sonra sordum: cümlede "tavşan" varsa, yanındaki öteki kelimenin "çay" olma ihtimali kaç? Ağ bu soruya bütün kelimeler arasında pay dağıtarak cevap veriyor, ben de "çay"a düşen paya baktım.
+**Deney.** Asıl kazanç burada. Cümleleri kurarken üç ikiliyi bilerek **sakladım:** "şoför çay içti", "doktor ayran içti", "öğretmen süt içti" hiç geçmiyor. Sonra sordum: cümlede "şoför" varsa, yanındaki öteki kelimenin "çay" olma ihtimali kaç? Ağ bu soruya bütün kelimeler arasında pay dağıtarak cevap veriyor, ben de "çay"a düşen paya baktım.
 
 Yalnızca sayan bir model için cevap belli: hiç görmedim, **%0.** Haritalı ağ ise kelime başına kaç sayı verdiğime göre değişti:
 
-![Sayan model yüzde 0. Kelime başına 2 sayı yüzde 6,1, 3 sayı 8,5, 4 sayı 3,8, 6 ve üstü sayı 0. Gerçekten görülen içecekler yüzde 12,5](yazilar/img/emb-genel.svg)
+![Sayan model yüzde 0. Kelime başına 2 sayı yüzde 6,2, 3 sayı 8,8, 4 sayı 2,8, 6 ve üstü sayı 0. Gerçekten görülen içecekler yüzde 12,5](yazilar/img/emb-genel.svg)
 
-- **Küçük haritada** ağ görmediği ikiliye %6 ile %8,5 verdi. Gördüğü içeceklerin payı %12,5 idi, yani cevabı makul buldu. Neden? Tavşan, kedi ve at haritada aynı yerde duruyor. Birinin çay içtiğini görmek ötekine de geçiyor.
+- **Küçük haritada** ağ görmediği ikiliye %6,2 ile %8,8 verdi. Gördüğü içeceklerin payı %12,5 idi, yani cevabı makul buldu. Neden? Şoför, doktor ve aşçı haritada aynı yerde duruyor. Doktorla aşçının çay içtiğini görmek şoföre de geçiyor.
 - **Büyük haritada** %0'a düştü. Bunu beklemiyordum. Yer bol olunca ağ her kelimeye kendi köşesini veriyor ve cümleleri **ezberliyor.**
 
 Yani akrabalık bedava gelmiyor: kelimeler **yer paylaşmak zorunda kalınca** ortaya çıkıyor. Gerçek modellerde kelime başına yüzlerce sayı var, ama kelime de metin de milyonlarca kat fazla; orada da herkese özel köşe düşmüyor.
@@ -152,13 +152,13 @@ Aynı mekanizmanın kötü yanı da var: harita metindeki **önyargıyı** da ö
 
 **Deney.** Türkçede "yüz" hem sayı hem surat. Örnek 2'deki metne ikisini de koymuştum: "yüz lira ödedi" ve "yüz sabunla yıkandı". Tabloda tek satır olduğu için **tek bir yeri** olmak zorunda. Eğitim bitince iki şeye baktım: "yüz" sayılara (iki, beş, on) ne kadar benziyor, organlara (el, kulak, burun) ne kadar? Nereye düştü?
 
-![Yüz kelimesi sayılara 0,79, organlara 0,74 benziyor. İki kelimesi ise organlara yalnız 0,25 benziyor](yazilar/img/emb-yuz.svg)
+![Yüz kelimesi sayılara 0,75, organlara 0,70 benziyor. İki kelimesi ise organlara yalnız 0,11 benziyor](yazilar/img/emb-yuz.svg)
 
 |  | sayılara benzerlik | organlara benzerlik |
 |---|---|---|
-| **iki** | 1,00 | 0,25 |
-| **el** | 0,23 | 1,00 |
-| **yüz** | 0,79 | 0,74 |
+| **iki** | 1,00 | 0,11 |
+| **el** | 0,14 | 1,00 |
+| **yüz** | 0,75 | 0,70 |
 
 Tam **ortaya.** Ne sayı ne surat, ikisinin ortalaması. İnsan "yüz lira" dendiğinde suratı aklına getirmez, çünkü yanındaki kelimeye bakar. Embedding tablosu ise yanına bakamaz: "yüz" hangi cümlede geçerse geçsin aynı satır okunur.
 
@@ -241,18 +241,18 @@ Birini okuyacaksan **Mikolov 2013'ün ilki**, çünkü kısa ve haritadaki yönl
 
 **Kodla dene**
 
-Örnek 1'i çalıştır. Sonra köpeğin komşusunu "uyudu" yerine başka bir ok yapıp kosinüsün nereye gittiğine bak:
+Örnek 1'i çalıştır. Sonra kahvenin komşusunu "içti" yerine başka bir ok yapıp kosinüsün nereye gittiğine bak:
 
 ```
 import numpy as np
-kedi, kopek = np.array([.8, -.2]), np.array([-.4, .6])
-uyudu = np.array([.5, .9])
+cay, kahve = np.array([.8, -.2]), np.array([-.4, .6])
+icti = np.array([.5, .9])
 p = lambda a, b: 1 / (1 + np.exp(-a @ b))
 cos = lambda a, b: a @ b / np.linalg.norm(a) / np.linalg.norm(b)
 for tur in range(11):
-    print(tur, round(cos(kedi, kopek), 2))
-    kedi = kedi + .5 * (1 - p(kedi, uyudu)) * uyudu
-    kopek = kopek + .5 * (1 - p(kopek, uyudu)) * uyudu
+    print(tur, round(cos(cay, kahve), 2))
+    cay = cay + .5 * (1 - p(cay, icti)) * icti
+    kahve = kahve + .5 * (1 - p(kahve, icti)) * icti
 ```
 
 (Deneylerdeki metin elle kurulmuş, küçük ve düzenli; gerçek dilde gruplar bu kadar temiz ayrılmaz. Görülmemiş ikili deneyi 1.500 tur, beş başlangıcın ortalaması. Makalelerin özetlerine ve Transformer makalesinin ilgili bölümlerine baktım, hepsini baştan sona okumadım.)
