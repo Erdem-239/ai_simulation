@@ -1,5 +1,197 @@
 [
  {
+  "slug": "rnn",
+  "title": "RNN'ler neden bugünkü dil modellerinde yok?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "sinir ağları"
+  ],
+  "summary": "Hücrenin içi, geriye taşınan hata ve kaybolan gradyan: 15 kelimede öğrenen ağ 20 kelimede neden takılıyor?",
+  "kapak": "mini-rnn-tikan",
+  "dk": 13
+ },
+ {
+  "slug": "aktivasyon",
+  "title": "Aktivasyon fonksiyonları: sinir ağları onlarsız neden tek bir çizgiye döner?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "sinir ağları"
+  ],
+  "summary": "Araya küçük bir büküm koymazsan yüz katman tek katman eder. Yanlış bükümü seçersen ağ 8. katmanda pes ediyor.",
+  "kapak": "mini-akt-cozdu",
+  "dk": 12
+ },
+ {
+  "slug": "lstm",
+  "title": "LSTM, dil modellerine unutmayı nasıl öğretti?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "sinir ağları"
+  ],
+  "summary": "Tek nöronlu bir LSTM alışveriş listesi okuyor: elmayı yazıyor, armudu atlıyor ve \"yeni liste\" sözünde defteri silmeyi kendisi öğreniyor.",
+  "kapak": "mini-lstm-nasil",
+  "dk": 13
+ },
+ {
+  "slug": "attention",
+  "title": "Attention, dil modellerini ezberlemekten nasıl kurtardı?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "sinir ağları"
+  ],
+  "summary": "Ezberleyen garson ile adisyona bakan garson aynı masada. Sonra \"Attention Is All You Need\" ezberleyeni tamamen işten çıkarıyor: neyi attı, neyi korudu?",
+  "kapak": "mini-att-cozdu",
+  "dk": 13
+ },
+ {
+  "slug": "qkv",
+  "title": "Q, K, V: attention'ın kalbindeki üç harf",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "\"o\" kelimesi \"kedi\"yi nasıl buluyor? Hesabı elle yapıyoruz, sonra tabloları birleştirip soruyoruz: üçüne de gerçekten gerek var mı?",
+  "kapak": "mini-qkv-is",
+  "dk": 11
+ },
+ {
+  "slug": "dikkatte-konum",
+  "title": "RoPE: dil modellerinin sıra bilgisi bir dönme hareketinde saklı",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Kelimelere numara vermek yerine onları döndürmek: hiç görmediği 2.000. konumda bile %100. Peki numarası nerede bitiyor?",
+  "kapak": "mini-rope-don",
+  "dk": 9
+ },
+ {
+  "slug": "e-sayisi",
+  "title": "e sayısı dil modellerinin içinde ne arıyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "matematik",
+   "yapay zekâ"
+  ],
+  "summary": "Bankadaki faizden dil modelinin içine uzanan bir sayı. Orada ne iş yapıyor, yerine 2 ya da 10 koysak ne olurdu?",
+  "kapak": "mini-e-hiz",
+  "dk": 7
+ },
+ {
+  "slug": "fine-tuning",
+  "title": "Fine-tuning dil modeline bilgi mi öğretir, davranış mı?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Aynı beş örnekle üslup öteki sorulara da yayıldı, bilgi ise yalnızca gösterilen örnekte kaldı. Fine-tuning ne zaman işe yarar?",
+  "kapak": "mini-ft-yayil",
+  "dk": 9
+ },
+ {
+  "slug": "rag",
+  "title": "RAG: dil modeline açık kitap sınavı",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Dil modelinin önüne doğru sayfayı koymak: aramanın elle hesabı, kitap kalınlaşınca neyin bozulduğu ve cevabı olmayan soruda ne olduğu.",
+  "kapak": "mini-rag-ac",
+  "dk": 8
+ },
+ {
+  "slug": "rlhf-ve-dpo",
+  "title": "RLHF dil modellerini neden yağcı yapabiliyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Doğruyu bilen hakem oranı %29'un altına inince aynı eğitim modeli dürüstten yağcıya çeviriyor. Mekanizmayı adım adım açıyoruz.",
+  "kapak": "mini-yag-yuz",
+  "dk": 8
+ },
+ {
+  "slug": "reasoning",
+  "title": "Reasoning modelleri gerçekten düşünüyor mu?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Aynı işi tek nefeste yapan ağ %11, adım adım yapan %100. Yazmak iş görüyor. Peki yazdığı şey, düşündüğü şey mi?",
+  "kapak": "mini-dus-nefes",
+  "dk": 8
+ },
+ {
+  "slug": "harness",
+  "title": "Harness, dil modelini nasıl ajana dönüştürüyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "ajanlar"
+  ],
+  "summary": "%95'lik model iyi bir harness'la, %99'luk ama denetimsiz modeli geçiyor. Ajanı ajan yapan düzenin içine bakıyoruz.",
+  "kapak": "mini-har-dongu",
+  "dk": 7
+ },
+ {
+  "slug": "looping-transformer",
+  "title": "Döngülü Transformer: dil modelini büyütmeden güçlendirmek",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "araştırma"
+  ],
+  "summary": "En çok 4 halkalı zincirle eğitilen küçük ağ, aynı ağırlıklarla 7 tur dönünce 7 halkayı %100 çözdü. Bedeli ne?",
+  "kapak": "mini-dl-nasil",
+  "dk": 7
+ },
+ {
+  "slug": "inkling-2-mini",
+  "title": "Inkling 2 Mini: 24 katmanla 48 katmanlık iş yapan dil modeli",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "araştırma"
+  ],
+  "summary": "Aynı 12 katmanı üç kez döndürmek üç şeyi bozabilirdi. Laboratuvarın her birine bulduğu çareyi hesaplayarak açıyoruz.",
+  "kapak": "mini-ink-sayi",
+  "dk": 6
+ },
+ {
+  "slug": "paralel-cikarim",
+  "title": "Paralelleştirme: dil modelleri binlerce kişiye nasıl yetişiyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "uygulama"
+  ],
+  "summary": "Cevabın sırası bozulamıyor, ama boş duran yerler doldurulabiliyor. Bir numara ise ters tepip mutfağı yavaşlatabiliyor.",
+  "kapak": "mini-par-masa",
+  "dk": 7
+ },
+ {
+  "slug": "enerji-tabanli-akil-yurutme",
+  "title": "Enerji tabanlı modeller Sudoku'yu neden bu kadar iyi çözüyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "araştırma"
+  ],
+  "summary": "Hiç eğitim yapmadan, yalnız kuralları yazarak bir Sudoku çözücü kuruyoruz. Sonra zor bulmacada nerede takıldığını görüyoruz.",
+  "kapak": "mini-en-arazi",
+  "dk": 7
+ },
+ {
   "slug": "7-arti-5",
   "title": "Dil modellerine 7+5= yazınca ne olur?",
   "date": "2026-12-26",
@@ -9,7 +201,8 @@
   ],
   "summary": "Bir dil modeli sıradaki karakteri nasıl seçiyor? 3.576 ağırlıklı minik bir GPT'nin içinden, gerçek sayılarla.",
   "kapak": "kapak-7-arti-5",
-  "dk": 2
+  "dk": 7,
+  "li": true
  },
  {
   "slug": "xor",
@@ -21,7 +214,8 @@
   ],
   "summary": "Dört satırlık bir tablo, bir çizgi ve gizli katmanın gerçekte ne işe yaradığı.",
   "kapak": "kapak-xor",
-  "dk": 2
+  "dk": 7,
+  "li": true
  },
  {
   "slug": "weight-space-programming",
@@ -33,7 +227,8 @@
   ],
   "summary": "%7,9'dan %48,1'e çıkan iddia, iki bağımsız sınama ve kendi küçük denemem.",
   "kapak": "kapak-weight-space-programming",
-  "dk": 3
+  "dk": 3,
+  "li": true
  },
  {
   "slug": "site-ve-yol-haritasi",
@@ -45,6 +240,7 @@
   ],
   "summary": "Derslerin sırası, her dersin düzeni ve nereden başlayabileceğin.",
   "kapak": "kapak-site-ve-yol-haritasi",
-  "dk": 2
+  "dk": 2,
+  "li": true
  }
 ]
