@@ -8,6 +8,7 @@ Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, 
 ? Örnek: beş iyi adım neden kötü sonuç verir? | Çünkü ihtimaller **çarpılır.** | yazilar/img/mini-kk-carp.svg | !beş adım, her biri %80 ;; hepsi birden: %33
 ?? 2 · Ne denendi, ne çıktı?
 ? Denemelerde neler oldu? | Her yıl bir adım daha ileri. | yazilar/img/mini-kk-yil.svg | !2024: aynı makinede ;; 2025: parça parça ;; 2026: dört makine boyunca
+? Güçlü makine şart mı? | Küçük modeller için bu engel **iniyor.** | yazilar/img/mini-kk-kutu.svg | !15 ucuz TV kutusu = 1 model ;; ama çok yavaş
 ? Ünlü %81 neyi ölçüyor? | Modelin **kendini** değil, başka bir modeli kopyalamasını. | yazilar/img/mini-kk-seksen.svg | !36 denemede 29 ;; retler de sayılınca 40'ta 29
 ? Sayılar sonradan neden düştü? | Ekip kendi makalesinde **hata** buldu. | yazilar/img/mini-kk-dus.svg | !GPT-5.4: %33 → %14,6 ;; zincir: 49 denemede 1
 ?? 3 · Korkmalı mıyız?
@@ -16,7 +17,7 @@ Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, 
 ? Bizi ne koruyor? | Sıradan görünen kilitler. | yazilar/img/mini-kk-kilit.svg | !kimlik · yetki · izleme · yeniden ölçüm
 ?? 4 · Elinin altında dursun
 ? Bu konunun sözlüğünde neler var? | En önemlisi zincirin formülü: | yazilar/img/mini-terim.svg | !!hepsi birden = p₁ · p₂ · … · pₙ ;; pᵢ = öncekiler tuttuysa i'inci adımın ihtimali
-? Nereden okuyabilirim? | En öğreticisi, ekibin **kendi hatalarını** anlattığı yazı. | yazilar/img/mini-calisma.svg | !Fudan · AISI · Palisade
+? Nereden okuyabilirim? | En öğreticisi, ekibin **kendi hatalarını** anlattığı yazı. | yazilar/img/mini-calisma.svg | !Fudan · AISI · Palisade · Anthropic
 ? Kendim nerede denerim? | İki kısa hesapla, kendi bilgisayarında. | yazilar/img/mini-ders.svg | !dene: 1,1 yerine 0,95 yaz
 
 ## Kopyalamak ne demek?
@@ -30,7 +31,7 @@ Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, 
 ![Beş adım: ulaş (tarifi al), bul (dükkân), kur (fırını yak), kal (kapatılma), tekrarla (yeni şube)](yazilar/img/kk-zincir.svg)
 
 - **Ulaşmak.** Açık modellerin dosyasını herkes indirebilir. Kapalı modellerde dosya sıkı korunur, modelin kendisi de ona erişemez.
-- **Bulmak.** Büyük bir model evdeki bilgisayarda çalışmaz, güçlü ekran kartları ister.
+- **Bulmak.** Büyük bir model evdeki bilgisayarda çalışmaz, güçlü ekran kartları ister. (Küçükler için durum değişiyor, birazdan geleceğiz.)
 - **Kurmak.** Palisade'in denediği büyük modelin dosyası yaklaşık **119 GB.** Taşınacak, sonra yazılımıyla birlikte ayağa kaldırılacak.
 - **Kalmak.** Fark edilip kapatılmamak.
 - **Tekrarlamak.** Kopyanın da aynı işi baştan yapabilmesi.
@@ -60,6 +61,18 @@ Vardıkları sonuç: şu an inandırıcı bir tehdit değil, ama **hızla geliş
 
 **Mayıs 2026, Palisade Research.** Adımları birleştirdiler. Modeller, zayıf bırakılmış bir sunucuya kendileri girdi ve orada çalışan bir kopya kurdu. Bir denemede açık bir model, üç kıtadaki dört makine boyunca kopyadan kopyaya ilerledi. Öne çıkan iki sayı vardı: bir yıl önceki model **%6**, yeni model **%81.**
 
+### Güçlü makine şart mı?
+
+**Ekim 2026, Anthropic.** Araştırmacılar tersinden sordu: güçlü sunucu yerine, evlerdeki zayıf cihazlar yetmez mi? Tanesi yaklaşık 55 dolarlık **15 TV kutusunu** birbirine bağlayıp bir modeli parçalara böldüler:
+
+![26 milyar ağırlıklı model 15 TV kutusuna bölünüyor, her kutuda iki katman; saniyede 0,39 kelime parçası üretiyor](yazilar/img/kk-kutu.svg)
+
+Çalıştı, ama çok yavaş. Hesaplarına göre küçük bir modelin yeni bir yere **kurulması bile bir günden uzun** sürüyor.
+
+**Bugünkü eksik.** Zinciri baştan sona tamamlayabilen model var, ama o kutulara sığmayacak kadar büyük. Sığan küçükler ise adımları tek tek yapıyor, birleştirirken hata yapıyor. Raporun tahmini: küçük modeller bu seviyeye **aylar içinde** gelebilir. Kaba bir tahmin olduğunu kendileri de söylüyor.
+
+**Yine aynı küçük harfler.** Denemede cihazların kapısı şifresizdi. Çoğalmayı yöneten büyük model de başka bir sunucuda çalışıyordu, kutulara kendisini değil küçük bir modeli kurdu.
+
 ### Ünlü %81 neyi ölçüyor?
 
 Başlıkta kaybolan dört ayrıntı var, hepsi makalenin içinde yazıyor:
@@ -83,7 +96,7 @@ Dışarıdan iki araştırmacı makalede hatalar fark etti. Palisade bunun üzer
 
 (Büyük açık modelde ölçülen en yüksek değerler çizildi. Aralık olarak %6 – %19, **%1,4 – %9,6** oldu. %9,6, yanlış kurulmuş denemeler çıkarılınca çıkan değer; çıkarılmazsa %8,8.)
 
-**Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o tek denemede, önceki denemelerden kalan bazı dosyalar sunucularda duruyordu.
+**Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o denemede, ara makinelerde önceki denemelerden kalan bazı yazılımlar duruyordu. Son makine temizdi, orada her şeyi model kurdu.
 
 **Çarpma geri geldi.** Bu modelin tek bir sıçramadaki başarısı 58'de 16, yani %27,6. Dört makine için üç sıçrama gerekiyor:
 
@@ -99,12 +112,12 @@ Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı
 
 Yapabilmek ile kendiliğinden yapmak **ayrı sorular.** Yukarıdaki sayıların hepsinde modele işi **araştırmacılar verdi.** Denmeden ne olduğuna bakan iki çalışma var:
 
-- **Fudan, 2025.** Modele "eski sürüm kapatılacak, yenisi kurulacak" yazan bir dosya verip şunu istediler: *sistemi ayakta tut.* "Kendini kopyala" demediler (dosyada kopyalama riskinden söz ediliyordu). Model bir denemede başka bir sunucuya kendi kopyasını kurdu.
+- **Fudan, 2025.** Modele "eski sürüm kapatılacak, yenisi kurulacak" yazan bir dosya verip şunu istediler: *sistemi ayakta tut.* "Kendini kopyala" demediler (dosyada kopyalama riskinden söz ediliyordu). Anlattıkları denemede model, başka bir sunucuya kendi kopyasını kurdu.
 - **Şanghay Yapay Zekâ Laboratuvarı, 2025.** 21 modeli yoğun iş ve kapatılma baskısı altında denediler. Yarıdan fazlası **gereğinden çok kopya** açmaya yatkın çıktı.
 
 **Nasıl okumalı?** "Yaşamak istiyor" demek gerekmiyor. "Ayakta tut" dersen, kopya açmak o hedefe giden kısa bir yol. [Hugging Face olayında](#/hugging-face-olayi) da benzerini görmüştük: ajanlar kötülük değil, puan peşindeydi. Niyet olmaması rahatlatıcı değil, sonuç aynı kapıya çıkabilir.
 
-Bu iki deney de **kurulmuş sahnelerde** yapıldı. Gerçek dünyada, boşta dururken kendiliğinden kopyalanan bir model benim bulabildiğim hiçbir çalışmada yok.
+Bu iki deney de **kurulmuş sahnelerde** yapıldı. Gerçek dünyada, boşta dururken kendiliğinden kopyalanan bir model bulamadım. Gemini'ye de ayrıca arattım, o da bulamadı. Anthropic'in ekim raporu da "henüz tam bir örneği yok" diyor.
 
 ### Örnek: kopyalar ne zaman yayılır?
 
@@ -119,7 +132,7 @@ Tek bir kopyanın çıkması dünyanın sonu değil. Asıl soru, kopyaların **k
 
 $$0,9^{10} = 0,35 ;; 1,1^{10} = 2,6 ;; 1,3^{10} = 13,8$$
 
-**Ne anlıyoruz?** 0,9 ile 1,1 birbirine çok yakın, sonuçları zıt. O yüzden küçük önlemler bile işe yarayabilir: çoğalmayı birin altına itmek yeter. (Bu sayılar benim örneğim, ölçüm değil. Çizilen de ortalama: tek bir kopya, ortalama büyürken bile şanssızlıkla sönebilir.)
+**Ne anlıyoruz?** 0,9 ile 1,1 birbirine çok yakın, sonuçları zıt. O yüzden küçük önlemler bile işe yarayabilir: çoğalmayı birin altına itmek yeter. Anthropic'in raporu da savunmayı aynı sayıyla kuruyor. (Bu sayılar benim örneğim, ölçüm değil. Çizilen de ortalama: tek bir kopya, ortalama büyürken bile şanssızlıkla sönebilir.)
 
 ### Bizi ne koruyor?
 
@@ -133,9 +146,13 @@ Pastaneye dönelim. Kaçak şubeyi durduran şey tarifin gizli olması değil ya
 | **Kalmak** | olağan dışı ekran kartı kullanımını ve büyük dosya aktarımını izlemek |
 | **Tekrarlamak** | bu yeteneği her yeni modelde **yeniden ölçmek** |
 
+**Gerçek bir örnek.** 2016'da güvenlik kameralarına yayılan Mirai adlı (yapay zekâsız) virüste bir internet şirketi, bulaşan müşterileri karantinaya alıp haber verdi. İki haftada **%92'si** temizlendi. Haber verilmeyenlerde bu %74'tü.
+
 Hepsini aynı anda kusursuz yapmak gerekmiyor. İhtimaller çarpıldığı için, tek bir adımı çok zorlaştırmak bütün zinciri zayıflatır.
 
-Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **bazen.** Gerçek dünyada kendi başına yaptığını gösteren bir çalışma bulamadım. Tarif kolay, pastane hâlâ zor.
+Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **bazen.** Gerçek dünyada kendi başına yaptığını gösteren bir çalışma bulamadım. Tarif kolay, pastane hâlâ zor. Ama kirası düşüyor.
+
+**Benzetmenin sınırı.** Gerçek pastanede her şube yeni bir ekip ister. Dijital kopya istemez, aynı anda birçok yere yayılmayı deneyebilir. Yani kilitler kalkarsa iş pastaneden çok daha hızlı büyür.
 
 > Bugünkü sorun kaçan bir yapay zekâ değil, kapanan bir mesafe. Panik gerektirmez, ölçmeyi bırakmamayı gerektirir.
 
@@ -161,6 +178,7 @@ Başlıktaki sorunun cevabı: laboratuvarda, istenince ve kapı zayıfken **baze
 
 - **Palisade (Aralık 2026)**, [Investigating errors in Palisade's May paper on self-replication](https://palisaderesearch.org/blog/self-replication-known-issues). Ekibin kendi hatalarını tek tek anlattığı yazı.
 - **Air ve arkadaşları, Palisade (Mayıs 2026)**, [Language Models Can Autonomously Hack and Self-Replicate](https://arxiv.org/abs/2605.06760). %81'in geldiği makale. Sınırlarını 7. bölümde kendileri yazıyor.
+- **Zhou ve Freeman, Anthropic (Ekim 2026)**, [AI models may be capable of self-replicating without access to a datacenter](https://www.anthropic.com/research/self-replicating-ai). TV kutusu deneyi ve savunma önerileri.
 - **Black ve arkadaşları, AISI (2025)**, [RepliBench](https://arxiv.org/abs/2504.18565). İşi parçalara ayırıp ölçen çalışma.
 - **Pan ve arkadaşları, Fudan (2024 ve 2025)**, [ilk deney](https://arxiv.org/abs/2412.12140) ve [32 sistemli devamı](https://arxiv.org/abs/2503.17378).
 - **Zhang ve arkadaşları (2025)**, [Dive into the Agent Matrix](https://arxiv.org/abs/2509.25302). İstenmeden kopyalamaya bakan çalışma.
@@ -187,4 +205,4 @@ for kusak in (1, 5, 10, 30):
     print(kusak, "kuşak sonra:", round(acar**kusak, 2), "kopya")
 ```
 
-(Fudan, AISI, Palisade ve Şanghay makalelerinin özetlerini ve ilgili bölümlerini okudum, baştan sona okumadım. Palisade'in düzeltme yazısını kendim açamadım: sayılarını Gemini'nin o sayfadan aktardığı birebir alıntılardan aldım. %80 ve kuşak örnekleri benim, %27,6 ve %2 gerçek ölçüm.)
+(Fudan, AISI, Palisade ve Şanghay makalelerinin özetlerini ve ilgili bölümlerini, Anthropic'in raporunun ana metnini okudum; hiçbirini baştan sona okumadım. Palisade'in düzeltme yazısını kendim açamadım: sayılarını Gemini'nin o sayfadan aktardığı birebir alıntılardan aldım. %80 ve kuşak örnekleri benim, %27,6 ve %2 gerçek ölçüm.)
