@@ -10,7 +10,8 @@
    "model"
   ],
   "p": 9.0,
-  "ozet": "OpenAI, süper zekâ çağında insan kontrolünü korumak için AI araştırmalarını insan yönlendirmesi altında tutma planını açıkladı ve tam özyinelemeli kendini geliştirmeyi hedeflemediğini belirtti."
+  "ozet": "OpenAI, süper zekâ çağında insan kontrolünü korumak için AI araştırmalarını insan yönlendirmesi altında tutma planını açıkladı ve tam özyinelemeli kendini geliştirmeyi hedeflemediğini belirtti.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -23,7 +24,8 @@
    "araç"
   ],
   "p": 9.0,
-  "ozet": "Anthropic mühendislerinden biri, Claude Desktop uygulamasına bir trojan yerleştirildiğini doğruladı; bu durum güvenlik riskleri oluşturuyor."
+  "ozet": "Anthropic mühendislerinden biri, Claude Desktop uygulamasına bir trojan yerleştirildiğini doğruladı; bu durum güvenlik riskleri oluşturuyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -36,7 +38,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "TelegramMessenger/TinyASR, hafif bir otomatik konuşma tanıma modeli olarak tanıtıldı; düşük kaynak tüketimiyle ses metni dönüşümü sağlıyor."
+  "ozet": "TelegramMessenger/TinyASR, hafif bir otomatik konuşma tanıma modeli olarak tanıtıldı; düşük kaynak tüketimiyle ses metni dönüşümü sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -49,7 +52,8 @@
    "araç"
   ],
   "p": 8.0,
-  "ozet": "MinervaE, iki pivot dil kullanılarak eğitilen açık kaynak çok dilli MoE (Mixture of Experts) modeli; çok dilli LLM araştırmalarına katkı sağlıyor."
+  "ozet": "MinervaE, iki pivot dil kullanılarak eğitilen açık kaynak çok dilli MoE (Mixture of Experts) modeli; çok dilli LLM araştırmalarına katkı sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -62,7 +66,8 @@
    "araç"
   ],
   "p": 8.0,
-  "ozet": "Claude Desktop'ın gizli cihaz kontrolünün kullanıcı bilgisayarında çalışıp çalışmadığını kontrol etmek için bir yöntem sunuldu."
+  "ozet": "Claude Desktop'ın gizli cihaz kontrolünün kullanıcı bilgisayarında çalışıp çalışmadığını kontrol etmek için bir yöntem sunuldu.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -75,7 +80,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "neuphonic/neutts-mini-1, küçük boyutta bir metin‑ses dönüştürücü model olarak tanıtıldı; düşük hesaplama gereksinimiyle ses üretimi yapıyor."
+  "ozet": "neuphonic/neutts-mini-1, küçük boyutta bir metin‑ses dönüştürücü model olarak tanıtıldı; düşük hesaplama gereksinimiyle ses üretimi yapıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -88,7 +94,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "Basil 1B, bir milyar parametreli bir diffusion dil modeli; matematik, kod ve bilimsel sorulara yanıt vermek için 89 milyar token ve 1.500 H200 GPU‑saatlik bir eğitim süreci kullanıldı."
+  "ozet": "Basil 1B, bir milyar parametreli bir diffusion dil modeli; matematik, kod ve bilimsel sorulara yanıt vermek için 89 milyar token ve 1.500 H200 GPU‑saatlik bir eğitim süreci kullanıldı.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -101,7 +108,8 @@
    "güvenlik"
   ],
   "p": 8.0,
-  "ozet": "Geoffrey Hinton, açık ağırlıkların (open weights) yasaklanmasını talep ediyor; bu, AI güvenliği ve kontrolü açısından tartışma yaratıyor."
+  "ozet": "Geoffrey Hinton, açık ağırlıkların (open weights) yasaklanmasını talep ediyor; bu, AI güvenliği ve kontrolü açısından tartışma yaratıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
@@ -114,7 +122,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "NumericBridge, GPU ve NPU platformları arasında büyük dil modellerinin geçişinde ortaya çıkan sayısal tutarsızlıkları azaltmak için bir çözüm sunuyor; altyapı mühendislerinin hata ayıklama süresini kısaltıyor."
+  "ozet": "NumericBridge, GPU ve NPU platformları arasında büyük dil modellerinin geçişinde ortaya çıkan sayısal tutarsızlıkları azaltmak için bir çözüm sunuyor; altyapı mühendislerinin hata ayıklama süresini kısaltıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-28",
