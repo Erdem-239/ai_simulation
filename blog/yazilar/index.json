@@ -7,7 +7,9 @@
    "yapay zekâ",
    "dil modeli"
   ],
-  "summary": "Bir dil modeli sıradaki karakteri nasıl seçiyor? 3.576 ağırlıklı minik bir GPT'nin içinden, gerçek sayılarla."
+  "summary": "Bir dil modeli sıradaki karakteri nasıl seçiyor? 3.576 ağırlıklı minik bir GPT'nin içinden, gerçek sayılarla.",
+  "kapak": "kapak-7-arti-5",
+  "dk": 2
  },
  {
   "slug": "xor",
@@ -17,7 +19,9 @@
    "yapay zekâ",
    "sinir ağları"
   ],
-  "summary": "Dört satırlık bir tablo, bir çizgi ve gizli katmanın gerçekte ne işe yaradığı."
+  "summary": "Dört satırlık bir tablo, bir çizgi ve gizli katmanın gerçekte ne işe yaradığı.",
+  "kapak": "kapak-xor",
+  "dk": 2
  },
  {
   "slug": "weight-space-programming",
@@ -27,7 +31,9 @@
    "yapay zekâ",
    "araştırma"
   ],
-  "summary": "%7,9'dan %48,1'e çıkan iddia, iki bağımsız sınama ve kendi küçük denemem."
+  "summary": "%7,9'dan %48,1'e çıkan iddia, iki bağımsız sınama ve kendi küçük denemem.",
+  "kapak": "kapak-weight-space-programming",
+  "dk": 2
  },
  {
   "slug": "site-ve-yol-haritasi",
@@ -37,6 +43,8 @@
    "site",
    "öğrenme"
   ],
-  "summary": "Derslerin sırası, her dersin düzeni ve nereden başlayabileceğin."
+  "summary": "Derslerin sırası, her dersin düzeni ve nereden başlayabileceğin.",
+  "kapak": "kapak-site-ve-yol-haritasi",
+  "dk": 1
  }
 ]
