@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050608">
+<title>Kilitli istasyon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 50% 0,rgba(79,209,181,.1),transparent),#050608;color:#cfd6ea;font:15.5px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+main{width:min(430px,100%);text-align:center}h1{font:400 40px/1.1 "Instrument Serif",Georgia,serif;color:#fff;margin:10px 0 8px}p{margin:0 0 20px;color:#9aa3b8}
+form{display:flex;gap:8px}input{flex:1;min-width:0;background:#0d1018;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font:15px "JetBrains Mono",ui-monospace,monospace;padding:12px 14px}input:focus{outline:2px solid #4fd1b5;outline-offset:1px}
+button{background:#fff;color:#111;border:0;border-radius:12px;font:500 15px Inter,system-ui,sans-serif;padding:0 18px;cursor:pointer}button:disabled{opacity:.5}
+#m{min-height:24px;margin:12px 0 18px;font-size:14px}a{color:#8fdcca}
+</style>
+</head>
+<body>
+<main>
+<div style="font-size:34px" aria-hidden="true">🔒</div>
+<h1>Kilitli istasyon</h1>
+<p>Bu sayfanın içeriği şifreli. Açmak için koordinatını gir.</p>
+<form id="f"><input id="k" aria-label="Koordinat" placeholder="ss dd sn ±dd dd" autocomplete="off" spellcheck="false"><button id="b">Aç</button></form>
+<div id="m" role="status"></div>
+<a href="../">← Ana sayfa</a>
+</main>
+<script>
+(function(){
+  const $=i=>document.getElementById(i),SK='erdem_sky2',b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));let kasa=null;
+  const oku=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){return {}}},yaz=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+  // ana sayfadaki koordinat kutusuyla aynı biçim
+  function canon(str){const t=str.replace(/[−–—]/g,'-'),m=t.match(/[-+]?\d+(?:[.,]\d+)?/g)||[];if(m.length<5)return null;
+    const n=m.slice(0,5).map(v=>Math.round(parseFloat(v.replace(',','.')))),sg=/^-/.test(m[3])?'-':'+',p=x=>String(Math.abs(x)).padStart(2,'0');
+    return [p(n[0]),p(n[1]),p(n[2]),sg+p(n[3]),p(n[4])].join('|')}
+  async function coz(key){try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']),
+      k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(kasa.s),iterations:kasa.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(kasa.iv)},k,b64(kasa.c))))}catch(e){return null}}
+  const MIME={svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',html:'text/html;charset=utf-8',css:'text/css',js:'text/javascript',json:'application/json',mp4:'video/mp4'};
+  function ac(D,key){const url={};
+    const KASA={dosyalar:D,
+      metin:p=>{if(!(p in D))throw new Error('yok: '+p);return new TextDecoder().decode(b64(D[p]))},
+      url:p=>{if(!(p in D))return p;if(!url[p]){let v=b64(D[p]);const u=p.split('.').pop().toLowerCase();
+        if(u==='html')v='<base href="'+location.href.split('#')[0]+'">'+KASA.metin(p);url[p]=URL.createObjectURL(new Blob([v],{type:MIME[u]||'application/octet-stream'}))}return url[p]},
+      // yazıdaki yerel görsel/iframe adreslerini şifresi çözülmüş kopyaya çevirir
+      html:h=>h.replace(/(<(?:img|iframe|video|source)\b[^>]*?\ssrc=")([^"]+)"/g,(_,a,p)=>a+KASA.url(p)+'"'),
+      kilitle:()=>{const o=oku();delete o[key];yaz(o);location.replace(location.pathname)}};
+    const h=KASA.metin('index.html');window.KASA=KASA;document.open();document.write(h);document.close()}
+  async function dene(key){const D=await coz(key);if(!D)return false;const o=oku();if(!o[key]){o[key]=1;yaz(o)}ac(D,key);return true}
+  $('f').onsubmit=async e=>{e.preventDefault();const key=canon($('k').value);if(!key){$('m').textContent='Beş sayı gir: saat dakika saniye, derece yay-dakikası.';return}
+    if(!kasa){$('m').textContent='İçerik yüklenemedi, sayfayı yenile.';return}
+    $('b').disabled=true;$('m').textContent='Deneniyor…';if(!await dene(key)){$('m').textContent='Bu koordinat burayı açmıyor.';$('b').disabled=false}};
+  (async()=>{try{kasa=await (await fetch('kasa.json?'+Date.now())).json()}catch(e){$('m').textContent='İçerik yüklenemedi, sayfayı yenile.';return}
+    // koordinat bu tarayıcıda daha önce girildiyse sormadan aç
+    const K=Object.keys(oku()).reverse();if(K.length)$('m').textContent='Açılıyor…';for(const k of K)if(await dene(k))return;$('m').textContent='';$('k').focus()})();
+})();
+</script>
+</body>
+</html>

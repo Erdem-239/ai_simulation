@@ -2,9 +2,10 @@
 //   KASA_KEY="ss dd sn +dd dd" node tools/kasa.js ac    /depo-disi/klasor     (kasayı klasöre çözer)
 //   KASA_KEY="ss dd sn +dd dd" node tools/kasa.js kapat /depo-disi/klasor     (klasörü h26a829/kasa.json'a şifreler)
 // "kapat", var olan kasayı açamayan bir koordinatı reddeder (yanlış anahtarla kilitlenmesin); bilerek değiştirmek için sona --yeni ekle.
+//   KASA_KLASOR=baska-klasor ile aynı komutlar o klasörün kasasında çalışır.
 //   KASA_DOSYA=arsiv.json ile aynı komutlar notların durduğu ayrı arşiv dosyasında çalışır.
 const c=require('crypto'),fs=require('fs'),P=require('path');
-const [is,kl,ek]=process.argv.slice(2),ad=process.env.KASA_DOSYA||'kasa.json',yol=P.join(__dirname,'..','h26a829',P.basename(ad)),N=150000,z=ad!=='kasa.json',zl=require('zlib');
+const [is,kl,ek]=process.argv.slice(2),ad=process.env.KASA_DOSYA||'kasa.json',kasaK=(process.env.KASA_KLASOR||'h26a829').replace(/[^\w-]/g,''),yol=P.join(__dirname,'..',kasaK,P.basename(ad)),N=150000,z=ad!=='kasa.json',zl=require('zlib');
 const dur=m=>{console.error(m);process.exit(1)};
 const m=(process.env.KASA_KEY||'').replace(/[−–—]/g,'-').match(/[-+]?\d+/g)||[];
 if(m.length!==5||!kl||!['ac','kapat'].includes(is))dur('Kullanım: KASA_KEY="ss dd sn +dd dd" node tools/kasa.js ac|kapat KLASOR [--yeni]');
@@ -19,4 +20,4 @@ else{if(fs.existsSync(yol)&&ek!=='--yeni')try{coz()}catch(e){dur('Bu koordinat v
   const D={};(function gez(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=P.join(d,e.name);if(e.isDirectory())gez(f);else if(e.isFile())D[P.relative(kok,f).split(P.sep).join('/')]=fs.readFileSync(f).toString('base64')}})(kok);
   if(!z&&!D['index.html'])dur('Klasörde index.html yok.');
   const s=c.randomBytes(16),iv=c.randomBytes(12),k=c.pbkdf2Sync(key,s,N,32,'sha256'),e=c.createCipheriv('aes-256-gcm',k,iv),b=Buffer.concat([e.update(z?zl.gzipSync(JSON.stringify(D),{level:9}):Buffer.from(JSON.stringify(D),'utf8')),e.final(),e.getAuthTag()]);
-  fs.writeFileSync(yol,JSON.stringify({v:1,...(z?{z:1}:{}),n:N,s:s.toString('base64'),iv:iv.toString('base64'),c:b.toString('base64')})+'\n');console.log(Object.keys(D).length+' dosya şifrelendi → h26a829/'+P.basename(ad)+' ('+Math.round(b.length/1024)+' KB)')}
+  fs.writeFileSync(yol,JSON.stringify({v:1,...(z?{z:1}:{}),n:N,s:s.toString('base64'),iv:iv.toString('base64'),c:b.toString('base64')})+'\n');console.log(Object.keys(D).length+' dosya şifrelendi → '+kasaK+'/'+P.basename(ad)+' ('+Math.round(b.length/1024)+' KB)')}
