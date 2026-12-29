@@ -81,6 +81,10 @@ Burada $d$ kartın boyu, yani kaç sayıdan oluştuğu.
 | **3. Paya çevir** | $softmax$ | toplamı 1 |
 | **4. Karıştır** | $·V$ | paylı ortalama |
 
+Dört adımı sırayla izle. Bu kayıtta cümle daha kısa, "kedi balığı yedi", ve sorumuz şu: **"yedi" kime bakmalı?**
+
+{{video ../blog/yazilar/video/qkv.mp4 ../blog/yazilar/video/qkv.jpg 30 saniye, sessiz. Tablolardaki sayılar elle seçildi. Kendin döndürüp gezmek için: [Self-Attention 3B](../yapay-zeka/harita/att-3b.html)}}
+
 **Neden çarpıp topluyoruz?** Çünkü iki kart aynı yerde büyük sayı taşıyorsa sonuç büyük, taşımıyorsa küçük çıkar. Yani çarpım bir **benzerlik ölçüsü:**
 
 $$(4; 0)·(1; 0) = 4·1 + 0·0 = 4 ;; (4; 0)·(0; 1) = 4·0 + 0·1 = 0$$
