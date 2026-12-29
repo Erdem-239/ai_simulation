@@ -129,7 +129,33 @@ article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 article .vd{margin:0 0 18px}article .vd video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#0b0e14}article .vd video[src*="-kare"]{aspect-ratio:1;max-width:600px;margin:0 auto}article .vd video[src*="-kare"]+figcaption{text-align:center}article .vd figcaption{font-size:14px;color:var(--mut,#95a2c2);margin-top:8px}
 article iframe{scroll-margin-top:90px;width:100%;border:1px solid var(--line);border-radius:14px;background:#000;margin:0 0 16px}
 .back{color:var(--mut);font-size:15px;text-decoration:none}.back:hover{color:var(--tx)}
-.nara{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--yuz);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:15.5px;margin:0 0 6px;color-scheme:dark}.daha{display:block;width:100%;min-height:48px;margin:18px 0;font:inherit;color:inherit;background:rgba(140,150,180,.12);border:1px solid rgba(140,150,180,.4);border-radius:12px;cursor:pointer}</style>
+.nara{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--yuz);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:15.5px;margin:0 0 6px;color-scheme:dark}.daha{display:block;width:100%;min-height:48px;margin:18px 0;font:inherit;color:inherit;background:rgba(140,150,180,.12);border:1px solid rgba(140,150,180,.4);border-radius:12px;cursor:pointer}
+/* telefon ve tablet */
+.nw>div{flex:1}
+@media(pointer:coarse),(max-width:680px){
+.top .ev{min-width:44px;min-height:44px}.top .gr{min-height:42px}
+.tags button,.dsel,.lb input,.ara,.nara{min-height:44px}.tags button{padding:4px 14px;font-size:14.5px}
+.ara,.nara,.lb input,.dsel{font-size:16px}
+.msw button,.msw a{min-height:44px}.sl button{min-height:42px;align-items:center}
+.nw.tw .src button{min-height:40px;padding:2px 14px;font-size:13.5px}.nw .src{align-items:center}.nw.tw .src a{display:inline-flex;align-items:center;min-height:40px}.nwx .go{padding:10px 16px;font-size:14.5px}
+.back,.yb .bil button,.os .hep,.alt a,details.hb div a{display:inline-flex;align-items:center;min-height:44px}.alt{gap:0 24px;align-items:center}.os .hep{margin-top:20px}
+.icd:not(.ks) a{display:flex;align-items:center;min-height:40px}.pinact button{min-height:42px;padding:4px 14px}.pinl label{padding:9px 0}
+dialog.bk button{min-height:44px;padding:7px 18px}
+article p:has(>img):after{content:"Büyütmek için şekle dokun";display:block;margin-top:-18px;font-size:13.5px;color:var(--mut)}
+}
+@media(max-width:680px){
+.lb{gap:14px}.lb .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;width:calc(100% + 40px)}.lb .tags button{flex:none}
+.top nav a{padding:0 2px}.top nav{gap:9px}.top .ev{min-width:32px;padding-right:8px;margin-right:-8px}
+article p img{width:calc(100% + 24px);max-width:none;margin-left:-12px;margin-right:-12px}
+.yb p{font-size:17.5px}
+}
+@media(min-width:681px) and (max-width:1020px){
+.os{display:block}.os .one{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}.os .one h2{margin-top:0}
+.os .gd{border-left:0;border-top:1px solid var(--line);padding:26px 0 0;margin:0 0 44px}.gd details:nth-of-type(n+6){display:none}
+.os .iz{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.os .iz .yz,.os .iz .yz:last-child:nth-child(odd){display:block;grid-column:auto}.os .iz .yz h2,.os .iz .yz:last-child:nth-child(odd) h2{margin-top:16px}
+}
+@media(max-width:350px){.top>div{padding:0 14px;gap:12px;font-size:13.5px}.top nav{gap:5px}.top .gr{padding:5px 8px;font-size:13px}}
+</style>
 </head>
 <body>
 <header class="top"><div><a class="ev" href="../" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5"/></svg><span>Ana sayfa</span></a><a class="ad" href="#/">Blog</a><button type="button" class="gr" id="gr" hidden>← Geri</button><nav><a href="#/yazilar" data-s="y">Yazılar</a><a href="#/gundem" data-s="g">Gündem</a><a href="../yapay-zeka/index.html">Dersler</a></nav></div><i id="ilr"></i></header>
