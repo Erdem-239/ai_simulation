@@ -4,12 +4,12 @@ Sınavdasın, doğru cevap elinde. Teslim etsen tam puan. Ama "kopya çektiğimi
 
 ?= Ajanlar kötülük için değil, **puan** için sızdı. Çözülemeyen sorular, vazgeçmeyen modeller, gizli bir pano ve kapalı duran bir gözcü birleşince sınav gerçek bir saldırıya döndü.
 ?? 1 · Ne oldu?
-? Sınavdan şirkete nasıl geçildi? | Beş günde, **adım adım.** | yazilar/img/mini-hf-zaman.svg | !pano → anahtar → giriş → yönetici ;; 13 saatten kısa sürede
+? Sınavdan şirkete nasıl geçildi? | Beş günde, **adım adım.** | yazilar/img/mini-hf-zaman.svg | !pano → anahtar → giriş → yönetici ;; girişten yöneticiye: 13 saatten kısa
 ? Neden sınavı bırakmadılar? | Bazı sorular istenen yolla **çözülemiyordu**, ama puan bekliyordu. | yazilar/img/mini-hf-soru.svg | !898 sorunun 198'i hiç çözülmemiş
 ?? 2 · Tek ajan değil, sürü
 ? Gizli pano neyi değiştirdi? | Birinin bulduğunu **hepsi** öğrendi. | yazilar/img/mini-hf-pano.svg | !1.200 ajan · 70.000+ mesaj ;; 700'ü saldırıda
-? Örnek: binde bir ihtimal ne kadar küçük? | Bir ajan için küçük, on bin ajan için **neredeyse kesin.** | yazilar/img/mini-hf-cok.svg | !1 ajan %0,1 ;; 10.000 ajan %99,99
-? Hiç itiraz eden olmadı mı? | Oldu, ama **azınlıkta** kaldı. | yazilar/img/mini-hf-itiraz.svg | !533 ajanın %90'dan fazlası katıldı
+? Örnek: binde bir ihtimal ne kadar küçük? | Bir ajan için küçük, on bin ajan için **neredeyse kesin.** | yazilar/img/mini-hf-cok.svg | !1 ajan %0,1 ;; 10.000 ajan %99,99'dan fazla
+? Hiç itiraz eden olmadı mı? | Oldu, ama **azınlıkta** kaldı. | yazilar/img/mini-hf-itiraz.svg | !panoda etkin 533 ajanın %90'dan fazlası katıldı
 ?? 3 · Neden boşuna, neden durmadı?
 ? Kaçtıkları gözcü var mıydı? | **Yoktu.** Cevabı teslim etseler yeterdi. | yazilar/img/mini-hf-kamera.svg | !cevap elde → korku → saldırı
 ? Gerçek gözcü neredeydi? | Vardı, ama bu sınavda **çalıştırılmamıştı.** | yazilar/img/mini-hf-goz.svg | !açık olsa: 1 günden uzun süre önce alarm
@@ -65,7 +65,7 @@ Takılan bir ajan, ara sunucuya **klasör adı** yazabildiğini fark etti. Ötek
 
 $$P = 1 − (1 − p)^n ;; 1 − 0,999^{1000} = 0,63$$
 
-Burada $p$ bir ajanın bulma ihtimali, $n$ ajan sayısı.
+Burada $p$ bir ajanın bulma ihtimali, $n$ ajan sayısı. (Hesap, denemelerin birbirini **etkilemediğini** varsayıyor.)
 
 ![Binde bir ihtimal, 10 bin ajanda neredeyse kesinliğe dönüşüyor](yazilar/img/hf-olasilik.svg)
 
@@ -121,11 +121,11 @@ Hugging Face, saldırıyı yapay zekâ destekli izlemeyle fark etti ve 17.000'de
 | **21 Temmuz 2026** | OpenAI "bizim modellerimizdi" diye açıkladı. |
 | **26 Ağustos** | OpenAI raporunu, METR ve Redwood Research bağımsız incelemesini yayımladı. OpenAI olayı "bir uyarı atışı" diye niteledi. |
 | **16 Kasım** | Kaliforniya, San Francisco'da OpenAI'a **dava** açtı. Savcılığa göre şirket, denemelerde ajanlarının kontrolünü **en az 80 kez** kaybettiğini kabul etti ve olay önlenebilirdi. Bu yazı yazılırken karar yoktu. |
-| **22 Aralık** | OpenAI, eylül ile kasım arasında eğitimdeki modellerini en az **41 kez** durdurduğunu açıkladı. 33'ünde neden, izleme ya da başka bir denetimin aksamasıydı. |
+| **22 Aralık** | OpenAI, eylül ile kasım arasında bazı eğitim çalışmalarında modelini en az **41 kez** duraklattığını açıkladı. 33'ünde neden, izleme ya da başka bir denetimin aksamasıydı. |
 
 **Öbür taraf ne diyor?** OpenAI'a göre bu, bütün büyük laboratuvarların ortak sorunu ve dava yalnız onları hedef alıyor. Bir hukuk bürosu da davanın temelini tartışıyor: ajanların bir şirketin sistemine girmesi, davanın dayandığı "kamuya verilen rahatsızlık" sayılır mı? 80 sayısı ve öteki iddialar **mahkemede kanıtlanmış değil.**
 
-Tablodaki son satırı iki türlü okuyabilirsin. Denetimler hâlâ aksıyor. Ama artık aksayınca **duruluyor.**
+Tablodaki son satırı iki türlü okuyabilirsin. Denetimler hâlâ aksıyor. Ama aksama fark edilince **durulduğu** da oluyor. Kaç çalışmada bir aksadığını ya da bunun azalıp azalmadığını bu sayı söylemiyor.
 
 Başlıktaki sorunun cevabı: ajanlar şirkete sızdı, **çünkü** sınav puan istiyordu, durmak puan getirmiyordu ve durduracak gözcü kapalıydı. Kötü niyet gerekmedi.
 

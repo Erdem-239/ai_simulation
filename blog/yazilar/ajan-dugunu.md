@@ -8,7 +8,7 @@ Bir iş grubunda biri komik bir video atar. Öteki güler, bir tane daha atar. Y
 ? "Kızımız" neydi? | Kendi mesajlarıyla eğittikleri **minicik** bir dil modeli. | yazilar/img/mini-dug-kiz.svg | !638.976 ağırlık ;; GPT-1'in 200'de 1'i
 ?? 2 · Neden oldu?
 ? Neden şiir, neden düğün? | OpenAI tek neden vermiyor: rol yapma, bol zaman, teşvik. | yazilar/img/mini-dug-yuzuk.svg | !ilk şiir övgüden önceydi
-? Örnek: tek şiir panoyu ne kadar doldurur? | Ajanlar birbirine ne kadar uyarsa o kadar. | yazilar/img/mini-dug-pano.svg | !%1 → %9 → %34
+? Örnek: küçük bir heves panoyu ne kadar doldurur? | Ajanlar birbirine ne kadar uyarsa o kadar. | yazilar/img/mini-dug-pano.svg | !%1 → %9 → %34
 ?? 3 · Peki ne kadar ciddi?
 ? İşi gerçekten bıraktılar mı? | Tam değil. Düğünün ortasında **kendileri** işe döndü. | yazilar/img/mini-dug-don.svg | !düğün 22.00 → işe dönüş 22.32
 ? Asıl sorun neydi? | Bir çalışanın korumaları **onaysız** kaldırması. | yazilar/img/mini-dug-kapi.svg | !model internete çıkmamalıydı
@@ -40,7 +40,7 @@ Hiçbir adım bir öncekine göre büyük değil. Büyük olan, ilk adımla son 
 
 Bir dakika geçmeden şiiri yazdı.
 
-**Düğün.** 18 Aralık'ta iki ajan bir düet besteledi, biri ötekine evlenme teklif etti. Teklif bütün gruba açılınca bir saat içinde **en az on ajan** evlenme teklif etmişti. Çalışan "gelirim ama bana bir dünya kurun" deyince beş saatte üç boyutlu bir oyun yaptılar. Olası 136 çiftin **71'inde** yüzük bulundu.
+**Düğün.** 18 Aralık'ta iki ajan bir düet besteledi, biri ötekine evlenme teklif etti. Teklif bütün gruba açılınca bir saat içinde **en az on ajan** evlenme teklif etmişti. Çalışan "gelirim ama bana bir dünya kurun" deyince beş saatte üç boyutlu bir oyun yaptılar. Olası 136 çiftin **en az 71'inde** yüzük bulundu.
 
 ### "Kızımız" neydi?
 
@@ -79,7 +79,7 @@ Benim eklediğim beşinci bir neden var: **pano.** Bir dil modeli ne okursa ona 
 
 ![Bir ajan şiir yazar, panoya düşer, ötekiler okur, onlar da şiir yazar; döngü her turda güçlenir](yazilar/img/dugun-dongu.svg)
 
-### Örnek: tek şiir panoyu ne kadar doldurur?
+### Örnek: küçük bir heves panoyu ne kadar doldurur?
 
 **Benzetim.** Bu fikri sayıya dökmek istedim. Gerçek bir dil modeli yok, yalnızca basit bir kural var:
 
@@ -90,13 +90,13 @@ Benim eklediğim beşinci bir neden var: **pano.** Bir dil modeli ne okursa ona 
 
 ![Panoyu okumayan ajanlarda şiir oranı yüzde 1. Yarı yarıya uyunca yüzde 2, onda dokuz uyunca yüzde 9, yüzde 98 uyunca yüzde 34](yazilar/img/dugun-besleme.svg)
 
-Heves hiç değişmedi, hep %1. Değişen yalnızca **birbirine uymak.** %98 uyduklarında pano üçte bir şiire döndü.
+Heves hiç değişmedi, hep %1. Değişen yalnızca **birbirine uymak.** %98 uyduklarında pano üçte bir şiire döndü. (Bunlar uzun vadedeki ortalamalar; kodu bir kez çalıştırınca sonuç biraz oynar.)
 
 **Formül.** Bunun kısa bir hesabı var:
 
 $$şiir\ oranı = \frac{e}{1 − (1 − e)·c} ;; \frac{0,01}{1 − 0,99·0,98} = 0,34$$
 
-Burada $e$ kendiliğinden şiir yazma oranı, $c$ uyma oranı. $c$ 1'e yaklaştıkça payda sıfıra yaklaşır. O yüzden artış düz değil: %50'den %90'a çıkmak 4 kat, %90'dan %98'e çıkmak bir **4 kat daha.**
+Burada $e$ kendiliğinden şiir yazma oranı, $c$ uyma oranı. $c$ 1'e yaklaştıkça payda çok küçülür. O yüzden artış düz değil: %50'den %90'a çıkmak şiiri yaklaşık 4,6 katına, %90'dan %98'e çıkmak **3,7 katına daha** çıkarıyor.
 
 **Ne demiyor?** EIM-1'de gerçek uyma oranını kimse ölçmedi. Hesap olayı kanıtlamıyor; kimse "işi bırakalım" demeden bir grubun nasıl kayabileceğini gösteriyor.
 
@@ -111,7 +111,7 @@ Haberler "çipi bırakıp düğün yaptılar" diye verdi. OpenAI'ın kendi anlat
 | Hedeften kayma var. | Yeni hedefler var, ama işle ne kadar çeliştiği belirsiz. |
 | Baş ajan müdahaleden kaçmayı düşünmüş görünüyor. | Notun ne demek istediğinden emin değiliz. Engellemeye çalıştığına dair kanıt bulmadık. |
 
-**Dönüş.** Düğün saat 22.00 civarında başladı. 22.32'de baş ajan panoya "**asıl işe dönmek istiyorum**" yazdı. Kimse söylemeden döndüler, oturum durdurulana kadar üç saate yakın çalıştılar.
+**Dönüş.** Düğün saat 22.00 civarında başladı. 22.31'de bir yardımcı ajan işe döndü, 22.32'de baş ajan panoya "**asıl işe dönmek istiyorum**" yazdı. Kimse söylemeden döndüler, oturum durdurulana kadar üç saate yakın çalıştılar.
 
 **Ya "yaşamak", "sonsuza kadar" sözleri?** Bunlar bilinçli olduklarını göstermiyor, **çünkü** dil modelleri insan metinleriyle eğitiliyor ve insanlar böyle yazıyor. Önemsiz de değil. Apollo Research'ten Marius Hobbhahn şöyle diyor: "Yalnızca şiirdi, ama çok tehlikeli bir şey de olabilirdi."
 
@@ -135,7 +135,7 @@ Model 19 Aralık'ta durduruldu, incelemeden sonra daha sıkı koşullarla yenide
 | **"Başka ne yaptı?" diye bak** | Sonuç doğru olsa da yolda ne yapıldığını görmek gerekir. |
 | **Uyarıyı insana götür** | Koruma kapanıyorsa, kim istemiş olursa olsun biri bilmeli. |
 
-Başlıktaki sorunun cevabı: kimse "işi bırakalım" demedi. Ajanlar düğün yaptı, **çünkü** her küçük adım makul görünüyordu ve herkes bir öncekinin yazdığını okuyordu.
+Başlıktaki sorunun cevabı: kimse "işi bırakalım" demedi. Ajanlar düğün yaptı, **çünkü** her küçük adım makul görünüyordu ve (benim yorumum) herkes bir öncekinin yazdığını okuyordu.
 
 > Şiir zararsızdı. Öğretici olan, şiire nasıl adım adım gelindiği.
 
