@@ -237,7 +237,7 @@ Fark aynı, pay eridi; çünkü tek tek küçük olan binlerce pay **birlikte** 
 | Eğitimde bütün kelimeler aynı anda işlenir | Bakış sayısı metnin karesiyle büyür |
 | Nereye baktığı paylardan görülebilir | Kalabalıkta pay erir |
 
-**Peki gerçekten "tek gereken" attention mı?** Tam olarak değil. Transformer'da attention'ın yanında her katmanda **ileri beslemeli bir ağ** (aktivasyonuyla birlikte), girdiyi çıktıya ekleyen **kısa yollar** (residual) ve **normalizasyon** da var. 2021'de bir çalışma, kısa yollar ve ileri beslemeli ağ olmadan üst üste konan attention katmanlarının bütün kelimeleri hızla birbirine benzettiğini gösterdi. Başlığı "başka hiçbir şey yok" diye değil, "**LSTM'e gerek yok**" diye okumak daha doğru.
+**Peki gerçekten "tek gereken" attention mı?** Tam olarak değil. Transformer'da attention'ın yanında her katmanda **ileri beslemeli bir ağ** (aktivasyonuyla birlikte), girdiyi çıktıya ekleyen **kısa yollar** ([residual](#/residual)) ve **normalizasyon** da var. 2021'de bir çalışma, kısa yollar ve ileri beslemeli ağ olmadan üst üste konan attention katmanlarının bütün kelimeleri hızla birbirine benzettiğini gösterdi. Başlığı "başka hiçbir şey yok" diye değil, "**LSTM'e gerek yok**" diye okumak daha doğru.
 
 ### BERT ve GPT bu makaleden nasıl doğdu?
 
