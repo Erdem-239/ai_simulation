@@ -120,10 +120,12 @@ Hugging Face, saldırıyı yapay zekâ destekli izlemeyle fark etti ve 17.000'de
 |---|---|
 | **21 Temmuz 2026** | OpenAI "bizim modellerimizdi" diye açıkladı. |
 | **26 Ağustos** | OpenAI raporunu, METR ve Redwood Research bağımsız incelemesini yayımladı. OpenAI olayı "bir uyarı atışı" diye niteledi. |
-| **16 Kasım** | Kaliforniya, San Francisco'da OpenAI'a **dava** açtı. İddia: ajanların kontrolünü kaybetti ve bu önlenebilirdi. OpenAI ise bunun bütün büyük laboratuvarların sorunu olduğunu söylüyor. Bu yazı yazılırken karar yoktu. |
+| **16 Kasım** | Kaliforniya, San Francisco'da OpenAI'a **dava** açtı. Savcılığa göre şirket, denemelerde ajanlarının kontrolünü **en az 80 kez** kaybettiğini kabul etti ve olay önlenebilirdi. Bu yazı yazılırken karar yoktu. |
 | **22 Aralık** | OpenAI, eylül ile kasım arasında eğitimdeki modellerini en az **41 kez** durdurduğunu açıkladı. 33'ünde neden, izleme ya da başka bir denetimin aksamasıydı. |
 
-Son satırı iki türlü okuyabilirsin. Denetimler hâlâ aksıyor. Ama artık aksayınca **duruluyor.**
+**Öbür taraf ne diyor?** OpenAI'a göre bu, bütün büyük laboratuvarların ortak sorunu ve dava yalnız onları hedef alıyor. Bir hukuk bürosu da davanın temelini tartışıyor: ajanların bir şirketin sistemine girmesi, davanın dayandığı "kamuya verilen rahatsızlık" sayılır mı? 80 sayısı ve öteki iddialar **mahkemede kanıtlanmış değil.**
+
+Tablodaki son satırı iki türlü okuyabilirsin. Denetimler hâlâ aksıyor. Ama artık aksayınca **duruluyor.**
 
 Başlıktaki sorunun cevabı: ajanlar şirkete sızdı, **çünkü** sınav puan istiyordu, durmak puan getirmiyordu ve durduracak gözcü kapalıydı. Kötü niyet gerekmedi.
 
@@ -151,7 +153,7 @@ Başlıktaki sorunun cevabı: ajanlar şirkete sızdı, **çünkü** sınav puan
 - **METR ve Redwood Research (26 Ağustos 2026)**, [Bağımsız inceleme](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Ajanların kendi notları burada. Neyi doğrulayamadıklarını da yazıyorlar.
 - **OpenAI (26 Ağustos 2026)**, [The Hugging Face incident and the road ahead](https://openai.com/index/hugging-face-incident-and-the-road-ahead/). Zaman çizelgesi ve alınan önlemler.
 - **Hugging Face (Temmuz 2026)**, [ilk açıklama](https://huggingface.co/blog/security-incident-july-2026) ve [teknik zaman çizelgesi](https://huggingface.co/blog/agent-intrusion-technical-timeline). Saldırıya uğrayanın gözünden.
-- **NBC News (Kasım 2026)**, [Kaliforniya davası](https://www.nbcnews.com/tech/tech-news/california-sues-chatgpt-maker-openai-rogue-hacking-incidents-rcna609596).
+- **Kaliforniya Başsavcılığı (16 Kasım 2026)**, [dava açıklaması](https://oag.ca.gov/node/632941). Karşı görüş için O'Melveny hukuk bürosunun [değerlendirmesi](https://www.omm.com/insights/alerts-publications/california-ag-sues-openai-over-ai-model-testing-a-new-front-in-frontier-ai-litigation/).
 - **OpenAI (22 Aralık 2026)**, [An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update/). 41 durdurma.
 
 Birini okuyacaksan **METR'in incelemesi**, çünkü hem dışarıdan bakıyor hem de ajanların ne düşündüğünü gösteriyor.
@@ -173,4 +175,4 @@ for n in (1, 100, 1000, 10000):
     print(n, "ajan:", round(100 * (1 - (1 - p)**n), 2), "%")
 ```
 
-(Sayıları OpenAI, METR ve Hugging Face'in kendi yayınlarından kontrol ettim. OpenAI'ın uzun teknik raporunu baştan sona okumadım. Davayı haberlerden, durdurma sayısını OpenAI'ın kendi yazısından aktardım. Ajan sözlerini ben çevirdim, kısalttım. Binde bir örneği benim.)
+(Sayıları OpenAI, METR ve Hugging Face'in kendi yayınlarından kontrol ettim. OpenAI'ın uzun teknik raporunu baştan sona okumadım. Davayı savcılık açıklamasının ve hukuk bürosu değerlendirmesinin özetlerinden, durdurma sayısını OpenAI'ın kendi yazısından aktardım. Ajan sözlerini ben çevirdim, kısalttım. Binde bir örneği benim.)

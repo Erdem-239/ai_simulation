@@ -13,7 +13,10 @@
   /* tek kuyruk: dizilirken içeriği değişen öğe MathJax'in listesini bozar ve sonraki her çağrı da hata verir; o zaman listeyi temizle, öğeleri tek tek dene */
   const temizle=()=>{try{MathJax.startup.document.clear()}catch(_){}};
   const diz=l=>zincir=zincir.then(()=>gercek(l.filter(e=>e.isConnected))).catch(async()=>{temizle();for(const e of l)if(e.isConnected&&VAR.test(e.textContent))try{await gercek([e])}catch(_){temizle()}});
-  function bosalt(){zam=0;const l=[...sira].filter(e=>e.isConnected);sira.clear();
+  function bosalt(){zam=0;
+    /* MathJax üst öğeyi işlerken altındaki formülleri de bulur; aynı formülü iki kez gönderme */
+    const l=[...sira].filter(e=>{if(!e.isConnected)return false;for(let u=e.parentElement;u;u=u.parentElement)if(sira.has(u))return false;return true});
+    sira.clear();
     for(let i=0;i<l.length;i+=12)diz(l.slice(i,i+12))}
   function topla(kok){
     if(!kok||!VAR.test(kok.textContent))return;
