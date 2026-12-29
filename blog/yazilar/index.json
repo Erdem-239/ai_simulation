@@ -48,6 +48,18 @@
   "dk": 10
  },
  {
+  "slug": "encoder-decoder",
+  "title": "Encoder-decoder: dil modellerinde biri okur, biri yazar",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Yolcu tarifi telefondan dinliyor, tek özete çeviriyor, şoför yalnız o özetle yolu buluyor. Kaçıncı adımda şaşıyorlar ve tersten dinlemek neden işe yarıyor?",
+  "kapak": "mini-ed-iki",
+  "dk": 9
+ },
+ {
   "slug": "attention",
   "title": "Attention, dil modellerini ezberlemekten nasıl kurtardı?",
   "date": "2026-12-29",
