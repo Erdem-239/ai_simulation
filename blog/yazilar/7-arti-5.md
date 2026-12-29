@@ -1,4 +1,4 @@
-# 7+5= yazınca ne olur?
+# Dil modellerine 7+5= yazınca ne olur?
 
 Bir dil modeline `7+5=` yazınca `12` cevabı geliyor. İçeride bir hesap makinesi yok. Model tek bir iş yapıyor: **sıradaki karakteri tahmin etmek.** Bunu görebilmek için çok küçük bir GPT kurdum. Bugünün modellerinde ağırlık sayısı milyarlarla ölçülüyor, burada 3.576; ama iskelet aynı.
 

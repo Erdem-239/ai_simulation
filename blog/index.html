@@ -20,7 +20,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top>div{max-width:1160px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;gap:26px;font-size:15px}
 .top a{color:var(--mut);text-decoration:none;white-space:nowrap;line-height:58px}.top a:hover{color:var(--tx)}
-.top .ad{color:var(--tx);font:400 31px/58px "Instrument Serif",Georgia,serif}.top .kim{font-size:14.5px;margin-left:-12px}.top nav{display:flex;gap:26px;margin-left:auto}@media(max-width:680px){.top .kim{display:none}.top nav{gap:20px}}.top a.on{color:var(--tx);box-shadow:inset 0 -2px var(--ac)}
+.top .ad{color:var(--tx);font:400 31px/58px "Instrument Serif",Georgia,serif}.top .kim{font-size:14.5px;margin-left:-12px}.top .gr{font:500 15px Inter,system-ui,sans-serif;color:var(--tx);background:var(--yuz);border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer;white-space:nowrap}.top .gr:hover{border-color:var(--ac)}.top .gr[hidden]{display:none}.top nav{display:flex;gap:26px;margin-left:auto}@media(max-width:680px){.top .kim{display:none}.top nav{gap:20px}}.top a.on{color:var(--tx);box-shadow:inset 0 -2px var(--ac)}
 .top i{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%}
 main{max-width:1160px;margin:0 auto;padding:52px 24px 96px}
 h1.t{font:400 clamp(44px,6vw,68px)/1.02 "Instrument Serif",Georgia,serif;margin-bottom:12px;letter-spacing:-.01em}
@@ -125,7 +125,7 @@ article iframe{width:100%;border:1px solid var(--line);border-radius:14px;backgr
 .nara{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--yuz);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:15.5px;margin:0 0 6px;color-scheme:dark}.daha{display:block;width:100%;min-height:48px;margin:18px 0;font:inherit;color:inherit;background:rgba(140,150,180,.12);border:1px solid rgba(140,150,180,.4);border-radius:12px;cursor:pointer}</style>
 </head>
 <body>
-<header class="top"><div><a class="ad" href="#/">Blog</a><a class="kim" href="../">Erdem Erzurumlu</a><nav><a href="#/yazilar" data-s="y">Yazılar</a><a href="#/gundem" data-s="g">Gündem</a><a href="../yapay-zeka/index.html">Dersler</a></nav></div><i id="ilr"></i></header>
+<header class="top"><div><button type="button" class="gr" id="gr" hidden>← Geri</button><a class="ad" href="#/">Blog</a><a class="kim" href="../">Erdem Erzurumlu</a><nav><a href="#/yazilar" data-s="y">Yazılar</a><a href="#/gundem" data-s="g">Gündem</a><a href="../yapay-zeka/index.html">Dersler</a></nav></div><i id="ilr"></i></header>
 <main id="m"></main>
 <footer class="alt"><span>Blog, Erdem Erzurumlu</span><a href="#/yazilar">Yazılar</a><a href="#/gundem">Haber ve gündem</a><a href="../yapay-zeka/index.html">Yapay zekâ dersleri</a><a href="../">erdemerzurumlu.dev</a></footer>
 <script>
@@ -283,16 +283,22 @@ async function post(slug){const p=posts.find(x=>x.slug===slug);
   const k=m.querySelector('[data-kop]'),u=new URL(slug+'/',location.href.split('#')[0]).href;k.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{k.textContent='Kopyalandı'},()=>prompt('Bağlantı:',u));
   const A=m.querySelector('article');
   try{const r=await fetch('yazilar/'+slug+'.md?'+Date.now());if(!r.ok)throw 0;const t=await r.text();if(!A.isConnected)return;A.innerHTML=md(t.replace(/^\s*#\s.*\n+/,''))}catch(e){A.innerHTML='<p class="empty">Yazı yüklenemedi. Sayfayı yenilemeyi dene.</p>';return}
-  m.querySelector('.ic').innerHTML=agac(A).map((h,_,L)=>'<a href="#"'+(h.tagName==='H2'&&L.some(x=>x.tagName==='H3')?' class="g"':'')+' data-git="'+esc(h.textContent).replace(/"/g,'&quot;')+'">'+esc(h.textContent)+'</a>').join('');izle();
+  m.querySelector('.ic').innerHTML=agac(A).map((h,_,L)=>'<a href="#"'+(h.tagName==='H2'&&L.some(x=>x.tagName==='H3')?' class="g"':'')+' data-git="'+esc(h.textContent).replace(/"/g,'&quot;')+'">'+esc(h.textContent)+'</a>').join('');yerine();izle();
   A.querySelectorAll('p>img').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.onclick=()=>buyut(i);i.onkeydown=e=>{if(e.key==='Enter')buyut(i)}})}
 /* şekle dokununca büyüt: dar ekranda yazıları okunur boyda, yana kaydırarak */
 function buyut(i){const d=document.createElement('dialog');d.className='bk';d.setAttribute('aria-label',i.alt||'Şekil');d.innerHTML='<button type="button">Kapat</button>';const g=new Image;g.src=i.src;g.alt=i.alt;d.append(g);document.body.append(d);d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()};d.onclose=()=>d.remove();d.showModal()}
 /* içindekiler ağacı: az bölümlü yazıda alt başlıklarıyla */
 const agac=A=>{const h2=A.querySelectorAll('h2').length;return[...A.querySelectorAll(h2&&h2<7&&A.querySelectorAll('h3').length>=h2*2?'h2,h3':'h2')]};
 /* okuma çizgisi ve soldaki içindekiler */
-let izb=0;function izle(){izb=0;const A=m.querySelector('.yp article'),c=document.getElementById('ilr');if(!A){c.style.transform='';return}const r=A.getBoundingClientRect(),o=Math.min(1,Math.max(0,(80-r.top)/Math.max(1,r.height-innerHeight+80)));c.style.transform='scaleX('+(scrollY<8?0:o)+')';let n=-1;agac(A).forEach((h,i)=>{if(h.getBoundingClientRect().top<150)n=i});m.querySelectorAll('.ic a').forEach((a,i)=>a.classList.toggle('on',i===n))}
+let izb=0;function izle(){izb=0;if(!bekle)YER[simdi]=scrollY;const A=m.querySelector('.yp article'),c=document.getElementById('ilr');if(!A){c.style.transform='';return}const r=A.getBoundingClientRect(),o=Math.min(1,Math.max(0,(80-r.top)/Math.max(1,r.height-innerHeight+80)));c.style.transform='scaleX('+(scrollY<8?0:o)+')';let n=-1;agac(A).forEach((h,i)=>{if(h.getBoundingClientRect().top<150)n=i});m.querySelectorAll('.ic a').forEach((a,i)=>a.classList.toggle('on',i===n))}
 addEventListener('scroll',()=>{if(!izb)izb=requestAnimationFrame(izle)},{passive:true});
-function route(){let s=(location.hash.match(/^#\/(.+)$/)||[])[1]||'';if(s==='x'){nmode='hesap';s='gundem'}document.body.classList.toggle('wide',s==='gundem');m.classList.remove('os');document.querySelectorAll('.top [data-s]').forEach(a=>{const o=a.dataset.s===(s==='gundem'?'g':s?'y':'');a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});s==='gundem'?gundem():s==='yazilar'?list():s?post(s):on();izle()}
+/* geri: önceki sayfaya, kaldığın yere. Bağlantıya tıklanınca baştan, geri gelince eski konumdan açılır */
+history.scrollRestoration='manual';const YER={};let simdi=null,tikla=false,adim=0,bekle=0;
+const yerine=()=>{const y=bekle;bekle=0;if(y)scrollTo({top:y,behavior:'instant'})};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&a.hash!==location.hash)tikla=true},true);
+document.getElementById('gr').onclick=()=>{if(adim>0)history.back();else{tikla=true;location.hash='#/'}};
+function route(){const ilk=simdi===null,yeni=tikla;tikla=false;if(!ilk)adim=yeni?adim+1:Math.max(0,adim-1);simdi=location.hash;bekle=yeni||ilk?0:YER[simdi]||0;
+  let s=(location.hash.match(/^#\/(.+)$/)||[])[1]||'';if(s==='x'){nmode='hesap';s='gundem'}document.body.classList.toggle('wide',s==='gundem');m.classList.remove('os');document.querySelectorAll('.top [data-s]').forEach(a=>{const o=a.dataset.s===(s==='gundem'?'g':s?'y':'');a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const yz=s&&s!=='gundem'&&s!=='yazilar';document.getElementById('gr').hidden=!yz;const y=bekle;s==='gundem'?gundem():s==='yazilar'?list():s?post(s):on();if(!yz){scrollTo({top:0,behavior:'instant'});bekle=y;yerine()}izle()}
 /* içindekiler: tıklanan bölüme in (adres #/yazı biçiminde olduğu için sıradan çapa kullanılamaz) */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-git]');if(!a)return;e.preventDefault();if(a.closest('.edt'))return;const k=x=>x.replace(/\s+/g,' ').trim(),h=[...m.querySelectorAll('article h2,article h3')].find(x=>k(x.textContent)===k(a.dataset.git));if(h){h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})}});
 addEventListener('hashchange',route);load().then(route);
