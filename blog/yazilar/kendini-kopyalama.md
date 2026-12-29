@@ -89,7 +89,7 @@ Dışarıdan iki araştırmacı makalede hatalar fark etti. Palisade bunun üzer
 
 $$0,276 · 0,276 · 0,276 = 0,021$$
 
-Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı Palisade'in kendisi yapmış.) Tek sıçrama fena görünmüyor, zincir ise neredeyse hiç tutmuyor.
+Hesap %2,1 diyor. Deneyde 49'da 1 çıktı, yani **%2,0.** (Karşılaştırmayı Palisade'in kendisi yapmış. Elde tek başarı olduğu için bu bir kanıt değil, yalnızca hesapla uyumlu.) Tek sıçrama fena görünmüyor, zincir ise neredeyse hiç tutmuyor.
 
 **Ne ayakta kaldı?** Palisade'e göre ana fikir: modeller bunu bazı koşullarda yapabiliyor, ama başarı düşük ve reddetme çok. Düzeltilmiş makale bu yazı yazılırken henüz çıkmamıştı.
 
