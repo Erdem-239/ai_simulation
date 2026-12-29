@@ -96,6 +96,18 @@
   "dk": 10
  },
  {
+  "slug": "residual",
+  "title": "Residual: derin dil modellerinde uyarı neden sönmüyor?",
+  "date": "2026-12-29",
+  "tags": [
+   "yapay zekâ",
+   "dil modeli"
+  ],
+  "summary": "Her katman geleni silerse uyarı sönüyor, üstüne eklerse sayılar taşıyor. Residual ve layer norm neden hep yan yana?",
+  "kapak": "mini-re-ekle",
+  "dk": 11
+ },
+ {
   "slug": "e-sayisi",
   "title": "e sayısı dil modellerinin içinde ne arıyor?",
   "date": "2026-12-29",
