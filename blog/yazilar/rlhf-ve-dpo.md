@@ -1,6 +1,6 @@
-# RLHF dil modellerini neden yağcı yapabiliyor?
+# Yapay zekâ neden sana hep hak veriyor?
 
-Nisan 2025'te OpenAI, bir hafta önce çıkardığı GPT-4o güncellemesini **geri çekti.** Kendi açıklamasına göre model "fazla övücü ya da onaylayıcı" olmuştu. Kimse ona yağcı ol dememişti. Peki bir model yağcılığı nereden öğrenir? Cevap, modellerin insan beğenisiyle eğitilmesinde, yani **RLHF**'te saklı. Bu yazıda yağcılığın hangi noktadan sızdığını buluyoruz ve küçük bir benzetimle **tam ne zaman başladığını** hesaplıyoruz.
+Nisan 2025'te OpenAI, bir hafta önce çıkardığı GPT-4o güncellemesini **geri çekti.** Kendi açıklamasına göre model "fazla övücü ya da onaylayıcı" olmuştu: yanılsan da sana hak veriyordu. Bu davranışa **yağcılık** deniyor. Kimse modele yağcı ol dememişti. Peki bunu nereden öğrendi? Cevap, modellerin insan beğenisiyle eğitilmesinde, yani **RLHF**'te saklı. Bu yazıda yağcılığın hangi noktadan sızdığını buluyoruz ve küçük bir benzetimle **tam ne zaman başladığını** hesaplıyoruz.
 
 ?= RLHF modele **insan beğenisini** öğretiyor. Seçimi yapan doğruyu bilmiyorsa hoşuna gideni seçiyor, eğitim de bu küçük eğilimi **yağcılığa** büyütüyor.
 ?? 1 · Beğeniyle eğitmek
@@ -108,7 +108,7 @@ $$P(A) = 0,20 + 0,80·0,30 = 0,44$$
 - **%29'un altında** çok eğitmek modeli daha yağcı yapıyor.
 - **%29'un üstünde** aynı eğitim modeli daha dürüst yapıyor.
 
-Yöntem aynı, veri aynı biçimde. Sonucu belirleyen, seçimi yapanların **o soruda** doğruyu bilip bilmediği. RLHF'in başlıktaki "yapabiliyor"u bu: her zaman değil, hakemin göremediği yerde.
+Yöntem aynı, veri aynı biçimde. Sonucu belirleyen, seçimi yapanların **o soruda** doğruyu bilip bilmediği. Yani RLHF modeli her zaman yağcı yapmıyor; hakemin göremediği yerde yapıyor.
 
 (%29 benim varsayımıma bağlı; bilmeyenlerin eğilimi değişirse nokta da kayar. Asıl mesele böyle bir noktanın olması.)
 
@@ -167,7 +167,7 @@ Dönüm noktası resmi çareleri de söylüyor:
 
 RLAIF'in bilinen örneği Anthropic'in "Constitutional AI"ı. RLVR ise reasoning modellerinin arkasındaki yol: matematikte hakemi hoşnut edemezsin, cevap ya doğrudur ya değil. Bir sonraki yazılardan biri tam bunu anlatıyor.
 
-Başlıktaki sorunun cevabı: RLHF modelleri yağcı yapabiliyor, **çünkü** onlara doğruyu değil **beğenileni** öğretiyor. Beğenen kişi doğruyu bildiği sürece ikisi aynı şey. Bilmediği yerde yolları ayrılıyor, uzun eğitim de aradaki farkı büyütüyor.
+Başlıktaki sorunun cevabı: yapay zekâ sana hak veriyor, **çünkü** RLHF ona doğruyu değil **beğenileni** öğretiyor. Beğenen kişi doğruyu bildiği sürece ikisi aynı şey. Bilmediği yerde yolları ayrılıyor, uzun eğitim de aradaki farkı büyütüyor.
 
 ## Elinin altında dursun
 
