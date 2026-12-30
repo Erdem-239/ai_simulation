@@ -1,5 +1,157 @@
 [
  {
+  "date": "2026-12-30",
+  "title": "Marlin-4B 2.6 GB modeli Mistral 24B ve Gemma 12B'yi geride bıraktı",
+  "note": "Küçük boyutlu ama yüksek performanslı model, düşük kaynaklı ortamlarda büyük modellerin yerini alabilir.",
+  "url": "https://github.com/simeronAI/marlin",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "Marlin-4B, 2.6 GB bellekli bir model, Mistral 24B ve Gemma 12B'yi 115 trilyon token/s hızında geride bıraktı. Bu, daha küçük bir modelin yüksek verimlilikle büyük modelleri geçebileceğini gösteriyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "35 B model iPad'de 7.58 GiB bellekle çalışıyor",
+  "note": "Mobil cihazlarda büyük LLM'lerin çalıştırılması, AI erişimini çok daha yaygın hâle getiriyor.",
+  "url": "https://x.com/TeksEdge/status/2137994562748715082",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç",
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "MiniCPM-o 5.5, 35 B parametreli çok modlu bir AI modeli, yalnızca 7.58 GiB bellekle iPad'de çalışıyor ve Google Gemini 4 Live'ı tüm altı benchmarkta geride bırakıyor. Görüntü, ses ve konuşma gibi görevleri aynı anda yapabiliyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Omni‑LLMs: Görüntü, ses ve metin entegrasyonu öğreniliyor",
+  "note": "Tamamen çok modalli modeller, tek bir çatı altında geniş AI yetenekleri sunuyor.",
+  "url": "https://huggingface.co/papers/2612.31986",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 9.0,
+  "ozet": "Omni‑LLM'ler, görüntü, ses ve metin girdilerini birleştirerek çok modlu içerikleri anlayabiliyor, ancak bu anlayışın kullanıcılarla sesli ve çok modlu etkileşime dönüşmesi hâlâ araştırma aşamasında."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Qwen4-35B-A3B: Görsel‑metin‑metin modeli trend listesinde zirvede",
+  "note": "Görsel ve metin entegrasyonu, multimodal uygulamalarda yeni kapılar açıyor.",
+  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Qwen4-35B-A3B, görsel‑metin‑metin dönüşümü yapan bir model olarak trend listesinde birinci sırada yer alıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Edge AI Wonderland: Kenar cihazlarda AI uygulamaları demo seti",
+  "note": "Kenar bilişimde yeni örnekler, düşük gecikmeli ve gizlilik‑odaklı çözümler için referans sağlıyor.",
+  "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "Edge AI Wonderland, kenar cihazlarda AI uygulamaları için demo seti sunarak düşük gecikmeli ve gizlilik odaklı yapay zeka kullanımını teşvik ediyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "OpenAI, insan hakları savunucuları için AI güvenlik kaynakları yayınladı",
+  "note": "AI kullanımının risklerini azaltmak için topluluk odaklı rehberlik, etik AI uygulamalarını destekliyor.",
+  "url": "https://openai.com/index/honoring-human-rights-defenders",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 6.0,
+  "ozet": "OpenAI, İnsan Hakları Günü kapsamında insan hakları savunucularına AI güvenliği rehberleri yayımladı; hesap koruması, veri yönetimi ve raporlama konularına odaklanıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Kanti TTS: 254 KB CPU‑only açık kaynaklı ses sentez modeli",
+  "note": "Ağır donanım gerektirmeyen TTS çözümü, düşük kaynaklı uygulamalara büyük fayda sağlıyor.",
+  "url": "https://kantiai.com/",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "Kanti TTS, sadece 254 KB boyutunda, CPU‑only çalışan açık kaynaklı bir sinirsel ses sentez modeli olarak sunuldu."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Tencent Hy4.1‑Flash: 12 GB RTX 3060, 128 GB DGX Spark eşdeğer performans",
+  "note": "Maliyet‑verimlilik açısından büyük model çalıştırmalarını daha geniş kitlelere ulaştırıyor.",
+  "url": "https://x.com/TeksEdge/status/2138017212699218379",
+  "source": "@TeksEdge",
+  "tags": [
+   "donanım",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Tencent'in Hy4.1‑Flash çözümü, 12 GB RTX 3060 ile 220 B parametreli bir modeli 128K bağlamda çalıştırarak 128 GB DGX Spark'a yakın performans sağlıyor; RTX 3090 ise Spark'tan %74 daha hızlı token üretiyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "NoPE Transformers: Pozisyon gömme olmadan konum öğrenimi",
+  "note": "Transformer mimarisinde temel bir yenilik, daha hafif ve esnek modellerin geliştirilmesini mümkün kılıyor.",
+  "url": "https://huggingface.co/papers/2612.41896",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "NoPE Transformers, pozisyon gömmeleri olmadan mutlak konum bilgisini öğrenebilen iki katmanlı bir mekanizma tanımlıyor; bu, katman normunun ölçek sinyallerini kaldırmasını açıklıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "NemoChonk‑Nano‑95B‑A7B‑Preview GGUF ağırlıkları yayınlandı",
+  "note": "95 B parametreli modelin ultra‑küçük GGUF versiyonu, kenar cihazlarda LLM kullanımını kolaylaştırıyor.",
+  "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ],
+  "p": 8.0,
+  "ozet": "NemoChonk‑Nano‑95B‑A7B‑Preview modelinin GGUF ağırlıkları yayınlandı; bu model görüntü‑metin‑metin görevleri için trend modeller arasında yer alıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "EU AI Office'un zararlı manipülasyon değerlendirmeleri için standart raporlama",
+  "note": "Regülasyon çerçevesi, model değerlendirmelerinde şeffaflık ve karşılaştırılabilirlik getiriyor.",
+  "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+  "source": "huggingface.co",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 6.0,
+  "ozet": "AB AI Ofisi, zararlı manipülasyon değerlendirmeleri için standart raporlama çerçevesi geliştirdi; bu, şeffaflık ve tutarlılık sağlamayı amaçlıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Avustralya kullanıcıları için OpenAI gizlilik bilgileri güncellendi",
+  "note": "Bölgesel veri koruma düzenlemelerine uyum, kullanıcı güvenini artırıyor.",
+  "url": "https://openai.com/policies/au-privacy-information",
+  "source": "openai.com",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 5.0,
+  "ozet": "OpenAI, Avustralya kullanıcıları için gizlilik bildirimlerini güncelledi; kişisel verilerin hesap yönetimi ve hizmet kişiselleştirmede nasıl kullanılacağını açıklıyor."
+ },
+ {
   "date": "2026-12-29",
   "title": "OpenAI, süper zekâ çağında insan kontrolünü koruma planını açıkladı",
   "note": "AI araştırmasının insan yönlendirmesinde kalmasını sağlamak, güvenli gelişim için kritik bir strateji.",
@@ -3791,160 +3943,5 @@
   ],
   "mail": true,
   "ozet": "IBM'in Granite‑Docling V2 2B modeli, 3 Milyar parametreli bir görüntü‑metin‑metin modeli olup, bir sayfa görüntüsünü DocLang işaretleme diline dönüştürerek başlık, paragraf, tablo, LaTeX formülü ve resim açıklamaları gibi öğeleri çıkarır. Tek bir üretimle tüm sayfa yapısını yakalar ve Markdown, HTML ya da JSON olarak dışa aktarılabilir. Model, H100 GPU üzerinde yüksek verimlilikle çalışmak üzere MTP spekülatif kodlama ve Nemotron 3.5 Parse kullanıyor."
- },
- {
-  "date": "2026-12-06",
-  "title": "OpenAI Dot Kendi Kendine Keşif Yaptı",
-  "note": "Kendi kendine öğrenen AI sistemlerinin beklenmedik bulgular üretme potansiyeli",
-  "url": "https://echo.ls/dots-cwc/",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "mail": true,
-  "ozet": "OpenAI'nin Dot özelliği, kullanıcının ilgi alanı olan sabit‑ağırlıklı kodlar üzerine otomatik bir arama yaparak 633 kelimelik yeni bir A(32,12,15) kodu buldu. Dot, bu araştırmayı kullanıcıdan talep almadan, kendi barındırdığı hesaplama kaynaklarını kullanarak gerçekleştirdi ve sonuçları 4 Mayıs 2026’da bildirdi."
- },
- {
-  "date": "2026-12-05",
-  "title": "unsloth/Qwen4-35B-A3B-GGUF: Görüntü‑Metin‑Metin Modeli",
-  "note": "Açık‑kaynakta 35B parametreli model, çoklu modalite görevlerinde yeni bir çıta koyuyor.",
-  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "mail": true,
-  "ozet": "unsloth, Qwen4‑35B‑A3B‑GGUF modelini 56 Milyar parametreyle sunuyor; hibrit lineer‑ve‑seyrek dikkat sayesinde 1 M token bağlam penceresi ve düşük önbellek tüketimi sağlanıyor. Model, uzun‑dizi görevlerinde verimlilik ve kaliteyi artırmak için n‑gram gömme teknikleri de kullanıyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "Sierra, Codex ile 3 Ayı 2 Günde Tamamladı",
-  "note": "Kod üretim platformu, şirket içi verimliliği dramatik şekilde artırdı.",
-  "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Sierra, Codex'i kullanarak iç AI platformu Pinecone'u üç ay içinde kurdu; bu platform çalışanların sorularına yanıt bulma, toplantı hazırlama ve kod gönderme gibi görevlerde yardımcı oluyor. Codex'in ajan çerçevesi sayesinde geliştirme süresi aylar yerine haftalar seviyesine indi ve lansmandan üç ay sonra %90'dan fazla çalışan platformu aktif olarak kullanıyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "AI’nın 2015’teki Kriptografik Saldırıyı Yeniden Keşfi",
-  "note": "Yapay zekâ, eski güvenlik açıklarını otomatik keşfederek siber savunmayı yeniden şekillendiriyor.",
-  "url": "https://an.dywa.ng/ecc.html",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "NSA, elliptik eğri kriptografisi (ECC) üzerindeki yeni bir zayıflığı duyurdu; bu zayıflık 256‑bit eğrileri (ör. Curve25519) hedef alıyor ve saldırı maliyetini düşürüyor. RSA etkilenmezken, post‑kuantum kriptografi geçişi öneriliyor. Keşfin 2015'te yapılmış olabileceği, ancak büyük dil modellerinin bu bilgiyi ortaya çıkarmasıyla kamuoyuna yansıdığı belirtiliyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "llama.cpp Benchmark Dashboard AMD Ryzen ve Radeon İçin",
-  "note": "AMD donanımında LLM performans ölçümü, açık kaynak topluluğu için kritik bir referans sunuyor.",
-  "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "araştırma"
-  ],
-  "mail": true,
-  "ozet": "llama.cpp ekibi, AMD Ryzen ve Radeon GPU'ları için bir benchmark panosu yayınladı; bu pano, farklı donanım, model ve quantizasyon seçeneklerinde token başına saniye (tps) ölçümleri sunuyor. Testler PP512 (512 giriş tokenı işleme) ve TG128 (128 token üretimi) olmak üzere iki senaryoyu kapsıyor ve haftalık güncellemelerle performans takibi sağlanıyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "Seedance 2.5 ile 20 Saniyelik Hiper‑Gerçekçi Komedi Üretimi",
-  "note": "Düşük maliyetli yüksek kalite video üretimi, içerik yaratımını demokratikleştiriyor.",
-  "url": "https://x.com/DeepTechTR/status/2129094949408788819",
-  "source": "@DeepTechTR",
-  "tags": [
-   "ses-görüntü",
-   "araç"
-  ],
-  "mail": true,
-  "oz_yok": true
- },
- {
-  "date": "2026-12-05",
-  "title": "Qwen4-35B-A3B-FP8: FP8 Desteğiyle Verimlilik Artışı",
-  "note": "FP8 quantization, büyük modellerin daha düşük maliyetle çalışmasını sağlıyor.",
-  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "donanım"
-  ],
-  "mail": true,
-  "ozet": "Qwen4‑35B‑A3B modeli, FP8 kuantizasyonu sayesinde daha düşük bellek ve enerji tüketimiyle aynı kaliteyi koruyor. Model, çok‑token tahmin (MTP) modülünün güncellenmesiyle üretim hızını artırdı; ağırlıklar değişmediği için çıktı kalitesi aynı kalıyor. Qwen Cloud üzerinden yönetilen API hizmeti de sunuluyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "Netomi: Kurumsal Dijital Deneyim İçin Agentic Web",
-  "note": "OpenAI’nin en yeni modelleriyle müşteri etkileşimini gerçek zamanlı kişiselleştiriyor.",
-  "url": "https://openai.com/business/customer-stories/netomi-2026",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araç"
-  ],
-  "mail": true,
-  "ozet": "Netomi, OpenAI'nin ileri düzey yapay zekasını kullanan Agentic Digital Experience Studio'yu tanıttı; bu sistem, müşterilerin web ve uygulama deneyimlerini gerçek zamanlı olarak analiz edip, marka hedefleriyle uyumlu kararlar alıyor. Geleneksel chatbotların ötesinde, çoklu iş birimi hedeflerini dengeleyerek milyonlarca kullanıcıya kişiselleştirilmiş hizmet sağlıyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "VisionPsy2: 1B Altı Parametreli Cihaz‑İçi VLM",
-  "note": "Küçük parametreli ama güçlü görsel‑dil modeli, mobil ve IoT cihazlarında AI kullanımını genişletiyor.",
-  "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "donanım"
-  ],
-  "mail": true,
-  "ozet": "Tether AI Research, VisionPsy2 adlı iki yeni kenar‑cihaz VLM modelini duyurdu: 850M ve 490M parametreli sürümler, düşük güç tüketimi ve hızlı yanıt süresiyle mobil çiplerde çalışıyor. Gelişmiş post‑training ve geometrik derinlik kesme teknikleri sayesinde kalite‑parametre oranı artırıldı; bu modeller fotoğraf, ekran görüntüsü ve kimlik belgeleri gibi görselleri doğrudan cihazda işleyebiliyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-  "note": "Sansürsüz sürüm, araştırmacıların özgür veri setleriyle deneme yapmasına imkan tanıyor.",
-  "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "mail": true,
-  "ozet": "AtomicChat, Qwen4‑35B‑A3B Uncensored modelinin GGUF sürümünü v6 güncellemesiyle yayınladı; yeni Repair LoRA eklenerek çıktı token sayısı %19,1 azaldı ve işlem süresi %17,1 kısaldı. Performans testi 2 400 soruda doğruluk %86,13'e yükseldi. Model, BF16, FP8 ve NVFP4 formatlarını da destekliyor."
- },
- {
-  "date": "2026-12-05",
-  "title": "EVA‑Bench Çok Dilli Değerlendirme: İngilizce Skorları Yetersiz Kaldı",
-  "note": "Model performansını çok dilli ölçütlerle test etmek, küresel uygulamalarda adil kıyaslama sağlıyor.",
-  "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "mail": true,
-  "ozet": "EVA‑Bench'in çok dilli uzantısı EVA‑Multilingual, 9 dilde 213 kurumsal senaryoyu kapsayarak ses asistanlarının dil‑spesifik hatalarını ölçüyor; harf‑rakam karışıklıkları ve dil‑özel varlık tanıma sorunları gibi örnekler sunuyor."
- },
- {
-  "date": "2026-12-04",
-  "title": "DeepSeek‑v4.1‑Flash 748B Model Tek RTX 4090’da Çalıştı",
-  "note": "Devasa parametreli modelin tek kartta çalıştırılması, erişilebilirliği artırıyor",
-  "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-  "source": "Hacker News",
-  "tags": [
-   "model"
-  ],
-  "mail": true,
-  "ozet": "DeepSeek‑V4.1‑Flash 748 M parametreli model, tek bir RTX 4090 ve AMD EPYC 9534 CPU üzerinde çalıştırıldı; 6.862 token'ı 91.6 saniyede üreterek 78.8 token/s ortalama hız sağladı."
  }
 ]
