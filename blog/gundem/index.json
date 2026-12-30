@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "Platonik temsil hipotezi: farklı modeller aynı dünyayı mı görüyor?",
+  "note": "2024 tarihli MIT makalesi X'te yeniden gündemde. Kanıt değil, hipotez.",
+  "url": "https://arxiv.org/abs/2405.07987",
+  "source": "arXiv",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "MIT'den dört araştırmacı, farklı verilerle eğitilen modellerin bilgiyi giderek benzer biçimde temsil ettiğini savunuyor. Görüntü ve dil modelleri büyüdükçe hangi şeylerin birbirine yakın olduğu konusunda daha çok uyuşuyor. Bu ortak resme Platon'dan esinle \"platonik temsil\" diyorlar. X'te \"MIT kanıtladı\" diye dolaşıyor, ama makale bunu hipotez olarak sunuyor ve karşı örnekleri de tartışıyor."
+ },
+ {
   "date": "2026-12-30",
   "title": "Marlin-4B 2.6 GB modeli Mistral 24B ve Gemma 12B'yi geride bıraktı",
   "note": "Küçük boyutlu ama yüksek performanslı model, düşük kaynaklı ortamlarda büyük modellerin yerini alabilir.",
