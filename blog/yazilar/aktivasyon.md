@@ -23,14 +23,16 @@ Bir sinir ağının neredeyse bütün işi çarpma ve toplama. Dil modellerinde 
 
 ### Bir nöronda ne iş yapıyor?
 
-**Görev.** Bir nöronu, gelen e-postanın reklam olup olmadığına bakan küçük bir memur gibi düşün. Gördüğü kelimelere puan verip topluyor:
+**Görev.** Bir kâğıt düşün. Ortada turuncu noktalar var, çevrelerinde griler. Ağdan istediğimiz tek şey, bir noktanın yerine bakıp **turuncu mu gri mi** olduğunu söylemesi. Bu yazıda ağları hep bu görevle deneyeceğiz.
 
-| E-postadaki kelimeler | Puanlar | Toplam | Karar |
-|---|---|---|---|
-| "bedava", "toplantı" | +3, −1 | 2 | reklama benziyor |
-| "bedava", "toplantı", "rapor" | +3, −1, −3 | −1 | benzemiyor |
+Nöron, sinir ağının en küçük parçası. Kâğıda bir çizgi çekiyor ve her nokta için bir sayı buluyor. Nokta çizginin bir yanındaysa sayı artı, öteki yanındaysa eksi:
 
-**Tanım.** Aktivasyon fonksiyonu bu toplama bakıp **ileriye ne söyleneceğine** karar veriyor. Hangisini seçtiğine göre cevap değişiyor:
+| Nokta | Nöronun bulduğu toplam | Anlamı |
+|---|---|---|
+| **A** | 2 | çizginin bu yanında |
+| **B** | −1 | öteki yanında |
+
+**Tanım.** Aktivasyon fonksiyonu bu toplama bakıp **ileriye ne kadarının geçeceğine** karar veriyor. Hangisini seçtiğine göre cevap değişiyor:
 
 | Toplam | ReLU ne der? | Sigmoid ne der? |
 |---|---|---|
@@ -62,7 +64,11 @@ $$z = 3·(2x + 1) − 4 = 6x − 1$$
 
 İki katman kurduk, elimizde yine **tek bir düz çizgi** var. Yüzüncüyü de eklesek değişmez, çünkü çarpma ve toplamayı üst üste koymak hep yeni bir çarpma ve toplama verir.
 
-Dünya ise düz çizgilerden oluşmuyor. Bu yüzden katmanların arasına **bükecek bir şey** gerekiyor.
+**Gerçek ağda da böyle mi?** Kâğıttaki 200 noktayı aktivasyonsuz üç ağa öğrettim: 1, 2 ve 5 katmanlı. Üçü de **aynı çizgiyi** buldu.
+
+![Bir, iki ve beş katmanlı aktivasyonsuz ağların üçü de noktaları aynı düz çizgiyle bölüyor, üçü de yüzde 49 doğru](yazilar/img/akt-cember-duz.svg)
+
+Turuncular ortada toplandığı için düz bir çizgi onları ayıramıyor. Üçü de noktaların **%49'unu** bildi. Yazı tura atsan %50 bilirdin. Bu yüzden katmanların arasına çizgiyi **bükecek bir şey** gerekiyor.
 
 ### Küçük bir büküm neyi değiştiriyor?
 
@@ -77,7 +83,13 @@ $$z = 3·ReLU(2x + 1) − 4$$
 
 Aktivasyonsuz ağ her adımda aynı miktarda artıyor, yani düz çizgi. ReLU'lu ağ ise **bir yerde yön değiştiriyor**, çünkü 2x + 1 eksiye düştüğünde ReLU onu sıfırlıyor.
 
-Artık iki katman tek katmana indirgenemiyor: bu kırık çizgiyi tek bir "çarp ve topla" ile yazamazsın. Her yeni nöron yeni bir kırık ekleyebildiği için, yeterince kırıkla istediğin eğriye yaklaşabiliyorsun.
+Artık iki katman tek katmana indirgenemiyor: bu kırık çizgiyi tek bir "çarp ve topla" ile yazamazsın. Her yeni nöron yeni kırıklar ekleyebildiği için, yeterince kırıkla istediğin eğriye yaklaşabiliyorsun.
+
+Aynı 200 noktayı bu kez araya ReLU koyduğum ağlara öğrettim. Kaç nöron yeter?
+
+![Ara katmanda 2 nöron varken iki çizgi, 3 nöronla köşeli bir çember, 16 nöronla noktaları tam saran bir sınır çıkıyor. Doğruluk yüzde 80, 98 ve 100](yazilar/img/akt-cember-kirik.svg)
+
+2 nöron %80, 3 nöron %98, 16 nöron %100. Çizgi kırıla kırıla noktaların çevresini sardı. (Her boyutu 10 farklı başlangıçtan eğittim, çizimdekiler en iyileri. Ortancalar %70, %96 ve %100.)
 
 ### Hangi bükümler var?
 
@@ -99,6 +111,8 @@ En basiti ReLU, yalnızca bir yerinden kırık bir çizgi. Bu kadarı yeter mi?
 ## Örneklerle
 
 ### Örnek 1: iki düğme ve bir ampul
+
+Kâğıttaki noktalarda sonucu gördük, ama 200 noktanın hesabını elle yapamayız. O yüzden aynı şeyi yalnız dört satırlık bir göreve indirelim.
 
 **Görev.** Ampul, iki düğmeden **yalnızca biri** basılıyken yansın. İkisi de basılıysa ya da hiçbiri basılı değilse sönük kalsın. Bu ünlü bulmacanın adı **XOR.** Tek nöronun bunu neden çözemediğini [XOR yazısında](#/xor) anlatmıştım; orada iki nöron yetmişti, burada o iki nöronun **neden bükülmesi gerektiğine** bakıyoruz.
 
@@ -192,6 +206,8 @@ Bu hesapta ağırlıklar yok, o yüzden bir de gerçek ağda ölçtüm. Katman b
 Bu, [RNN yazısındaki](#/rnn) **kaybolan gradyan**ın ta kendisi. Orada uyarı kelimeden kelimeye sönüyordu, burada katmandan katmana.
 
 **Peki tam kaçıncı katmanda?** Bunun için ağları gerçekten eğittim.
+
+Görev, baştaki turuncu ve gri noktalar.
 
 - **Ağa verdiğim:** kâğıda rastgele serpilmiş 200 noktanın yeri (sağa kaç, yukarı kaç)
 - **Ondan istediğim:** nokta ortadaki çemberin içinde mi, dışında mı, onu söylemesi
