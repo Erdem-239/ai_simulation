@@ -104,9 +104,9 @@ Son sütuna dikkat: 12 kelime önceki, kelimenin **kendisiyle** aynı puanı ald
 
 Yaygın bir yanlış anlama: RoPE "yakındakine bak" demez. Mesafeyi yalnızca **görünür** kılar. Yakına mı uzağa mı bakılacağını ağ kendisi öğrenir. Bunu görelim.
 
-**Gerçek mimaride nasıl görünüyor?** Bu tur, gpt-oss'un RoPE bölümünü geziyor. Üstte mimarinin neresinde olduğumuz, altta dönen oklar var:
+**Baştan sona nasıl görünüyor?** Üstte mimari ilerliyor, altta o anda yapılan hesap var. Kelime başına yine 30° döndürüyoruz:
 
-{{video ../blog/yazilar/video/rope-tur-kare.mp4 ../blog/yazilar/video/rope-tur-kare.jpg 46 saniye, sessiz. Dönme formülü gerçek, kartlardaki sayılar örnek. Durdurup gezmek için: [RoPE turu](../yapay-zeka/harita/matris-animasyon.html#rope)}}
+{{video ../blog/yazilar/video/rope-adim.mp4 ../blog/yazilar/video/rope-adim.jpg 55 saniye, sessiz. Kartlardaki sayılar örnek, son sahnedeki yüzdeler aşağıdaki deneyden. Büyük bir modelin içinde gezmek için: [RoPE turu](../yapay-zeka/harita/matris-animasyon.html#rope)}}
 
 ### Örnek 2: "3 kelime öncesine bak" nasıl öğreniliyor?
 
