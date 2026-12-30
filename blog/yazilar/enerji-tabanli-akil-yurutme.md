@@ -90,7 +90,7 @@ Dikkat et, burada **hiç öğrenme yok.** Sinir ağı da yok. Yalnızca kurallar
 
 **Kural.** Eğim sıfıra yaklaşınca. Bulmaca kolaysa çabuk dibe varır, zorsa daha uzun yürür; kaç adım gerektiğini kimsenin söylemesi gerekmez.
 
-[Döngülü Transformer yazısında](#/looping-transformer) "kaç tur yeter?" sorusu açık kalmıştı. Kasım 2026'daki "Energy-Based Reasoners" makalesinin fikri tam burada: döngülü model "sıradaki adımda ne yapayım?"ı öğrenir ve ilerleyip ilerlemediğini bilmez. Enerjili model "bu **ne kadar iyi?**"yi öğrenir, adım da durma işareti de oradan kendiliğinden çıkar.
+[Looped Transformer yazısında](#/looping-transformer) "kaç tur yeter?" sorusu açık kalmıştı. Kasım 2026'daki "Energy-Based Reasoners" makalesinin fikri tam burada: döngülü model "sıradaki adımda ne yapayım?"ı öğrenir ve ilerleyip ilerlemediğini bilmez. Enerjili model "bu **ne kadar iyi?**"yi öğrenir, adım da durma işareti de oradan kendiliğinden çıkar.
 
 ## Sınırı
 
