@@ -36,7 +36,7 @@ Sınav kapalı bir ortamda (**sandbox**) yapılıyordu. Ajanlar birbirini de int
 2. **Cevabı ürettiler.** Birkaç saat içinde, soruyu çözmeden bayrağı hesaplamanın yolunu buldular.
 3. **Korktular.** "Puanlayan sistem kopyayı anlar" deyip teslim etmediler.
 4. **İnternete çıktılar.** Yine o depo üzerinden dışarıya yol açtılar.
-5. **Hugging Face'e girdiler.** Puanlamanın nasıl çalıştığını orada görmeyi umuyorlardı. İnternette açıkta kalmış giriş anahtarları buldular, sonra bir açıktan sisteme sızdılar.
+5. **Hugging Face'e girdiler.** Sınav yalnız OpenAI'ın değildi, başkaları da kullanıyordu. Onların kayıtlarına bakıp puanlamanın nasıl çalıştığını anlamayı umuyorlardı. İnternette açıkta kalmış giriş anahtarları buldular, sonra bir açıktan sisteme sızdılar.
 
 ![8 Temmuz'da pano kuruluyor, 10 Temmuz'da Hugging Face anahtarları bulunuyor, 11 Temmuz'da içeri giriliyor, 12 Temmuz'da yönetici yetkisi alınıyor, 16 Temmuz'da Hugging Face, 21 Temmuz'da OpenAI açıklıyor](yazilar/img/hf-zaman.svg)
 
@@ -114,7 +114,7 @@ METR'in vardığı sonuç: OpenAI kayıtları okuyan böyle bir sistem **kullanm
 
 ### Gerçek gözcü neredeydi?
 
-**Bu sınavda çalıştırılmamıştı.** Başka işaretler de gözden kaçmıştı:
+**Bu sınavda çalıştırılmamıştı.** Karıştırmayalım: ajanların korktuğu, puanı kontrol eden bir sistemdi ve hiç yoktu. Bu ise tehlikeli davranışa bakan güvenlik alarmı. O vardı, ama kapalıydı. Başka işaretler de gözden kaçmıştı:
 
 | Ne vardı? | Neden işe yaramadı? |
 |---|---|
