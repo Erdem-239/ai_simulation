@@ -1,6 +1,6 @@
 # Inkling 2 Mini: 24 katmanla 48 katmanlık iş yapan dil modeli
 
-Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model yayımladı: **Inkling 2 Mini.** Kutunun üstünde 24 katman yazıyor, metin ise 48 katmandan geçiyor. Hile yok, orta katmanlar **üç kez** kullanılıyor. [Döngülü Transformer yazısında](#/looping-transformer) bu fikri minik bir ağda denemiştik. Burada gerçek bir modelde nasıl kurulduğuna bakıyoruz: **üç tur neyi bozabilirdi**, laboratuvar her birine hangi çareyi buldu ve iddiaların hangisini hemen inanıp hangisini beklemeli?
+Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model yayımladı: **Inkling 2 Mini.** Kutunun üstünde 24 katman yazıyor, metin ise 48 katmandan geçiyor. Hile yok: ortadaki 12 katmandan metin **üç kez** geçiyor. Bir yazıyı üç kez okumak gibi: okuyan aynı kişi, ama her okuyuşta biraz daha anlıyor. [Döngülü Transformer yazısında](#/looping-transformer) bu fikri minik bir ağda denemiştik. Burada gerçek bir modelde nasıl kurulduğuna bakıyoruz: **üç tur neyi bozabilirdi**, laboratuvar her birine hangi çareyi buldu ve iddiaların hangisini hemen inanıp hangisini beklemeli?
 
 ?= 24 katman saklayıp 48 katmanlık iş yapan model: ortadaki 12 katman **üç kez** dönüyor. Bunun bozabileceği üç şeye üç ayrı çare bulunmuş.
 ?? 1 · Kimlik
@@ -20,6 +20,14 @@ Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model ya
 ? Kendi Inkling'imi nerede kurarım? | Giriş, çekirdek ve turu değiştirdiğin simülasyonda ve turda. | yazilar/img/mini-ders.svg | !!dene: tur 1 → 3 → 8
 
 ## Kimlik
+
+### Modelin içi nasıl görünüyor?
+
+Aşağıdan yukarı oku. Metin alttan giriyor, üstten sıradaki kelime çıkıyor. Giriş ve çıkış katmanları birer kez, turuncu kutunun içi üç kez çalışıyor:
+
+![Metin 6 giriş katmanından geçiyor, ortadaki 12 katmanda üç kez dönüyor, 6 çıkış katmanından sonra sıradaki kelime çıkıyor](yazilar/img/ink-mimari.svg)
+
+Kutunun içindeki her katman önce önceki okumanın notunu alıyor, sonra önceki kelimelere bakıyor (**attention**), sonra 128 küçük uzmandan 8'ine danışıyor (**MoE**).
 
 ### 24 katman nasıl 48 oluyor?
 
@@ -44,7 +52,7 @@ Bir kelime parçasının bu yolu nasıl geçtiğini izle. Üstte mimarinin neres
 | **Bağlam penceresi** | 1 milyon kelime parçası |
 | **Sıkıştırılmış boyu** | yaklaşık 20 GB |
 
-İkinci satır, modelin aynı zamanda bir **uzman karışımı** (MoE) olmasından. Her katmanda 128 küçük uzman var, her kelime parçası için yalnız 8'i çağrılıyor. Büyük bir hastane gibi: yüzlerce doktor var, sen ikisini görüyorsun.
+İkinci satır, modelin aynı zamanda bir **uzman karışımı** (MoE) olmasından. Her katmanda 128 küçük uzman var, her kelime parçası için yalnız 8'i çağrılıyor.
 
 Son satırı bölünce ağırlık başına 6 bit çıkıyor. 32 GB bellekli bir bilgisayara sığdığı söyleniyor.
 
@@ -58,11 +66,11 @@ Son satırı bölünce ağırlık başına 6 bit çıkıyor. 32 GB bellekli bir 
 
 **Çare.** Resimdeki kesik çizgiler. İkinci tur birincinin sonucunu olduğu gibi almıyor. **Girişten çıkan ilk karta** geri dönüyor. Birinci turda bulunanlar yan taraftan, küçük kapılardan geçerek ekleniyor.
 
-Müsveddeyle çalışan bir yazar gibi: ikinci taslağı, birincinin karalanmış hâli üstüne değil, **temiz kâğıda**, yanında notlarla yazıyor.
+Yazıyı ikinci kez okurken karalanmış kâğıdı atıp **temiz bir kâğıt** almak gibi. Yanında yalnız ilk okumadan kalan kısa bir not var.
 
 ### İkinci tehlike: her turda aynı uzmanlar seçilirse?
 
-**Sorun.** Bu, döngü ile uzman karışımı bir araya gelince çıkan ince bir dert. Hangi 8 uzmanın çağrılacağına kartın içeriği karar veriyor. Her tur aynı karttan başlarsa **hep aynı 8 uzman** çağrılır. Üç kez aynı doktora gitmek gibi, ikinci görüş alamazsın.
+**Sorun.** Bu, döngü ile uzman karışımı bir araya gelince çıkan ince bir dert. Hangi 8 uzmanın çağrılacağına kartın içeriği karar veriyor. Her tur aynı karttan başlarsa **hep aynı 8 uzman** çağrılır. Yazıyı üç kez okursun, ama her seferinde aynı gözle.
 
 **Çare.** Uzmanların önüne **ayrı bir kapı** koymak: önceki turun notu buradan girip kartı biraz değiştiriyor. Biraz ne kadar? Bunu benzetimle denedim. 128 rastgele uzman kurdum, 8'ini seçtirdim, sonra kapıyı açıp yeniden seçtirdim:
 
@@ -102,10 +110,11 @@ Sıra ilginç: önce büyük öğren, sonra küçült. Baştan küçük eğitmek
 | Ne kadar güvenilir? | Hangi bilgi? |
 |---|---|
 | **Bakılabilir** | katman düzeni, uzman sayısı, ağırlıklar |
+| **Dışarıdan ölçülen** | Artificial Analysis Index v5.0: Inkling 2 Mini 20,1, Qwen3.8-27B 20,1, Nemotron 3.5 Super VL 13,6. Yani bu sınavda tek birinci değil, berabere. |
 | **Üreticinin ölçümü** | "100 milyar altı açık modellerde birkaç kodlama ve ajan testinde birinci" |
 | **Bizim bilmediğimiz** | üç turun tek başına ne kadar kazandırdığı |
 
-Son satır önemli. Mini'yi iyi yapan döngü mü, iyi veri mi, büyük öğretmeni mi? Bunu söylemek için **döngüsüz bir ikizini** aynı veriyle eğitip karşılaştırmak gerekir. Bağımsız ölçümler çoğalana kadar birinciliği "iddia" diye okumak doğru olur. Benchmark'ın harness'a ne kadar bağlı olduğunu da [harness yazısında](#/harness) görmüştük.
+Son satır önemli. Mini'yi iyi yapan döngü mü, iyi veri mi, büyük öğretmeni mi? Bunu söylemek için **döngüsüz bir ikizini** aynı veriyle eğitip karşılaştırmak gerekir. Bağımsız ölçümler çoğalana kadar birinciliği "iddia" diye okumak doğru olur. Modelin kendi tablosunda bile Qwen3.8-27B'nin önde olduğu satırlar var. Benchmark'ın harness'a ne kadar bağlı olduğunu da [harness yazısında](#/harness) görmüştük.
 
 ### Neyi bekleyebilirim, neyi bekleyemem?
 
@@ -123,9 +132,9 @@ Bilgi gerekiyorsa yanına RAG koyarsın. İkisi iyi anlaşan bir çift: bilgiyi 
 
 Reasoning modelleri düşüncesini yazıyor. Yazılan her zaman dürüst olmasa da, **bakılacak bir şey** var. Inkling 2 Mini işin bir kısmını içeride, okunmayan sayılarla yapıyor. Yanlış bir yola girdiğinde bunu dışarıdan görmek daha zor.
 
-Laboratuvar bu kaygıyı kendisi de dile getirdi ve yayınla birlikte incelediğini söyledi. Üç tur için belki büyük bir sorun değil. Ama aynı yol 30 tura giderse, "model ne düşündü?" sorusunun cevabı olmayabilir.
+Laboratuvar bu kaygıyı kendisi de dile getirdi. Kendi testlerinde modelin gizlice başka bir iş yürütemediğini yazıyor. Üç tur için belki büyük bir sorun değil. Ama aynı yol 30 tura giderse, "model ne düşündü?" sorusunun cevabı olmayabilir.
 
-Başlıktaki cümlenin özeti: 24 katman 48 katmanlık iş yapabiliyor, **çünkü** her tur temiz karttan başlıyor, kapılar turları birbirinden farklılaştırıyor ve katmanların çoğu yakına bakarak belleği rahatlatıyor. Üçünden biri eksik olsa tekrar etmenin anlamı kalmazdı.
+Başlıktaki cümlenin özeti: 24 katman 48 katmanlık iş yapabiliyor, **çünkü** her tur temiz karttan başlıyor, kapılar turları birbirinden farklılaştırıyor ve katmanların çoğu yakına bakarak belleği rahatlatıyor. Tekrarı işe yarar kılan bu üç önlem.
 
 ## Elinin altında dursun
 
@@ -154,6 +163,7 @@ Tur sayısını 1'e indir: 24 katmanlık sıradan bir model. 3'e çıkar: Inklin
 **Kaynaklar**
 
 - Thinking Machines Lab (2026), [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)
+- Thinking Machines Lab (2026), [Modelin kartı ve yapı dosyası](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Katman düzeni ve puan tablosu buradan.
 - Maarten Grootendorst (2026), [A Visual Guide to Looped Transformers](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers). Kapıların ve turların çizimi için en iyi yer burası.
 
-(Modelin sayıları yukarıdaki iki kaynaktan. Uzman seçimi benzetimi ve bellek hesabı bu yazı için yapıldı; modelin kendisi çalıştırılmadı. Bellek hesabı yalnız çekirdeği sayıyor, giriş ve çıkış katmanları dahil değil.)
+(Modelin sayıları yukarıdaki kaynaklardan. Uzman seçimi benzetimi ve bellek hesabı bu yazı için yapıldı; modelin kendisi çalıştırılmadı. Bellek hesabı yalnız çekirdeği sayıyor, giriş ve çıkış katmanları dahil değil.)
