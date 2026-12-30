@@ -102,7 +102,7 @@ Puanın hesabı da iki türlü: **additive** (Bahdanau; küçük bir ağla) ve *
 
 **Gerçek mimaride nasıl görünüyor?** Aşağıdaki tur, GPT-2'nin attention bölümünü adım adım geziyor. Üstte mimarinin neresinde olduğumuz, altta o an yapılan hesap var:
 
-{{video ../blog/yazilar/video/attention-tur-kare.mp4 ../blog/yazilar/video/attention-tur-kare.jpg 51 saniye, sessiz. Boyutlar GPT-2'nin, ağırlıklar örnek. Durdurup gezmek için: [Multi-Head turu](../yapay-zeka/harita/matris-animasyon.html#mh)}}
+{{video ../blog/yazilar/video/attention-tur-kare.mp4 ../blog/yazilar/video/attention-tur-kare.jpg 53 saniye, sessiz. Boyutlar GPT-2'nin, ağırlıklar örnek. Durdurup gezmek için: [Multi-Head turu](../yapay-zeka/harita/matris-animasyon.html#mh)}}
 
 ### Örnek 1: Can'ın hesabı ne kadar?
 
