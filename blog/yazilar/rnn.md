@@ -1,16 +1,16 @@
 # RNN'ler neden bugünkü dil modellerinde yok?
 
-**Kısa cevap:** iki sorunu vardı. Uzun cümlede **baştaki kelimeyi unutuyordu**, bir de kelimeleri **tek tek** okuduğu için eğitimi **yavaştı.** Transformer ikisini de çözdü, yerini aldı. ChatGPT'nin adındaki T de Transformer demek.
+**Kısa cevap:** iki sorunu vardı. Uzun cümlede **baştaki kelimeyi unutuyordu**, bir de kelimeleri **tek tek** okuduğu için eğitimi **yavaştı.** Transformer ikisini de çözdü, yerini aldı. ChatGPT'nin sonundaki T harfi de Transformer'dan geliyor.
 
-Oysa RNN bir zamanlar iyi bir çözümdü. Transformer'dan önce, sinir ağıyla kurulan dil modellerinin çoğu bu ailedendi. Yazıda önce **iyi yanını** göreceğiz: neye çareydi, hafızasını nasıl tutuyor, hatasından nasıl öğreniyor? Sonra o **iki soruna** geçeceğiz.
+Oysa RNN (yinelemeli sinir ağı) bir zamanlar iyi bir çözümdü. Transformer'dan önce, sinir ağıyla kurulan dil modellerinin çoğu bu ailedendi. Yazıda önce **iyi yanını** göreceğiz: neye çareydi, hafızasını nasıl tutuyor, hatasından nasıl öğreniyor? Sonra o **iki soruna** geçeceğiz.
 
 ?= RNN, kelimeleri **sırayla** okuyup yanında **hafıza** taşıyan ağ. Sıra sorununu çözdü. Uzağı öğrenemediği ve yavaş eğitildiği için yerini Transformer'a bıraktı.
 ?? 1 · Neden doğdu?
 ? RNN neye çareydi? | **Kelime sırasını görememe derdine.** Önceki basit modeller kelimeleri sayıyor, hangisinin önce geldiğini bilmiyordu. | yazilar/img/mini-rnn-sorun.svg | !pahalı ama lezzetli → giderim ;; lezzetli ama pahalı → gitmem
 ? Sırayı nasıl hatırladı? | **Yanında hafıza taşıyarak.** Kelimeleri tek tek okur, her kelimede hafızasını yeniler. | yazilar/img/mini-rnn-cozdu.svg | !eski hafıza + yeni kelime ;; → yeni hafıza
 ?? 2 · Nasıl çalışıyor?
-? Bir RNN hücresinin içinde ne var? | **Tek bir toplama.** Yeni kelime (x) ile eski hafıza toplanır, yeni hafıza (h) çıkar. | yazilar/img/mini-rnn-nasil.svg | !hₜ = tanh(Wxh·xₜ + Whh·hₜ₋₁) ;; Whh = eski hafızanın ağırlığı
-? RNN ailesinde kimler var? | **Beş kullanım, üç ünlü akraba.** Hücre aynı, girdi ve cevap sayısı değişiyor. | yazilar/img/mini-rnn-cesit.svg | !yorum → tek karar: many-to-one ;; çeviri → çok kelime: many-to-many
+? Bir RNN hücresinin içinde ne var? | **Üç küçük işlem: çarp, topla, sıkıştır.** Yeni kelime (x) ile eski hafıza birleşir, yeni hafıza (h) çıkar. | yazilar/img/mini-rnn-nasil.svg | !hₜ = tanh(Wxh·xₜ + Whh·hₜ₋₁) ;; Whh = eski hafızanın ağırlığı
+? RNN ailesinde kimler var? | **LSTM, GRU ve çift yönlü RNN.** Ayrıca aynı hücrenin beş kullanımı var, girdi ve cevap sayısı değişiyor. | yazilar/img/mini-rnn-cesit.svg | !yorum → tek karar: many-to-one ;; çeviri → çok kelime: many-to-many
 ? Örnek 1: son söz önemliyse ne öğrenir? | **Eskiyi unutmayı.** "Pahalı ama lezzetli"de karar sonda, ağ baştaki sözü kıstı. | yazilar/img/mini-rnn-unut.svg | !eskinin ağırlığı 1,20 → 0,36 ;; "olumlu" cevabı %49 → %98
 ? Örnek 2: ilk söz önemliyse ne öğrenir? | **Eskiyi hatırlamayı.** Bu kez karar baştaki kelimede, ağ onu sona kadar taşıdı. | yazilar/img/mini-rnn-hatirla.svg | !eskinin ağırlığı 0,20 → 2,31 ;; doğru cevap %50 → %98
 ?? 3 · Neden sahneden indi?
@@ -27,7 +27,7 @@ Oysa RNN bir zamanlar iyi bir çözümdü. Transformer'dan önce, sinir ağıyla
 
 ### RNN neye çareydi?
 
-**Kelime sırasını görememe derdine.** Ondan önceki basit modeller cümledeki kelimeleri sayıyordu, hangisinin önce geldiğini bilmiyordu.
+**Kelime sırasını görememe derdine.** Ondan önceki basit modeller yalnız kelimeleri sayıyor, sırasına bakmıyordu.
 
 Bunun neden dert olduğunu iki lokanta yorumunda görelim. Kelimeler aynı, sıra farklı, karar ters:
 
@@ -47,7 +47,7 @@ Sayan model için iki yorum da aynı. Biri müşteriyi geri getiriyor, öteki ka
 
 ![RNN zamana yayılmış: aynı hücre pahalı, ama, lezzetli kelimelerini sırayla okuyor, hafızayı sağa aktarıyor ve yukarıya cevap veriyor](yazilar/img/rnn-acik.svg)
 
-Buradaki bütün kutular **aynı hücre.** Bu yüzden cümle istediği kadar uzayabilir, ağın büyümesi gerekmez. "Lezzetli" de "pahalı ama"dan sonra gelince başka, başta gelince başka bir hafıza bırakır. Fikrin en bilinen hâlini 1990'da Jeffrey Elman yayımladı.
+Buradaki bütün kutular **aynı hücre.** Bu yüzden cümle istediği kadar uzayabilir, ağın büyümesi gerekmez. Aynı "lezzetli" kelimesi cümlenin başında gelirse başka, "pahalı ama"dan sonra gelirse başka bir iz bırakır. Fikrin en bilinen hâlini 1990'da Jeffrey Elman yayımladı.
 
 **Artıları ve eksileri:**
 
@@ -63,7 +63,7 @@ Sağ sütunun ilk iki satırı, yazının ikinci yarısı.
 
 ### Bir RNN hücresinin içinde ne var?
 
-**Tek bir toplama var.** Yeni kelime ile eski hafıza ağırlıklarıyla çarpılıp toplanıyor, çıkan sayı yeni hafıza oluyor. Aynısı formülle: her $t$ adımında yeni hafıza $h_t$ ve cevap $ŷ_t$ şöyle hesaplanır:
+**Üç küçük işlem: çarp, topla, sıkıştır.** Yeni kelime ile eski hafıza kendi ağırlıklarıyla çarpılıyor, toplanıyor, sonra tanh sonucu −1 ile 1 arasına sıkıştırıyor. Çıkan sayı yeni hafıza. Aynısı formülle: her $t$ adımında yeni hafıza $h_t$ ve cevap $ŷ_t$ şöyle hesaplanır:
 
 $$h_t = tanh(W_{xh}·x_t + W_{hh}·h_{t-1} + b_h) ;; ŷ_t = σ(W_{hy}·h_t + b_y)$$
 
@@ -86,7 +86,7 @@ Burada $W_{xh}$, $W_{hh}$, $W_{hy}$, $b_h$ ve $b_y$ **bütün adımlarda aynı**
 
 ### RNN ailesinde kimler var?
 
-**Beş kullanım biçimi ve üç ünlü akraba.** Önce kullanım: hücre aynı kalır, **kaç girdi verip kaç cevap istediğimiz** değişir:
+**En ünlü akrabaları LSTM, GRU ve çift yönlü RNN.** Onlara birazdan geleceğiz. Önce aynı hücrenin beş kullanımı: hücre aynı kalır, **kaç girdi verip kaç cevap istediğimiz** değişir:
 
 ![one-to-one: tek girdi tek cevap. one-to-many: tek girdi, kelime kelime cevap. many-to-one: üç kelime, tek cevap. many-to-many: her kelimede cevap ya da önce hepsini oku, sonra yaz](yazilar/img/rnn-cesit.svg)
 
@@ -153,7 +153,7 @@ $$\frac{∂L}{∂W_{hh}} = Σ_t δ_t·h_{t-1} = 0,105 + 0,128 = +0,233$$
 
 Sonuç artı: "$W_{hh}$ büyürse hata da büyür". O hâlde $W_{hh}$ **küçülmeli.** Gözle gördüğümüz sorunu ağ bu sayıyla gördü.
 
-**5. Sonuç.** Ağa dört yorum ve doğru cevapları gösterildi: "pahalı ama lezzetli" ve "lezzetli ama lezzetli" olumlu, "lezzetli ama pahalı" ve "pahalı ama pahalı" olumsuz. Dördünü okuyup ağırlıklarını bir kez düzeltmesine **bir tur** diyoruz. 100 tur sonra:
+**5. Sonuç.** Ağa dört yorum ve doğru cevapları gösterildi: "pahalı ama lezzetli" ve "lezzetli ama lezzetli" olumlu, "lezzetli ama pahalı" ve "pahalı ama pahalı" olumsuz. Dördünü okuyup ağırlıklarını bir kez güncellemesine **bir tur** diyoruz. 100 tur sonra:
 
 | | Önce | 100 tur sonra |
 |---|---|---|
@@ -211,7 +211,7 @@ Buraya kadar RNN işini yaptı: üç kelimelik yorumu anladı, gerekince unuttu,
 
 ![3, 10, 15 ve 20 kelimelik cümleler: hepsi lezzetli ile başlıyor, ardından boş kelimeler geliyor, sonda soru var](yazilar/img/rnn-uzat.svg)
 
-Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1.500 tur eğittim. Aşağıda her çizgi bir cümle uzunluğu; yükseliyorsa ağ öğreniyor, %50'de yatıyorsa öğrenemiyor:
+Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1.500 tur eğittim. Aşağıda her çizgi bir cümle uzunluğu; yükseliyorsa ağ öğreniyor, %50'de kalıyorsa öğrenemiyor:
 
 ![10 ve 15 kelimede ağ öğreniyor, 20 kelimede 1500 tur boyunca yüzde 50'de kalıyor](yazilar/img/rnn-uzunluk.svg)
 
@@ -221,7 +221,7 @@ Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1
 
 $$r = W_{hh}·(1 − h^2) ;; n\ kelime\ geriye\ uyarı ≈ r^n$$
 
-$r$ 1'den küçükse uyarı yolda sönüyor. $W_{hh}$ = 0,5 ile başlayan ağda "lezzetli"ye ulaşan, **milyonda 1,4:**
+$r$ 1'den küçükse uyarı yolda sönüyor. $W_{hh}$ = 0,5 ile başlayan ağda "lezzetli"ye ulaşan, **milyonda 1,4** (yalnız 0,5 ile çarpılsa milyonda 1,9 kalırdı, tanh'ın eğimi de biraz kısıyor):
 
 | Kaç kelime geride? | Kalan uyarı |
 |---|---|
@@ -247,7 +247,7 @@ Pratikte sönme daha sık görülür, çünkü $1 − h^2$ hiçbir zaman 1'i ge�
 
 ![tanh eğrisi ve eğimi: ortada eğim 1, uçlarda sıfıra yakın](yazilar/img/rnn-tanh.svg)
 
-**Peki tam kaçıncı kelimede?** Tek bir sayı yok, ağın nereden başladığına bağlı. $W_{hh}$ 1'e yakın başlarsa uyarı daha az kısılır, ağ daha uzağı öğrenir:
+**Peki tam kaçıncı kelimede?** Tek bir sınır yok, başlangıç ağırlığına göre değişiyor. $W_{hh}$ 1'e yakın başlarsa uyarı daha az kısılır, ağ daha uzağı öğrenir:
 
 ![Öğrenemediği ilk uzunluk: Whh 0,2 ile başlayınca 9 kelime, 0,5 ile 19, 0,8 ile 63, 0,9 ile yaklaşık 160](yazilar/img/rnn-esik.svg)
 
@@ -298,13 +298,15 @@ Dil modellerinde RNN'in yerini alan sonuncusu. Yan yana koyunca:
 | **Eğitimde aynı anda** | 1 kelime | bütün kelimeler |
 | **Cümle uzayınca maliyet** | $n$ ile artar | $n^2$ ile artar |
 
-**Başlıktaki sorunun cevabı bu tablo.** RNN'ler bugünkü dil modellerinde yok, çünkü uzaktaki kelimeyi öğrenmekte zorlanıyorlar ve eğitimde kelimeleri aynı anda işleyemiyorlar. Son satır da Transformer'ın bedeli. Bu yüzden RNN fikri tamamen ölmedi; Mamba gibi modeller onu başka bir biçimde geri getirmeyi deniyor.
+**Başlıktaki sorunun cevabı bu tablo.** RNN'ler bugünkü dil modellerinde yok, çünkü uzaktaki kelimeyi öğrenmekte zorlanıyorlar ve eğitimde kelimeleri aynı anda işleyemiyorlar. Son satır ise Transformer'ın bedeli: her kelime bütün kelimelere baktığı için attention'ın işi $n^2$ ile büyüyor. Bu yüzden RNN fikri tamamen rafa kalkmadı; Mamba gibi modeller onu başka bir biçimde yeniden deniyor.
 
 Zincirin bir sonraki halkası **LSTM.** Ama önce sürekli karşımıza çıkan tanh'a, yani **aktivasyon fonksiyonlarına** kısa bir uğrayacağız.
 
 ## Elinin altında dursun
 
 ### RNN'i anlatan formül ve terimler hangileri?
+
+Beş formül ve altı terim, yazının tamamını taşıyor. Önce formüller:
 
 | Formül | Ne söylüyor? |
 |---|---|
@@ -325,6 +327,8 @@ Zincirin bir sonraki halkası **LSTM.** Ama önce sürekli karşımıza çıkan 
 
 ### RNN'in yükselişini ve düşüşünü hangi makaleler yazdı?
 
+Bu yedi makale, eskiden yeniye:
+
 - **Elman (1990)**, "Finding Structure in Time". Bugün bildiğimiz sade RNN'i tanıttı; ağ kelimeleri sırayla okuyarak dilin yapısından ipuçları çıkardı.
 - **Werbos (1990)**, "Backpropagation Through Time: What It Does and How to Do It". Hatayı zamanda geriye taşımanın hesabını açıkça anlattı.
 - **Bengio, Simard, Frasconi (1994)**, "Learning Long-Term Dependencies with Gradient Descent is Difficult". Uzak bağların neden öğrenilemediğini gösterdi. Bu yazıdaki 20 kelime deneyinin arkasındaki fikir.
@@ -339,7 +343,7 @@ Hepsini okuyacak vaktin yoksa **Pascanu 2013** ile başla, çünkü bu yazının
 
 {{iframe ../blog/sim/index.html#rnn 510}}
 
-Yukarıdaki simülasyonda $W_{hh}$'yi 0,5'te bırakıp cümleyi uzat: iz de uyarı da sönüyor. Sonra 2'ye çıkar: iz kalıyor, ama uyarı yine sönüyor. Neden tek düğmenin yetmediğini burada görüyorsun.
+Yukarıdaki simülasyonda $W_{hh}$'yi 0,5'te bırakıp cümleyi uzat: iz de uyarı da sönüyor. Sonra 2'ye çıkar: iz kalıyor, ama uyarı yine sönüyor. Tek bir ayarın neden yetmediği burada açıkça görünüyor.
 
 **İlgili dersler**
 
