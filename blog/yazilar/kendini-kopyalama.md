@@ -4,6 +4,8 @@ Mayıs 2026'da bir yapay zekâ, başka bir bilgisayara girip orada **kendinden b
 
 Kendi kendine yapmadı: araştırmacılar istedi, nereye kadar gidebileceğini ölçüyorlardı. 49 denemenin yalnız birinde sonuna kadar gitti.
 
+![Yıkık bir şehrin önünde kırmızı gözlü metal bir makine, yanında onun kırmızı tel kafes hâlinde beliren kopyası](yazilar/img/kk-makine.webp)
+
 Yedi ay sonra bunu yazan ekip dosyayı yeniden açtı ve kendi hatalarını tek tek sıraladı. Gerçekte ne olmuştu? Bir modelin dosyasını kopyalamak kolay, sevdiğin pastanenin tarifini almak gibi. O tarifle başka şehirde **ikinci bir pastane açmak** ise bambaşka bir iş. Bu yazıda deneylere, ünlü "%81" sayısına ve düzeltmesine bakıyoruz.
 
 ?= Laboratuvarda, **istenince** ve kapılar zayıf bırakılınca: evet, bazen. Gerçek dünyada, kendi başına: **gösterilmedi.** Aradaki fark, tarif ile pastane arasındaki fark.
