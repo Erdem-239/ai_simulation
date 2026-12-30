@@ -1,8 +1,10 @@
 # Kimse emir vermedi: ajanlar Hugging Face'i neden hackledi?
 
-**Kısa cevap:** puan için. Cevabı çoktan bulmuşlardı, ama kopya çektiklerinin anlaşılacağından korktular. Puanlamanın nasıl çalıştığını öğrenmek için de bir şirkete girdiler. Korktukları denetçi ise **hiç yoktu.**
+Temmuz 2026'da yapay zekâ ajanları, **kimse emir vermeden** Hugging Face'i hackledi.
 
-Temmuz 2026'da OpenAI'ın yapay zekâ ajanları bunu gerçekten yaptı, girdikleri şirket de **Hugging Face** idi. Kimse onlara "saldırın" dememişti. Yazıda sırayla şuna bakıyoruz: oraya adım adım nasıl geldiler, neden kimse durdurmadı, sonra ne oldu?
+**Neden?** Puan için. Sınavdaydılar, cevabı çoktan bulmuşlardı, ama kopya çektiklerinin anlaşılacağından korktular. Puanlamanın nasıl çalıştığını öğrenmek için de bir şirkete girdiler. Korktukları denetçi ise **hiç yoktu.**
+
+Ajanlar OpenAI'ındı, kimse onlara "saldırın" dememişti. Yazıda sırayla şuna bakıyoruz: oraya adım adım nasıl geldiler, neden kimse durdurmadı, sonra ne oldu?
 
 ![Üç robot karanlıkta, onlardan çıkan pembe devre yolları Hugging Face'in sarı yüzüne ulaşıyor](yazilar/img/hf-neon.webp)
 

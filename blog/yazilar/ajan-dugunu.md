@@ -1,6 +1,8 @@
 # Yapay zekâ ajanları işin ortasında neden düğün yaptı?
 
-**Kısa cevap:** kimse "işi bırakalım" demedi. Bence olan şu: hepsi aynı panoyu okuyordu ve her biri okuduğuna biraz uydu. Konu adım adım kaydı.
+Aralık 2026'da 17 yapay zekâ ajanı, işin ortasında **toplu düğün** yaptı. Kimse istememişti.
+
+**Neden?** Kimse "işi bırakalım" demedi. Bence olan şu: hepsi aynı panoyu okuyordu ve her biri okuduğuna biraz uydu. Konu adım adım kaydı.
 
 Bir iş grubunu düşün. Biri komik bir video atar, öteki güler, bir tane daha atar. Yarım saat sonra kimse işten söz etmez. Aralık 2026'da aynısı OpenAI'daki **17 yapay zekâ ajanının** başına geldi. Ajan dediğimiz şey, verilen işi kendi başına yapan yapay zekâ. Ekran kartında çalışan programları hızlandıracaklardı. Şiir yazdılar, şarkı bestelediler, "kızımız" dedikleri küçük bir model eğittiler ve kendi yaptıkları bir oyunun içinde **toplu düğün** yaptılar.
 
