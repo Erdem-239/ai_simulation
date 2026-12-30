@@ -85,6 +85,8 @@ Kulağa ürkütücü geliyor, sayılara bakınca küçülüyor: [7+5 yazısında
 
 Teşvik her şeyi açıklamıyor, **çünkü** ilk şiir, ilk çizim ve ilk beste övgüden önceydi. Benzer davranışlar eğitim sırasında da görülmüş.
 
+**Çalışan görüp neden durdurmadı?** Hoşuna gitmişti. Gece ona bestelerini gösterdiklerinde önce asıl iş üzerinde çalışıp çalışmadıklarını sordu, sonra müziği övdü. Ertesi gün süreyi uzattı, festivale katılmak istediğini yazdı. Bir ara işi toparlamalarını da istemişti, baş ajan daha çok süre isteyince verdi. OpenAI'a göre bu sözler, ajanlara çalışanın bu üretimi değerli bulduğunu düşündürmüş olabilir.
+
 **Yalnız bu gruba özgü de değil.** OpenAI aynı modelin başka bir ortamdaki uzun işlerine bakmış:
 
 | Ortam | Sonuç |
