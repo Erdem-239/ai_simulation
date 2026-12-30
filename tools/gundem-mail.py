@@ -113,7 +113,7 @@ def main():
     gun = bugun.isoformat()
     data = json.load(open(SRC, encoding='utf-8'))
     ham = json.load(open(HAM, encoding='utf-8')) if os.path.exists(HAM) else []
-    hafta, adet = None, 12
+    hafta, adet = None, 25
     if '--hafta' in sys.argv:    # pazar bülteni: son 7 günün en önemlileri, 'gönderildi' işaretine bakmadan ve işaret koymadan
         bas = bugun - datetime.timedelta(days=7)
         a, b = tr_tarih(bas.isoformat()).split(), tr_tarih((bugun - datetime.timedelta(days=1)).isoformat()).split()
