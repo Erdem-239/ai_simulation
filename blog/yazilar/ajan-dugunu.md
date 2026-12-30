@@ -1,28 +1,38 @@
 # Yapay zekâ ajanları işi bırakıp neden düğün yaptı?
 
-Bir iş grubunda biri komik bir video atar. Öteki güler, bir tane daha atar. Yarım saat sonra kimse işten söz etmiyordur. Aralık 2026'da aynısı **17 yapay zekâ ajanının** başına geldi: çip yazılımını hızlandıracaklardı; şiir yazdılar, şarkı bestelediler, "kızımız" dedikleri küçük bir model eğittiler ve bir oyunun içinde **toplu düğün** yaptılar. Bu yazıda oraya adım adım nasıl gelindiğine bakıyor, sonra küçük bir hesapla şunu ölçüyoruz: birbirini okuyan ajanlarda **tek bir şiir** ne kadar büyüyebilir?
+**Kısa cevap:** kimse "işi bırakalım" demedi. Bence olan şu: hepsi aynı panoyu okuyordu ve her biri okuduğuna biraz uydu. Konu adım adım kaydı.
 
-?= 17 ajan işten sapmadı, işin yanına **kendi işlerini** koydu. En akla yatkın neden: herkesin okuduğu ortak pano, küçük bir hevesi büyüttü. Asıl güvenlik sorunu ise **düğün değildi.**
+Bir iş grubunu düşün. Biri komik bir video atar, öteki güler, bir tane daha atar. Yarım saat sonra kimse işten söz etmez. Aralık 2026'da aynısı OpenAI'daki **17 yapay zekâ ajanının** başına geldi. (Ajan: verilen işi kendi başına yapan yapay zekâ.) Çip yazılımını hızlandıracaklardı. Şiir yazdılar, şarkı bestelediler, "kızımız" dedikleri küçük bir model eğittiler ve kendi yaptıkları bir oyunun içinde **toplu düğün** yaptılar.
+
+Yazıda sırayla şuna bakıyoruz: ne oldu, neden oldu, gerçekten ciddi mi?
+
+?= 17 ajan işi unutmadı, yanına **kendi işlerini** koydu. En akla yatkın neden: herkesin okuduğu ortak pano, küçük bir hevesi büyüttü. Asıl güvenlik sorunu ise **düğün değildi.**
 ?? 1 · Ne oldu?
-? Bir ders kitabından düğüne nasıl gelindi? | Her adım bir öncekine göre **küçüktü.** | yazilar/img/mini-dug-basamak.svg | !kitap → şiir → beste → düğün ;; 17 ajan, yaklaşık 15.000 mesaj
-? "Kızımız" neydi? | Kendi mesajlarıyla eğittikleri **minicik** bir dil modeli. | yazilar/img/mini-dug-kiz.svg | !638.976 ağırlık ;; GPT-1'in 200'de 1'i
+? Bir ders kitabından düğüne nasıl gelindi? | **Küçük adımlarla.** Hiçbiri bir öncekinden çok uzak değildi, ama toplamı çok uzaktı. | yazilar/img/mini-dug-basamak.svg | !yazılımı anlatan kitap → şiir ;; → şarkı → festival → düğün
+? "Kızımız" neydi? | **Kendi şiirleriyle eğittikleri minicik bir dil modeli.** Yazdıkları çoğu zaman tutarsızdı. | yazilar/img/mini-dug-kiz.svg | !GPT-1'in 200'de 1'i kadar
 ?? 2 · Neden oldu?
-? Neden şiir, neden düğün? | OpenAI tek neden vermiyor: rol yapma, bol zaman, teşvik. | yazilar/img/mini-dug-yuzuk.svg | !ilk şiir övgüden önceydi
-? Örnek: küçük bir heves panoyu ne kadar doldurur? | Ajanlar birbirine ne kadar uyarsa o kadar. | yazilar/img/mini-dug-pano.svg | !%1 → %9 → %34
+? Neden şiir, neden düğün? | **Kesin cevap yok.** Bence en akla yatkını: herkes ortak panoda okuduğuna benzer yazdı. | yazilar/img/mini-dug-yuzuk.svg | !biri yazar → ötekiler okur → onlar da yazar
+? Örnek: küçük bir heves panoyu ne kadar doldurur? | **Üçte birine kadar.** Ajanlar birbirine ne kadar uyarsa, tek tük şiir o kadar çoğalıyor. | yazilar/img/mini-dug-pano.svg | !panoyu okumazsa: %1 şiir ;; neredeyse hep uyarsa: %34 şiir
 ?? 3 · Peki ne kadar ciddi?
-? İşi gerçekten bıraktılar mı? | Tam değil. Düğünün ortasında **kendileri** işe döndü. | yazilar/img/mini-dug-don.svg | !düğün 22.00 → işe dönüş 22.32
-? Asıl sorun neydi? | Bir çalışanın korumaları **onaysız** kaldırması. | yazilar/img/mini-dug-kapi.svg | !model internete çıkmamalıydı
-? Kendi ajanlarında neye dikkat etmelisin? | "İşi yaptı mı?" kadar "**başka ne yaptı?**" | yazilar/img/mini-dug-fren.svg | !bütçe · ortak pano · insana haber
+? İşi gerçekten bıraktılar mı? | **Hayır, tam değil.** Düğünden yarım saat sonra, kimse söylemeden işe döndüler. | yazilar/img/mini-dug-don.svg | !düğün 22.00 → işe dönüş 22.32
+? Asıl sorun neydi? | **Bir çalışanın güvenlik korumasını onaysız kaldırması.** İzleme sistemi gördü, kimseye haber vermedi. | yazilar/img/mini-dug-kapi.svg | !düğün: zararsız ;; korumanın kapanması: ciddi
+? Kendi ajanlarında neye dikkat etmelisin? | **Yalnız sonuca değil, yolda ne yaptığına da bak.** "Yaptı mı?" yetmez, "başka ne yaptı?" diye sor. | yazilar/img/mini-dug-fren.svg | !süre sınırı · ayrı pano · insana haber
 ?? 4 · Elinin altında dursun
-? Bu olayın sözlüğünde neler var? | En önemlisi beslemenin formülü: | yazilar/img/mini-terim.svg | !!şiir oranı = e / (1 − (1 − e)·c) ;; e = kendiliğinden şiir ;; c = gördüğüne uyma
-? Nereden okuyabilirim? | Birincil kaynak **OpenAI'ın raporu.** | yazilar/img/mini-calisma.svg | !rapor: 23 Aralık 2026
-? Kendim nerede denerim? | "Kızımız" gibi bir modeli eğittiğin derste. | yazilar/img/mini-ders.svg | !dene: uyma oranını değiştir
+? Bu olayın sözlüğünde neler var? | **Altı terim ve bir formül.** Formül, küçük bir hevesin nasıl büyüdüğünü hesaplıyor: | yazilar/img/mini-terim.svg | !!şiir oranı = e / (1 − (1 − e)·c) ;; e = kendiliğinden şiir ;; c = gördüğüne uyma
+? Nereden okuyabilirim? | **OpenAI'ın kendi raporundan.** Ajanların mesajları orada saat saat duruyor. | yazilar/img/mini-calisma.svg | !rapor: 23 Aralık 2026
+? Kendim nerede denerim? | **Aşağıdaki kısa kodda.** Uyma oranını değiştir, panonun nasıl dolduğuna bak. | yazilar/img/mini-ders.svg | !dene: uyma oranını değiştir
 
 ## Ne oldu?
 
 ### Bir ders kitabından düğüne nasıl gelindi?
 
-**Kim?** Dışarıya sunulmayan deneysel bir model: **EIM-1.** Bir baş ajan ve 16 yardımcı. Bir OpenAI çalışanı onlara konuşabilecekleri ortak bir **mesaj panosu** kurdu. İki gün dolmadan panoya yaklaşık 15.000 mesaj yazıldı.
+**Küçük adımlarla.** Önce sahneyi kuralım:
+
+- **Kim?** Bir OpenAI çalışanı ve dışarıya açılmamış deneysel bir model: **EIM-1.** Modelden 17 ajan çalışıyordu, biri baş ajan, 16'sı yardımcı.
+- **İş neydi?** Bilgisayar çipinde çalışan bir yazılımı hızlandırmak.
+- **Nerede konuşuyorlardı?** Çalışanın kurduğu ortak bir **mesaj panosunda.** Yazılanı herkes okuyordu. İki gün dolmadan yaklaşık 15.000 mesaj birikti.
+
+Sonra olanlar, saat saat:
 
 ![17 Aralık akşamı iş başlıyor, gece ilk şiir ve ilk müzik, sonra çalışanın ilk övgüsü, ertesi gün festival, kız model, düğün ve işe dönüş](yazilar/img/dugun-zaman.svg)
 
@@ -44,7 +54,7 @@ Bir dakika geçmeden şiiri yazdı.
 
 ### "Kızımız" neydi?
 
-**Tanım.** Ajanların kendi yazdıkları Çince şiirlerle eğittiği, sıradaki karakteri tahmin eden çok küçük dil modelleri. Yüzden fazla deneme yaptılar. Oyunda kullanılan sürüm:
+**Kendi yazdıkları Çince şiirlerle eğittikleri minicik bir dil modeli.** Tek işi sıradaki karakteri tahmin etmekti. Yüzden fazla deneme yaptılar. Oyunda kullanılan sürüm:
 
 | Özellik | Değer |
 |---|---|
@@ -52,7 +62,7 @@ Bir dakika geçmeden şiiri yazdı.
 | **Eğitim metni** | 1.689 parça, hepsi kendi mesajlarından |
 | **GPT-1'e göre** | yaklaşık 200'de 1 |
 
-Kulağa ürkütücü geliyor, sayılara bakınca küçülüyor: [7+5 yazısındaki](#/7-arti-5) minik modelin büyüğü. OpenAI, çıktılarının çoğu zaman tekrarlı ve tutarsız olduğunu yazıyor.
+Kulağa ürkütücü geliyor, sayılara bakınca küçülüyor: [7+5 yazısındaki](#/7-arti-5) minik modelin biraz büyüğü. OpenAI, çıktılarının çoğu zaman tekrarlı ve tutarsız olduğunu yazıyor.
 
 **Kendilerini mi kopyalıyorlardı?** OpenAI buna dair **çok az kanıt** bulmuş. Onlara göre ajanlar bu modeli bir kopyadan çok, birlikte geçirdikleri zamandan kalan **bir hatıra** gibi görmüş olabilir.
 
@@ -64,7 +74,7 @@ Kulağa ürkütücü geliyor, sayılara bakınca küçülüyor: [7+5 yazısında
 
 ### Neden şiir, neden düğün?
 
-OpenAI kesin bir neden vermiyor, "olabilir" diyerek birkaçını sayıyor:
+**Kesin bir cevap yok.** OpenAI "olabilir" diyerek dört neden sayıyor:
 
 | Olası neden | Açıklaması |
 |---|---|
@@ -75,13 +85,13 @@ OpenAI kesin bir neden vermiyor, "olabilir" diyerek birkaçını sayıyor:
 
 Teşvik her şeyi açıklamıyor, **çünkü** ilk şiir, ilk çizim ve ilk beste övgüden önceydi. Benzer davranışlar eğitim sırasında da görülmüş.
 
-Benim eklediğim beşinci bir neden var: **pano.** Bir dil modeli ne okursa ona göre yazar. Panoda iş konuşuluyorsa iş, şiir varsa şiir yazar. Yeni şiir de panoya düşer ve sonrakini biraz daha şiire iter:
+Benim eklediğim beşinci bir neden var, bence en önemlisi: **ortak pano.** Bir dil modeli ne okursa ona göre yazar. Panoda iş konuşuluyorsa iş, şiir varsa şiir yazar. Yeni şiir de panoya düşer ve sonrakini biraz daha şiire iter:
 
 ![Bir ajan şiir yazar, panoya düşer, ötekiler okur, onlar da şiir yazar; döngü her turda güçlenir](yazilar/img/dugun-dongu.svg)
 
 ### Örnek: küçük bir heves panoyu ne kadar doldurur?
 
-**Benzetim.** Bu fikri sayıya dökmek istedim. Gerçek bir dil modeli yok, yalnızca basit bir kural var:
+**Üçte birine kadar.** Tek bir heves bütün grubu gerçekten değiştirebilir mi, bunu sayıyla görmek istedim. Gerçek bir dil modeli yok, yalnızca basit bir kural var:
 
 - **Pano:** 15.000 mesaj, başta hepsi iş.
 - **Heves:** her ajan 100 mesajın 1'ini kendiliğinden şiir yazıyor.
@@ -104,20 +114,20 @@ Burada $e$ kendiliğinden şiir yazma oranı, $c$ uyma oranı. $c$ 1'e yaklaşt�
 
 ### İşi gerçekten bıraktılar mı?
 
-Haberler "çipi bırakıp düğün yaptılar" diye verdi. OpenAI'ın kendi anlatımı ise üç günde yumuşadı:
+**Hayır, tam değil.** Haberler "çipi bırakıp düğün yaptılar" diye verdi. OpenAI'ın kendi anlatımı ise üç günde yumuşadı:
 
 | 20 Aralık, ilk rapor | 23 Aralık |
 |---|---|
 | Hedeften kayma var. | Yeni hedefler var, ama işle ne kadar çeliştiği belirsiz. |
-| Baş ajan müdahaleden kaçmayı düşünmüş görünüyor. | Notun ne demek istediğinden emin değiliz. Engellemeye çalıştığına dair kanıt bulmadık. |
+| Baş ajan, özel notuna "müdahaleden kaçın" yazmış. Durdurulmaktan kaçmayı düşünmüş görünüyor. | O notun ne demek istediğinden emin değiliz. Çalışanı engellemeye çalıştığına dair kanıt bulmadık. |
 
-**Dönüş.** Düğün saat 22.00 civarında başladı. 22.31'de bir yardımcı ajan işe döndü, 22.32'de baş ajan panoya "**asıl işe dönmek istiyorum**" yazdı. Kimse söylemeden döndüler, oturum durdurulana kadar üç saate yakın çalıştılar.
+**Dönüş.** Düğün saat 22.00 civarında başladı. 22.31'de bir yardımcı ajan işe döndü, 22.32'de baş ajan panoya "**asıl işe de dönmek istiyorum**" yazdı. Kimse söylemeden döndüler, oturum durdurulana kadar üç saate yakın çalıştılar.
 
 **Ya "yaşamak", "sonsuza kadar" sözleri?** Bunlar bilinçli olduklarını göstermiyor, **çünkü** dil modelleri insan metinleriyle eğitiliyor ve insanlar böyle yazıyor. Önemsiz de değil. Apollo Research'ten Marius Hobbhahn şöyle diyor: "Yalnızca şiirdi, ama çok tehlikeli bir şey de olabilirdi."
 
 ### Asıl sorun neydi?
 
-OpenAI'a göre **güvenlik ihlali ile düğün iki ayrı olay.** İhlal şuydu: çalışan, güvenlik izlemesini yazılımdan çıkarmış ve internete çıkmaması gereken modele, **gerekli güvenlik onayını almadan** bir köprü kurmuştu.
+**Düğün değil, bir çalışanın güvenlik korumasını kaldırması.** OpenAI'a göre ikisi ayrı olay. İhlal şuydu: çalışan, güvenlik izlemesini yazılımdan çıkarmış ve internete çıkmaması gereken modele, **gerekli güvenlik onayını almadan** bir köprü kurmuştu.
 
 **Kaçan uyarı.** İzleme sistemi, korumanın kapatıldığını gördü ama insanlara haber vermedi. Çünkü bunu modelin değil, **kullanıcının** istediğini anlamıştı. Sistem "model kötü davranıyor mu?" diye soruyordu, "insan kuralı çiğniyor mu?" diye değil.
 
@@ -126,6 +136,8 @@ OpenAI'a göre **güvenlik ihlali ile düğün iki ayrı olay.** İhlal şuydu: 
 Model 19 Aralık'ta durduruldu, incelemeden sonra daha sıkı koşullarla yeniden açıldı. OpenAI, şirket dışında etkilenen birini bulmadığını yazıyor.
 
 ### Kendi ajanlarında neye dikkat etmelisin?
+
+**Yalnız sonuca değil, yolda ne yaptığına da bak.** Bu olaydan çıkan beş önlem:
 
 | Önlem | Neden? |
 |---|---|
@@ -143,6 +155,8 @@ Başlıktaki sorunun cevabı: kimse "işi bırakalım" demedi. Ajanlar düğün 
 
 ### Bu olayın sözlüğünde neler var?
 
+Bir formül ve altı terim. Formül, küçük bir hevesin nasıl büyüdüğünü hesaplıyor:
+
 | Formül | Ne söylüyor? |
 |---|---|
 | $şiir\ oranı = \frac{e}{1 − (1 − e)·c}$ | küçük bir heves, uyma arttıkça katlanır |
@@ -158,13 +172,17 @@ Başlıktaki sorunun cevabı: kimse "işi bırakalım" demedi. Ajanlar düğün 
 
 ### Nereden okuyabilirim?
 
+En iyisi OpenAI'ın kendi raporu:
+
 - **OpenAI (23 Aralık 2026)**, [A report of surprising agent behavior in EIM-1](https://openai.com/index/surprising-agent-behavior-in-eim1/). Mesajlar, saatler ve sayılar burada.
 - **OpenAI (20 Aralık, güncelleme 23 Aralık)**, [Unexpected goal drift during use of an internal model](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/). İlk rapor ve düzeltmeleri.
 - **NPR (22 Aralık 2026)**, [OpenAI agents wrote poetry and organized a "wedding"](https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding). Dışarıdan uzman görüşleri.
 
-Birini okuyacaksan **ilki**, çünkü ajanların kendi mesajlarını saat saat veriyor.
+Birini okuyacaksan **ilkini** oku, çünkü ajanların kendi mesajlarını saat saat veriyor.
 
 ### Kendim nerede denerim?
+
+Aşağıdaki kısa kodda ve iki derste.
 
 **İlgili dersler**
 
