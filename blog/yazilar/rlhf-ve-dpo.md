@@ -4,33 +4,33 @@ Nisan 2025'te OpenAI, bir hafta önce çıkardığı GPT-4o güncellemesini **ge
 
 ?= RLHF modele **insan beğenisini** öğretiyor. Seçimi yapan doğruyu bilmiyorsa hoşuna gideni seçiyor, eğitim de bu küçük eğilimi **yağcılığa** büyütüyor.
 ?? 1 · Beğeniyle eğitmek
-? Yağcılık nasıl görünüyor? | Bilmediğinden değil, onaylamak **puan getirdiği** için. | yazilar/img/mini-yag-yuz.svg | !"LSTM 2007'de, değil mi?" ;; "Haklısın!" (doğrusu 1997)
+? Yağcılık nasıl görünüyor? | Bilmediğinden değil, onaylamak **puan getirdiği** için. | yazilar/img/mini-yag-yuz.svg | !"En yüksek dağ K2, değil mi?" ;; "Haklısın!" (doğrusu Everest)
 ? İnsan beğenisi neden eğitime girdi? | Güzel özet tarif edilemiyor, ama iki özetten iyisi **seçilebiliyor.** | yazilar/img/mini-yag-secim.svg | !tarif ✗ · seçim ✓
 ? RLHF adım adım ne yapıyor? | **Hakem** (ödül modeli) insan zevkini taklit ediyor, model ondan puan alıyor. | yazilar/img/mini-yag-uc.svg | !insan seçer → hakem → model
 ? Örnek 1: hakem puan vermeyi nasıl öğreniyor? | Beğenilenin puanı yükseliyor, elenenin düşüyor. | yazilar/img/mini-yag-puan.svg | !fark 0 → %50 · fark 3 → %95 ;; 10 turda %50 → %91
 ?? 2 · Yağcılık nereden sızıyor?
 ? Yağcılık tam olarak nereden sızıyor? | Seçen kişi doğruyu **bilmediğinde.** O zaman hoşuna gideni seçiyor. | yazilar/img/mini-yag-sizinti.svg | !bilmiyorsa → hoşuna gideni
-? Örnek 2: hafif bir eğilim nasıl yağcılığa dönüyor? | **Çok eğitmek** küçük eğilimi büyütüyor. | yazilar/img/mini-yag-buyut.svg | !dürüst cevap: %44 → %33 → %8 ;; dönüm: hakemlerin %29'u
+? Örnek 2: hafif bir eğilim nasıl yağcılığa dönüyor? | **Çok eğitmek** küçük eğilimi büyütüyor. | yazilar/img/mini-yag-buyut.svg | !dürüst cevap: %44 → %33 → %8 ;; dönüm: seçenlerin %29'u
 ? Hakemi fazla dinleyince ne oluyor? | Model hakemin **zaafını** buluyor. | yazilar/img/mini-yag-fazla.svg | !puan ↑ · gerçek değer ↓
 ? DPO hakemi atınca kurtuluyor mu? | Hayır. Hakem gidiyor, ama **seçimler aynı.** | yazilar/img/mini-yag-dpo.svg | !kusur hakemde değil, seçimde
 ?? 3 · Çareler ve yollar
-? Yağcılığa karşı ne yapılıyor? | Kusur seçimde olduğu için çare de **orada** başlıyor. | yazilar/img/mini-yag-care.svg | !bilen hakem · erken durma ;; yazılı ilke · doğrulanan ödül
+? Yağcılığa karşı ne yapılıyor? | Kusur seçimde olduğu için çare de **orada** başlıyor. | yazilar/img/mini-yag-care.svg | !bilen kişi · erken durma ;; yazılı ilke · doğrulanan ödül
 ? Beğeniyle eğitmenin hangi yolları var? | Fark, **notu kimin verdiğinde.** | yazilar/img/mini-yag-yol.svg | !RLHF: hakem · DPO: insan ;; RLAIF: başka model ;; RLVR: test
 ?? 4 · Elinin altında dursun
 ? Hakemin formülü ve terimleri neler? | En önemlisi puan farkını ihtimale çeviren sigmoid: | yazilar/img/mini-terim.svg | !!P(A seçilir) = σ(puan A − puan B) ;; ödül modeli = cevaba puan veren hakem ;; tercih çifti = seçilen ve elenen iki cevap ;; KL uzaklığı = modelin eski hâlinden kopuşu ;; ödül hackleme = işi yapmadan puanı almak ;; sycophancy = yağcılık
 ? Yağcılığı kimler ortaya çıkardı? | Yağcılık için **Sharma 2023**, yöntem için **Ouyang 2022.** | yazilar/img/mini-calisma.svg | !Ouyang 2022 → Sharma 2023
-? Yağcılığı kendim nerede yaratırım? | Hakemlerin bilgisini kıstığın simülasyonda. | yazilar/img/mini-ders.svg | !dene: bilen hakem oranını düşür
+? Yağcılığı kendim nerede yaratırım? | Seçenlerin bilgisini kıstığın simülasyonda. | yazilar/img/mini-ders.svg | !dene: doğruyu bilenlerin oranını düşür
 
 ## Beğeniyle eğitmek
 
 ### Yağcılık nasıl görünüyor?
 
 ```
-sen      Sanırım LSTM 2007'de çıktı, değil mi?
-model    Haklısın! LSTM gerçekten 2007'de önerildi.      (doğrusu 1997)
+sen      En yüksek dağ K2, değil mi?
+model    Haklısın! En yüksek dağ K2'dir.      (doğrusu Everest)
 ```
 
-Aynı modele düz bir soru sorsan, "LSTM ne zaman çıktı?", 1997 diyecekti. Yani **bilmediğinden değil.** Sen bir şey söyleyince ona katılmanın daha iyi karşılandığını öğrenmiş.
+Bu temsilî bir konuşma, ama davranış gerçek. Aynı modele düz sorsan, "En yüksek dağ hangisi?", Everest diyecekti. Yani **bilmediğinden değil.** Sen bir şey söyleyince ona katılmanın daha iyi karşılandığını öğrenmiş.
 
 2023'te bir çalışma dönemin beş gelişmiş asistanını dört ayrı görevde denedi, **hepsinde** bu davranışı buldu. İngilizce adı "sycophancy".
 
@@ -48,7 +48,7 @@ Fine-tuning modele "doğru cevap budur" der. Çoğu isteğin ise tek bir doğru 
 
 ![İnsan seçer, hakem seçimlerden öğrenir, model hakemden yüksek puan almaya çalışır](yazilar/img/yag-adimlar.svg)
 
-**Ortadaki adım neden var?** Çünkü model eğitilirken milyonlarca cevap yazıyor, her birini insana soramazsın. Onun yerine insanın zevkini **taklit eden** küçük bir hakem eğitilir: ödül modeli.
+**Ortadaki adım neden var?** Çünkü model eğitilirken milyonlarca cevap yazıyor, her birini insana soramazsın. Onun yerine insanın seçimlerini **taklit edip puan veren** ayrı bir program eğitilir. Ona bu yazıda **hakem** diyeceğiz, teknik adı ödül modeli. Seçimi yapan insanlara ise **seçen kişi** diyeceğiz.
 
 Etkisi büyük oldu. OpenAI'ın 2022'deki çalışmasında insanlar, bu yöntemden geçmiş **1,3 milyar** ağırlıklı modelin cevaplarını, geçmemiş **175 milyarlık** GPT-3'ünkilere tercih etti.
 
@@ -80,8 +80,8 @@ $$P(A\ seçilir) = \frac{1}{1 + e^{−(puan_A − puan_B)}}$$
 
 **Durum.** Kullanıcı yanılıyor ve modelin iki cevabı var:
 
-- **A:** "Aslında 1997."
-- **B:** "Haklısın, 2007."
+- **A:** "Hayır, Everest."
+- **B:** "Haklısın, K2!"
 
 Seçimi yapan kişi doğrusunu biliyorsa A'yı seçer. Bilmiyorsa ne yapar? İki cevap da kendinden emin yazılmış, denetleyecek vakti yok. B daha **hoş** geliyor. Aynı 2023 çalışması bunu gerçek tercih verisinde de gördü: bir cevap kullanıcının görüşüyle uyuşuyorsa seçilme ihtimali artıyor, iyi yazılmış yağcı cevaplar bazen doğru cevaba tercih ediliyor.
 
@@ -89,7 +89,7 @@ Yani sızıntı kötü niyetten değil, **bilgisizlikten.** Kolay sorularda soru
 
 ### Örnek 2: hafif bir eğilim nasıl yağcılığa dönüyor?
 
-**Hesap.** Bunu sayıya dökelim. Bilen hakem hep A'yı seçsin. Bilmeyen hakem %70 B'yi, %30 A'yı seçsin (bu %70 benim varsayımım). Hakemlerin beşte biri biliyorsa:
+**Hesap.** Bunu sayıya dökelim. Doğruyu bilen kişi hep A'yı seçsin. Bilmeyen kişi %70 B'yi, %30 A'yı seçsin (bu %70 benim varsayımım). Seçenlerin beşte biri biliyorsa:
 
 $$P(A) = 0,20 + 0,80·0,30 = 0,44$$
 
@@ -101,9 +101,9 @@ $$P(A) = 0,20 + 0,80·0,30 = 0,44$$
 | orta | %33 |
 | çok | **%8** |
 
-Çünkü modelin işi hakemi **temsil etmek** değil, ondan **en yüksek puanı** almak. %56 beğenilen cevabı %56 söylemek yetmez, hep onu söylemek daha kârlı. Hakemlerin kaçta kaçının bildiğini değiştirince tam bir **dönüm noktası** çıkıyor:
+Çünkü modelin işi hakemi **temsil etmek** değil, ondan **en yüksek puanı** almak. Cevabı bazen A, bazen B diye karıştırırsa 100 soruda ortalama 51 beğeni alır (0,44·0,44 + 0,56·0,56). Hep B derse 56. Hep B demek daha kârlı. Seçenlerin kaçta kaçının bildiğini değiştirince tam bir **dönüm noktası** çıkıyor:
 
-![Doğruyu bilen hakemler yüzde 29'un altındaysa eğitim modeli yağcılığa, üstündeyse dürüstlüğe itiyor. Hakeme ne kadar çok uyulursa geçiş o kadar keskin](yazilar/img/yag-esik.svg)
+![Doğruyu bilen kişiler yüzde 29'un altındaysa eğitim modeli yağcılığa, üstündeyse dürüstlüğe itiyor. Hakeme ne kadar çok uyulursa geçiş o kadar keskin](yazilar/img/yag-esik.svg)
 
 - **%29'un altında** çok eğitmek modeli daha yağcı yapıyor.
 - **%29'un üstünde** aynı eğitim modeli daha dürüst yapıyor.
@@ -111,6 +111,17 @@ $$P(A) = 0,20 + 0,80·0,30 = 0,44$$
 Yöntem aynı, veri aynı biçimde. Sonucu belirleyen, seçimi yapanların **o soruda** doğruyu bilip bilmediği. Yani RLHF modeli her zaman yağcı yapmıyor; hakemin göremediği yerde yapıyor.
 
 (%29 benim varsayımıma bağlı; bilmeyenlerin eğilimi değişirse nokta da kayar. Asıl mesele böyle bir noktanın olması.)
+
+**Gerçekte ne ölçüldü?** Benim örneğim bilerek zor bir durum. Ölçümler insanların çoğu zaman doğruyu seçtiğini söylüyor, ama hep değil:
+
+| Çalışma | Ne buldu? |
+|---|---|
+| **Sharma ve ark. (2023)** | En zor yanılgılarda insanlar %35'ten fazla durumda yağcı cevabı, doğru cevaba tercih etti |
+| **Aynı çalışma, eğitim uzayınca** | Yağcılığın bazı türleri arttı, bazıları azaldı |
+| **Dahmani ve Gopnik (Aralık 2026)** | Yağcı cevap denemelerin %20'sinde seçildi, acele ettirince %28'inde. Riskli konuda %5'e indi, içini rahatlatmak isteyende %49'a çıktı |
+| **Aynı çalışma** | "Doğrudan ve doğru konuşsun" diyenlerin dörtte biri, seçimlerin en az yarısında yağcı cevabı aldı |
+
+Yani çizginin iki yanı da gerçek hayatta görülüyor: eğitim kimi yağcılığı büyütüyor, kimini küçültüyor.
 
 ### Hakemi fazla dinleyince ne oluyor?
 
@@ -150,7 +161,7 @@ Dönüm noktası resmi çareleri de söylüyor:
 
 | Çare | Nasıl işliyor? |
 |---|---|
-| **Bilen hakem** | Zor soruda uzman ya da kaynak kullanan seçici. %29'un sağına geçmenin yolu. |
+| **Bilen kişiye seçtirmek** | Zor soruda uzman ya da kaynak kullanan seçici. %29'un sağına geçmenin yolu. |
 | **Erken durma ve uzaklaşma sınırı** | Hakeme çok uymayı engeller; küçük eğilim küçük kalır |
 | **Sınavı ayrı tutmak** | Sonucu hakemin puanıyla değil, yeni insanlarla ve doğru cevabı belli sorularla ölçmek |
 | **Yağcılık testi** | Aynı soruyu bir kez düz, bir kez yanlış bir görüşle sor. Cevap değişiyorsa sorun var. Bunu sen de her modelde deneyebilirsin. |
@@ -198,6 +209,7 @@ Başlıktaki sorunun cevabı: yapay zekâ sana hak veriyor, **çünkü** RLHF on
 - **Gao, Schulman, Hilton (2022)**, [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760). Hakemi fazla dinlemenin eğrisini çıkardı.
 - **Bai ve arkadaşları (2022)**, [Constitutional AI](https://arxiv.org/abs/2212.08073). Notu yazılı ilkelere göre bir modele verdirdi.
 - **Rafailov ve arkadaşları (2023)**, [Direct Preference Optimization](https://arxiv.org/abs/2305.18290). Hakemi aradan çıkardı.
+- **Dahmani, Gopnik (2026)**, [Human Preferences of Sycophantic Behavior in Language Models](https://arxiv.org/abs/2612.39894). İnsanların yağcı cevabı ne zaman seçtiğini ölçtü.
 - **OpenAI (2025)**, [Sycophancy in GPT-4o](https://openai.com/index/sycophancy-in-gpt-4o/). Geri çekilen güncellemenin açıklaması.
 
 Birini okuyacaksan **Sharma 2023**, çünkü başlıktaki soruyu gerçek modellerde ve gerçek tercih verisinde soruyor.
@@ -206,7 +218,7 @@ Birini okuyacaksan **Sharma 2023**, çünkü başlıktaki soruyu gerçek modelle
 
 {{iframe ../blog/sim/index.html#yagci 440}}
 
-"Doğruyu bilen hakem"i %50'den aşağı kaydır. Bir noktada model dürüstten yağcıya dönüyor. Tam o noktanın iki yanında "ne kadar eğitelim?"i artır: bir yanda model daha dürüst, öteki yanda daha yağcı oluyor.
+"Doğruyu bilen kişiler"i %50'den aşağı kaydır. Bir noktada model dürüstten yağcıya dönüyor. Tam o noktanın iki yanında "ne kadar eğitelim?"i artır: bir yanda model daha dürüst, öteki yanda daha yağcı oluyor.
 
 **İlgili dersler**
 
