@@ -6,44 +6,44 @@ Oysa RNN bir zamanlar iyi bir çözümdü. Transformer'dan önce, sinir ağıyla
 
 ?= RNN, kelimeleri **sırayla** okuyup yanında **hafıza** taşıyan ağ. Sıra sorununu çözdü. Uzağı öğrenemediği ve yavaş eğitildiği için yerini Transformer'a bıraktı.
 ?? 1 · Neden doğdu?
-? RNN neye çareydi? | Aynı kelimeler, başka sırada **başka şey** söyler. Sıradan ağ bu sırayı göremiyordu. | yazilar/img/mini-rnn-sorun.svg | !pahalı ama lezzetli ≠ lezzetli ama pahalı
-? Sırayı nasıl hatırladı? | Kelimeleri tek tek okur. Her kelime, öncekilerin **izi üstüne** okunur. | yazilar/img/mini-rnn-cozdu.svg | !hafıza → kelime → yeni hafıza → …
+? RNN neye çareydi? | **Kelime sırasını görememe derdine.** Önceki basit modeller kelimeleri sayıyor, hangisinin önce geldiğini bilmiyordu. | yazilar/img/mini-rnn-sorun.svg | !pahalı ama lezzetli → giderim ;; lezzetli ama pahalı → gitmem
+? Sırayı nasıl hatırladı? | **Yanında hafıza taşıyarak.** Kelimeleri tek tek okur, her kelimede hafızasını yeniler. | yazilar/img/mini-rnn-cozdu.svg | !eski hafıza + yeni kelime ;; → yeni hafıza
 ?? 2 · Nasıl çalışıyor?
-? Bir RNN hücresinin içinde ne var? | Yeni kelime (x) ile eski hafıza karışır, yeni hafıza (h) çıkar. **Whh = eski hafızanın ağırlığı.** | yazilar/img/mini-rnn-nasil.svg | !hₜ = tanh(Wxh·xₜ + Whh·hₜ₋₁)
-? RNN ailesinde kimler var? | Hücre aynı, **girdi ve cevap sayısı** farklı. Dil modeli: many-to-many. | yazilar/img/mini-rnn-cesit.svg | !one-to-one · one-to-many ;; many-to-one · many-to-many
-? Örnek 1: "pahalı ama lezzetli" | Son söz önemli. Ağ **unutmayı** öğrendi, **çünkü** Whh küçüldü. | yazilar/img/mini-rnn-unut.svg | !Whh 1,20 → 0,36 ;; "olumlu" cevabı %49 → %98
-? Örnek 2: bu kez unutmamak gerekiyor | İlk söz önemli. Ağ **hatırlamayı** öğrendi, **çünkü** Whh büyüdü. | yazilar/img/mini-rnn-hatirla.svg | !Whh 0,20 → 2,31 ;; doğru cevap %50 → %98
+? Bir RNN hücresinin içinde ne var? | **Tek bir toplama.** Yeni kelime (x) ile eski hafıza toplanır, yeni hafıza (h) çıkar. | yazilar/img/mini-rnn-nasil.svg | !hₜ = tanh(Wxh·xₜ + Whh·hₜ₋₁) ;; Whh = eski hafızanın ağırlığı
+? RNN ailesinde kimler var? | **Beş kullanım, üç ünlü akraba.** Hücre aynı, girdi ve cevap sayısı değişiyor. | yazilar/img/mini-rnn-cesit.svg | !yorum → tek karar: many-to-one ;; çeviri → çok kelime: many-to-many
+? Örnek 1: son söz önemliyse ne öğrenir? | **Eskiyi unutmayı.** "Pahalı ama lezzetli"de karar sonda, ağ baştaki sözü kıstı. | yazilar/img/mini-rnn-unut.svg | !eskinin ağırlığı 1,20 → 0,36 ;; "olumlu" cevabı %49 → %98
+? Örnek 2: ilk söz önemliyse ne öğrenir? | **Eskiyi hatırlamayı.** Bu kez karar baştaki kelimede, ağ onu sona kadar taşıdı. | yazilar/img/mini-rnn-hatirla.svg | !eskinin ağırlığı 0,20 → 2,31 ;; doğru cevap %50 → %98
 ?? 3 · Neden sahneden indi?
-? Birinci neden: kaçıncı kelimede takılıyor? | Hatanın uyarısı başa varmadan **söner**, **çünkü** her kelimede 1'den küçük bir sayıyla (r) çarpılır. | yazilar/img/mini-rnn-tikan.svg | !15 kelime ✓ · 20 kelime ✗ ;; uyarı ≈ rⁿ ;; r = 0,9 → 20 kelimede 0,12
-? Tek düğme neden yetmiyor? | Whh **bütün kelimelerde aynı.** Oysa her kelimeye ayrı ayar lazım. | yazilar/img/mini-rnn-dugme.svg | !Whh büyük → eskiye takılır ;; Whh küçük → eskiyi unutur
-? İkinci neden: eğitimi neden bu kadar yavaştı? | Kelimeler sıra bekler, **çünkü** her hafıza bir öncekinden hesaplanır. Ekran kartı boşta kalır. | yazilar/img/mini-rnn-yavas.svg | !h₁₀₀ ← h₉₉ ← h₉₈ ← … ← h₁
-? Peki yerini kim aldı? | Her biri bir öncekinin **tıkandığı yeri** açtı. | yazilar/img/mini-rnn-cozum.svg | !LSTM: kapılar ;; Attention: gerekince dönüp bak ;; Transformer: hepsini aynı anda oku
+? Birinci neden: kaçıncı kelimede takılıyor? | **15 kelimeyi öğrendi, 20 kelimeyi öğrenemedi.** Hatanın uyarısı her kelimede kısılıyor, başa varmadan sönüyor. | yazilar/img/mini-rnn-tikan.svg | !19 kelime geride kalan uyarı: ;; milyonda 1,4
+? Tek ayar neden yetmiyor? | **Çünkü aynı ayar her kelimeye uygulanıyor.** Oysa bir kelimeyi tutmak, ötekini silmek gerekir. | yazilar/img/mini-rnn-dugme.svg | !ağırlık büyük → yeniyi duymaz ;; ağırlık küçük → eskiyi unutur
+? İkinci neden: eğitimi neden bu kadar yavaştı? | **Kelimeler sıra beklediği için.** Ekran kartı binlerce işi aynı anda yapabilir, RNN ona tek tek iş verir. | yazilar/img/mini-rnn-yavas.svg | !100. kelime, önceki 99 kelimeyi bekler
+? Peki yerini kim aldı? | **Transformer.** Bütün kelimelere aynı anda bakıyor, iki sorunu da çözüyor. | yazilar/img/mini-rnn-cozum.svg | !RNN → LSTM → Attention → Transformer
 ?? 4 · Elinin altında dursun
 ? RNN'i anlatan formül ve terimler hangileri? | Yazının beş anahtar sözü (r: uyarının her kelimede çarpıldığı sayı): | yazilar/img/mini-terim.svg | !!h = gizli durum: ağın o ana kadarki hafızası ;; BPTT = hatayı son kelimeden ilk kelimeye taşımak ;; kaybolan gradyan = r < 1, uyarı söner ;; patlayan gradyan = r > 1, uyarı taşar ;; gradient clipping = taşan uyarının boyunu kısaltmak
-? RNN'in yükselişini ve düşüşünü hangi makaleler yazdı? | Tek makale okuyacaksan **Pascanu 2013**, **çünkü** tıkanmayı en açık o anlatıyor. | yazilar/img/mini-calisma.svg | !Elman 1990 → Transformer 2017
-? Sönmeyi kendi gözümle nerede görürüm? | Whh düğmesini çevirebileceğin simülasyonda, RNN dersinde ve 3B mimaride. | yazilar/img/mini-ders.svg | !dene: Whh 0,5 · 20 kelime
+? RNN'in yükselişini ve düşüşünü hangi makaleler yazdı? | **Yedi makale.** Tek birini okuyacaksan **Pascanu 2013**, unutma sorununu en açık o anlatıyor. | yazilar/img/mini-calisma.svg | !Elman 1990 → Transformer 2017
+? Sönmeyi kendi gözümle nerede görürüm? | **Yazının sonundaki simülasyonda.** Ağırlığı çevir, uyarının nasıl söndüğünü izle. | yazilar/img/mini-ders.svg | !dene: Whh 0,5 · 20 kelime
 
 ## Neden doğdu?
 
 ### RNN neye çareydi?
 
-RNN'in iki sorununa gelmeden önce, onun çözdüğü soruna bakalım.
+**Kelime sırasını görememe derdine.** Ondan önceki basit modeller cümledeki kelimeleri sayıyordu, hangisinin önce geldiğini bilmiyordu.
 
-**Sorun.** İki lokanta yorumu. Kelimeler aynı, sıra farklı, karar ters:
+Bunun neden dert olduğunu iki lokanta yorumunda görelim. Kelimeler aynı, sıra farklı, karar ters:
 
 | Yorum | Ne demek istiyor? | Yalnız kelimeleri sayan model |
 |---|---|---|
 | pahalı ama **lezzetli** | tekrar giderim (olumlu) | pahalı 1, ama 1, lezzetli 1 |
 | lezzetli ama **pahalı** | bir daha gitmem (olumsuz) | pahalı 1, ama 1, lezzetli 1 |
 
-Sayan model ikisini ayıramaz, çünkü farkı yaratan **sıra.** Sıradan bir sinir ağının da iki eksiği var:
+Sayan model için iki yorum da aynı. Biri müşteriyi geri getiriyor, öteki kaçırıyor, ama o farkı göremiyor. Sıradan bir sinir ağının da iki eksiği var:
 
 - **Boyu sabit.** [XOR yazısındaki](#/xor) ağın tam iki girişi vardı, üçüncüsünü veremezdik.
 - **Hafızası yok.** Bir girdiden ötekine hiçbir şey taşımaz, az önce ne gördüğünü bilmez.
 
 ### Sırayı nasıl hatırladı?
 
-**Tanım.** RNN (recurrent neural network, yinelemeli sinir ağı) cümleyi kelime kelime okur ve her adımda bir sonrakine bir **hafıza** aktarır. Bu hafızanın adı **gizli durum**, harfi $h$. Zamana yayınca şöyle görünür:
+**Yanında bir hafıza taşıyarak.** RNN (recurrent neural network, yinelemeli sinir ağı) cümleyi kelime kelime okur ve her adımda bir sonrakine bir **hafıza** aktarır. Bu hafızanın adı **gizli durum**, harfi $h$. Zamana yayınca şöyle görünür:
 
 ![RNN zamana yayılmış: aynı hücre pahalı, ama, lezzetli kelimelerini sırayla okuyor, hafızayı sağa aktarıyor ve yukarıya cevap veriyor](yazilar/img/rnn-acik.svg)
 
@@ -63,7 +63,7 @@ Sağ sütunun ilk iki satırı, yazının ikinci yarısı.
 
 ### Bir RNN hücresinin içinde ne var?
 
-**Formül.** Her $t$ adımında yeni hafıza $h_t$ ve cevap $ŷ_t$ şöyle hesaplanır:
+**Tek bir toplama var.** Yeni kelime ile eski hafıza ağırlıklarıyla çarpılıp toplanıyor, çıkan sayı yeni hafıza oluyor. Aynısı formülle: her $t$ adımında yeni hafıza $h_t$ ve cevap $ŷ_t$ şöyle hesaplanır:
 
 $$h_t = tanh(W_{xh}·x_t + W_{hh}·h_{t-1} + b_h) ;; ŷ_t = σ(W_{hy}·h_t + b_y)$$
 
@@ -86,7 +86,7 @@ Burada $W_{xh}$, $W_{hh}$, $W_{hy}$, $b_h$ ve $b_y$ **bütün adımlarda aynı**
 
 ### RNN ailesinde kimler var?
 
-**Kullanıma göre.** Hücre aynı kalır, **kaç girdi verip kaç cevap istediğimiz** değişir:
+**Beş kullanım biçimi ve üç ünlü akraba.** Önce kullanım: hücre aynı kalır, **kaç girdi verip kaç cevap istediğimiz** değişir:
 
 ![one-to-one: tek girdi tek cevap. one-to-many: tek girdi, kelime kelime cevap. many-to-one: üç kelime, tek cevap. many-to-many: her kelimede cevap ya da önce hepsini oku, sonra yaz](yazilar/img/rnn-cesit.svg)
 
@@ -108,9 +108,9 @@ Burada $W_{xh}$, $W_{hh}$, $W_{hy}$, $b_h$ ve $b_y$ **bütün adımlarda aynı**
 
 Çift yönlü olan yazı üretmeye uymaz, çünkü gelecek kelimeler henüz yoktur.
 
-### Örnek 1: "pahalı ama lezzetli"
+### Örnek 1: son söz önemliyse ne öğrenir?
 
-**Ne göreceğiz?** RNN'in "pahalı ama lezzetli" yorumunun olumlu olduğunu nasıl öğrendiğini.
+**Eskiyi unutmayı öğrenir.** "Pahalı ama lezzetli" yorumunda karar sondaki kelimede. Ağın bunu nasıl öğrendiğini küçük sayılarla, adım adım izleyelim.
 
 **Görev.** Yorum olumlu mu? pahalı = −1, ama = 0, lezzetli = +1. Ağ henüz bir şey öğrenmedi, ağırlıkları kafadan atılmış: $W_{xh}$ = 0,5, $W_{hh}$ = 1,2, $W_{hy}$ = 0,5.
 
@@ -166,11 +166,13 @@ Sonuç artı: "$W_{hh}$ büyürse hata da büyür". O hâlde $W_{hh}$ **küçül
 
 **"Unutmayı öğrendi" ne demek?** Bir kelimeyi silmeyi ezberlemedi, **eskiye ne kadar kulak vereceğini** ayarladı. Biri sana "Sağa dön… yok yok, **sola dön**" derse son söylediğine uyarsın; ağ da $W_{hh}$'yi kısarak aynısını yaptı. "Pahalı"nın izi "ama"da üçte birine iniyor (−0,97'den −0,33'e), "lezzetli" baskın çıkıyor.
 
-### Örnek 2: bu kez unutmamak gerekiyor
+### Örnek 2: ilk söz önemliyse ne öğrenir?
 
-**Görev.** Birlikte anılan hayvanı tamamla: "**kedi** ve ___" → köpek, "**köpek** ve ___" → kedi. Kedi = +1, köpek = −1, ötekiler 0. Cevap yalnız **ilk kelimede**, o yüzden ağ onu sonuna kadar tutmak zorunda.
+**Eskiyi hatırlamayı öğrenir.** Örnek 1'de karar son kelimedeydi, ağ eskiyi unuttu. Aynı lokantada bu kez karar **ilk** kelimede: "Lezzetli, bir de…" diye başlayıp uzayan bir yorum.
 
-**Başlangıç.** $W_{hh}$'yi bilerek küçük, 0,2 yaptım; hatırlamayı baştan bilse öğrendiğini göremezdik. "Kedi"nin izi hemen sönüyor: 0,46 → 0,09 → 0,02. Cevap %50, yani yazı tura.
+**Görev.** İlk kelimeye göre karar ver: "**lezzetli** … …" → olumlu, "**pahalı** … …" → olumsuz. Lezzetli = +1, pahalı = −1, aradaki boş kelimeler 0. Cevap yalnız **ilk kelimede**, o yüzden ağ onu sonuna kadar tutmak zorunda.
+
+**Başlangıç.** $W_{hh}$'yi bilerek küçük, 0,2 yaptım; hatırlamayı baştan bilse öğrendiğini göremezdik. "Lezzetli"nin izi hemen sönüyor: 0,46 → 0,09 → 0,02. Cevap %50, yani yazı tura.
 
 **Ağırlığın payı.** Aynı formül, bu kez **eksi** çıkıyor, çünkü hata az hatırlamaktan doğuyor:
 
@@ -195,19 +197,19 @@ Buraya kadar RNN işini yaptı: üç kelimelik yorumu anladı, gerekince unuttu,
 
 ### Birinci neden: kaçıncı kelimede takılıyor?
 
-Örneklerde cümleler üç kelimeydi. Gerçek cümleler böyle değil:
+**Bizim deneyde 15 kelimeyi öğrendi, 20 kelimeyi öğrenemedi.** Önceki örneklerde yorumlar üç kelimeydi. Gerçek yorumlar daha uzun:
 
-> **Kedi**, bütün gün bahçede kelebek kovaladıktan sonra yorgun argın eve gelip mutfaktaki sütünü içti ve hemen uyudu.
+> **Lezzetliydi**, hafta sonu kalabalık olsa da arkadaşlarla gittiğimiz ve uzun uzun oturduğumuz o köşedeki küçük lokantanın yemekleri.
 
-"Kim uyudu?" sorusunun cevabı en başta.
+"Beğenmiş mi?" sorusunun cevabı en başta.
 
-**Deney.** Örnek 2'deki görevi uzatıyorum: baştaki hayvanla sondaki sorunun arasına giderek daha çok **boş kelime** giriyor. Boş, çünkü yalnızca mesafenin etkisini görmek istiyorum.
+**Deney.** Örnek 2'deki görevi uzatıyorum: baştaki kelimeyle sondaki sorunun arasına giderek daha çok **boş kelime** giriyor. Boş, çünkü yalnızca mesafenin etkisini görmek istiyorum.
 
-- **Ağa verdiğim:** ilk kelimesi kedi ya da köpek, gerisi boş olan cümleler
-- **Ondan istediğim:** sonda, baştaki hayvanı hatırlayıp eşini söylemesi: başta kedi varsa "köpek", köpek varsa "kedi"
+- **Ağa verdiğim:** ilk kelimesi "lezzetli" ya da "pahalı", gerisi boş olan yorumlar
+- **Ondan istediğim:** sonda, baştaki kelimeyi hatırlayıp karar vermesi: başta "lezzetli" varsa olumlu, "pahalı" varsa olumsuz
 - **Başarı ölçüsü:** doğru cevaba verdiği olasılık. %50 yazı tura, %100 tam emin
 
-![3, 10, 15 ve 20 kelimelik cümleler: hepsi kedi ile başlıyor, ardından boş kelimeler geliyor, sonda soru var](yazilar/img/rnn-uzat.svg)
+![3, 10, 15 ve 20 kelimelik cümleler: hepsi lezzetli ile başlıyor, ardından boş kelimeler geliyor, sonda soru var](yazilar/img/rnn-uzat.svg)
 
 Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1.500 tur eğittim. Aşağıda her çizgi bir cümle uzunluğu; yükseliyorsa ağ öğreniyor, %50'de yatıyorsa öğrenemiyor:
 
@@ -219,14 +221,14 @@ Her uzunluk için aynı noktadan ($W_{hh}$ = 0,5) başlayan **yeni** bir ağı 1
 
 $$r = W_{hh}·(1 − h^2) ;; n\ kelime\ geriye\ uyarı ≈ r^n$$
 
-$r$ 1'den küçükse uyarı yolda sönüyor. $W_{hh}$ = 0,5 ile başlayan ağda "kedi"ye ulaşan, **milyonda 1,4:**
+$r$ 1'den küçükse uyarı yolda sönüyor. $W_{hh}$ = 0,5 ile başlayan ağda "lezzetli"ye ulaşan, **milyonda 1,4:**
 
 | Kaç kelime geride? | Kalan uyarı |
 |---|---|
 | 0 (son kelime) | 1 |
 | 5 | 0,03 |
 | 10 | 0,001 |
-| 19 ("kedi") | 0,0000014 |
+| 19 ("lezzetli") | 0,0000014 |
 
 Bir ağırlık ancak kendisine ulaşan uyarı kadar değişir. Bu yüzden $W_{hh}$ 1.500 turda 0,500'den ancak 0,516'ya geldi. Kısır döngü: küçük olduğu için uyarı ulaşmıyor, uyarı ulaşmadığı için büyüyemiyor.
 
@@ -253,11 +255,11 @@ Pratikte sönme daha sık görülür, çünkü $1 − h^2$ hiçbir zaman 1'i ge�
 
 > RNN'in derdi hafızasının olmaması değil, uzaktaki şeyi hatırlaması gerektiğini öğrenememesi.
 
-### Tek düğme neden yetmiyor?
+### Tek ayar neden yetmiyor?
 
-**Soru.** $W_{hh}$'yi büyük tutsak ağ bütün kelimelere eşit dikkat etmez mi? Etmez, **eskiye takılır**, çünkü eski kelime hafızayı doldurur ve yeni gelene yer kalmaz. İki örnekte eğittiğimiz ağlara, iki önemli kelimesi olan bir cümle okuttum:
+**Çünkü aynı ayar her kelimeye uygulanıyor.** Düğme dediğimiz şey $W_{hh}$, yani eski hafızanın ağırlığı. Uzağı hatırlasın diye onu büyük tutsak olmaz mı? Olmaz, ağ **eskiye takılır:** eski kelime hafızayı doldurur ve yeni gelene yer kalmaz. İki örnekte eğittiğimiz ağlara, iki önemli kelimesi olan bir yorum okuttum: başta "lezzetli", sonda "pahalı":
 
-![Whh büyükken hafıza sonda hâlâ artı 0,81, yani kedi; küçükken eksi 0,97, yani yalnızca köpek](yazilar/img/rnn-dugme.svg)
+![Whh büyükken hafıza sonda hâlâ artı 0,81, yani lezzetli; küçükken eksi 0,97, yani yalnızca pahalı](yazilar/img/rnn-dugme.svg)
 
 Sorun düğmenin **değerinde** değil, **tek** olmasında. Aynı ayar her kelimeye uygulanıyor, oysa ikisi ayrı şey istiyor:
 
@@ -270,7 +272,7 @@ Bu ihtiyaca iki büyük fikir cevap verdi. **LSTM:** "Düğme her kelimede yenid
 
 ### İkinci neden: eğitimi neden bu kadar yavaştı?
 
-**Sıra bekleme.** Birinci neden öğrenmeyle ilgiliydi, bu ise hızla. Her hafıza bir öncekini bekliyor:
+**Kelimeler sıra beklediği için.** Birinci neden öğrenmeyle ilgiliydi, bu ise hızla. Her hafıza bir öncekini bekliyor:
 
 $$h_{100} ← h_{99} ← h_{98} ← … ← h_1$$
 
@@ -278,7 +280,7 @@ Ekran kartları ise hızını aynı anda binlerce işlem yapmaktan alır. Kelime
 
 ### Peki yerini kim aldı?
 
-RNN'in her tıkandığı yer, kendisinden sonra gelenin doğum sebebi oldu:
+**Transformer.** Ama bir anda olmadı. Her model bir öncekinin tıkandığı yeri açtı:
 
 ![RNN 1990, LSTM 1997, Attention 2014, Transformer 2017. Aralarında her birinin çözdüğü dert yazıyor](yazilar/img/rnn-zincir.svg)
 
@@ -337,7 +339,7 @@ Hepsini okuyacak vaktin yoksa **Pascanu 2013** ile başla, çünkü bu yazının
 
 {{iframe ../blog/sim/index.html#rnn 510}}
 
-$W_{hh}$'yi 0,5'te bırakıp cümleyi uzat: iz de uyarı da sönüyor. Sonra 2'ye çıkar: iz kalıyor, ama uyarı yine sönüyor. Neden tek düğmenin yetmediğini burada görüyorsun.
+Yukarıdaki simülasyonda $W_{hh}$'yi 0,5'te bırakıp cümleyi uzat: iz de uyarı da sönüyor. Sonra 2'ye çıkar: iz kalıyor, ama uyarı yine sönüyor. Neden tek düğmenin yetmediğini burada görüyorsun.
 
 **İlgili dersler**
 
