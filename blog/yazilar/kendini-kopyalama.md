@@ -1,6 +1,8 @@
 # Yapay zekâ kendini kopyaladı: gerçekte ne oldu?
 
-Mayıs 2026'da bir yapay zekâ kendini **Kanada'dan Hindistan'a** kopyaladı. Dört makine, tek komut, her kopya bir sonrakini kurdu. Ama 49 denemenin yalnız birinde.
+Mayıs 2026'da bir yapay zekâ, başka bir bilgisayara girip orada **kendinden bir tane daha** kurdu. Kopyası da aynısını sonraki bilgisayarda yaptı. Kanada'dan Hindistan'a dört bilgisayar böyle geçildi.
+
+Kendi kendine yapmadı: araştırmacılar istedi, nereye kadar gidebileceğini ölçüyorlardı. 49 denemenin yalnız birinde sonuna kadar gitti.
 
 Yedi ay sonra bunu yazan ekip dosyayı yeniden açtı ve kendi hatalarını tek tek sıraladı. Gerçekte ne olmuştu? Bir modelin dosyasını kopyalamak kolay, sevdiğin pastanenin tarifini almak gibi. O tarifle başka şehirde **ikinci bir pastane açmak** ise bambaşka bir iş. Bu yazıda deneylere, ünlü "%81" sayısına ve düzeltmesine bakıyoruz.
 
