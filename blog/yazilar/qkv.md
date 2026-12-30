@@ -1,6 +1,6 @@
 # Q, K, V: attention'ın kalbindeki üç harf
 
-Biri sorar, biri eşleşir, biri bilgiyi verir. ChatGPT dahil bugünkü dil modellerinin merkezindeki hesap bu üç harfle yazılıyor. Bu yazıda "o" kelimesinin "kedi"yi **nasıl bulduğunu** küçük sayılarla baştan sona hesaplıyoruz. Sonra tabloları birbirine karıştırıp soruyoruz: **gerçekten üçüne de ihtiyaç var mı?**
+Biri sorar, biri eşleşir, biri bilgiyi verir. ChatGPT dahil bugünkü dil modellerinin merkezindeki hesap bu üç harfle yazılıyor. Örneğimiz tek bir cümle: "Kedi süt içti çünkü **o** acıkmıştı." Buradaki "o" kim? Biz hemen "kedi" diyoruz. Bu yazıda modelin aynı cevabı **nasıl bulduğunu** küçük sayılarla baştan sona hesaplıyoruz. Sonra tabloları birbirine karıştırıp soruyoruz: **gerçekten üçüne de ihtiyaç var mı?**
 
 ?= Her kelimeden üç kart çıkıyor: **Q** ne aradığı, **K** nasıl bulunacağı, **V** ne vereceği. Q ile K eşleşiyor, V karışıyor.
 ?? 1 · Neden üç harf?
