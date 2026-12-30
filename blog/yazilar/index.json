@@ -67,7 +67,7 @@
    "yapay zekâ",
    "sinir ağları"
   ],
-  "summary": "Hücrenin içi, geriye taşınan hata ve kaybolan gradyan: 15 kelimede öğrenen ağ 20 kelimede neden takılıyor?",
+  "summary": "İki sorunu vardı: uzun cümlede baştaki kelimeyi unutuyordu, kelimeleri tek tek okuduğu için yavaştı. İkisini de küçük deneylerle açıyoruz.",
   "kapak": "mini-rnn-tikan",
   "dk": 13
  },

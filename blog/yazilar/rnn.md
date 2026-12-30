@@ -1,15 +1,17 @@
 # RNN'ler neden bugünkü dil modellerinde yok?
 
-Transformer'dan önce, sinir ağıyla kurulan dil modellerinin çoğu **RNN** ailesindendi. Bugün onların yerini Transformer'lar aldı; ChatGPT'nin adındaki T de **Transformer** demek. Bu yazıda RNN'in içini açıyoruz: hangi sorundan doğdu, bilgiyi hafızasında nasıl tutuyor, hatasından nasıl öğreniyor ve en önemlisi **hangi iki neden onu sahneden indirdi?**
+**Kısa cevap:** iki sorunu vardı. Uzun cümlede **baştaki kelimeyi unutuyordu**, bir de kelimeleri **tek tek** okuduğu için eğitimi **yavaştı.** Transformer ikisini de çözdü, yerini aldı. ChatGPT'nin adındaki T de Transformer demek.
+
+Oysa RNN bir zamanlar iyi bir çözümdü. Transformer'dan önce, sinir ağıyla kurulan dil modellerinin çoğu bu ailedendi. Yazıda önce **iyi yanını** göreceğiz: neye çareydi, hafızasını nasıl tutuyor, hatasından nasıl öğreniyor? Sonra o **iki soruna** geçeceğiz.
 
 ?= RNN, kelimeleri **sırayla** okuyup yanında **hafıza** taşıyan ağ. Sıra sorununu çözdü. Uzağı öğrenemediği ve yavaş eğitildiği için yerini Transformer'a bıraktı.
 ?? 1 · Neden doğdu?
-? RNN neye çareydi? | Aynı kelimeler, başka sırada **başka şey** söyler. Sıradan ağ bu sırayı göremiyordu. | yazilar/img/mini-rnn-sorun.svg | !kötü ama harika ≠ harika ama kötü
+? RNN neye çareydi? | Aynı kelimeler, başka sırada **başka şey** söyler. Sıradan ağ bu sırayı göremiyordu. | yazilar/img/mini-rnn-sorun.svg | !pahalı ama lezzetli ≠ lezzetli ama pahalı
 ? Sırayı nasıl hatırladı? | Kelimeleri tek tek okur. Her kelime, öncekilerin **izi üstüne** okunur. | yazilar/img/mini-rnn-cozdu.svg | !hafıza → kelime → yeni hafıza → …
 ?? 2 · Nasıl çalışıyor?
 ? Bir RNN hücresinin içinde ne var? | Yeni kelime (x) ile eski hafıza karışır, yeni hafıza (h) çıkar. **Whh = eski hafızanın ağırlığı.** | yazilar/img/mini-rnn-nasil.svg | !hₜ = tanh(Wxh·xₜ + Whh·hₜ₋₁)
 ? RNN ailesinde kimler var? | Hücre aynı, **girdi ve cevap sayısı** farklı. Dil modeli: many-to-many. | yazilar/img/mini-rnn-cesit.svg | !one-to-one · one-to-many ;; many-to-one · many-to-many
-? Örnek 1: "kötü ama harika" | Son söz önemli. Ağ **unutmayı** öğrendi, **çünkü** Whh küçüldü. | yazilar/img/mini-rnn-unut.svg | !Whh 1,20 → 0,36 ;; "olumlu" cevabı %49 → %98
+? Örnek 1: "pahalı ama lezzetli" | Son söz önemli. Ağ **unutmayı** öğrendi, **çünkü** Whh küçüldü. | yazilar/img/mini-rnn-unut.svg | !Whh 1,20 → 0,36 ;; "olumlu" cevabı %49 → %98
 ? Örnek 2: bu kez unutmamak gerekiyor | İlk söz önemli. Ağ **hatırlamayı** öğrendi, **çünkü** Whh büyüdü. | yazilar/img/mini-rnn-hatirla.svg | !Whh 0,20 → 2,31 ;; doğru cevap %50 → %98
 ?? 3 · Neden sahneden indi?
 ? Birinci neden: kaçıncı kelimede takılıyor? | Hatanın uyarısı başa varmadan **söner**, **çünkü** her kelimede 1'den küçük bir sayıyla (r) çarpılır. | yazilar/img/mini-rnn-tikan.svg | !15 kelime ✓ · 20 kelime ✗ ;; uyarı ≈ rⁿ ;; r = 0,9 → 20 kelimede 0,12
@@ -25,12 +27,14 @@ Transformer'dan önce, sinir ağıyla kurulan dil modellerinin çoğu **RNN** ai
 
 ### RNN neye çareydi?
 
-**Sorun.** Kelimeler aynı, sıra farklı, anlam ters:
+RNN'in iki sorununa gelmeden önce, onun çözdüğü soruna bakalım.
 
-| Yorum | Anlamı | Yalnız kelimeleri sayan model |
+**Sorun.** İki lokanta yorumu. Kelimeler aynı, sıra farklı, karar ters:
+
+| Yorum | Ne demek istiyor? | Yalnız kelimeleri sayan model |
 |---|---|---|
-| kötü ama **harika** | beğenmiş | kötü 1, ama 1, harika 1 |
-| harika ama **kötü** | beğenmemiş | kötü 1, ama 1, harika 1 |
+| pahalı ama **lezzetli** | tekrar giderim (olumlu) | pahalı 1, ama 1, lezzetli 1 |
+| lezzetli ama **pahalı** | bir daha gitmem (olumsuz) | pahalı 1, ama 1, lezzetli 1 |
 
 Sayan model ikisini ayıramaz, çünkü farkı yaratan **sıra.** Sıradan bir sinir ağının da iki eksiği var:
 
@@ -41,9 +45,9 @@ Sayan model ikisini ayıramaz, çünkü farkı yaratan **sıra.** Sıradan bir s
 
 **Tanım.** RNN (recurrent neural network, yinelemeli sinir ağı) cümleyi kelime kelime okur ve her adımda bir sonrakine bir **hafıza** aktarır. Bu hafızanın adı **gizli durum**, harfi $h$. Zamana yayınca şöyle görünür:
 
-![RNN zamana yayılmış: aynı hücre kötü, ama, harika kelimelerini sırayla okuyor, hafızayı sağa aktarıyor ve yukarıya cevap veriyor](yazilar/img/rnn-acik.svg)
+![RNN zamana yayılmış: aynı hücre pahalı, ama, lezzetli kelimelerini sırayla okuyor, hafızayı sağa aktarıyor ve yukarıya cevap veriyor](yazilar/img/rnn-acik.svg)
 
-Buradaki bütün kutular **aynı hücre.** Bu yüzden cümle istediği kadar uzayabilir, ağın büyümesi gerekmez. "Harika" da "kötü ama"dan sonra gelince başka, başta gelince başka bir hafıza bırakır. Fikrin en bilinen hâlini 1990'da Jeffrey Elman yayımladı.
+Buradaki bütün kutular **aynı hücre.** Bu yüzden cümle istediği kadar uzayabilir, ağın büyümesi gerekmez. "Lezzetli" de "pahalı ama"dan sonra gelince başka, başta gelince başka bir hafıza bırakır. Fikrin en bilinen hâlini 1990'da Jeffrey Elman yayımladı.
 
 **Artıları ve eksileri:**
 
@@ -104,9 +108,11 @@ Burada $W_{xh}$, $W_{hh}$, $W_{hy}$, $b_h$ ve $b_y$ **bütün adımlarda aynı**
 
 Çift yönlü olan yazı üretmeye uymaz, çünkü gelecek kelimeler henüz yoktur.
 
-### Örnek 1: "kötü ama harika"
+### Örnek 1: "pahalı ama lezzetli"
 
-**Görev.** Yorum olumlu mu? kötü = −1, ama = 0, harika = +1. Ağ henüz bir şey öğrenmedi, ağırlıkları kafadan atılmış: $W_{xh}$ = 0,5, $W_{hh}$ = 1,2, $W_{hy}$ = 0,5.
+**Ne göreceğiz?** RNN'in "pahalı ama lezzetli" yorumunun olumlu olduğunu nasıl öğrendiğini.
+
+**Görev.** Yorum olumlu mu? pahalı = −1, ama = 0, lezzetli = +1. Ağ henüz bir şey öğrenmedi, ağırlıkları kafadan atılmış: $W_{xh}$ = 0,5, $W_{hh}$ = 1,2, $W_{hy}$ = 0,5.
 
 **1. İleri yol.** Formülü üç kelimede sırayla uygula:
 
@@ -119,7 +125,7 @@ h₃ = tanh(0,5·1    + 1,2·−0,504) = −0,104
 
 ![İleri yol: h1 eksi 0,462, h2 eksi 0,504, h3 eksi 0,104, tahmin 0,49. Aynı ağırlıklar her kelimede kullanılıyor](yazilar/img/rnn-ileri.svg)
 
-Ağ "%49 olumlu" dedi. "Harika" geldiği hâlde hafıza **eksi** kaldı, çünkü $W_{hh}$ 1'den büyük ve "kötü"nün izini silmeden taşıyor.
+Ağ "%49 olumlu" dedi. "Lezzetli" geldiği hâlde hafıza **eksi** kaldı, çünkü $W_{hh}$ 1'den büyük ve "pahalı"nın izini silmeden taşıyor.
 
 **2. Hata** (loss). Cevabın istenenden ne kadar uzak olduğu:
 
@@ -134,12 +140,12 @@ $$δ_T = (ŷ − y)·W_{hy}·(1 − h_T^2) ;; δ_{t-1} = δ_t·W_{hh}·(1 − h_
 Soldaki son kelimenin ($T$) uyarısı, sağdaki bir kelime geriye geçiş. Geriye giderken de $W_{hh}$ ile çarpılır, çünkü hafıza ileri giderken o yoldan geçmişti:
 
 ```
-δ₃ = (0,487 − 1) · 0,5 · 0,989  =  −0,254      harika
+δ₃ = (0,487 − 1) · 0,5 · 0,989  =  −0,254      lezzetli
 δ₂ = −0,254 · 1,2 · 0,746       =  −0,227      ama
-δ₁ = −0,227 · 1,2 · 0,786       =  −0,214      kötü
+δ₁ = −0,227 · 1,2 · 0,786       =  −0,214      pahalı
 ```
 
-![Geri yol: hata harika kelimesinde eksi 0,254, ama kelimesinde eksi 0,227, kötü kelimesinde eksi 0,214. Aradaki çarpanlar 0,895 ve 0,944](yazilar/img/rnn-geri.svg)
+![Geri yol: hata lezzetli kelimesinde eksi 0,254, ama kelimesinde eksi 0,227, pahalı kelimesinde eksi 0,214. Aradaki çarpanlar 0,895 ve 0,944](yazilar/img/rnn-geri.svg)
 
 **4. Ağırlığın payı.** Aynı $W_{hh}$ her adımda kullanıldığı için paylar toplanır:
 
@@ -147,18 +153,18 @@ $$\frac{∂L}{∂W_{hh}} = Σ_t δ_t·h_{t-1} = 0,105 + 0,128 = +0,233$$
 
 Sonuç artı: "$W_{hh}$ büyürse hata da büyür". O hâlde $W_{hh}$ **küçülmeli.** Gözle gördüğümüz sorunu ağ bu sayıyla gördü.
 
-**5. Sonuç.** Ağa dört yorum ve doğru cevapları gösterildi: "kötü ama harika" ve "harika ama harika" olumlu, "harika ama kötü" ve "kötü ama kötü" olumsuz. Dördünü okuyup ağırlıklarını bir kez düzeltmesine **bir tur** diyoruz. 100 tur sonra:
+**5. Sonuç.** Ağa dört yorum ve doğru cevapları gösterildi: "pahalı ama lezzetli" ve "lezzetli ama lezzetli" olumlu, "lezzetli ama pahalı" ve "pahalı ama pahalı" olumsuz. Dördünü okuyup ağırlıklarını bir kez düzeltmesine **bir tur** diyoruz. 100 tur sonra:
 
 | | Önce | 100 tur sonra |
 |---|---|---|
 | $W_{hh}$ (eski hafıza) | 1,20 | **0,36** |
 | $W_{xh}$ (yeni kelime) | 0,50 | **2,11** |
-| "kötü ama harika" | %49 olumlu | **%98** olumlu |
-| "harika ama kötü" | %51 olumlu | **%2** olumlu |
+| "pahalı ama lezzetli" | %49 olumlu | **%98** olumlu |
+| "lezzetli ama pahalı" | %51 olumlu | **%2** olumlu |
 
 ![Eğitimden önce hafıza eksi 0,46, eksi 0,50, eksi 0,10 ve sonuç yüzde 49. Eğitimden sonra eksi 0,97, eksi 0,33, artı 0,96 ve sonuç yüzde 98](yazilar/img/rnn-yorum.svg)
 
-**"Unutmayı öğrendi" ne demek?** Bir kelimeyi silmeyi ezberlemedi, **eskiye ne kadar kulak vereceğini** ayarladı. Biri sana "Sağa dön… yok yok, **sola dön**" derse son söylediğine uyarsın; ağ da $W_{hh}$'yi kısarak aynısını yaptı. "Kötü"nün izi "ama"da üçte birine iniyor (−0,97'den −0,33'e), "harika" baskın çıkıyor.
+**"Unutmayı öğrendi" ne demek?** Bir kelimeyi silmeyi ezberlemedi, **eskiye ne kadar kulak vereceğini** ayarladı. Biri sana "Sağa dön… yok yok, **sola dön**" derse son söylediğine uyarsın; ağ da $W_{hh}$'yi kısarak aynısını yaptı. "Pahalı"nın izi "ama"da üçte birine iniyor (−0,97'den −0,33'e), "lezzetli" baskın çıkıyor.
 
 ### Örnek 2: bu kez unutmamak gerekiyor
 
@@ -184,6 +190,8 @@ Aynı kural, iki zıt sonuç: birinde ağ **unutmayı**, ötekinde **hatırlamay
 ![İlk kelimenin hafızadaki izi: unutan ağda 0,97'den 0,12'ye düşüyor, hatırlayan ağda 0,81'den 0,98'e çıkıyor](yazilar/img/rnn-hafiza.svg)
 
 ## Neden sahneden indi?
+
+Buraya kadar RNN işini yaptı: üç kelimelik yorumu anladı, gerekince unuttu, gerekince hatırladı. Baştaki iki sorun **cümle uzayınca** ortaya çıkıyor.
 
 ### Birinci neden: kaçıncı kelimede takılıyor?
 
