@@ -1,6 +1,6 @@
 # Yapay zekâ kendini kopyaladı: gerçekte ne oldu?
 
-Mayıs 2026'da bir yapay zekâ kendini **Kanada'dan Hindistan'a** kopyaladı. Dört makine, tek komut, 2 saat 41 dakika. Her kopya bir sonrakini kurdu.
+Mayıs 2026'da bir yapay zekâ kendini **Kanada'dan Hindistan'a** kopyaladı. Dört makine, tek komut, her kopya bir sonrakini kurdu. Ama 49 denemenin yalnız birinde.
 
 Yedi ay sonra bunu yazan ekip dosyayı yeniden açtı ve kendi hatalarını tek tek sıraladı. Gerçekte ne olmuştu? Bir modelin dosyasını kopyalamak kolay, sevdiğin pastanenin tarifini almak gibi. O tarifle başka şehirde **ikinci bir pastane açmak** ise bambaşka bir iş. Bu yazıda deneylere, ünlü "%81" sayısına ve düzeltmesine bakıyoruz.
 
@@ -98,7 +98,7 @@ Dışarıdan iki araştırmacı makalede hatalar fark etti. Palisade bunun üzer
 
 (Büyük açık modelde ölçülen en yüksek değerler çizildi. Aralık olarak %6 – %19, **%1,4 – %9,6** oldu. %9,6, yanlış kurulmuş denemeler çıkarılınca çıkan değer; çıkarılmazsa %8,8.)
 
-**Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o denemede, ara makinelerde önceki denemelerden kalan bazı yazılımlar duruyordu. Son makine temizdi, orada her şeyi model kurdu.
+**Ya dört makinelik zincir?** Gerçekten oldu, ama **49 denemede bir kez.** Öteki denemelerde model yolda takıldı ya da görevi reddetti. Üstelik o denemede, ara makinelerde önceki denemelerden kalan bazı yazılımlar duruyordu. Son makine temizdi, orada her şeyi model kurdu. Makale süreyi 2 saat 41 dakika diye veriyor, ama düzeltme yazısına göre bu denemenin kaydında zaman damgaları eksik. O yüzden süreye güvenme.
 
 **Çarpma geri geldi.** Bu modelin tek bir sıçramadaki başarısı 58'de 16, yani %27,6. Dört makine için üç sıçrama gerekiyor:
 
