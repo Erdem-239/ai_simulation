@@ -106,9 +106,13 @@ def apify_items():
         return []
     # NOT: aktör adı ve girdi alanları Apify'ın güncel belgesinden doğrulanmalı (ilk gerçek çalıştırmada günlüğe bak).
     since = (datetime.date.today() - datetime.timedelta(days=a.get('gun', 2))).isoformat()
+    # Site sahibinin hesabı: yalnız yeniden gönderdikleri alınır, asıl sahibinin adıyla. Kullanıcı adı gizli ayarda durur; dosyaya ve günlüğe yazılmaz.
+    ben = re.sub(r'\W', '', os.environ.get('X_HESABIM') or '')
+    yg = ygb = 0
     actor = a.get('aktor', 'apidojo~tweet-scraper')
     if a.get('mod', 'hesap') == 'arama':
         terms = ['(%s) since:%s -filter:nativeretweets -filter:replies' % (' OR '.join('from:' + h for h in hs[i:i + 15]), since) for i in range(0, len(hs), 15)]
+        if ben: terms.append('from:%s since:%s filter:nativeretweets' % (ben, since))
         inp = {'searchTerms': terms, 'maxItems': a.get('en_fazla', 150), 'sort': 'Latest'}
     else:
         inp = {'twitterHandles': hs, 'maxItems': a.get('en_fazla', 150), 'sort': 'Latest', 'start': since}
@@ -117,17 +121,24 @@ def apify_items():
                        {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}, body, 240))
     if isinstance(d, list):
         print('apify: %d öğe; ilk öğe anahtarları: %s' % (len(d), sorted(d[0].keys())[:25] if d and isinstance(d[0], dict) else '-'), file=sys.stderr)
-        if d and isinstance(d[0], dict) and not (d[0].get('text') or d[0].get('fullText')):
+        if not ben and d and isinstance(d[0], dict) and not (d[0].get('text') or d[0].get('fullText')):
             print('apify ilk öğe (kısaltılmış):', json.dumps(d[0], ensure_ascii=False)[:400], file=sys.stderr)
     else:
         print('apify beklenmeyen yanıt:', json.dumps(d, ensure_ascii=False)[:400], file=sys.stderr)
     out = []
     for t in d if isinstance(d, list) else []:
+        if ben and (t.get('author') or {}).get('userName', '').lower() == ben.lower():
+            asil = next((t[k] for k in ('retweet', 'retweetedTweet', 'retweeted_tweet', 'retweetedStatus') if isinstance(t.get(k), dict)), None)
+            if not asil: ygb += 1; continue
+            zaman = t.get('createdAt', '')
+            t = dict(asil); yg += 1
+            if zaman: t['createdAt'] = zaman
         text = t.get('text') or t.get('fullText') or ''
         url = t.get('url') or t.get('twitterUrl') or ''
         au = (t.get('author') or {}).get('userName', '')
         if text and url:
             out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0), 'created': t.get('createdAt', '')})
+    if ben: print('yeniden gönderilen: %d alındı, %d çözülemedi' % (yg, ygb), file=sys.stderr)
     return out
 
 def gemini(prompt):

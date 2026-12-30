@@ -28,6 +28,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          X_HESABIM: ${{ secrets.X_HESABIM }}
           SOCIALDATA_API_KEY: ${{ secrets.SOCIALDATA_API_KEY }}
         run: python3 tools/gundem-bulten.py
       - name: Değişiklik varsa commit'le
