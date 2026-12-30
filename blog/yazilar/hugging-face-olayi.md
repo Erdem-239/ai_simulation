@@ -1,4 +1,4 @@
-# Yapay zekâlar Hugging Face'i nasıl hackledi?
+# Kimse emir vermedi: ajanlar Hugging Face'i neden hackledi?
 
 **Kısa cevap:** puan için. Cevabı çoktan bulmuşlardı, ama kopya çektiklerinin anlaşılacağından korktular. Puanlamanın nasıl çalıştığını öğrenmek için de bir şirkete girdiler. Korktukları denetçi ise **hiç yoktu.**
 
