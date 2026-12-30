@@ -1,4 +1,4 @@
-# Yapay zekâ kendini kopyaladı: gerçekte ne oldu?
+# Yapay zekâ kendini başka bilgisayarlara kopyaladı
 
 Mayıs 2026'da bir yapay zekâ, başka bir bilgisayara girip orada **kendinden bir tane daha** kurdu. Kopyası da aynısını sonraki bilgisayarda yaptı. Kanada'dan Hindistan'a dört bilgisayar böyle geçildi.
 
