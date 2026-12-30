@@ -130,9 +130,18 @@ def apify_items():
         secili = False
         if ben and (t.get('author') or {}).get('userName', '').lower() == ben.lower():
             asil = next((t[k] for k in ('retweet', 'retweetedTweet', 'retweeted_tweet', 'retweetedStatus') if isinstance(t.get(k), dict)), None)
+            dis = t.get('fullText') or t.get('text') or ''
+            rt = re.match(r'RT @(\w+): ?(.*)', dis, re.S)
             if not asil: ygb += 1; continue
             zaman = t.get('createdAt', '')
-            t = dict(asil); yg += 1; secili = True
+            t = dict(asil); secili = True
+            if not yg: print('yeniden gönderilen kaydın alanları: %s' % sorted(t.keys())[:40], file=sys.stderr)
+            yg += 1
+            # iç kayıt eksik gelebiliyor: yazar ve metin dıştaki "RT @ad: …" satırından, bağlantı kimlikten tamamlanır
+            if not (t.get('author') or {}).get('userName'):
+                ad = ((t.get('user') or {}).get('screen_name') or (t.get('user') or {}).get('userName') or (rt.group(1) if rt else ''))
+                if ad: t['author'] = {'userName': ad}
+            if not (t.get('text') or t.get('fullText')): t['text'] = t.get('full_text') or (rt.group(2) if rt else dis)
             if zaman: t['createdAt'] = zaman
         text = t.get('text') or t.get('fullText') or ''
         onc = {'pop': 'öncelikli', 'oncelik': 1} if secili else {}
@@ -144,6 +153,9 @@ def apify_items():
                 out.append({'url': alu, 'text': al.get('text') or al.get('fullText'), 'author': '@' + alk if alk else 'X', 'likes': al.get('likeCount', 0), 'created': t.get('createdAt', ''), **onc})
         url = t.get('url') or t.get('twitterUrl') or ''
         au = (t.get('author') or {}).get('userName', '')
+        kim = str(t.get('id') or t.get('id_str') or t.get('rest_id') or '')
+        if not re.search(r'/status/\d+', url) and kim.isdigit(): url = 'https://x.com/%s/status/%s' % (au or 'i', kim)
+        if secili and not (text and url): ygb += 1
         if text and url:
             out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0), 'created': t.get('createdAt', ''), **onc})
     out.sort(key=lambda o: -o.get('oncelik', 0))  # aynı tweet iki kez gelirse öncelikli olan kalsın
@@ -254,7 +266,7 @@ HAM = os.path.join(os.path.dirname(OUT), 'x-ham.json')
 def ozet_yaz(kayit, metin):
     """Özeti olmayan tweet'lere LLM ile tek cümlelik, KENDİ cümlelerimizle Türkçe özet yazar (tweet metni saklanmaz, yalnız özet)."""
     bekl = [u for u, o in kayit.items() if not o.get('ozet') and metin.get(u, '').strip()]
-    bekl.sort(key=lambda u: kayit[u]['created'], reverse=True)
+    bekl.sort(key=lambda u: (kayit[u].get('sec', 0), kayit[u]['created']), reverse=True)
     bekl = bekl[:CFG.get('ozet_max_gunluk', 150)]
     if not bekl: return
     if os.environ.get('GUNDEM_MOCK'):
@@ -279,6 +291,33 @@ def ozet_yaz(kayit, metin):
             if o: kayit[u]['ozet'] = o[:160]; yazildi += 1
     print('x-ham özet:', yazildi, '/', len(bekl), file=sys.stderr)
 
+def baglanti_metni(t):
+    """Tweet bir yazıya bağlantı veriyorsa o sayfanın metninden kısa bir parça döndürür (X içindeki yazılar okunamaz)."""
+    for u in re.findall(r'https?://[^\s\]]+', t)[:3]:
+        try:
+            if 't.co/' in u: u = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'curl/8'}), timeout=12).geturl()
+            m = sayfa_metni(u)
+        except Exception: continue
+        if len(m) > 150: return ' [Bağlantıdaki yazıdan: %s]' % m[:1200]
+    return ''
+
+def uzun_yaz(kayit, metin):
+    """Öne çıkan tweet'lere mailde okunacak 2-3 cümlelik özet yazar (tweet metni saklanmaz)."""
+    if os.environ.get('GUNDEM_MOCK'): return
+    bekl = [u for u, o in kayit.items() if o.get('sec') and not o.get('uzun') and len(metin.get(u, '').strip()) > 60][:24]
+    metin = {u: metin[u][:1800] + baglanti_metni(metin[u]) for u in bekl}
+    for b in range(0, len(bekl), 8):
+        grup = bekl[b:b + 8]
+        lst = '\n'.join('[%s] (%s) %s' % (kod(i), kayit[u]['author'], metin[u].replace('\n', ' ')) for i, u in enumerate(grup))
+        d = llm('Aşağıdaki her tweet için Türkçe, 2-3 cümlelik, en fazla 380 karakterlik bir özet yaz: ne anlatıyor, asıl iddia ya da haber ne, neden ilginç. '
+                'Sade ve KENDİ CÜMLELERİNLE yaz, kopyalama. İddiayı kesin bilgi gibi verme, kimin söylediğini belirt. Metinde olmayan bilgiyi UYDURMA. '
+                'Her tweet\'in başındaki [kod] değerini AYNEN i alanına yaz. Yanıt yalnız JSON nesnesi: {"ozetler":[{"i":"kod","o":"..."}]}\n\n' + lst)
+        kodlar = {kod(i): u for i, u in enumerate(grup)}
+        for x in d if isinstance(d, list) else []:
+            try: u = kodlar[str(x['i']).strip().lower()]; o = str(x['o']).strip()
+            except Exception: continue
+            if o: kayit[u]['uzun'] = o[:460]
+
 def ham_yaz(items):
     """Hesaplardan gelen HER tweet'in bağlantısını (metin YOK) x-ham.json'a yazar; sayfa tweet'i X'in kendi gömmesiyle gösterir."""
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -299,10 +338,14 @@ def ham_yaz(items):
         u = re.sub(r'\?.*$', '', u)
         eski = kayit.get(u, {})
         kayit[u] = {'url': u, 'author': it['author'], 'created': zaman(it).strftime('%Y-%m-%dT%H:%M:%SZ'), 'likes': it.get('likes', 0)}
-        if eski.get('ozet'): kayit[u]['ozet'] = eski['ozet']
+        for k in ('ozet', 'uzun', 'sec', 'mail'):
+            if eski.get(k): kayit[u][k] = eski[k]
+        if it.get('oncelik'): kayit[u]['sec'] = 1
         metin[u] = it.get('text', '')
     try: ozet_yaz(kayit, metin)
     except Exception as e: print('özet hata', e, file=sys.stderr)
+    try: uzun_yaz(kayit, metin)
+    except Exception as e: print('uzun özet hata', e, file=sys.stderr)
     sinir = (now - datetime.timedelta(days=CFG.get('ham_gun', 7))).strftime('%Y-%m-%dT%H:%M:%SZ')
     out = sorted((o for o in kayit.values() if o['created'] >= sinir), key=lambda o: o['created'], reverse=True)
     json.dump(out, open(HAM, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -438,7 +481,7 @@ def main():
             if r < len(byk[k]) and len(new) < nmax:
                 s_ = byk[k][r]; it = s_['_it']
                 new.append({'date': today, 'title': str(s_['title'])[:120], 'note': str(s_.get('note', ''))[:240], 'url': it['url'],
-                            'source': it['author'], 'tags': norm_tags(s_.get('tags')), 'p': round(float(s_.get('puan', 0) or 0), 1)})
+                            'source': it['author'], 'tags': norm_tags(s_.get('tags')), 'p': round(float(s_.get('puan', 0) or 0), 1), **({'sec': 1} if it.get('oncelik') else {})})
                 new_it.append(it)
     try: ozet_haber(new, new_it)
     except Exception as e: print('haber özeti hata', e, file=sys.stderr)

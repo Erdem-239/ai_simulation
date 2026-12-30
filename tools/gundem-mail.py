@@ -15,6 +15,7 @@ from email.utils import formataddr, formatdate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get('GUNDEM_SRC') or os.path.join(ROOT, 'blog', 'gundem', 'index.json')
+HAM = os.path.join(os.path.dirname(SRC), 'x-ham.json')
 SITE = 'https://erdemerzurumlu.dev/blog/#/gundem'
 AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 MAX_TOPLAM, MAX_ANA = 20, 6
@@ -44,16 +45,26 @@ def kisa_kaynak(n):
 def govde(n):
     return (n.get('ozet') or n.get('note') or '').strip()
 
-def render(items, gun):
+def benzer(a, b):
+    """Aynı olayı anlatan iki başlık mı? (haftalık bültende tekrar olmasın)"""
+    k = lambda s: {w for w in re.findall(r'[\wçğıöşü.-]{3,}', s.lower())}
+    x, y = k(a), k(b)
+    return bool(x and y) and len(x & y) / min(len(x), len(y)) >= .5
+
+def render(items, gun, secilen=(), hafta=None):
     ana, kisa = items[:MAX_ANA], items[MAX_ANA:]
     e = html.escape
-    baslik = 'AI Gündem — %s' % tr_tarih(gun)
-    konu = '%s: %s' % (baslik, items[0]['title'][:70]) if items else baslik
+    baslik = 'Haftanın önemlileri — %s' % hafta if hafta else 'AI Gündem — %s' % tr_tarih(gun)
+    ilk = items[0]['title'] if items else (secilen[0].get('ozet') or '') if secilen else ''
+    konu = '%s: %s' % (baslik, ilk[:70]) if ilk else baslik
     # --- düz metin
     t = [baslik, '=' * len(baslik), '', 'Bu sayıda', '']
     t += ['- ' + n['title'] for n in ana]
     if kisa: t.append('ve %d kısa haber' % len(kisa))
-    t += ['', 'ANA HABERLER', '']
+    if secilen:
+        t += ['', 'SENİN SEÇTİKLERİN', '']
+        for o in secilen: t += ['%s: %s' % (o['author'], o.get('uzun') or o.get('ozet') or ''), o['url'], '']
+    if ana: t += ['', 'ANA HABERLER', '']
     for n in ana: t += [n['title'], govde(n), '%s · %s' % (kisa_kaynak(n), n['url']), '']
     if kisa:
         t += ['KISA HABERLER', '']
@@ -65,15 +76,21 @@ def render(items, gun):
          '<title>%s</title></head><body style="margin:0;padding:0;background:#f2f4f8">' % e(baslik),
          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f8"><tr><td align="center" style="padding:24px 12px">',
          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:14px;border:1px solid #e3e7ef"><tr><td style="padding:28px 28px 8px">',
-         '<div style="font:600 12px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a93a6">AI Gündem</div>',
-         '<h1 style="margin:10px 0 4px;font:700 26px/1.2 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h1>' % e(tr_tarih(gun)),
-         '<div style="font:400 14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">Bugünün öne çıkan yapay zekâ gelişmeleri · %d haber</div>' % len(items),
+         '<div style="font:600 12px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a93a6">%s</div>' % ('Haftanın önemlileri' if hafta else 'AI Gündem'),
+         '<h1 style="margin:10px 0 4px;font:700 26px/1.2 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h1>' % e(hafta or tr_tarih(gun)),
+         '<div style="font:400 14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">%s · %d haber%s</div>' % ('Haftanın öne çıkan yapay zekâ gelişmeleri' if hafta else 'Bugünün öne çıkan yapay zekâ gelişmeleri', len(items), ', %d seçtiğin tweet' % len(secilen) if secilen else ''),
          '</td></tr><tr><td style="padding:18px 28px 4px">',
          '<div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e;margin-bottom:10px">Bu sayıda</div><ul style="margin:0;padding-left:20px">']
     for n in ana: h.append('<li style="margin:0 0 7px;font:500 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2230">%s</li>' % e(n['title']))
     if kisa: h.append('<li style="margin:0;font:400 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">ve %d kısa haber</li>' % len(kisa))
     h.append('</ul></td></tr><tr><td style="padding:22px 28px 0"><div style="border-top:1px solid #e3e7ef"></div></td></tr>')
-    h.append('<tr><td style="padding:18px 28px 4px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e">Ana haberler</div></td></tr>')
+    if secilen:
+        h.append('<tr><td style="padding:18px 28px 4px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e">★ Senin seçtiklerin</div></td></tr>')
+        for o in secilen:
+            h.append('<tr><td style="padding:10px 28px 4px"><div style="border-left:3px solid #f0a032;padding:2px 0 2px 14px"><p style="%s"><b style="color:#14171f">%s</b> %s</p>'
+                     '<a href="%s" style="font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#2f5fd0;text-decoration:none">Tweete git →</a></div></td></tr>' % (css_p, e(o['author']), e(o.get('uzun') or o.get('ozet') or ''), e(o['url'])))
+        h.append('<tr><td style="padding:20px 28px 0"><div style="border-top:1px solid #e3e7ef"></div></td></tr>')
+    if ana: h.append('<tr><td style="padding:18px 28px 4px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e">Ana haberler</div></td></tr>')
     for n in ana:
         h.append('<tr><td style="padding:12px 28px 6px"><h2 style="margin:0 0 6px;font:700 19px/1.3 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h2><p style="%s">%s</p>'
                  '<div style="font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#8a93a6">%s · <a href="%s" style="color:#2f5fd0;text-decoration:none">Kaynağa git →</a></div></td></tr>'
@@ -95,19 +112,33 @@ def main():
     bugun = datetime.datetime.now(ZoneInfo('Europe/Istanbul')).date()   # mailin üzerindeki tarih: Türkiye günü
     gun = bugun.isoformat()
     data = json.load(open(SRC, encoding='utf-8'))
-    if '--tarih' in sys.argv:   # elle/önizleme: o güne ait HEPSİ, 'gönderildi' işaretine bakmadan
+    ham = json.load(open(HAM, encoding='utf-8')) if os.path.exists(HAM) else []
+    hafta, adet = None, 12
+    if '--hafta' in sys.argv:    # pazar bülteni: son 7 günün en önemlileri, 'gönderildi' işaretine bakmadan ve işaret koymadan
+        bas = bugun - datetime.timedelta(days=7)
+        a, b = tr_tarih(bas.isoformat()).split(), tr_tarih((bugun - datetime.timedelta(days=1)).isoformat()).split()
+        hafta = ' '.join(a[:1 if a[1:] == b[1:] else 2 if a[2] == b[2] else 3]) + ' – ' + ' '.join(b)
+        aday = []
+        for n in sorted((n for n in data if (n.get('date') or '') >= bas.isoformat()), key=lambda n: -(float(n.get('p') or 0) + 2 * n.get('sec', 0))):
+            if not any(benzer(n['title'], m['title']) for m in aday): aday.append(n)
+        aday = aday[:15]; secham = [o for o in ham if o.get('sec') and o['created'][:10] >= bas.isoformat()]
+    elif '--tarih' in sys.argv:   # elle/önizleme: o güne ait HEPSİ, 'gönderildi' işaretine bakmadan
         gun = sys.argv[sys.argv.index('--tarih') + 1]
-        aday = [n for n in data if n.get('date') == gun]
+        aday = [n for n in data if n.get('date') == gun]; secham = [o for o in ham if o.get('sec')]
     else:                        # normal: henüz maillenmemiş ve son 3 günün haberleri (geç/erken çalışma, gün sınırı ve çift mail sorunu olmasın)
         esik = (bugun - datetime.timedelta(days=3)).isoformat()
         aday = [n for n in data if not n.get('mail') and (n.get('date') or '') >= esik]
-    items = sec(aday)
+        secham = [o for o in ham if o.get('sec') and not o.get('mail')]
+    secilen = [o for o in secham if o.get('uzun') or o.get('ozet')][:adet]   # yeniden gönderilenler: puana bakılmadan hepsi
+    su = {o['url'] for o in secilen}
+    items = aday if hafta else sec([n for n in aday if n['url'] not in su])
+    if hafta: items = [n for n in items if n['url'] not in su]
     # Ana haberler: ayrıntılı özeti olanlar önce (puan sırasıyla), eksikse diğerleriyle tamamla; kalanlar kısa haber
     oz = [x for x in items if x.get('ozet')][:MAX_ANA]
     items = oz + [x for x in items if x not in oz][:max(0, MAX_ANA - len(oz))] + [x for x in items if x not in oz][max(0, MAX_ANA - len(oz)):]
-    if not items:
+    if not items and not secilen:
         print('mail: %s için haber yok, gönderilmedi' % gun); return
-    konu, txt, htm = render(items, gun)
+    konu, txt, htm = render(items, gun, secilen, hafta)
     if '--onizleme' in sys.argv:
         out = sys.argv[sys.argv.index('--onizleme') + 1]
         open(out, 'w', encoding='utf-8').write(htm)
@@ -144,8 +175,10 @@ def main():
                 asama = 'gönderim'
                 s.send_message(msg)
             print('mail gönderildi (%s:%d %s/%s): %d haber, konu: %s' % (host, pt, mod, yontem, len(items), konu))
-            if '--tarih' not in sys.argv:   # aday listesinin tamamını 'gönderildi' say: taşan haberler sonraki maile sızmasın
+            if '--tarih' not in sys.argv and not hafta:   # aday listesinin tamamını 'gönderildi' say: taşan haberler sonraki maile sızmasın
                 for n in aday: n['mail'] = True
+                for o in secham: o['mail'] = 1
+                if secham: json.dump(ham, open(HAM, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 json.dump(data, open(SRC, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 print('mail: %d kayıt gönderildi olarak işaretlendi' % len(aday))
             return
