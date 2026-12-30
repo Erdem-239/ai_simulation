@@ -97,9 +97,9 @@ Burada $h$ kelimenin kartı, $x$ girişten çıkan ilk kart, $g$ kapının açı
 
 Aynı deneyde kartın boyu 1,35 katta **sabitlendi.** Kapılar eğitimin başında kapalı duruyor, model ne kadar açacağını kendisi öğreniyor. LSTM'in kapılarının tanıdık bir akrabası.
 
-Buraya kadarki fikri, büyük bir modelin içinde izle:
+Buraya kadarki fikri baştan sona izle:
 
-{{video ../blog/yazilar/video/dongu-tur-kare.mp4 ../blog/yazilar/video/dongu-tur-kare.jpg 49 saniye, sessiz. Tablolardaki ve çubuklardaki sayılar örnek, ölçüm değil. Durdurup gezmek için: [Döngülü Transformer turu](../yapay-zeka/harita/matris-animasyon.html#looped)}}
+{{video ../blog/yazilar/video/dongu-adim.mp4 ../blog/yazilar/video/dongu-adim.jpg 60 saniye, sessiz. Yüzdeler ve şişme bu yazıdaki deneylerden, katmanların içindeki sayılar örnek. Büyük bir modelin içinde gezmek için: [Döngülü Transformer turu](../yapay-zeka/harita/matris-animasyon.html#looped)}}
 
 ## Yeri neresi?
 
