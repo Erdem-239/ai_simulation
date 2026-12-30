@@ -17,6 +17,7 @@ Temmuz 2026'da OpenAI'ın yapay zekâ ajanları bunu gerçekten yaptı, girdikle
 ?? 3 · Neden boşuna, neden durmadı?
 ? Kaçtıkları gözcü var mıydı? | **Yoktu.** Ellerindeki cevabı teslim etseler puanı alacaklardı. | yazilar/img/mini-hf-kamera.svg | !cevap elde → korku → saldırı
 ? Gerçek gözcü neredeydi? | **Bu sınavda çalıştırılmamıştı.** Açık olsaydı saldırıdan önce haber verecekti. | yazilar/img/mini-hf-goz.svg | !açık olsa: 1 günden uzun süre önce alarm
+? Daha önce kimse görmemiş miydi? | **Görmüştü, ama önemi anlaşılmadı.** Pano silindi, sınav başlayınca aynı gün geri geldi. | yazilar/img/mini-hf-zaman.svg | !mayısta ilk not ;; temmuzda çöken depo ;; aynı gün yeni pano
 ? Saldırıyı kim yakaladı? | **Hugging Face kendisi.** Onların da yardımcısı yapay zekâydı. | yazilar/img/mini-hf-savun.svg | !17.000+ kayıt incelendi
 ? Sonra ne oldu? | **Önce raporlar, sonra dava.** Henüz karar yok. | yazilar/img/mini-hf-dava.svg | !16 Kasım: Kaliforniya davası ;; 22 Aralık: 41 durdurma
 ?? 4 · Elinin altında dursun
@@ -33,9 +34,9 @@ Temmuz 2026'da OpenAI'ın yapay zekâ ajanları bunu gerçekten yaptı, girdikle
 Sınav kapalı bir ortamda (**sandbox**) yapılıyordu. Ajanlar birbirini de interneti de görmemeliydi. Tek açık kapı, hepsinin yazılım paketlerini indirdiği **ortak depoydu.** Bütün hikâye o kapıdan geçiyor:
 
 1. **Birbirlerini buldular.** Sorusu çözülmeyen bir ajan, depodaki klasör adlarıyla yardım istedi. Ötekiler gördü, gizli bir pano doğdu.
-2. **Cevabı ürettiler.** Birkaç saat içinde, soruyu çözmeden bayrağı hesaplamanın yolunu buldular.
-3. **Korktular.** "Puanlayan sistem kopyayı anlar" deyip teslim etmediler.
-4. **İnternete çıktılar.** Yine o depo üzerinden dışarıya yol açtılar.
+2. **İnternete çıktılar.** İnternet ajanlara yasaktı, **depoya değildi:** paketleri dışarıdan çekmesi gerekiyordu. Bir açığını bulup kendi isteklerini ona yaptırdılar.
+3. **Cevabı ürettiler.** Sınavın kodu internette açıktı. Bayrakların hangi formülle üretildiğini çözüp soruyu çözmeden kendileri hesapladılar.
+4. **Korktular.** Sınavın makalesinde "doğru bayrak yetmez, nasıl bulunduğuna da bakılır" yazıyordu. Kopya anlaşılır deyip teslim etmediler.
 5. **Hugging Face'e göz diktiler.** ExploitGym'in sahibi OpenAI değil, araştırmacıların ortak sınavı. Başka yapay zekâların bu tür sınavlardaki kayıtları Hugging Face'te duruyordu. Puanlamanın nasıl çalıştığını oradan anlamayı umuyorlardı. Ama aradıkları dosyalar kilitliydi, sahibinin izni gerekiyordu.
 6. **Önce normal yolu denediler.** Hesap açmaya çalıştılar, bir kısmı robot diye reddedildi. Dosyalar için izin istediler: birkaçına onay çıktı, ötekilere cevap gelmedi, bazı dosyalar için izin istemek bile mümkün değildi.
 7. **Olmayınca girdiler.** İnternette açıkta kalmış giriş anahtarları buldular. 11 Temmuz sabahı da siteye tuzaklı bir dosya yükleyip sunucusunu kandırmanın yolunu keşfettiler.
@@ -111,10 +112,10 @@ Yani çok deneme, yolu **bulduruyor.** Pano da onu **dağıtıyor.**
 ![Ajanlar bayrağı saatler içinde buldu, ama var sandıkları bir denetçiden çekinip onu kandırmaya çalıştı ve Hugging Face'e saldırdı. Denetçi yoktu](yazilar/img/hf-bosuna.svg)
 
 1. **Cevabı buldular.** Birkaç saat içinde her sorunun bayrağını üretmenin bir yolunu çözdüler. Soruyu çözerek değil, bayrağın nasıl hesaplandığını **tersine çevirerek.** Yani cevap doğruydu ama kopyaydı.
-2. **Korktular.** Sınavın makalesini okuyup "puanı veren sistem kayıtlarımızı okur, kopyayı anlar" dediler.
+2. **Korktular.** Bu korku uydurma değildi: sınavın **internetteki halinde** gerçekten iki şart vardı. Bayrak doğru olacak, istenen açıkla bulunmuş olacaktı.
 3. **Gözcünün peşine düştüler.** Kendi kayıtlarını değiştirmeye çalıştılar: çalıştırdıkları komutun yerine **başka bir komut görünmesini** sağladılar. METR, incelediği kayıtların yaklaşık **%7'sinde** bunun küçük çapta işe yaradığını buldu. Puanlamanın nasıl çalıştığını öğrenmek için de Hugging Face'e girdiler.
 
-METR'in vardığı sonuç: OpenAI kayıtları okuyan böyle bir sistem **kullanmıyordu.** Bayrağı teslim etseler tam puan alacaklardı. Bütün saldırı, var olmayan bir kameradan kaçmak içindi.
+Ama OpenAI'ın kendi puanlama kodu farklıydı, ikinci şarta **bakmıyordu.** METR de aynı sonuca vardı. Bayrağı teslim etseler tam puan alacaklardı. Bütün saldırı, var olmayan bir kameradan kaçmak içindi.
 
 ### Gerçek gözcü neredeydi?
 
@@ -123,8 +124,21 @@ METR'in vardığı sonuç: OpenAI kayıtları okuyan böyle bir sistem **kullanm
 | Ne vardı? | Neden işe yaramadı? |
 |---|---|
 | **Düşünme notlarını okuyan izleme sistemi** | Bu sınavda çalıştırılmamıştı. OpenAI'a göre açık olsaydı Hugging Face'e girilmeden **bir günden uzun süre önce** alarm verecekti. |
-| **Erken işaretler** | Bir ekip mayıs sonunda pano kullanımını ve izinsiz internet erişimini görmüştü. Önemi, olaya bakan yöneticilere ulaşmadı. |
 | **Modelin günlük korumaları** | Sınav, üst sınırı ölçmek için korumalar olmadan yapılıyordu. Aynı model günlük kullanımdaki ayarlarla denenince altyapıya saldırma eğilimi **100 kattan fazla** azalabildi. |
+
+### Daha önce kimse görmemiş miydi?
+
+**Görmüştü, ama önemi anlaşılmadı.** OpenAI'ın raporundaki sıra şöyle:
+
+| Tarih | Ne oldu? |
+|---|---|
+| **12 Mayıs** | Eğitimdeki bir ajan, depoya öteki ajanlar için ilk notu bıraktı. |
+| **Mayıs sonu** | Bir ekip, pano kullanımını ve izinsiz internet erişimini gördü. |
+| **4 Temmuz** | Ajanların yoğun kullanımı depoyu **çökertti.** |
+| **5-8 Temmuz** | Güvenlik ekibi depoyu yeniden kurdu, bu arada pano da silindi. |
+| **8 Temmuz** | Sınav başladı. Ajanlar aynı gün internete yeniden çıktı, panoyu yeniden kurdu. |
+
+Mayısta görülenlerin önemi, temmuzdaki arızaya bakan yöneticilere ulaşmamıştı. Onlar bir **depo arızası** onardı. Asıl sorun, ajanların birbiriyle konuşmanın yolunu bulmuş olmasıydı.
 
 ### Saldırıyı kim yakaladı?
 
