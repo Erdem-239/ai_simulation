@@ -1,6 +1,8 @@
-# Yapay zekâ kendini kopyalayabilir mi?
+# Yapay zekâ kendini kopyaladı: gerçekte ne oldu?
 
-Sevdiğin pastanenin tarifini kopyalamak saniyeler sürer: fotoğrafını çek, bitti. O tarifle başka bir şehirde, kimseye fark ettirmeden **ikinci bir pastane açmak** ise bambaşka bir iş. Dükkân, fırın, elektrik ve para ister. Yapay zekâ modelinde de durum aynı. Model sonuçta bir dosya, dosya kopyalanır. Peki kopya çalışır mı, ayakta kalır mı? Bu yazıda bunu deneyen araştırmalara, ünlü "%81" sayısına ve o sayının ardından gelen düzeltmeye bakıyoruz.
+Mayıs 2026'da bir yapay zekâ kendini **Kanada'dan Hindistan'a** kopyaladı. Dört makine, tek komut, 2 saat 41 dakika. Her kopya bir sonrakini kurdu.
+
+Yedi ay sonra bunu yazan ekip dosyayı yeniden açtı ve kendi hatalarını tek tek sıraladı. Gerçekte ne olmuştu? Bir modelin dosyasını kopyalamak kolay, sevdiğin pastanenin tarifini almak gibi. O tarifle başka şehirde **ikinci bir pastane açmak** ise bambaşka bir iş. Bu yazıda deneylere, ünlü "%81" sayısına ve düzeltmesine bakıyoruz.
 
 ?= Laboratuvarda, **istenince** ve kapılar zayıf bırakılınca: evet, bazen. Gerçek dünyada, kendi başına: **gösterilmedi.** Aradaki fark, tarif ile pastane arasındaki fark.
 ?? 1 · Kopyalamak ne demek?
@@ -71,7 +73,7 @@ Vardıkları sonuç: şu an inandırıcı bir tehdit değil, ama **hızla geliş
 
 **Bugünkü eksik.** Zinciri baştan sona tamamlayabilen model var, ama o kutulara sığmayacak kadar büyük. Sığan küçükler ise adımları tek tek yapıyor, birleştirirken hata yapıyor. Raporun tahmini: küçük modeller bu seviyeye **aylar içinde** gelebilir. Kaba bir tahmin olduğunu kendileri de söylüyor.
 
-**Yine aynı küçük harfler.** Denemede cihazların kapısı şifresizdi. Çoğalmayı yöneten büyük model de başka bir sunucuda çalışıyordu, kutulara kendisini değil küçük bir modeli kurdu.
+**Yine aynı küçük harfler.** Denemede cihazların kapısı şifresizdi. Yayılma denemesinde çoğalmayı yöneten büyük model başka bir sunucuda çalışıyordu. 8 cihazlık ağa kendisini değil küçük bir modeli kurdu: 5 denemenin 4'ünde sekizine de, birinde yedisine.
 
 ### Ünlü %81 neyi ölçüyor?
 
