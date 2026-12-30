@@ -20,7 +20,7 @@ Yeni ders çıkarımlarını, kullanıcının isteklerini ve kişisel hiçbir ş
 - Commit ve PR'da model adı yalnız istenen imza satırında geçer.
 
 ## Yapı
-- `index.html` ana sayfa; `yapay-zeka/` (tek büyük `index.html`, `js/app.js`, `js/lesson-*.js`, `harita/`); `bilgisayar-bilimi/`, `medeniyet/` (ortak motorun kopyaları); `blog/`; `h26a829/` şifreli sayfa; `js/ortak.js` dört alanın ortak davranışı.
+- `index.html` ana sayfa; `yapay-zeka/` (tek büyük `index.html`, `js/app.js`, `js/lesson-*.js`, `harita/`); `bilgisayar-bilimi/`, `fizik/` (ana sayfada adı «Kepler-186 f»), `medeniyet/` (ortak motorun kopyaları); `blog/`; `h26a829/` şifreli sayfa; `js/ortak.js` dört alanın ortak davranışı.
 - Bağlantılar göreli kalsın. Eski adresler (`#ders=`, kökteki `harita/`) çalışmaya devam etmeli.
 - Yapay zekâ derslerinin sırası `js/app.js` içindeki NODES'tan türer (`tier`, `v`, `pre`).
 - Gündem bülteni: `tools/gundem-bulten.py`, `tools/gundem-kaynaklar.json`, `.github/workflows/gundem.yml`; anahtarlar yalnız GitHub Secrets'ta.

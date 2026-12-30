@@ -33,7 +33,7 @@ vae:['Autoencoder ve VAE','Sıkıştır, aç, yeni bir şey üret.'],
 gan:['GAN','Sahtekâr ile polisin oyunu: iki ağ birbirini eğitiyor.'],
 dif:['Diffusion','Gürültüden resme, adım adım.'],
 t2i:['Metinden Görüntüye','İstemi dinleyen diffusion: yönlendirme nasıl çalışıyor?']};
-const G={site:['Erdem Erzurumlu','Tarayıcıda çalışan canlı simülasyonlarla öğrenme alanı.','erdemerzurumlu.dev','#f0a032'],bilgisayar:['Bilgisayar Bilimi','Röleden işletim sistemine: canlı simülasyonlu Türkçe dersler.','BİLGİSAYAR BİLİMİ','#4fd08a'],blog:['Blog','Yapay zekâ üzerine kısa ve sade yazılar, küçük deneyler.','BLOG','#6fb7ff']};
+const G={site:['Erdem Erzurumlu','Tarayıcıda çalışan canlı simülasyonlarla öğrenme alanı.','erdemerzurumlu.dev','#f0a032'],bilgisayar:['Bilgisayar Bilimi','Röleden işletim sistemine: canlı simülasyonlu Türkçe dersler.','BİLGİSAYAR BİLİMİ','#4fd08a'],fizik:['Fizik','Evrenin ilk anından bugüne, canlı simülasyonlarla.','FİZİK','#a98bff'],blog:['Blog','Yapay zekâ üzerine kısa ve sade yazılar, küçük deneyler.','BLOG','#6fb7ff']};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sayfa=(yol,hedef,t,d,img)=>{const f=P.join(kok,yol,'index.html');fs.mkdirSync(P.dirname(f),{recursive:true});fs.writeFileSync(f,`<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

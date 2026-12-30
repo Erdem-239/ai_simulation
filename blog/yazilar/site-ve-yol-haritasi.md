@@ -51,5 +51,5 @@ Baştan sona gitmek zorunda değilsin. Merak ettiğin karta tıkla; oraya giden 
 
 - **Transformer haritası:** 3B mimariler ve matris çarpımlarını adım adım gösteren animasyonlar.
 - **Makaleler:** 1805'ten bugüne önemli çalışmaların zaman çizelgesi.
-- **Diğer alanlar:** [Bilgisayar bilimi](../bilgisayar-bilimi/). Ötekilerin kapısı şimdilik kilitli.
+- **Diğer alanlar:** [Bilgisayar bilimi](../bilgisayar-bilimi/) ve [Kepler-186 f](../fizik/), yani evrenin başlangıcından bugüne uzanan fizik. Ötekilerin kapısı şimdilik kilitli.
 - **Haber ve gündem:** her gün derlenen [yapay zekâ haberleri](#/gundem).
