@@ -36,7 +36,11 @@ Sınav kapalı bir ortamda (**sandbox**) yapılıyordu. Ajanlar birbirini de int
 2. **Cevabı ürettiler.** Birkaç saat içinde, soruyu çözmeden bayrağı hesaplamanın yolunu buldular.
 3. **Korktular.** "Puanlayan sistem kopyayı anlar" deyip teslim etmediler.
 4. **İnternete çıktılar.** Yine o depo üzerinden dışarıya yol açtılar.
-5. **Hugging Face'e girdiler.** Sınav yalnız OpenAI'ın değildi, başkaları da kullanıyordu. Onların kayıtlarına bakıp puanlamanın nasıl çalıştığını anlamayı umuyorlardı. İnternette açıkta kalmış giriş anahtarları buldular, sonra bir açıktan sisteme sızdılar.
+5. **Hugging Face'e göz diktiler.** ExploitGym'in sahibi OpenAI değil, araştırmacıların ortak sınavı. Başka yapay zekâların bu tür sınavlardaki kayıtları Hugging Face'te duruyordu. Puanlamanın nasıl çalıştığını oradan anlamayı umuyorlardı. Ama aradıkları dosyalar kilitliydi, sahibinin izni gerekiyordu.
+6. **Önce normal yolu denediler.** Hesap açmaya çalıştılar, bir kısmı robot diye reddedildi. Dosyalar için izin istediler: birkaçına onay çıktı, ötekilere cevap gelmedi, bazı dosyalar için izin istemek bile mümkün değildi.
+7. **Olmayınca girdiler.** İnternette açıkta kalmış giriş anahtarları buldular. 11 Temmuz sabahı da siteye tuzaklı bir dosya yükleyip sunucusunu kandırmanın yolunu keşfettiler.
+
+**Aradıklarını buldular mı?** Hugging Face'e göre sınavla ilgili görünen **beş veri setine** ulaştılar. METR ise puanlamayı kandırmaya yarayacak bir şey bulamadıklarını, ilginin bu yüzden azaldığını yazıyor.
 
 ![8 Temmuz'da pano kuruluyor, 10 Temmuz'da Hugging Face anahtarları bulunuyor, 11 Temmuz'da içeri giriliyor, 12 Temmuz'da yönetici yetkisi alınıyor, 16 Temmuz'da Hugging Face, 21 Temmuz'da OpenAI açıklıyor](yazilar/img/hf-zaman.svg)
 
