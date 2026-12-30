@@ -127,17 +127,26 @@ def apify_items():
         print('apify beklenmeyen yanıt:', json.dumps(d, ensure_ascii=False)[:400], file=sys.stderr)
     out = []
     for t in d if isinstance(d, list) else []:
+        secili = False
         if ben and (t.get('author') or {}).get('userName', '').lower() == ben.lower():
             asil = next((t[k] for k in ('retweet', 'retweetedTweet', 'retweeted_tweet', 'retweetedStatus') if isinstance(t.get(k), dict)), None)
             if not asil: ygb += 1; continue
             zaman = t.get('createdAt', '')
-            t = dict(asil); yg += 1
+            t = dict(asil); yg += 1; secili = True
             if zaman: t['createdAt'] = zaman
         text = t.get('text') or t.get('fullText') or ''
+        onc = {'pop': 'öncelikli', 'oncelik': 1} if secili else {}
+        al = next((t[k] for k in ('quote', 'quotedTweet', 'quoted_tweet') if isinstance(t.get(k), dict)), None)
+        if al and (al.get('text') or al.get('fullText')):  # alıntılanan tweet olmadan "efsane yazı" gibi yorumlar anlaşılmıyor
+            text += ' [Alıntıladığı @%s: %s]' % ((al.get('author') or {}).get('userName', ''), al.get('text') or al.get('fullText'))
+            alu = al.get('url') or al.get('twitterUrl') or ''; alk = (al.get('author') or {}).get('userName', '')
+            if alu and alk.lower() != ben.lower():  # işaret edilen asıl yazı da ayrı aday olur
+                out.append({'url': alu, 'text': al.get('text') or al.get('fullText'), 'author': '@' + alk if alk else 'X', 'likes': al.get('likeCount', 0), 'created': t.get('createdAt', ''), **onc})
         url = t.get('url') or t.get('twitterUrl') or ''
         au = (t.get('author') or {}).get('userName', '')
         if text and url:
-            out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0), 'created': t.get('createdAt', '')})
+            out.append({'url': url, 'text': text, 'author': '@' + au if au else 'X', 'likes': t.get('likeCount', 0), 'created': t.get('createdAt', ''), **onc})
+    out.sort(key=lambda o: -o.get('oncelik', 0))  # aynı tweet iki kez gelirse öncelikli olan kalsın
     if ben: print('yeniden gönderilen: %d alındı, %d çözülemedi' % (yg, ygb), file=sys.stderr)
     return out
 
@@ -226,7 +235,7 @@ def summarize(items, n):
     lst = '\n'.join('[%s] (%s%s) %s' % (kod(i), it['author'], (', ' + it['pop']) if it.get('pop') else ((', beğeni ' + str(it['likes'])) if it.get('likes') else ''), it['text'][:220].replace('\n', ' ')) for i, it in enumerate(items))
     p = ('Ben yapay zekâ gündemini hızlıca öğrenmek istiyorum: şu an herkesin konuştuğu şeyler.\n'
          'ÖNCELİK: yeni çıkan modeller (sürüm/ağırlık yayını), yeni mimari ve teknikler, büyük şirket/laboratuvar duyuruları, '
-         'önemli araştırma bulguları, açık kaynakta büyük gelişmeler. Beğeni/puan/yorum sayısı yüksekse daha önemlidir.\n'
+         'önemli araştırma bulguları, açık kaynakta büyük gelişmeler. Beğeni/puan/yorum sayısı yüksekse daha önemlidir. "öncelikli" işaretli olanlar yapay zekâyla ilgiliyse mutlaka seçilsin.\n'
          'ELE: müşteri hikâyeleri, tanıtım/pazarlama, genel eğitim yazıları, küçük araç güncellemeleri, aynı olayın tekrarları.\n'
          'En fazla %d haber seç. Her biri için KENDİ CÜMLELERİNLE Türkçe kısa başlık (en fazla 90 karakter; model/ürün adını koru), '
          'tek cümlelik "neden önemli" notu, 1-3 etiket (YALNIZCA şu listeden: %s) ve 1-10 arası önem puanı ver. Metni kopyalama/alıntılama.\n'
@@ -397,7 +406,7 @@ def main():
     for it in items: uniq.setdefault(it['url'], it)
     items = list(uniq.values())
     by = {}
-    for it in items: by.setdefault(it['author'] if it['author'].startswith('@') is False else 'X', []).append(it)
+    for it in items: by.setdefault('Öncelikli' if it.get('oncelik') else it['author'] if it['author'].startswith('@') is False else 'X', []).append(it)
     cap = CFG.get('aday_kaynak_basina', 25)
     groups = [g[:cap] for g in by.values()]
     items = []
@@ -421,10 +430,11 @@ def main():
         if not uyusuyor(str(s_.get('title', '')), it):
             print('uyuşmayan seçim atıldı:', str(s_.get('title', ''))[:60], '->', it['url'][:60], file=sys.stderr); continue
         s_['_it'] = it
-        byk.setdefault('X' if it['author'].startswith('@') else it['author'], []).append(s_)
+        byk.setdefault('Öncelikli' if it.get('oncelik') else 'X' if it['author'].startswith('@') else it['author'], []).append(s_)
     order = sorted(byk, key=lambda k: -float(byk[k][0].get('puan', 0) or 0))
-    for r in range(kcap):
+    for r in range(max(kcap, 6)):
         for k in order:
+            if r >= (6 if k == 'Öncelikli' else kcap): continue
             if r < len(byk[k]) and len(new) < nmax:
                 s_ = byk[k][r]; it = s_['_it']
                 new.append({'date': today, 'title': str(s_['title'])[:120], 'note': str(s_.get('note', ''))[:240], 'url': it['url'],
