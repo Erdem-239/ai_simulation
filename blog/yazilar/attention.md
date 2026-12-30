@@ -163,7 +163,7 @@ Attention'ı 2 siparişle eğitip 32 siparişlik masada sorduğumda da **%100** 
 
 Deneyimizde attention tek başına yarıştı. Gerçekte ise 2014'teki attention **iki LSTM'in arasında** çalışıyordu:
 
-![2014 öncesi iki LSTM arasında tek özet. 2014'te araya attention girdi ama iki taraf da sırayla ilerliyor. 2017'de LSTM'ler çıkarıldı, bütün bağlar attention](yazilar/img/att-evrim.svg)
+![2014'te attention'dan önce iki LSTM arasında tek özet. Aynı yıl araya attention girdi ama iki taraf da sırayla ilerliyor. 2017'de LSTM'ler çıkarıldı, bütün bağlar attention](yazilar/img/att-evrim.svg)
 
 (LSTM ile yakın akrabası GRU'yu burada birlikte "LSTM" diye anıyorum; ikisi de sırayla okuyor.)
 
