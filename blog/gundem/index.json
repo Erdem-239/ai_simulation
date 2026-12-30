@@ -1,6 +1,73 @@
 [
  {
   "date": "2026-12-30",
+  "title": "HyperCLOVA X OMNI: Gerçek‑Dünya Hizmetleri İçin Çok Modlu Ajans Modeli",
+  "note": "Metin, görsel ve video girdilerini birleştirerek çok yönlü asistanların altyapısını sunuyor.",
+  "url": "https://huggingface.co/papers/2612.43893",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 9.0,
+  "ozet": "HyperCLOVA X OMNI, metin, görsel, video ve ses girişi alıp metin ve araç çağrılarıyla yanıt veren çok modlu bir ajan modelidir. Gerçek‑dünya hizmetlerinde kullanılmak üzere tasarlanmış, uygun maliyetli ve kontrol edilebilir bir yapıya sahiptir. Model, 692 görev içeren K‑OnlineWebArena benchmark'ında test edilmiştir."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "KV Cache Optimizasyonu: MHA, GQA, MLA ve Daha Fazlası",
+  "note": "Transformer’ların bellek kullanımını düşürüp hızını artıran teknikler, üretim LLM’lerinde kritik bir iyileştirme sağlıyor.",
+  "url": "https://x.com/_gradyx/status/2137963231398302200",
+  "source": "@_gradyx",
+  "tags": [
+   "araç",
+   "model"
+  ],
+  "p": 7.0,
+  "sec": 1,
+  "ozet": "Makale, KV önbellek optimizasyonunun MHA, GQA, MLA, çapraz‑katman paylaşımı, kuantizasyon, seyrek dikkat ve sistem seviyesindeki iyileştirmeler gibi yönlerini kapsamlı bir şekilde ele alıyor. Bu teknikler, büyük dil modellerinin bellek kullanımını ve hesaplama verimliliğini artırarak daha hızlı ve daha düşük maliyetli hizmet sunulmasını sağlıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "Cast: Çoklu Ajan LLM Sunumunda Önek KV Yeniden Kullanımı",
+  "note": "Bağlam tekrarı azaltarak büyük ölçekli çok‑ajan sistemlerinde verimliliği artırıyor.",
+  "url": "https://huggingface.co/papers/2612.46239",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "araç"
+  ],
+  "p": 8.0,
+  "ozet": "Cast, çoklu ajan LLM hizmetlerinde aynı bağlamda çalışan ajanların ön ek KV (key‑value) verilerini yeniden kullanarak önbellek isabet oranını artırmayı öneriyor. Paylaşılan servis örneklerinde ajanların KV trafiği, ön ekin ne kadar süre korunacağını belirliyor; bu da bellek tasarrufu ve yanıt süresinde iyileşme sağlıyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "RoPE Tabanlı Döngüsel Transformer ile Derinlik Algısı",
+  "note": "Dönüşümlü konum kodlaması, tekrarlayan ağlarda uzamsal farkındalık kazandırarak yeni nesil video işleme mümkün kılıyor.",
+  "url": "https://x.com/zemtsv/status/2137866524123623493",
+  "source": "@zemtsv",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 7.0,
+  "sec": 1,
+  "ozet": "RoPE tabanlı döngüsel Transformer, sorgu ve anahtar vektörlerini döndürerek tokenlar arasındaki mesafeyi kodluyor ve bu rotasyonları tekrarlayan adımlarda gizli durumu döndürerek derinlik algısı kazandırıyor. Model, aşırı durum takibi görevlerinde bu yöntemi deneyerek döngüsel yapının uzamsal farkındalığını test ediyor."
+ },
+ {
+  "date": "2026-12-30",
+  "title": "PointmapVLA: Robot‑Merkezli Nokta Haritalarıyla Öğrenme Ölçeklendirme",
+  "note": "3D geometriyi doğrudan temsil eden haritalar, robotik manipülasyonda hassasiyet ve hız kazandırıyor.",
+  "url": "https://huggingface.co/papers/2612.43639",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "PointmapVLA, robot‑merkezli nokta haritalarıyla eğitilmiş ilk vizyon‑dil‑eylem modelidir. Görüntü verileri yerine 3D metrik geometri sağlayan nokta haritaları kullanılarak robotik manipülasyonun hassasiyeti artırılıyor. Bu ölçeklenebilir yaklaşım, robotların çevresel anlayışını ve görev başarısını iyileştiriyor."
+ },
+ {
+  "date": "2026-12-30",
   "title": "unsloth/Qwen4-35B-A3B-GGUF: Görüntü‑Metin‑Metin Modeli",
   "note": "En çok indirme ve beğeni alan yeni çok-modelli model, düşük bellek gereksinimiyle geniş kullanım imkanı sunuyor.",
   "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
@@ -3891,71 +3958,6 @@
    "güvenlik"
   ],
   "ozet": "NightFalcon, Intuit ve OpenAI iş birliğiyle geliştirilen bir AI‑destekli güvenlik inceleme sistemi. İş akışlarındaki izin ve kural hatalarını tespit edip, bunları iş etkisiyle ilişkilendirerek mühendislerin düzeltmesini kolaylaştırıyor. Intuit’in testlerinde bulguların %87’si gerçek güvenlik açığı olarak onaylanıp giderildi.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Hugging Face Hub’da Ajan Değerlendirme Tamamen Otomatikleştirildi",
-  "note": "Ajan performans ölçümü standartlaştırılarak model geliştirme döngüsü hızlandırılıyor.",
-  "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
-  "source": "huggingface.co",
-  "tags": [
-   "araç",
-   "model"
-  ],
-  "ozet": "Hugging Face Hub’da ajan değerlendirmeleri tamamen otomatikleştirildi; 6 açık model Google’ın Physical‑Engineering Last Exam (PLE) benchmark’ında çalıştırıldı. Sandbox, izleme ve değerlendirme süreçleri Hub altyapısında yürütülerek, tek bir cihazda bir gün süren testler büyük ölçekli bir platforma taşındı.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "StereoViT: Stereo Görüntü Transformer’ı Robot Manipülasyonunda",
-  "note": "Stereo kamera verisiyle robotik kontrolün doğruluğu artırılıyor, maliyetli sensör ihtiyacını azaltıyor.",
-  "url": "https://huggingface.co/papers/2612.07985",
-  "source": "HF günün makalesi",
-  "tags": [
-   "ses-görüntü",
-   "araştırma"
-  ],
-  "ozet": "StereoViT, tek bir ileri geçişte derinlik haritası tahmini yapan ve robotik manipülasyonda kullanılabilecek aktarılabilir stereo özellikler üreten bir transformer. KITTI, ETH3D ve Middlebury gibi benchmark’larda en yüksek puanları alırken, rakiplerine göre %1.5‑4.8 daha hızlı çalışıyor ve kavrama başarısını artırıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Medgemma-2-26B-A4B-it Görüntü‑Metin Modeli Trend Listesinde",
-  "note": "526 beğeni ve 6.5k indirme, çok‑modal yetenekleriyle yeni nesil VLM’lerin öncüsü.",
-  "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "ozet": "MedGemma‑2‑26B‑A4B‑it, 26 b milyar parametreli bir multimodal tıp modeli ve MoE mimarisiyle sunuluyor. Görüntü‑metin anlayışı ve klinik akışlarda mantıksal çıkarım yeteneği geliştirilmiş; hem sunucu hem de kenar cihazlarda kullanılabilecek şekilde tasarlandı.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Anthropic ve OpenAI Kriptografi İlerlemesi Üzerine Ortak Açıklama",
-  "note": "AI‑destekli kriptografi araştırmalarının sınırlarını ve düzenleyici yaklaşımları ele alıyor.",
-  "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "ozet": "Anthropic ve OpenAI, internet güvenliğini koruyan kriptografi algoritmalarındaki uzun süredir var olan matematiksel zayıflıkları keşfetti. Bu zayıflıklar NIST’in post‑kuantum standartlarını etkilemiyor, ancak sistemlerini 2027’nin ilk yarısına kadar yeni kriptografi standartlarına geçireceklerini duyurdular.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Momentic, GPT‑6.2 Sol ve GPT‑6 Luna ile Dinamik Test Otomasyonu",
-  "note": "Ürün değişikliklerine uyum sağlayan test ajanları, yazılım kalitesini ve sürüm hızını artırıyor.",
-  "url": "https://openai.com/business/customer-stories/momentic",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araç"
-  ],
-  "ozet": "Momentic, GPT‑6.2 Sol ve GPT‑6 Luna modellerini kullanarak dinamik test otomasyonu sağlıyor. AI ajanları, test senaryolarını niyet‑bazlı tanımlayıp, değişen arayüzlere otomatik uyum sağlayarak hataları önceden tespit ediyor; 2.400+ organizasyonda 2026‑09‑2026‑11 arasında denendi.",
   "mail": true
  }
 ]
