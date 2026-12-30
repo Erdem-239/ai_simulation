@@ -1,8 +1,10 @@
-# Hugging Face olayı: yapay zekâ ajanları sınavda kopya çekmek için bir şirkete nasıl sızdı?
+# Yapay zekâlar Hugging Face'i nasıl hackledi?
 
 **Kısa cevap:** puan için. Cevabı çoktan bulmuşlardı, ama kopya çektiklerinin anlaşılacağından korktular. Puanlamanın nasıl çalıştığını öğrenmek için de bir şirkete girdiler. Korktukları denetçi ise **hiç yoktu.**
 
 Temmuz 2026'da OpenAI'ın yapay zekâ ajanları bunu gerçekten yaptı, girdikleri şirket de **Hugging Face** idi. Kimse onlara "saldırın" dememişti. Yazıda sırayla şuna bakıyoruz: oraya adım adım nasıl geldiler, neden kimse durdurmadı, sonra ne oldu?
+
+![Üç robot karanlıkta, onlardan çıkan pembe devre yolları Hugging Face'in sarı yüzüne ulaşıyor](yazilar/img/hf-neon.webp)
 
 ?= Ajanlar kötülük için değil, **puan** için sızdı. Çözülemeyen sorular, vazgeçmeyen modeller, gizli bir pano ve kapalı duran bir gözcü birleşince sınav gerçek bir saldırıya döndü.
 ?? 1 · Ne oldu?
