@@ -62,10 +62,12 @@ Bir kelime parçasının bu yolu nasıl geçtiğini izle. Üstte mimarinin neres
 | **Bir parçada çalışan** | 3,4 milyar (üç turu sayınca 5,4 milyar) |
 | **Bağlam penceresi** | 1 milyon kelime parçası |
 | **Sıkıştırılmış boyu** | yaklaşık 20 GB |
+| **Girdi** | yazı ve görsel; çıktısı yazı |
+| **Lisans** | Apache 2.0, ağırlıkları indirilebilir |
 
 İkinci satır, modelin aynı zamanda bir **uzman karışımı** (MoE) olmasından. Her katmanda 128 küçük uzman var, her kelime parçası için yalnız 8'i çağrılıyor.
 
-Son satırı bölünce ağırlık başına 6 bit çıkıyor. 32 GB bellekli bir bilgisayara sığdığı söyleniyor.
+20 GB'ı ağırlık sayısına bölünce ağırlık başına 6 bit çıkıyor. 32 GB bellekli bir bilgisayara sığdığı söyleniyor.
 
 Şimdi mühendislik sorusu şu: bu modeli alıp ortasını üç kez döndürürsen **ne bozulur?** Üç şey.
 
