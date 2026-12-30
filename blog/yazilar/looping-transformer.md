@@ -1,6 +1,6 @@
-# Döngülü Transformer: dil modelini büyütmeden güçlendirmek
+# Looped Transformer: dil modelini büyütmeden güçlendirmek
 
-Bir modeli güçlendirmenin bilinen iki yolu var: **büyütmek** ya da cevaptan önce **daha uzun yazdırmak.** Şimdi üçüncüsü konuşuluyor: aynı katmanları **tekrar tekrar kullanmak.** Kulağa bedavadan güç gibi geliyor. Bu yazıda bunu küçük bir ağda sınıyoruz: aynı ağırlıklarla daha çok dönen ağ, **eğitimde gördüğünden uzun bir hazine avını bitirebilir mi?** Sonuç bizi de şaşırttı. Ardından bedelini ve düz tekrarın neden bozulduğunu görüyoruz.
+Bir modeli güçlendirmenin bilinen iki yolu var: **büyütmek** ya da cevaptan önce **daha uzun yazdırmak.** Şimdi üçüncüsü konuşuluyor: aynı katmanları **tekrar tekrar kullanmak.** Adı **looped transformer**, yani döngülü transformer. Kulağa bedavadan güç gibi geliyor. Bu yazıda bunu küçük bir ağda sınıyoruz: aynı ağırlıklarla daha çok dönen ağ, **eğitimde gördüğünden uzun bir hazine avını bitirebilir mi?** Sonuç bizi de şaşırttı. Ardından bedelini ve düz tekrarın neden bozulduğunu görüyoruz.
 
 ?= Aynı katmanları **birkaç kez** çalıştırmak: bellek artmadan derinlik artıyor. Yeni bilgi eklemiyor, bilinen kuralı daha çok kez uyguluyor.
 ?? 1 · Fikir
@@ -99,7 +99,7 @@ Aynı deneyde kartın boyu 1,35 katta **sabitlendi.** Kapılar eğitimin başın
 
 Buraya kadarki fikri baştan sona izle:
 
-{{video ../blog/yazilar/video/dongu-adim.mp4 ../blog/yazilar/video/dongu-adim.jpg 60 saniye, sessiz. Yüzdeler ve şişme bu yazıdaki deneylerden, katmanların içindeki sayılar örnek. Büyük bir modelin içinde gezmek için: [Döngülü Transformer turu](../yapay-zeka/harita/matris-animasyon.html#looped)}}
+{{video ../blog/yazilar/video/looped-adim.mp4 ../blog/yazilar/video/looped-adim.jpg 60 saniye, sessiz. Yüzdeler ve şişme bu yazıdaki deneylerden, katmanların içindeki sayılar örnek. Büyük bir modelin içinde gezmek için: [Looped Transformer turu](../yapay-zeka/harita/matris-animasyon.html#looped)}}
 
 ## Yeri neresi?
 
@@ -135,7 +135,7 @@ Yarı yarıya. RNN'in ruhu "aynı ağırlığı tekrar kullan"dı. Fark, **hangi
 | Ağ | Hangi yönde dönüyor? |
 |---|---|
 | **RNN** | kelimeden kelimeye dönüyordu. 100. kelime 99'uncuyu beklemek zorundaydı. |
-| **Döngülü Transformer** | aynı metnin üstünde **derinlemesine** dönüyor. Bir turda bütün kelimeler yine birlikte işleniyor. |
+| **Looped Transformer** | aynı metnin üstünde **derinlemesine** dönüyor. Bir turda bütün kelimeler yine birlikte işleniyor. |
 
 RNN'i yıkan iki dertten biri de hafifçe geri geliyor: turlar birbirini bekliyor. Bu yüzden döngülü modeller kelime üretirken tur sayısı kadar yavaşlıyor.
 
@@ -178,7 +178,7 @@ Oyunu 7 durağa çıkar, tur sayısını 1'den başlatıp artır. Her turda bir 
 
 **İlgili dersler**
 
-- **[Döngülü Transformer animasyonu](../yapay-zeka/harita/matris-animasyon.html#looped):** bir kart döngüye girince ne oluyor, durak durak izle.
+- **[Looped Transformer animasyonu](../yapay-zeka/harita/matris-animasyon.html#looped):** bir kart döngüye girince ne oluyor, durak durak izle.
 - **[Self-Attention dersi](../yapay-zeka/index.html#ders=attention):** tek bir "bakışın" hesabını hatırla.
 
 **Kodla dene**

@@ -1,6 +1,6 @@
 # Inkling 2 Mini: 24 katmanla 48 katmanlık iş yapan dil modeli
 
-Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model yayımladı: **Inkling 2 Mini.** Kutunun üstünde 24 katman yazıyor, metin ise 48 katmandan geçiyor. Hile yok: ortadaki 12 katmandan metin **üç kez** geçiyor. Bir yazıyı üç kez okumak gibi: okuyan aynı kişi, ama her okuyuşta biraz daha anlıyor. [Döngülü Transformer yazısında](#/looping-transformer) bu fikri minik bir ağda denemiştik. Burada gerçek bir modelde nasıl kurulduğuna bakıyoruz: **üç tur neyi bozabilirdi**, laboratuvar her birine hangi çareyi buldu ve iddiaların hangisini hemen inanıp hangisini beklemeli?
+Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model yayımladı: **Inkling 2 Mini.** Kutunun üstünde 24 katman yazıyor, metin ise 48 katmandan geçiyor. Hile yok: ortadaki 12 katmandan metin **üç kez** geçiyor. Bir yazıyı üç kez okumak gibi: okuyan aynı kişi, ama her okuyuşta biraz daha anlıyor. [Looped Transformer yazısında](#/looping-transformer) bu fikri minik bir ağda denemiştik. Burada gerçek bir modelde nasıl kurulduğuna bakıyoruz: **üç tur neyi bozabilirdi**, laboratuvar her birine hangi çareyi buldu ve iddiaların hangisini hemen inanıp hangisini beklemeli?
 
 ?= 24 katman saklayıp 48 katmanlık iş yapan model: ortadaki 12 katman **üç kez** dönüyor. Bunun bozabileceği üç şeye üç ayrı çare bulunmuş.
 ?? 1 · Kimlik
@@ -76,7 +76,7 @@ Bir kelime parçasının bu yolu nasıl geçtiğini izle. Önce mimarinin tamam�
 
 ### Birinci tehlike: hatalar turdan tura birikirse?
 
-**Sorun.** Döngülü Transformer yazısında ölçmüştük: düz tekrarda kartın boyu 8 turda **33 katına** çıkıyordu, çünkü katman kendi eklediğinin üstüne ekliyordu.
+**Sorun.** Looped Transformer yazısında ölçmüştük: düz tekrarda kartın boyu 8 turda **33 katına** çıkıyordu, çünkü katman kendi eklediğinin üstüne ekliyordu.
 
 **Çare.** Resimdeki kesik çizgiler. İkinci tur birincinin sonucunu olduğu gibi almıyor. **Girişten çıkan ilk karta** geri dönüyor. Birinci turda bulunanlar yan taraftan, küçük kapılardan geçerek ekleniyor.
 
