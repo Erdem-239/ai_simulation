@@ -1,4 +1,4 @@
-# e sayısı dil modellerinin içinde ne arıyor?
+# e sayısı yapay zekânın içinde ne yapıyor?
 
 Pi'yi herkes duymuştur: çemberin sayısı. Onun daha az tanınan bir kardeşi var. Bankadaki faizde, şans oyunlarında ve bugün konuştuğun yapay zekânın içinde karşına çıkıyor. Adı kısacık: **e**, değeri yaklaşık **2,718.** Bu yazıda onu bankada yakalayıp dil modelinin içine kadar takip ediyoruz: orada ne iş yapıyor, **yerine 2 ya da 10 koysak ne olurdu** ve ne zaman başa bela oluyor?
 
