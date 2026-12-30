@@ -23,23 +23,22 @@ Thinking Machines Lab, Kasım 2026'da ağırlıkları indirilebilen bir model ya
 
 ### Modelin içi nasıl görünüyor?
 
-Aşağıdan yukarı oku. Metin alttan giriyor, üstten sıradaki kelime çıkıyor. Giriş ve çıkış katmanları birer kez, mavi kutunun içi üç kez çalışıyor. Çizim, modelin yayımlanan yapı dosyasından ve açık kodundan çıkarıldı:
+Solda modelin 24 katmanı var. Metin alttan giriyor, üstten sıradaki kelime çıkıyor. Giriş ve çıkış katmanları birer kez, turuncu bölüm üç kez çalışıyor. Sağda o turuncu katmanlardan birinin içi duruyor. Çizim, modelin yayımlanan yapı dosyasından ve açık kodundan çıkarıldı:
 
-![Inkling 2 Mini mimarisi: metin 6 giriş katmanından geçiyor, ortadaki 12 katmanda üç kez dönüyor, 6 çıkış katmanından sonra sıradaki kelime çıkıyor. Yanlarda önceki turun notu, eski katmanların özeti ve MoE katmanının içi](yazilar/img/ink-mimari.svg)
+![Inkling 2 Mini mimarisi: solda 6 giriş, üç kez çalışan 12 orta ve 6 çıkış katmanı. Sağda bir orta katmanın içi: önce attention, sonra MoE, ikisinin de önünde not kapısı](yazilar/img/ink-mimari.svg)
 
-Bütün kutuları bilmen gerekmiyor. Mavi kutudaki her katman iki iş yapıyor:
+Bütün kutuları bilmen gerekmiyor. Her orta katman iki iş yapıyor:
 
 1. **Attention:** önceki kelimelere bakıyor.
 2. **MoE:** 128 küçük uzmandan 8'ine danışıyor.
 
-Turuncu kapılar, bu iki işin de önüne önceki okumanın (turun) notunu koyuyor. İlk turda not yok, ikinciden itibaren geliyor. Mavi **AttnRes** kutuları da eski katmanların ne bulduğunu hatırlatıyor.
+Kesik çizgiyi izle: **not kapıları**, bu iki işin de önüne önceki okumanın (turun) notunu koyuyor. İlk turda not yok, ikinciden itibaren geliyor. **AttnRes** da eski katmanların ne bulduğunu hatırlatıyor.
 
 | Kutu | Ne yapıyor? |
 |---|---|
 | **RMSNorm** | sayıların boyunu aynı düzeye getiriyor |
 | **Kısa evrişim (4)** | son 4 parçayı birbirine karıştırıyor |
 | **⊕** | bulunanı eldeki karta ekliyor |
-| **Logit sınırı (30)** | son puanların aşırı büyümesini önlüyor |
 
 ### 24 katman nasıl 48 oluyor?
 
@@ -176,7 +175,7 @@ Tur sayısını 1'e indir: 24 katmanlık sıradan bir model. 3'e çıkar: Inklin
 
 - Thinking Machines Lab (2026), [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)
 - Thinking Machines Lab (2026), [Modelin kartı ve yapı dosyası](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Katman düzeni ve puan tablosu buradan.
-- Hugging Face, [Transformers içindeki Inkling 2 Mini kodu](https://github.com/huggingface/transformers/tree/main/src/transformers/models/inkling2_loop). Haritadaki sıra buradan doğrulandı. Çizim düzeni Sebastian Raschka'nın mimari şemalarından esinlendi.
+- Hugging Face, [Transformers içindeki Inkling 2 Mini kodu](https://github.com/huggingface/transformers/tree/main/src/transformers/models/inkling2_loop). Haritadaki sıra buradan doğrulandı.
 - Maarten Grootendorst (2026), [A Visual Guide to Looped Transformers](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers). Kapıların ve turların çizimi için en iyi yer burası.
 
 (Modelin sayıları yukarıdaki kaynaklardan. Uzman seçimi benzetimi ve bellek hesabı bu yazı için yapıldı; modelin kendisi çalıştırılmadı. Bellek hesabı yalnız çekirdeği sayıyor, giriş ve çıkış katmanları dahil değil.)
