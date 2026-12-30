@@ -9,7 +9,8 @@
    "model"
   ],
   "p": 9.0,
-  "ozet": "Marlin-4B, 2.6 GB bellekli bir model, Mistral 24B ve Gemma 12B'yi 115 trilyon token/s hızında geride bıraktı. Bu, daha küçük bir modelin yüksek verimlilikle büyük modelleri geçebileceğini gösteriyor."
+  "ozet": "Marlin-4B, 2.6 GB bellekli bir model, Mistral 24B ve Gemma 12B'yi 115 trilyon token/s hızında geride bıraktı. Bu, daha küçük bir modelin yüksek verimlilikle büyük modelleri geçebileceğini gösteriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -22,7 +23,8 @@
    "model"
   ],
   "p": 9.0,
-  "ozet": "MiniCPM-o 5.5, 35 B parametreli çok modlu bir AI modeli, yalnızca 7.58 GiB bellekle iPad'de çalışıyor ve Google Gemini 4 Live'ı tüm altı benchmarkta geride bırakıyor. Görüntü, ses ve konuşma gibi görevleri aynı anda yapabiliyor."
+  "ozet": "MiniCPM-o 5.5, 35 B parametreli çok modlu bir AI modeli, yalnızca 7.58 GiB bellekle iPad'de çalışıyor ve Google Gemini 4 Live'ı tüm altı benchmarkta geride bırakıyor. Görüntü, ses ve konuşma gibi görevleri aynı anda yapabiliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -35,7 +37,8 @@
    "ses-görüntü"
   ],
   "p": 9.0,
-  "ozet": "Omni‑LLM'ler, görüntü, ses ve metin girdilerini birleştirerek çok modlu içerikleri anlayabiliyor, ancak bu anlayışın kullanıcılarla sesli ve çok modlu etkileşime dönüşmesi hâlâ araştırma aşamasında."
+  "ozet": "Omni‑LLM'ler, görüntü, ses ve metin girdilerini birleştirerek çok modlu içerikleri anlayabiliyor, ancak bu anlayışın kullanıcılarla sesli ve çok modlu etkileşime dönüşmesi hâlâ araştırma aşamasında.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -48,7 +51,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "Qwen4-35B-A3B, görsel‑metin‑metin dönüşümü yapan bir model olarak trend listesinde birinci sırada yer alıyor."
+  "ozet": "Qwen4-35B-A3B, görsel‑metin‑metin dönüşümü yapan bir model olarak trend listesinde birinci sırada yer alıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -61,7 +65,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "Edge AI Wonderland, kenar cihazlarda AI uygulamaları için demo seti sunarak düşük gecikmeli ve gizlilik odaklı yapay zeka kullanımını teşvik ediyor."
+  "ozet": "Edge AI Wonderland, kenar cihazlarda AI uygulamaları için demo seti sunarak düşük gecikmeli ve gizlilik odaklı yapay zeka kullanımını teşvik ediyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -73,7 +78,8 @@
    "güvenlik"
   ],
   "p": 6.0,
-  "ozet": "OpenAI, İnsan Hakları Günü kapsamında insan hakları savunucularına AI güvenliği rehberleri yayımladı; hesap koruması, veri yönetimi ve raporlama konularına odaklanıyor."
+  "ozet": "OpenAI, İnsan Hakları Günü kapsamında insan hakları savunucularına AI güvenliği rehberleri yayımladı; hesap koruması, veri yönetimi ve raporlama konularına odaklanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -86,7 +92,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "Kanti TTS, sadece 254 KB boyutunda, CPU‑only çalışan açık kaynaklı bir sinirsel ses sentez modeli olarak sunuldu."
+  "ozet": "Kanti TTS, sadece 254 KB boyutunda, CPU‑only çalışan açık kaynaklı bir sinirsel ses sentez modeli olarak sunuldu.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -99,7 +106,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Tencent'in Hy4.1‑Flash çözümü, 12 GB RTX 3060 ile 220 B parametreli bir modeli 128K bağlamda çalıştırarak 128 GB DGX Spark'a yakın performans sağlıyor; RTX 3090 ise Spark'tan %74 daha hızlı token üretiyor."
+  "ozet": "Tencent'in Hy4.1‑Flash çözümü, 12 GB RTX 3060 ile 220 B parametreli bir modeli 128K bağlamda çalıştırarak 128 GB DGX Spark'a yakın performans sağlıyor; RTX 3090 ise Spark'tan %74 daha hızlı token üretiyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -112,7 +120,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "NoPE Transformers, pozisyon gömmeleri olmadan mutlak konum bilgisini öğrenebilen iki katmanlı bir mekanizma tanımlıyor; bu, katman normunun ölçek sinyallerini kaldırmasını açıklıyor."
+  "ozet": "NoPE Transformers, pozisyon gömmeleri olmadan mutlak konum bilgisini öğrenebilen iki katmanlı bir mekanizma tanımlıyor; bu, katman normunun ölçek sinyallerini kaldırmasını açıklıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -125,7 +134,8 @@
    "araç"
   ],
   "p": 8.0,
-  "ozet": "NemoChonk‑Nano‑95B‑A7B‑Preview modelinin GGUF ağırlıkları yayınlandı; bu model görüntü‑metin‑metin görevleri için trend modeller arasında yer alıyor."
+  "ozet": "NemoChonk‑Nano‑95B‑A7B‑Preview modelinin GGUF ağırlıkları yayınlandı; bu model görüntü‑metin‑metin görevleri için trend modeller arasında yer alıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -137,7 +147,8 @@
    "güvenlik"
   ],
   "p": 6.0,
-  "ozet": "AB AI Ofisi, zararlı manipülasyon değerlendirmeleri için standart raporlama çerçevesi geliştirdi; bu, şeffaflık ve tutarlılık sağlamayı amaçlıyor."
+  "ozet": "AB AI Ofisi, zararlı manipülasyon değerlendirmeleri için standart raporlama çerçevesi geliştirdi; bu, şeffaflık ve tutarlılık sağlamayı amaçlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -149,7 +160,8 @@
    "güvenlik"
   ],
   "p": 5.0,
-  "ozet": "OpenAI, Avustralya kullanıcıları için gizlilik bildirimlerini güncelledi; kişisel verilerin hesap yönetimi ve hizmet kişiselleştirmede nasıl kullanılacağını açıklıyor."
+  "ozet": "OpenAI, Avustralya kullanıcıları için gizlilik bildirimlerini güncelledi; kişisel verilerin hesap yönetimi ve hizmet kişiselleştirmede nasıl kullanılacağını açıklıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-29",
