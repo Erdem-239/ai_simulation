@@ -312,12 +312,12 @@ def kacirma_yaz():
     yol = os.path.join(os.path.dirname(OUT), 'kacirma.json')
     now = datetime.datetime.now(datetime.timezone.utc)
     sinir = (now - datetime.timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    A = [{'url': o['url'], 'k': o['author'], 'm': o.get('uzun') or o['ozet'], 'sec': o.get('sec')} for o in json.load(open(HAM, encoding='utf-8')) if o['created'] >= sinir and o.get('ozet')] if os.path.exists(HAM) else []
-    A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('note') or ''), 'sec': n.get('sec')} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
-    g = set(); A = sorted((a for a in A if a['url'] not in g and not g.add(a['url'])), key=lambda a: 0 if a['sec'] else 1)[:170]
+    A = [{'url': o['url'], 'k': o['author'], 'm': o.get('uzun') or o['ozet'], 'sec': o.get('sec'), 'b': o.get('likes') or 0} for o in json.load(open(HAM, encoding='utf-8')) if o['created'] >= sinir and o.get('ozet')] if os.path.exists(HAM) else []
+    A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('note') or ''), 'sec': n.get('sec'), 'b': 1e6} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
+    g = set(); A = sorted((a for a in A if a['url'] not in g and not g.add(a['url'])), key=lambda a: (0 if a['sec'] else 1, -a['b']))[:75]  # ücretsiz modelin dakikalık sınırı 8.000 token: uzun liste reddediliyor
     if len(A) < 5: return
     kodlar = {kod(i): a for i, a in enumerate(A)}
-    lst = '\n'.join('[%s]%s (%s) %s' % (kod(i), ' ★' if a['sec'] else '', a['k'], a['m'][:300 if a['sec'] else 170].replace('\n', ' ')) for i, a in enumerate(A))
+    lst = '\n'.join('[%s]%s (%s) %s' % (kod(i), ' ★' if a['sec'] else '', a['k'], a['m'][:210 if a['sec'] else 115].replace('\n', ' ')) for i, a in enumerate(A))
     d = llm('Aşağıda son iki günün yapay zekâ paylaşımları var. Bir okurun KAÇIRMAMASI gereken en fazla 5 KONUYU önem sırasıyla seç. '
             'Ölçü: aynı konuyu birden çok hesabın konuşması, ★ işaretli olması (okurun ilgilendiği), geleceği ya da çok insanı etkilemesi. '
             'Şaka, reklam, ders listesi, kişisel duyuru ve küçük araç tanıtımı seçme. Her konu için O KONUDAKİ BÜTÜN kodları kodlar alanına yaz, konuyla ilgisiz kod yazma. '
