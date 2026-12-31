@@ -1,0 +1,41 @@
+{
+ "gun": "2026-12-31",
+ "konular": [
+  {
+   "baslik": "NVIDIA Loop Tra: Katmanları Döngüyle Çalıştırarak Performans Artışı",
+   "neden": "Bu teknik, parametre eklemeden modelleri daha hızlı çalıştırarak Qwen3.6 gibi büyük modelleri rekabetçi kılıyor. ★ işareti ve birden çok hesabın ilgisi konuyu öne çıkarıyor.",
+   "hesap": 1,
+   "sec": 1,
+   "kaynak": [
+    {
+     "url": "https://x.com/anil_ozturkk/status/2137801734386762010",
+     "ad": "@anil_ozturkk"
+    }
+   ]
+  },
+  {
+   "baslik": "MIT Platonik Temsil Hipotezi: Modeller Aynı İçsel Temsile Yöneliyor",
+   "neden": "Farklı veri ve mimarilerle eğitilen AI modellerinin ölçeklendikçe aynı içsel temsili oluşturduğu iddia ediliyor, bu da evrensel öğrenme prensiplerine ışık tutabilir. ★ işareti ve MIT çalışması konunun önemini artırıyor.",
+   "hesap": 1,
+   "sec": 1,
+   "kaynak": [
+    {
+     "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
+     "ad": "@CrazyShyyt"
+    }
+   ]
+  },
+  {
+   "baslik": "FlashAttention: Bellek Tüketimini Azaltan Dikkat Hesaplama Yöntemi",
+   "neden": "Dikkat skorlarını bloklar halinde işleyerek bellek kullanımını büyük ölçüde düşürüyor ve aynı sonuçları koruyor; büyük modellerin ölçeklenebilirliğini artırıyor. ★ işareti ve teknik detaylarıyla dikkat çekiyor.",
+   "hesap": 1,
+   "sec": 1,
+   "kaynak": [
+    {
+     "url": "https://x.com/techNmak/status/2137871457057140783",
+     "ad": "@techNmak"
+    }
+   ]
+  }
+ ]
+}
