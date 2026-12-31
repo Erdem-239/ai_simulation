@@ -20,10 +20,11 @@ const sim='<div class="sim"><canvas aria-label="Işık parçacıkları ve elektr
 document.getElementById('h').innerHTML='<h1>Evrenin hikâyesi</h1><p class="gir">Posterdeki ilk 7 durağın uzun hâli. Önce hikâyeyi oku, sonra kopya kâğıdını kapatıp kendin anlat. Bir günde bir bölüm yeter.</p>'
  +EH.map((b,i)=>'<article class="b" id="b'+(i+1)+'"><header><div><p class="zm">'+(i+1)+'. durak: '+b.z+'</p><h2>'+b.t+'</h2><p class="g">'+b.g+'</p></div><div class="ciz"><svg viewBox="0 0 '+(i===0?300:290)+' '+(i===5?184:166)+'" aria-hidden="true">'+CZ[i]+'</svg></div></header>'
  +'<div class="hk">'+b.h.map((x,j)=>'<h3>'+x[0]+'</h3>'+(x[1][0]==='<'&&x[1][1]==='u'?x[1]:'<p>'+x[1]+'</p>')+(b.sim&&j===4?sim:'')).join('')+'</div>'
- +(b.tb?'<div class="gt" tabindex="0" role="region" aria-label="'+b.tb.b+'"><table><caption>'+b.tb.b+'</caption><thead><tr>'+b.tb.k.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+b.tb.r.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="gn">'+b.tb.d+'</p>':'')
+ +(b.tb?'<div class="gt" tabindex="0" role="region" aria-label="'+b.tb.b+'"><table><caption>'+b.tb.b+'</caption><thead><tr>'+b.tb.k.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+b.tb.r.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="gn">Noktalı çizgili elementlerin üstüne gel ya da dokun: atomunu göreceksin. '+b.tb.d+'</p>':'')
  +(b.tab?'<table><caption>'+b.tab[0]+'</caption>'+b.tab[1].map(r=>'<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>':'')
  +'<div class="nd"><h3>Akla takılanlar</h3>'+b.n.map(x=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div>'+kagit(b,i)
  +(b.d.length?'<p class="dl">Simülasyonlu dersi: '+b.d.map(x=>'<a href="../#ders='+x[0]+'">'+x[1]+'</a>').join('')+'</p>':'')+'</article>').join('');
+document.querySelectorAll('.gt').forEach(g=>ElementKutu(g,{hepsi:true}));document.querySelectorAll('.b').forEach(b=>b.querySelectorAll('.hk').forEach(h=>ElementKutu(h)));
 const nav=document.getElementById('bol');nav.innerHTML=EH.map((b,i)=>'<a href="#b'+(i+1)+'">'+(i+1)+'. '+b.t+'</a>').join('');
 const as=[...nav.children],bs=[...document.querySelectorAll('.b')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=bs.indexOf(e.target);as.forEach((a,j)=>a.classList.toggle('on',j===i));nav.scrollTo({left:as[i].offsetLeft-nav.clientWidth/3,behavior:'smooth'})}}),{rootMargin:'-30% 0px -65% 0px'});bs.forEach(b=>io.observe(b));
