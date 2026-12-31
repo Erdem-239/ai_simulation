@@ -1,6 +1,102 @@
 [
  {
   "date": "2026-12-31",
+  "title": "Nimbl: 95B Parametreli Model 213 tps ile 16 GB RTX 5070 Ti’da Çalışıyor",
+  "note": "Sınırlı RAM ile yüksek performanslı inference, yerel AI dağıtımlarının erişilebilirliğini artırıyor.",
+  "url": "https://x.com/TeksEdge/status/2138492848383435144",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç"
+  ],
+  "p": 9.0,
+  "ozet": "NimbleChonk, MIT lisanslı bir inference motoru, Mistral 5 Nano (95B parametre) modelini 16 GB RTX 5070 Ti ve 32 GB RAM üzerinde çalıştırarak 213 token/saniye (tps) hızına ulaştı. Modelin 51.4 GiB ağırlığı ve 512K bağlam desteği var; spekülatif dekoding olmadan bile 161 tps sağlanıyor. Bu, yerel AI çalıştırmanın maliyet ve performans dengesini yeniden tanımlıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "R‑DiT: Tekrarlamalı Diffusion Transformer Yaklaşımı",
+  "note": "Denoiser kapasitesini artırmadan örnekleme verimliliğini yükselterek büyük ölçekli görsel üretimi hızlandırıyor.",
+  "url": "https://huggingface.co/papers/2612.48479",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "R‑DiT, Diffusion modellerinde tekrar eden transformer katmanları kullanan yeni bir yaklaşım sunuyor. Model, örnekleme derinliğini artırmadan kaliteyi yükseltmeyi hedefliyor; bu sayede parametre ve bellek maliyetleri artmadan daha verimli görüntü üretimi mümkün oluyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "SmolSwarm: Kendinden Öğrenen İşbirliği İçin Self‑Distilasyon",
+  "note": "Küçük ölçekli ajanların ortak görevlerde verimli koordinasyonu, dağıtık AI sistemlerine yeni bir yaklaşım sunuyor.",
+  "url": "https://huggingface.co/blog/smolswarm",
+  "source": "huggingface.co",
+  "tags": [
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "SmolSwarm, kendinden öğrenen bir işbirliği yöntemi olarak self‑distilasyon kullanıyor. Küçük ölçekli modeller, birbirlerinin çıktılarından öğrenerek ortak bir performans artışı sağlıyor; bu, dağıtık sistemlerde veri ve hesaplama verimliliğini artırabilir."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Request Your Claude Data: Kullanıcıların Model Çıktılarını Özelleştirme Talebi",
+  "note": "Veri sahipliği ve kişiselleştirme, büyük dil modellerinin ticari kullanımında yeni bir trend oluşturuyor.",
+  "url": "https://declauding.org/",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ],
+  "p": 6.0,
+  "ozet": "Request Your Claude Data, kullanıcıların Claude modelinin çıktıları üzerinde kişiselleştirme talep etmelerini sağlayan bir hizmettir. Kullanıcılar, kendi veri setlerini modele ekleyerek yanıtların daha ilgili ve özelleştirilmiş olmasını isteyebilir."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Qwen4-35B Kuantizasyon Benchmarkı: 137 Modelin Detaylı Değerlendirmesi",
+  "note": "Kuantize edilmiş checkpoint'lerin kalite‑fiyat dengesi, yerel dağıtımlarda kritik bir karar faktörü.",
+  "url": "https://x.com/TeksEdge/status/2138538147202101570",
+  "source": "@TeksEdge",
+  "tags": [
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Qwen4‑35B kuantizasyon benchmarkı, 137 farklı checkpoint'i değerlendirerek hangi kuantizasyonun en az bilgi kaybı verdiğini gösteriyor. Araç, GGUF, EXL3, MLX ve NVIDIA NVFP4 gibi formatları karşılaştırıyor; bu, donanım sınırlı ortamlarda en verimli model seçimini kolaylaştırıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "DofiAvatar: Gerçek‑Zamanlı ve Maliyet‑Etkili Avatar Üretimi",
+  "note": "Yüksek kalite görsel ve hareket kontrolü, düşük gecikme ile bulut dışı uygulamalara imkan tanıyor.",
+  "url": "https://huggingface.co/papers/2612.47762",
+  "source": "HF günün makalesi",
+  "tags": [
+   "uygulama"
+  ],
+  "p": 7.0,
+  "ozet": "DofiAvatar, gerçek‑zamanlı avatar üretimini düşük maliyetle sunan çok modelli bir çerçeve. Görsel kalite ve hareket kontrolünü korurken, hesaplama gereksinimlerini azaltarak avatarların anlık olarak oyun ve VR gibi uygulamalara entegrasyonunu mümkün kılıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "RTX 5060 Ti vs RTX 5090: 2× GPU ile Yerel AI Çözümleri",
+  "note": "Daha düşük maliyetli çoklu GPU yapılandırması, yüksek bellek gereksinimli modellerin yerel çalıştırılmasını mümkün kılıyor.",
+  "url": "https://x.com/TeksEdge/status/2138515500980142141",
+  "source": "@TeksEdge",
+  "tags": [
+   "donanım"
+  ],
+  "p": 8.0,
+  "ozet": "İki RTX 5060 Ti (16 GB) kartı, tek bir RTX 5090 (24 GB) ile karşılaştırıldığında aynı 32 GB VRAM'i daha düşük maliyetle (≈%76) sağlıyor. Aynı Qwen4‑35B‑A3B kuantizasyonu ile testlerde 2×5060 Ti 87.1 tps, 5090 ise 210.8 tps üretirken, fiyat‑performans açısından 5060 Ti çiftinin cazibesi vurgulanıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "ENCORE: Eğitim‑Sıfırlı Few‑Step Diffusion Sampling Yöntemi",
+  "note": "Diffusion modellerinin örnekleme maliyetini büyük ölçüde azaltarak daha hızlı görsel üretim sağlıyor.",
+  "url": "https://huggingface.co/papers/2612.47778",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "ENCORE, eğitim‑sıfırlı bir few‑step diffusion sampling yöntemi sunuyor. Terminal moment correction ile çok az adımda yüksek kalite örnekler elde ediliyor; bu, geleneksel ODE çözücülerine göre daha hızlı ve ek eğitim gerektirmeyen bir çözüm sağlıyor."
+ },
+ {
+  "date": "2026-12-31",
   "title": "Google Gemini 4, tıbbi benchmarklarda lider konumda",
   "note": "Özel tıbbi ince ayar gerektirmeden yüksek doğruluk ve düşük maliyet sunması, sağlık AI uygulamalarını hızlandırıyor.",
   "url": "https://x.com/askalphaxiv/status/2138570934550454328",
@@ -3884,110 +3980,6 @@
    "uygulama"
   ],
   "ozet": "OpenAI, San Francisco’da konut projelerini desteklemek için Housing Accelerator Fund’a 100 Milyon $ kredi sağlıyor; ilk 30 Milyon $ Mercy Housing California’nın Treasure Island’da yaşlılar için uygun fiyatlı konut inşasını finanse edecek.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Nanbeige4.3-3B: 3B parametreli yeni metin üretim modeli",
-  "note": "Yüksek beğeni ve indirme, açık‑kaynak büyük dil modellerine talebin artığını gösteriyor.",
-  "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araç"
-  ],
-  "ozet": "Nanbeige4.3‑3B, 3 Milyar parametreli bir metin üretim modeli; Looped Transformer ve On‑Policy Distillation (OPD) kullanarak 4 B‑15 B modelleri geride bırakıyor ve kodlama, araç kullanımı, araştırma gibi alanlarda en iyi performansı gösteriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Temporal video benchmark’inde videoya ihtiyaç duymayan ölçütler incelendi",
-  "note": "Benchmark analizleri, video modellerinin gerçek‑zamanlı performansını daha doğru ölçmeye yardımcı olur.",
-  "url": "https://huggingface.co/papers/2612.11940",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "ses-görüntü"
-  ],
-  "ozet": "Temporal video benchmark çalışması, video içeriğine bakmadan da yüksek puan alınabildiğini gösteriyor; etiket uzunluğu ve sınır aralıkları gibi ölçütler, gerçek video izleme yeteneğinden bağımsız olarak modelleri sıralamayı etkiliyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Meta’nın Universal Brain Model’i beş beyin cihazını tek enkoderle birleştiriyor",
-  "note": "Beyin‑bilgisayar arayüzlerinde ortak temsil öğrenimi, nöroteknoloji ve AI entegrasyonunu hızlandırabilir.",
-  "url": "https://github.com/facebookresearch/universal-brain",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "ozet": "Meta’nın Universal Brain Model’i, EEG, MEG, iEEG, fMRI ve fNIRS gibi beş beyin ölçüm cihazının verilerini tek bir temel modelle işleyebiliyor; model, 74 görevdeki ortalama performansıyla diğer modelleri geride bırakıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Phonon TTS 15 dili destekli yeni ses sentez modeli",
-  "note": "Geniş dil desteği, çok‑dilli içerik üretiminde erişilebilirliği artırıyor.",
-  "url": "https://huggingface.co/blog/phonon-15-languages",
-  "source": "huggingface.co",
-  "tags": [
-   "ses-görüntü",
-   "model"
-  ],
-  "ozet": "Phonon TTS, 15 dili destekleyen yeni bir ses sentez modeli; 10 yeni dil eklenerek toplamda 15 dilde yerel dinleyiciler %78‑%97 oranında Phonon’u tercih ediyor ve daha küçük bir model olmasına rağmen doğal ve ifadeli ses sağlıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Agents That Wake Up: CUGA’nin Dinleme ve Raporlama Yeteneği",
-  "note": "Yeni nesil ajan mimarisi, gerçek zamanlı veri toplama ve geri bildirimle etkileşimli sistemleri mümkün kılıyor.",
-  "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
-  "source": "huggingface.co",
-  "tags": [
-   "model",
-   "araç"
-  ],
-  "ozet": "IBM Research’in CUGA ajanı, belirli bir sinyal aldığında otomatik olarak uyanıp GitHub depolarını izleyerek Discord, Slack vb. platformlarda rapor gönderiyor; bu, prompt beklemeyen ve ekip içi otomasyon sağlayan bir AI ajanı örneği.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "State of AI 2026 – Yıllık Trend Analizi",
-  "note": "Sektörün büyüklüğü, model ölçekleri ve regülasyon eğilimleri hakkında kapsamlı bir bakış sunuyor.",
-  "url": "https://openrouter.ai/state-of-ai/2026",
-  "source": "Hacker News",
-  "tags": [
-   "bilim",
-   "araştırma"
-  ],
-  "ozet": "2026 yılında OpenRouter platformunda haftalık token kullanımı rekor seviyelere ulaştı; Aralık 2025'te 5,4 trilyon token, Kasım 2026'da ise 250 trilyon token işlendi. Bu artışın başlıca nedeni, otonom AI ajanlarının devreye girmesi; Kasım ayında ajanların gönderdiği tokenler %79’a yükseldi.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Mazda ve OpenAI, Astra ile Otomotiv Tasarımını Yeniden Şekillendiriyor",
-  "note": "AI destekli simülasyonlar, çarpışma testleri ve aerodinamik optimizasyonunu hızlandırarak araç geliştirme sürecini dönüştürüyor.",
-  "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
-  "source": "openai.com",
-  "tags": [
-   "model",
-   "uygulama"
-  ],
-  "ozet": "Mazda ve OpenAI, Astra adlı AI ajanını kullanarak çarpışma kanseri tasarladı. Astra, Mazda’nın tasarım kurallarını kodex becerilerine entegre edip Siemens NX ve HyperMesh içinde farklı şekiller deneyerek enerji emilimini maksimize etti ve belirlenen maksimum kuvvet sınırını korudu.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Quantization Scientist: LLM Sunucuları İçin Optimize Edilmiş Kuantizasyon Tarifleri",
-  "note": "Bellek ve işlemci tasarrufu, büyük modellerin daha geniş donanımlarda çalışmasını sağlıyor.",
-  "url": "https://huggingface.co/papers/2612.12957",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "donanım"
-  ],
-  "ozet": "QScientist, GPU‑model eşleşmelerine özel kuantizasyon şemaları otomatik keşfederek mevcut en iyi yöntemlerin ötesine geçti. 4 saatlik keşifte RTX PRO 6000’de MACaQ’dan %1.26, NVIDIA H200‑de %1.23 daha yüksek performans sağladı ve doğruluk kaybı olmadan bellek ve işlem gereksinimlerini azalttı.",
   "mail": true
  }
 ]
