@@ -1,0 +1,57 @@
+/* Evrenin karakterleri: kart ızgarası, ayrıntı penceresi ve «Ben kimim?» oyunu */
+(function(){
+const Z='#ff7a5c',H='#7fb2ff',E='#ffb43c',G='#8d94ad',Y='#f3efe4',K='#0d1022',HE='#ffd166',M='#c3a6ff',$=i=>document.getElementById(i);
+const c=(x,y,r,f,s,w)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||2)+'"':'')+'/>';
+const l=(d,s,w,x)=>'<path d="'+d+'" fill="none" stroke="'+s+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round" stroke-linejoin="round" '+(x||'')+'/>';
+const t=(x,y,a,f,z)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="'+z+'" font-weight="700" fill="'+f+'">'+a+'</text>';
+/* göz: yalnız iki nokta, ifadesiz */
+const g=(x,y,a,r)=>c(x-a,y,r||3.6,K)+c(x+a,y,r||3.6,K);
+const yay=(x1,y1,x2,y2,n,h,s)=>{let d='M'+x1+' '+y1;for(let i=0;i<n;i++){const f=(i+.5)/n,e=(i+1)/n,a=Math.atan2(y2-y1,x2-x1)+Math.PI/2,k=(i%2?-1:1)*h;d+='Q'+(x1+(x2-x1)*f+Math.cos(a)*k)+' '+(y1+(y2-y1)*f+Math.sin(a)*k)+' '+(x1+(x2-x1)*e)+' '+(y1+(y2-y1)*e)}return l(d,s,3)};
+/* p proton + n nötronu iç içe halkalara dizer */
+const cek=(x,y,p,n,r)=>{let N=p+n,A=[],k=0;while(A.length<N){const m=k?Math.min(N-A.length,k*6):1,rr=k*r*1.62;for(let i=0;i<m;i++){const a=i/m*6.283+k*.5;A.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}k++}let o=0;return A.map((q,i)=>{const pr=Math.floor((i+1)*p/N)>Math.floor(i*p/N);return c(q[0],q[1],r,pr?Z:G,K,1)}).reverse().join('')};
+const atom=(p,n,r,hal)=>{let s='';hal.forEach((e,i)=>{const R=hal.length===1?48:30+i*(38/(hal.length-1||1))*.98;s+=c(80,75,R,'none','#3a4163',1.6);for(let j=0;j<e;j++){const a=j/e*6.283+i*.7-.7;s+=c(80+Math.cos(a)*R,75+Math.sin(a)*R,hal.length>2?3.2:5,E)}});return s+cek(80,75,p,n,r)};
+const CZ={
+ kuark:()=>c(56,62,27,Z)+c(108,62,27,Z)+c(82,104,27,H)+t(56,56,'u',K,20)+t(108,56,'u',K,20)+t(82,98,'d',K,20)+g(56,68,7,3)+g(108,68,7,3)+g(82,110,7,3),
+ gluon:()=>c(32,75,20,Z)+c(128,75,20,H)+l('M52 75c4-16 12-16 12 0s-8 12-4 0 14-16 14 0-8 12-4 0 14-16 14 0-8 12-4 0 14-16 14 0-8 12-4 0 10-14 14 0','#8fe0b4',4)+g(32,75,6,3)+g(128,75,6,3),
+ elektron:()=>c(80,75,34,E)+g(80,68,11,4.4)+l('M68 88H92',K,6)+yay(12,75,38,75,3,8,E)+yay(122,75,148,75,3,8,E),
+ pozitron:()=>c(80,75,34,'none',E,4)+c(69,66,4.4,E)+c(91,66,4.4,E)+l('M80 78V98M70 88H90',E,5),
+ foton:()=>yay(6,75,58,75,5,16,HE)+yay(104,75,142,75,4,16,HE)+c(81,75,23,HE)+g(81,73,8)+l('M138 66L150 75L138 84',HE,3),
+ notrino:()=>c(80,75,30,'none','#aab0c6',2.5).replace('/>',' stroke-dasharray="5 6"/>')+c(71,72,4,'#aab0c6')+c(89,72,4,'#aab0c6')+l('M8 75H40M120 75H146M139 68l8 7l-8 7','#59607e',2.5),
+ higgs:()=>[34,58,82,106,130].map(y=>l('M4 '+(y-6)+'q19 -12 38 0t38 0t38 0t38 0','#4b4378',2)).join('')+c(80,75,30,M)+t(80,95,'H',K,20)+g(80,68,10),
+ proton:()=>c(80,75,50,'rgba(255,122,92,.18)',Z,3)+l('M60 66L100 66L80 100Z','#8fe0b4',3)+c(60,64,17,Z)+c(100,64,17,Z)+c(80,100,17,H)+t(60,70,'u',K,17)+t(100,70,'u',K,17)+t(80,106,'d',K,17)+t(124,38,'+',Z,30),
+ notron:()=>c(80,75,50,'rgba(141,148,173,.18)',G,3)+l('M60 66L100 66L80 100Z','#8fe0b4',3)+c(60,64,17,H)+c(100,64,17,H)+c(80,100,17,Z)+t(60,70,'d',K,17)+t(100,70,'d',K,17)+t(80,106,'u',K,17),
+ hidrojen:()=>atom(1,0,17,[1])+t(80,82,'+',K,20),doteryum:()=>c(80,75,48,'none','#3a4163',1.6)+c(80+34,75-34,5,E)+c(66,75,16,Z)+c(94,75,16,G)+t(66,82,'+',K,20),
+ helyum:()=>c(80,75,50,'none','#3a4163',1.6)+c(30,75,5,E)+c(130,75,5,E)+c(69,64,14,Z)+c(91,64,14,G)+c(69,86,14,G)+c(91,86,14,Z)+t(69,70,'+',K,17)+t(91,92,'+',K,17),
+ karbon:()=>atom(6,6,6,[2,4]),silisyum:()=>atom(14,14,4,[2,8,4]).replace(/<circle cx="80" cy="75" r="30"[^>]*>/,m=>m),demir:()=>atom(26,30,3,[2,8,14,2]),
+ cekim:()=>[0,1,2,3,4].map(i=>'<ellipse cx="80" cy="'+(62+i*15)+'" rx="'+(70-i*15)+'" ry="'+(17-i*3.4)+'" fill="none" stroke="'+M+'" stroke-width="1.8" opacity="'+(.45+i*.12)+'"/>').join('')+c(80,112,17,M)+g(80,111,6,3)+c(26,50,6,E),
+ guclu:()=>cek(80,75,2,2,20)+l('M22 75H40M34 68l7 7l-7 7M138 75H120M126 68l-7 7l7 7M80 18V34M73 28l7 7l7-7M80 132V116M73 122l7-7l7 7',M,3.5),
+ em:()=>'<path d="M48 28V78a32 32 0 0 0 64 0V28H92V78a12 12 0 0 1-24 0V28Z" fill="'+M+'"/><path d="M48 28H68V44H48ZM92 28H112V44H92Z" fill="'+Y+'"/>'+t(58,42,'N',K,14)+t(102,42,'S',K,14)+g(80,100,8)+l('M20 34q-10 40 6 74M140 34q10 40 -6 74','#6d5f9c',2.5),
+ zayif:()=>c(38,75,25,G)+c(122,75,25,Z)+g(38,73,8,3.2)+g(122,73,8,3.2)+l('M68 75H92M86 67l8 8l-8 8',M,4)+t(38,122,'nötron',Y,13)+t(122,122,'proton',Y,13)+c(80,40,6,E)+l('M80 62V52',M,2),
+ karanlik:()=>[[40,40],[120,44],[30,104],[128,108],[80,75],[80,20],[82,132]].map((p,i,A)=>A.slice(i+1).filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<66).map(q=>l('M'+p+'L'+q,'#343a58',7)).join('')).join('')+[[40,40],[120,44],[30,104],[128,108],[80,20],[82,132]].map(p=>c(p[0],p[1],9,'#343a58')).join('')+c(80,75,25,'#1b2038','#5a6286',2)+c(71,73,3.6,'#aab0c6')+c(89,73,3.6,'#aab0c6')};
+const sv=k=>'<svg viewBox="0 0 160 150" aria-hidden="true">'+CZ[k.id]()+'</svg>';
+const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
+const oz=k=>k.t==='k'?[k.yuk,k.kut,k.omr].map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x.slice(i+2)]}):[['yük',k.yuk],['kütle',k.kut],['ömür',k.omr]];
+const dl=A=>'<dl>'+A.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>';
+let sz='';const say=x=>KR.filter(k=>k.t===x).length;
+function ciz(){$('sz').innerHTML=[['','Hepsi ('+KR.length+')']].concat(Object.keys(TU).map(x=>[x,TU[x]+' ('+say(x)+')'])).map(a=>'<button type="button" data-f="'+a[0]+'" class="'+(a[0]===sz?'on':'')+'" aria-pressed="'+(a[0]===sz)+'">'+a[1]+'</button>').join('');
+ $('iz').innerHTML=KR.filter(k=>!sz||k.t===sz).map(k=>'<button type="button" class="kr t-'+k.t+'" data-k="'+k.id+'">'+sv(k)+'<span class="al"><b>'+k.ad+'</b><i>'+k.lak+'</i>'+dl(oz(k)).replace(/dl>/g,'dl>')+'<dl class="pr" style="margin-top:5px"><dt>'+(k.t==='k'?'nerede':'neyden')+'</dt><dd>'+k.kur+'</dd><dt>gücü</dt><dd>'+k.guc+'</dd></dl></span></button>').join('')}
+$('sz').onclick=e=>{const b=e.target.closest('[data-f]');if(b){sz=b.dataset.f;ciz()}};
+const dg=$('dg');
+function ac(id,yaz){const i=KR.findIndex(k=>k.id===id),k=KR[i];if(!k)return;const o=KR[(i+KR.length-1)%KR.length],s=KR[(i+1)%KR.length];dg.className='t-'+k.t;dg.setAttribute('aria-label',k.ad);
+ dg.innerHTML='<div class="ay">'+sv(k)+'<div><h2>'+k.ad+'</h2><p class="lk">'+k.lak+'</p>'+dl(oz(k).concat([['doğumu',k.dog],['keşfi',k.kes],[k.t==='k'?'nerede':'neyden oluşur',k.kur]]))+'</div>'
+ +'<div class="tam"><div class="iki"><div><b>Süper gücü</b>'+k.guc+'</div><div><b>Zayıf yanı</b>'+k.zay+'</div></div>'
+ +'<h3>Hikâyesi</h3>'+k.hik.map(x=>'<p>'+x+'</p>').join('')
+ +(k.t==='k'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>')
+ +'<h3>'+(k.t==='k'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
+ +'<div class="alt"><button type="button" data-k="'+o.id+'">← '+o.ad+'</button><button type="button" data-k="'+s.id+'">'+s.ad+' →</button><a href="../hikaye/#b'+k.dur+'">Hikâyedeki yeri</a><button type="button" class="kap">Kapat</button></div></div></div>';
+ if(!dg.open)dg.showModal();dg.scrollTop=0;if(yaz!==0)history.replaceState(null,'','#'+id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)ac(b.dataset.k);else if(e.target.closest('.kap')||e.target===dg)dg.close()});
+dg.addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+/* Ben kimim? */
+let S={d:0,n:0},son='';const kar=A=>{A=A.slice();for(let i=A.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[A[i],A[j]]=[A[j],A[i]]}return A};
+function soru(){let k;do k=KR[Math.random()*KR.length|0];while(k.id===son);son=k.id;const yk=kar(KR.filter(x=>x!==k&&x.t===k.t)).concat(kar(KR.filter(x=>x!==k&&x.t!==k.t))).slice(0,3);
+ $('oy').innerHTML='<h2>Ben kimim?</h2><ol>'+k.ip.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="ss">'+kar(yk.concat(k)).map(x=>'<button type="button" class="sec" data-c="'+x.id+'">'+x.ad+'</button>').join('')+'</div><p class="sn">'+(S.n?S.d+' / '+S.n+' doğru':'')+'</p>';
+ $('oy').querySelectorAll('.sec').forEach(b=>b.onclick=()=>{const ok=b.dataset.c===k.id;S.n++;ok&&S.d++;$('oy').querySelectorAll('.sec').forEach(x=>{x.disabled=true;if(x.dataset.c===k.id)x.classList.add('dg')});if(!ok)b.classList.add('yl');
+  $('oy').querySelector('.sn').innerHTML=(ok?'Doğru! ':'Cevap: '+k.ad+'. ')+S.d+' / '+S.n+' doğru <span style="display:inline-flex;gap:10px;margin-left:12px;flex-wrap:wrap"><button type="button" class="sec" data-k="'+k.id+'">Kartını aç</button><button type="button" class="yn">Sonraki</button></span>';$('oy').querySelector('.yn').onclick=soru})}
+ciz();soru();const h=location.hash.slice(1);if(h)ac(h,0);
+})();
