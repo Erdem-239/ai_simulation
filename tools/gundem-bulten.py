@@ -145,6 +145,9 @@ def apify_items():
             if zaman: t['createdAt'] = zaman
         text = t.get('text') or t.get('fullText') or ''
         onc = {'pop': 'öncelikli', 'oncelik': 1} if secili else {}
+        if len(re.sub(r'https?://\S+', '', text).strip()) < 60:  # yalnız bağlantı paylaşılmış: konu kartta yazar
+            km = kart_metni(t)
+            if km: text = (text + ' [Paylaştığı yazı: %s]' % km).strip()
         al = next((t[k] for k in ('quote', 'quotedTweet', 'quoted_tweet') if isinstance(t.get(k), dict)), None)
         if al and (al.get('text') or al.get('fullText')):  # alıntılanan tweet olmadan "efsane yazı" gibi yorumlar anlaşılmıyor
             text += ' [Alıntıladığı @%s: %s]' % ((al.get('author') or {}).get('userName', ''), al.get('text') or al.get('fullText'))
@@ -291,6 +294,49 @@ def ozet_yaz(kayit, metin):
             if o: kayit[u]['ozet'] = o[:160]; yazildi += 1
     print('x-ham özet:', yazildi, '/', len(bekl), file=sys.stderr)
 
+def kart_metni(t):
+    """Tweet'e iliştirilmiş kartın/uzun yazının başlığı ve açıklaması (tweet metni yalnız bağlantı olduğunda konu buradan anlaşılır)."""
+    out = []
+    def gez(x, ad=''):
+        if isinstance(x, dict):
+            if isinstance(x.get('key'), str) and isinstance(x.get('value'), dict): gez(x['value'].get('string_value') or '', x['key']); return
+            for k, v in x.items(): gez(v, k)
+        elif isinstance(x, list):
+            for v in x: gez(v, ad)
+        elif isinstance(x, str) and re.search(r'title|description|preview_?text', ad, re.I) and len(x) > 12 and not x.startswith('http') and x not in out: out.append(x)
+    gez(t.get('card')); gez(t.get('article'))
+    return ' '.join(out)[:700]
+
+def kacirma_yaz():
+    """Son iki günün en çok konuşulan en fazla 3 konusunu kacirma.json'a yazar. Hesap sayısını model değil kod sayar."""
+    yol = os.path.join(os.path.dirname(OUT), 'kacirma.json')
+    now = datetime.datetime.now(datetime.timezone.utc)
+    sinir = (now - datetime.timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    A = [{'url': o['url'], 'k': o['author'], 'm': o.get('uzun') or o['ozet'], 'sec': o.get('sec')} for o in json.load(open(HAM, encoding='utf-8')) if o['created'] >= sinir and o.get('ozet')] if os.path.exists(HAM) else []
+    A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('note') or ''), 'sec': n.get('sec')} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
+    g = set(); A = sorted((a for a in A if a['url'] not in g and not g.add(a['url'])), key=lambda a: 0 if a['sec'] else 1)[:170]
+    if len(A) < 5: return
+    kodlar = {kod(i): a for i, a in enumerate(A)}
+    lst = '\n'.join('[%s]%s (%s) %s' % (kod(i), ' ★' if a['sec'] else '', a['k'], a['m'][:300 if a['sec'] else 170].replace('\n', ' ')) for i, a in enumerate(A))
+    d = llm('Aşağıda son iki günün yapay zekâ paylaşımları var. Bir okurun KAÇIRMAMASI gereken en fazla 5 KONUYU önem sırasıyla seç. '
+            'Ölçü: aynı konuyu birden çok hesabın konuşması, ★ işaretli olması (okurun ilgilendiği), geleceği ya da çok insanı etkilemesi. '
+            'Şaka, reklam, ders listesi, kişisel duyuru ve küçük araç tanıtımı seçme. Her konu için O KONUDAKİ BÜTÜN kodları kodlar alanına yaz, konuyla ilgisiz kod yazma. '
+            'baslik: en fazla 80 karakter, sade Türkçe, ne olduğunu söylesin. neden: 2 cümle, en fazla 260 karakter; ne oldu ve neden önemli. '
+            'İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
+            'Yanıt yalnız JSON nesnesi: {"konular":[{"baslik":"...","neden":"...","kodlar":["..."]}]}\n\n' + lst)
+    aday = []
+    for x in d if isinstance(d, list) else []:
+        try: ks = [kodlar[k] for k in dict.fromkeys(str(k).strip(' []').lower() for k in x['kodlar']) if k in kodlar]; b, n = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
+        except Exception: continue
+        if ks and b and n:
+            hs = len({a['k'].lower() for a in ks}); sc = any(a['sec'] for a in ks)
+            aday.append({'baslik': b, 'neden': n, 'hesap': hs, **({'sec': 1} if sc else {}), 'kaynak': [{'url': a['url'], 'ad': a['k']} for a in ks[:4]]})
+    aday = sorted(aday, key=lambda a: -(min(a['hesap'], 4) + 2 * a.get('sec', 0)))[:3]
+    if not aday: return
+    gun = now.astimezone(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
+    json.dump({'gun': gun, 'konular': aday}, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('kaçırma: %d konu' % len(aday), file=sys.stderr)
+
 def baglanti_metni(t):
     """Tweet bir yazıya bağlantı veriyorsa o sayfanın metninden kısa bir parça döndürür (X içindeki yazılar okunamaz)."""
     for u in re.findall(r'https?://[^\s\]]+', t)[:3]:
@@ -342,6 +388,7 @@ def ham_yaz(items):
             if eski.get(k): kayit[u][k] = eski[k]
         if it.get('oncelik'): kayit[u]['sec'] = 1
         metin[u] = it.get('text', '')
+        if '[Paylaştığı yazı:' in metin[u] and re.match(r'Paylaşılan bağlantı', kayit[u].get('ozet', '')): kayit[u].pop('ozet')
     try: ozet_yaz(kayit, metin)
     except Exception as e: print('özet hata', e, file=sys.stderr)
     try: uzun_yaz(kayit, metin)
@@ -493,5 +540,7 @@ def main():
     if dry:
         print(json.dumps(new, ensure_ascii=False, indent=1)); return
     json.dump(allv, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try: kacirma_yaz()
+    except Exception as e: print('kaçırma hata', e, file=sys.stderr)
 
 main()
