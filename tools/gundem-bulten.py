@@ -307,32 +307,51 @@ def kart_metni(t):
     gez(t.get('card')); gez(t.get('article'))
     return ' '.join(out)[:700]
 
+def konu_grupla(A):
+    """Aynı konuyu anlatan paylaşımları ortak, seyrek kelimelerine göre birleştirir; en çok konuşulan grup önce."""
+    import math
+    from collections import Counter
+    dur = {'yapay', 'zekâ', 'zeka', 'model', 'modeli', 'modell', 'tweet', 'kullan', 'paylaş', 'olarak', 'yeni', 'için', 'büyük', 'küçük', 'açık', 'kaynak', 'daha', 'öneri', 'sunuyo', 'göster', 'belirt', 'yüksek', 'perfor', 'araştı', 'geliş', 'gelişt', 'veri', 'gibi', 'ajan', 'ajanla', 'iddia', 'ediyor', 'kadar', 'farklı', 'nasıl', 'üzerin', 'çalışa', 'çalışt', 'bir', 'ile'}
+    kel = [{w[:6] for w in re.findall(r"[a-zçğıöşü0-9][a-zçğıöşü0-9.-]{3,}", a['m'].replace('İ', 'i').replace('I', 'ı').lower())} - dur for a in A]
+    say = Counter(w for k in kel for w in k)
+    kel = [{w for w in k if say[w] <= max(6, len(A) // 12)} for k in kel]
+    agir = lambda w: math.log(len(A) / say[w])
+    puan = lambda a: 2 * (a['sec'] or 0) + math.log10(a['b'] + 1)
+    kalan, G = sorted(range(len(A)), key=lambda i: -puan(A[i])), []
+    while kalan:
+        c = kalan.pop(0); g = [c]
+        for i in kalan[:]:
+            o = kel[c] & kel[i]
+            if len(o) >= 2 and sum(map(agir, o)) >= .3 * min(sum(map(agir, kel[c])), sum(map(agir, kel[i]))): g.append(i); kalan.remove(i)
+        G.append([A[i] for i in g])
+    skor = lambda g: 1.3 * min(len({a['k'].lower() for a in g}), 4) + 2 * any(a['sec'] for a in g) + math.log10(max(a['b'] for a in g) + 1)
+    return sorted(G, key=lambda g: -skor(g))
+
 def kacirma_yaz():
-    """Son iki günün en çok konuşulan en fazla 3 konusunu kacirma.json'a yazar. Hesap sayısını model değil kod sayar."""
+    """Son iki günün en çok konuşulan en fazla 3 konusunu kacirma.json'a yazar. Gruplama ve hesap sayısı kodda; model yalnız eler ve anlatır."""
     yol = os.path.join(os.path.dirname(OUT), 'kacirma.json')
     now = datetime.datetime.now(datetime.timezone.utc)
     sinir = (now - datetime.timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M:%SZ')
     A = [{'url': o['url'], 'k': o['author'], 'm': o.get('uzun') or o['ozet'], 'sec': o.get('sec'), 'b': o.get('likes') or 0} for o in json.load(open(HAM, encoding='utf-8')) if o['created'] >= sinir and o.get('ozet')] if os.path.exists(HAM) else []
-    A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('note') or ''), 'sec': n.get('sec'), 'b': 1e6} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
-    g = set(); A = sorted((a for a in A if a['url'] not in g and not g.add(a['url'])), key=lambda a: (0 if a['sec'] else 1, -a['b']))[:75]  # ücretsiz modelin dakikalık sınırı 8.000 token: uzun liste reddediliyor
+    A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('ozet') or n.get('note') or ''), 'sec': n.get('sec'), 'b': 100} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
     if len(A) < 5: return
-    kodlar = {kod(i): a for i, a in enumerate(A)}
-    lst = '\n'.join('[%s]%s (%s) %s' % (kod(i), ' ★' if a['sec'] else '', a['k'], a['m'][:210 if a['sec'] else 115].replace('\n', ' ')) for i, a in enumerate(A))
-    d = llm('Aşağıda son iki günün yapay zekâ paylaşımları var. Bir okurun KAÇIRMAMASI gereken en fazla 5 KONUYU önem sırasıyla seç. '
-            'Ölçü: aynı konuyu birden çok hesabın konuşması, ★ işaretli olması (okurun ilgilendiği), geleceği ya da çok insanı etkilemesi. '
-            'Şaka, reklam, ders listesi, kişisel duyuru ve küçük araç tanıtımı seçme. Her konu için O KONUDAKİ BÜTÜN kodları kodlar alanına yaz, konuyla ilgisiz kod yazma. '
-            'baslik: en fazla 80 karakter, sade Türkçe, ne olduğunu söylesin. neden: 2 cümle, en fazla 260 karakter; ne oldu ve neden önemli. '
-            'İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
-            'Yanıt yalnız JSON nesnesi: {"konular":[{"baslik":"...","neden":"...","kodlar":["..."]}]}\n\n' + lst)
-    aday = []
-    if isinstance(d, list) and d and not isinstance(d[0], dict): print('kaçırma: beklenmeyen yanıt', str(d)[:200], file=sys.stderr)
+    G = konu_grupla(A)[:16]
+    urls = lambda g: list({a['url']: a for a in g}.values())
+    lst = '\n\n'.join('KONU %d:\n' % (i + 1) + '\n'.join('- %s: %s' % (a['k'], a['m'][:330].replace('\n', ' ')) for a in sorted(urls(g), key=lambda a: -len(a['m']))[:3]) for i, g in enumerate(G))
+    d = llm('Aşağıda son iki günün en çok konuşulan yapay zekâ konuları var, önem sırasına yakın dizildi. Yapay zekâyı merak eden ama uzman olmayan bir okurun KAÇIRMAMASI gereken 3 konuyu seç. '
+            'Öne al: geleceği, işleri, güvenliği ya da çok insanı etkileyen haberler, büyük şirket duyuruları, tartışma yaratan iddialar. Alma: ders listesi, şaka, küçük araç, dar teknik ayrıntı. '
+            'baslik: en fazla 80 karakter, sade Türkçe, KİM ne yaptı ya da ne dedi açıkça yazsın. '
+            'neden: 2 kısa cümle, en fazla 260 karakter: ne oldu, neden önemli. İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
+            'Yanıt yalnız JSON nesnesi: {"konular":[{"no":1,"baslik":"...","neden":"..."}]}\n\n' + lst)
+    aday, g_ = [], set()
     for x in d if isinstance(d, list) else []:
-        try: ks = [kodlar[k] for k in dict.fromkeys(re.findall(r'[a-z0-9]+', str(x['kodlar']).lower())) if k in kodlar]; b, n = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
+        try: n = int(re.search(r'\d+', str(x['no'])).group()); g = G[n - 1]; b, w = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
         except Exception: continue
-        if ks and b and n:
-            hs = len({a['k'].lower() for a in ks}); sc = any(a['sec'] for a in ks)
-            aday.append({'baslik': b, 'neden': n, 'hesap': hs, **({'sec': 1} if sc else {}), 'kaynak': [{'url': a['url'], 'ad': a['k']} for a in ks[:4]]})
-    aday = sorted(aday, key=lambda a: -(min(a['hesap'], 4) + 2 * a.get('sec', 0)))[:3]
+        if n < 1 or n in g_ or not (b and w): continue
+        g_.add(n); u = urls(g); ad = {}
+        for a in sorted(u, key=lambda a: (-(a['sec'] or 0), -a['b'])): ad.setdefault(a['k'].lower(), {'url': a['url'], 'ad': a['k']})
+        aday.append({'baslik': b, 'neden': w, 'hesap': len(ad), **({'sec': 1} if any(a['sec'] for a in g) else {}), 'kaynak': list(ad.values())[:4]})
+    aday = aday[:3]
     if not aday: print('kaçırma: konu çıkmadı, yanıt:', str(d)[:300], file=sys.stderr); return False
     gun = now.astimezone(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     json.dump({'gun': gun, 'konular': aday}, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
