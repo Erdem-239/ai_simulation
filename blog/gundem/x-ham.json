@@ -496,7 +496,8 @@
   "likes": 47,
   "ozet": "KV önbellek optimizasyonu, MHA, GQA, MLA, çapraz katman paylaşımı, kuantizasyon ve daha fazlasını kapsayan bir makale.",
   "uzun": "Tweet, KV önbellek optimizasyonu hakkında kapsamlı bir makale sunduğunu belirtiyor. Makalede çoklu başlık dikkat, GQA, MLA, katmanlar arası paylaşım, kuantizasyon, seyrek dikkat ve sistem seviyesindeki iyileştirmeler ele alınıyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
@@ -505,7 +506,8 @@
   "likes": 1490,
   "ozet": "MIT, farklı AI modellerinin aynı içsel temsile yöneldiğini buldu ve bunu \"Platonik Temsil Hipotezi\" olarak adlandırdı.",
   "uzun": "MIT'nin çalışması, farklı veri ve mimarilerle eğitilmiş AI modellerinin ölçeklendikçe aynı içsel temsile yöneldiğini ve bu durumun \"Platonik Temsil Hipotezi\" olarak adlandırıldığını iddia ediyor. Görsel ve dil modelleri, daha büyük ve çeşitli veriyle tek bir istatistiksel gerçekliği yakalıyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/AIEngineering_/status/2138177972473573849",
@@ -542,7 +544,8 @@
   "likes": 38,
   "ozet": "2027'ye kadar insanüstü zekâya sahip bir uzaylı varlığın doğuşunu öngören 15 tahmin paylaşıldı.",
   "uzun": "Süleyman, 2027’ye kadar insan zekasından çok daha yetenekli bir uzaylı zekanın doğuşuna tanıklık edeceğimizi iddia ediyor. Tahminlerinde işlem gücünün 100 kat artması, görevlerin otomatikleşmesi ve kendi kendine şirket yönetebilen ajanların ortaya çıkması gibi senaryolar var; bunların bazıları mevcut AI gelişim trendleriyle uyumlu, bazıları ise spekülatif.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/TeksEdge/status/2138153108593136077",
@@ -782,7 +785,8 @@
   "likes": 200,
   "ozet": "AI matematiğini anlamak için lineer cebirin temelleri ve örnek problemler anlatılıyor.",
   "uzun": "Bu tweet, yapay zekanın matematiksel temellerini lineer cebir üzerinden açıklıyor. Özellik vektörleri, nokta çarpımı, matris çarpımı gibi kavramların Transformer’da dikkat, boyut indirgeme ve görüntü yeniden yapılandırma gibi görevlerde nasıl kullanıldığını örnekliyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/TeksEdge/status/2137971929764254045",
@@ -798,7 +802,8 @@
   "likes": 252,
   "ozet": "RoPE ile sorgu ve anahtarları döndürerek döngülü Transformer’da derinlik hissi kazandırma denemesi yapıldı.",
   "uzun": "Kullanıcı, RoPE mekanizmasının döndürme özelliğini kullanarak döngüsel bir Transformer'a derinlik hissi kazandırmayı öneriyor. Gizli durum her yinelemede döndürülerek modelin aşırı durum takibi görevinde başarısı test ediliyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/gryhkn/status/2137969991563817147",
@@ -814,7 +819,8 @@
   "likes": 444,
   "ozet": "Tokenlaştırmadan RAG, ajanlar ve canlıya almaya kadar dil modeli konularını öğrenme sırasıyla diziyor.",
   "uzun": "Bu tweet, modern dil modelleme sürecindeki adımları sıralıyor: tokenleştirmeden gömme, transformer mimarisi, ön‑eğitim, talimat ayarı, ince ayar, LoRA, QLoRA, kuantizasyon, çıkarım optimizasyonu, vLLM, RAG, fonksiyon çağrısı, çok‑modal ajan iş akışları, değerlendirme, güvenlik önlemleri ve üretime geçiş.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/Avenoxai/status/2137968640087544098",
@@ -830,7 +836,8 @@
   "likes": 1653,
   "ozet": "Sosyal medya algoritmalarının neyin yayılacağına nasıl karar verdiğini anlatan bir yazıyı öneriyor.",
   "uzun": "Kullanıcı, sosyal medya platformlarının algoritmalarının neyin viral olacağını nasıl belirlediğini gösteren bir gönderiyi yapay zekaya verip analiz etmenizi öneriyor; böylece algoritma davranışlarını daha iyi anlayabilirsiniz.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/OzancanOzdemir/status/2137967661313057029",
@@ -867,7 +874,8 @@
   "likes": 70,
   "ozet": "Büyük dil modellerini 15 sayfada anlatan bir özet paylaşıyor.",
   "uzun": "İlgili link, büyük dil modellerinin (LLM) temel kavramlarını sadece 15 sayfada özetliyor; model mimarisi, eğitim ve uygulama konularına kısa bir bakış sunuyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/freeCodeCamp/status/2137960609412993311",
@@ -1030,7 +1038,8 @@
   "likes": 168,
   "ozet": "45 bin yıl önce neandertal ve Homo sapiens'i aynı teste sokup tür devamlılığını tahmin etme fikri tartışılıyor.",
   "uzun": "Tweet, neandertaller ve Homo sapiens’in sosyal ağ kurma yeteneği üzerine bir düşünce deneyini AI ile ilişkilendiriyor. DeepMind araştırmacılarının, AI’nın bireysel verimliliği artırmadan koordinasyon yeteneğiyle insan iş gücünü nasıl azaltabileceğini simüle ettiklerini belirtiyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/Avenoxai/status/2137905297297694730",
@@ -1088,7 +1097,8 @@
   "likes": 105,
   "ozet": "FlashAttention, algoritmanın matematiğini anlayınca 8k tokenlik bir başlıkta bellek kullanımını büyük ölçüde azaltıyor.",
   "uzun": "FlashAttention, dikkat skorlarını tam olarak saklamadan bloklar halinde işleyerek bellek tüketimini azaltan bir yöntem. Matematiksel olarak maksimum ve üstel toplamları güncelleyerek aynı sonuç elde edilir; mühendislikte ise blok boyutu ve veri aktarımı gibi optimizasyonlar kritik.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/DeepTechTR/status/2137867433796948063",
@@ -1104,7 +1114,8 @@
   "likes": 23,
   "ozet": "NVIDIA'nın, aynı katmanları döngüyle tekrar çalıştıran 4B'lik yeni modelini tanıtıyor.",
   "uzun": "NVIDIA, aynı katmanları döngüyle tekrar çalıştırarak parametre eklemeden performans artıran bir model (Loop Transformer) yayınladı. 4 döngüyle Qwen3.6’ı geçtiği ve daha büyük modellerle rekabet edebildiği belirtiliyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/chessMan786/status/2137852850151854106",
@@ -1162,7 +1173,8 @@
   "likes": 89,
   "ozet": "Altı farklı konum kodlaması yöntemini görsel olarak açıklayan bir gönderi.",
   "uzun": "Paylaşılan görsel, konum kodlaması (positional encoding) yöntemlerini altı farklı teknikle açıklıyor ve her birinin nasıl çalıştığını görsel olarak gösteriyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/DeepTechTR/status/2137813764632129837",
@@ -1325,7 +1337,8 @@
   "likes": 425,
   "ozet": "Farklı yapay zekâ modellerinin iç dünyasının birbirine benzemeye başladığını savunan bir yazıyı öneriyor.",
   "uzun": "MIT'nin araştırması, farklı veri setleriyle eğitilmiş görsel ve dil modellerinin iç temsillerinin büyük ve ölçekli hale geldikçe aynı gerçeklik haritasına yaklaştığını gösteriyor. Bu \"Platonik Temsil Hipotezi\" olarak adlandırılıyor ve modellerin gölgeler yerine temel istatistiksel gerçekliği yakaladığını öne sürüyor.",
-  "sec": 1
+  "sec": 1,
+  "mail": 1
  },
  {
   "url": "https://x.com/0xKapri/status/2137719535268692082",
@@ -1565,7 +1578,8 @@
   "likes": 4367,
   "ozet": "Hikâyesini ve müziğini kendi yaptığı \"Starlight: Simurg\" adlı animenin ilk fragmanını paylaşıyor.",
   "sec": 1,
-  "uzun": "Kullanıcı, kendi yazdığı ve müziğini de kendisinin yaptığı \"STARLIGHT: SIMURG\" adlı anime projesinin ilk fragmanını tamamladığını duyuruyor. Türk tarih motifleri içeriyor ve 18:30'da Kick platformunda yayınlanacak. Yayına kadar AI ile içerik üreten 10 kişiye 300 dolar kredi verilecek."
+  "uzun": "Kullanıcı, kendi yazdığı ve müziğini de kendisinin yaptığı \"STARLIGHT: SIMURG\" adlı anime projesinin ilk fragmanını tamamladığını duyuruyor. Türk tarih motifleri içeriyor ve 18:30'da Kick platformunda yayınlanacak. Yayına kadar AI ile içerik üreten 10 kişiye 300 dolar kredi verilecek.",
+  "mail": 1
  },
  {
   "url": "https://x.com/_shadowintel_/status/2137574427155968192",
@@ -1616,7 +1630,8 @@
   "likes": 1203,
   "ozet": "LLM'lerde GQA hâlâ popüler, büyük modellerde MLA artıyor, küçük modellerde hibrit yaklaşımlar tercih ediliyor.",
   "sec": 1,
-  "uzun": "Kullanıcı, açık‑ağırlıklı LLM'lerde hâlâ en çok tercih edilen dikkat mekanizmasının GQA olduğunu, büyük modellerde ise MLA'nın popülerleştiğini ve küçük modellerde hibrit yaklaşımların artan bir ilgi gördüğünü belirtiyor. Ayrıca 2026'da 102 açık‑ağırlıklı LLM yayınlandığını vurguluyor."
+  "uzun": "Kullanıcı, açık‑ağırlıklı LLM'lerde hâlâ en çok tercih edilen dikkat mekanizmasının GQA olduğunu, büyük modellerde ise MLA'nın popülerleştiğini ve küçük modellerde hibrit yaklaşımların artan bir ilgi gördüğünü belirtiyor. Ayrıca 2026'da 102 açık‑ağırlıklı LLM yayınlandığını vurguluyor.",
+  "mail": 1
  },
  {
   "url": "https://x.com/Avenoxai/status/2137561934060757498",
@@ -1681,7 +1696,8 @@
   "likes": 89,
   "sec": 1,
   "ozet": "Dikkat mekanizmalarıyla ilgili bir referans ve araştırma kaynağı paylaşılıyor.",
-  "uzun": "Bu tweet, araştırma amaçlı bir kaynak olarak dikkat mekanizmalarına (Attention Mechanisms) yönlendirme yapıyor ve bir bağlantı paylaşıyor. İçerik, konunun teknik detaylarını incelemek isteyenler için referans niteliğinde."
+  "uzun": "Bu tweet, araştırma amaçlı bir kaynak olarak dikkat mekanizmalarına (Attention Mechanisms) yönlendirme yapıyor ve bir bağlantı paylaşıyor. İçerik, konunun teknik detaylarını incelemek isteyenler için referans niteliğinde.",
+  "mail": 1
  },
  {
   "url": "https://x.com/AlicanKiraz0/status/2137541053389713847",
@@ -1704,7 +1720,8 @@
   "likes": 93,
   "sec": 1,
   "ozet": "Modeli import edip fit yazmak yerine sürecin mantığını ve çıktının neden böyle üretildiğini anlamanın önemi vurgulanıyor.",
-  "uzun": "Kullanıcı, eski zamanlarda model import edip fit yazmanın bir şaka konusu olduğunu, şimdi ise AI'ye sorular sorup sonuç almanın yaygınlaştığını belirtiyor. Kod ve denklemleri bilmekten ziyade sürecin mantığını, çıktının değerlendirilmesini ve sınırlı kaynaklarla proje geliştirmeyi vurguluyor; AI çıktısını eleştirel incelemenin önemine dikkat çekiyor."
+  "uzun": "Kullanıcı, eski zamanlarda model import edip fit yazmanın bir şaka konusu olduğunu, şimdi ise AI'ye sorular sorup sonuç almanın yaygınlaştığını belirtiyor. Kod ve denklemleri bilmekten ziyade sürecin mantığını, çıktının değerlendirilmesini ve sınırlı kaynaklarla proje geliştirmeyi vurguluyor; AI çıktısını eleştirel incelemenin önemine dikkat çekiyor.",
+  "mail": 1
  },
  {
   "url": "https://x.com/DeepTechTR/status/2137538982846091510",
@@ -1769,7 +1786,8 @@
   "likes": 1031,
   "ozet": "Akademide 'büyük AI denetimi' süreci, Blacklight ve Metascience Observatory'in araştırmalarını kapsıyor.",
   "sec": 1,
-  "uzun": "Akademik dünyada, Blacklight ve Metascience Observatory gibi kuruluşların AI destekli araçlarla 9 milyon makaleyi tarayıp 740 çalışmada rastgele sayı üretildiğini tespit etmesi \"büyük AI denetimi\" sürecini başlattı. Bu bulgular, bilimsel verilerin AI ile yeniden denetlenmesinin maliyet ve ölçek sorunlarını gündeme getirdi."
+  "uzun": "Akademik dünyada, Blacklight ve Metascience Observatory gibi kuruluşların AI destekli araçlarla 9 milyon makaleyi tarayıp 740 çalışmada rastgele sayı üretildiğini tespit etmesi \"büyük AI denetimi\" sürecini başlattı. Bu bulgular, bilimsel verilerin AI ile yeniden denetlenmesinin maliyet ve ölçek sorunlarını gündeme getirdi.",
+  "mail": 1
  },
  {
   "url": "https://x.com/gryhkn/status/2137512244103786857",

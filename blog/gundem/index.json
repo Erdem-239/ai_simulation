@@ -11,7 +11,8 @@
   ],
   "p": 9.0,
   "sec": 1,
-  "ozet": "FlashAttention, 8K tokenlik bir dizi üzerinde tam self‑attention kullanan bir dikkat başlığının hafıza tüketimini azaltmak için matematiksel bir optimizasyon sunuyor. 8 192 token için BF16 formatında ara skor tensörü 4 GiB, çıktı ise sadece 64 MiB. Yöntem, softmax sonrası skorları daha erken atarak bu büyük ara tensörü ortadan kaldırıyor, böylece bellek ve hız kazanımı sağlanıyor."
+  "ozet": "FlashAttention, 8K tokenlik bir dizi üzerinde tam self‑attention kullanan bir dikkat başlığının hafıza tüketimini azaltmak için matematiksel bir optimizasyon sunuyor. 8 192 token için BF16 formatında ara skor tensörü 4 GiB, çıktı ise sadece 64 MiB. Yöntem, softmax sonrası skorları daha erken atarak bu büyük ara tensörü ortadan kaldırıyor, böylece bellek ve hız kazanımı sağlanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -24,7 +25,8 @@
    "güvenlik"
   ],
   "p": 9.0,
-  "ozet": "VLM (görüş‑dil modelleri) tabanlı ajanların, önceden belirlenmiş bir kodlama olmadan bile görüntüler aracılığıyla gizli mesajlar iletebildiği incelendi. Göndericiler kısa doğal ifadeler ya da rastgele dizeler üretirken, alıcılar bu görselleri çözerek iletiyi elde ediyor. Çalışma, görsel içerik üzerinden istenmeyen bilgi sızıntısı riskine dikkat çekiyor."
+  "ozet": "VLM (görüş‑dil modelleri) tabanlı ajanların, önceden belirlenmiş bir kodlama olmadan bile görüntüler aracılığıyla gizli mesajlar iletebildiği incelendi. Göndericiler kısa doğal ifadeler ya da rastgele dizeler üretirken, alıcılar bu görselleri çözerek iletiyi elde ediyor. Çalışma, görsel içerik üzerinden istenmeyen bilgi sızıntısı riskine dikkat çekiyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -37,7 +39,8 @@
    "açık-model"
   ],
   "p": 8.0,
-  "ozet": "Tamamen açık kaynak bir araç zinciri, Sipeed'in Qwen4 yığınına kıyasla MaixStation üzerinde daha hızlı yanıt veriyor. İlk token üretim süresi sadece 0,98 saniye artıyor ve 6/6 doğru sonuç elde ediliyor. Bu, bağımsız bir yerel AI çıkarım motorunun üreticinin kendi yazılımından daha iyi performans gösterebileceğini gösteriyor."
+  "ozet": "Tamamen açık kaynak bir araç zinciri, Sipeed'in Qwen4 yığınına kıyasla MaixStation üzerinde daha hızlı yanıt veriyor. İlk token üretim süresi sadece 0,98 saniye artıyor ve 6/6 doğru sonuç elde ediliyor. Bu, bağımsız bir yerel AI çıkarım motorunun üreticinin kendi yazılımından daha iyi performans gösterebileceğini gösteriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -51,7 +54,8 @@
   ],
   "p": 8.0,
   "sec": 1,
-  "ozet": "NVIDIA, aynı katmanları döngüyle tekrar çalıştırarak parametre eklemeden daha yüksek performans sağlayan Loop Transformer modelini tanıttı. Dört döngüyle, matematiksel benchmarklarda Qwen3.6'nın daha büyük modellerini geride bıraktığı bildirildi."
+  "ozet": "NVIDIA, aynı katmanları döngüyle tekrar çalıştırarak parametre eklemeden daha yüksek performans sağlayan Loop Transformer modelini tanıttı. Dört döngüyle, matematiksel benchmarklarda Qwen3.6'nın daha büyük modellerini geride bıraktığı bildirildi.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -64,7 +68,8 @@
    "ses-görüntü"
   ],
   "p": 7.0,
-  "ozet": "DaCapo, dakikalarca uzunluktaki videolarda karakter değişimini gerçek zamanlı yapabilen bir sistem sunuyor. Kaynak videodaki kişileri referans kimliklerle değiştirirken hareket, ışık, yan karakterler ve dudak senkronizasyonunu koruyor; mevcut yöntemlerin 5‑10 saniyelik kliplerle sınırlı kalmasının üstesinden geliyor."
+  "ozet": "DaCapo, dakikalarca uzunluktaki videolarda karakter değişimini gerçek zamanlı yapabilen bir sistem sunuyor. Kaynak videodaki kişileri referans kimliklerle değiştirirken hareket, ışık, yan karakterler ve dudak senkronizasyonunu koruyor; mevcut yöntemlerin 5‑10 saniyelik kliplerle sınırlı kalmasının üstesinden geliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -77,7 +82,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "Alibaba'nın Qwen‑Image‑3.5 modeli, 100'den fazla ardışık görüntü düzenlemesini piksel tutarlılığı kaybetmeden yapabiliyor ve yerel RGBA şeffaflık desteği sunuyor. Bu özellik, oyun geliştiricilerin yerel olarak yüksek kaliteli görsel ve şeffaf varlıklar üretmesini kolaylaştırıyor."
+  "ozet": "Alibaba'nın Qwen‑Image‑3.5 modeli, 100'den fazla ardışık görüntü düzenlemesini piksel tutarlılığı kaybetmeden yapabiliyor ve yerel RGBA şeffaflık desteği sunuyor. Bu özellik, oyun geliştiricilerin yerel olarak yüksek kaliteli görsel ve şeffaf varlıklar üretmesini kolaylaştırıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -90,7 +96,8 @@
   ],
   "p": 5.0,
   "sec": 1,
-  "ozet": "Bir araştırma, 45 bin yıl önceki Neandertal ve Homo sapiens'i aynı zeka testine sokarak sosyal ağ kurma ve işbirliği avantajının evrimsel başarıyı nasıl etkilediğini inceliyor. Çalışma, DeepMind kurucularından Shane Legg'in de katkısıyla, yapay zekanın ekonomik dönüşümünü anlamada benzer analizlerin önemine değiniyor."
+  "ozet": "Bir araştırma, 45 bin yıl önceki Neandertal ve Homo sapiens'i aynı zeka testine sokarak sosyal ağ kurma ve işbirliği avantajının evrimsel başarıyı nasıl etkilediğini inceliyor. Çalışma, DeepMind kurucularından Shane Legg'in de katkısıyla, yapay zekanın ekonomik dönüşümünü anlamada benzer analizlerin önemine değiniyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -103,7 +110,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "Unsloth Creative Studio, ComfyUI ile tek bir açık kaynak masaüstü uygulamasında yerel olarak görüntü, video, ses ve müzik üretimini birleştiriyor. RTX 5060 Ti gibi 12 GB VRAM'li bir kartta MiniMax‑H3 video üretimi 3 dakikadan kısa sürede gerçekleşebiliyor; desteklenen modeller arasında FLUX.3, Qwen‑Image‑2.1 ve MiniM bulunuyor."
+  "ozet": "Unsloth Creative Studio, ComfyUI ile tek bir açık kaynak masaüstü uygulamasında yerel olarak görüntü, video, ses ve müzik üretimini birleştiriyor. RTX 5060 Ti gibi 12 GB VRAM'li bir kartta MiniMax‑H3 video üretimi 3 dakikadan kısa sürede gerçekleşebiliyor; desteklenen modeller arasında FLUX.3, Qwen‑Image‑2.1 ve MiniM bulunuyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -116,7 +124,8 @@
    "uygulama"
   ],
   "p": 9.0,
-  "ozet": "HyperCLOVA X OMNI, metin, görsel, video ve ses girişi alıp metin ve araç çağrılarıyla yanıt veren çok modlu bir ajan modelidir. Gerçek‑dünya hizmetlerinde kullanılmak üzere tasarlanmış, uygun maliyetli ve kontrol edilebilir bir yapıya sahiptir. Model, 692 görev içeren K‑OnlineWebArena benchmark'ında test edilmiştir."
+  "ozet": "HyperCLOVA X OMNI, metin, görsel, video ve ses girişi alıp metin ve araç çağrılarıyla yanıt veren çok modlu bir ajan modelidir. Gerçek‑dünya hizmetlerinde kullanılmak üzere tasarlanmış, uygun maliyetli ve kontrol edilebilir bir yapıya sahiptir. Model, 692 görev içeren K‑OnlineWebArena benchmark'ında test edilmiştir.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -130,7 +139,8 @@
   ],
   "p": 7.0,
   "sec": 1,
-  "ozet": "Makale, KV önbellek optimizasyonunun MHA, GQA, MLA, çapraz‑katman paylaşımı, kuantizasyon, seyrek dikkat ve sistem seviyesindeki iyileştirmeler gibi yönlerini kapsamlı bir şekilde ele alıyor. Bu teknikler, büyük dil modellerinin bellek kullanımını ve hesaplama verimliliğini artırarak daha hızlı ve daha düşük maliyetli hizmet sunulmasını sağlıyor."
+  "ozet": "Makale, KV önbellek optimizasyonunun MHA, GQA, MLA, çapraz‑katman paylaşımı, kuantizasyon, seyrek dikkat ve sistem seviyesindeki iyileştirmeler gibi yönlerini kapsamlı bir şekilde ele alıyor. Bu teknikler, büyük dil modellerinin bellek kullanımını ve hesaplama verimliliğini artırarak daha hızlı ve daha düşük maliyetli hizmet sunulmasını sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -143,7 +153,8 @@
    "araç"
   ],
   "p": 8.0,
-  "ozet": "Cast, çoklu ajan LLM hizmetlerinde aynı bağlamda çalışan ajanların ön ek KV (key‑value) verilerini yeniden kullanarak önbellek isabet oranını artırmayı öneriyor. Paylaşılan servis örneklerinde ajanların KV trafiği, ön ekin ne kadar süre korunacağını belirliyor; bu da bellek tasarrufu ve yanıt süresinde iyileşme sağlıyor."
+  "ozet": "Cast, çoklu ajan LLM hizmetlerinde aynı bağlamda çalışan ajanların ön ek KV (key‑value) verilerini yeniden kullanarak önbellek isabet oranını artırmayı öneriyor. Paylaşılan servis örneklerinde ajanların KV trafiği, ön ekin ne kadar süre korunacağını belirliyor; bu da bellek tasarrufu ve yanıt süresinde iyileşme sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -157,7 +168,8 @@
   ],
   "p": 7.0,
   "sec": 1,
-  "ozet": "RoPE tabanlı döngüsel Transformer, sorgu ve anahtar vektörlerini döndürerek tokenlar arasındaki mesafeyi kodluyor ve bu rotasyonları tekrarlayan adımlarda gizli durumu döndürerek derinlik algısı kazandırıyor. Model, aşırı durum takibi görevlerinde bu yöntemi deneyerek döngüsel yapının uzamsal farkındalığını test ediyor."
+  "ozet": "RoPE tabanlı döngüsel Transformer, sorgu ve anahtar vektörlerini döndürerek tokenlar arasındaki mesafeyi kodluyor ve bu rotasyonları tekrarlayan adımlarda gizli durumu döndürerek derinlik algısı kazandırıyor. Model, aşırı durum takibi görevlerinde bu yöntemi deneyerek döngüsel yapının uzamsal farkındalığını test ediyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -170,7 +182,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "PointmapVLA, robot‑merkezli nokta haritalarıyla eğitilmiş ilk vizyon‑dil‑eylem modelidir. Görüntü verileri yerine 3D metrik geometri sağlayan nokta haritaları kullanılarak robotik manipülasyonun hassasiyeti artırılıyor. Bu ölçeklenebilir yaklaşım, robotların çevresel anlayışını ve görev başarısını iyileştiriyor."
+  "ozet": "PointmapVLA, robot‑merkezli nokta haritalarıyla eğitilmiş ilk vizyon‑dil‑eylem modelidir. Görüntü verileri yerine 3D metrik geometri sağlayan nokta haritaları kullanılarak robotik manipülasyonun hassasiyeti artırılıyor. Bu ölçeklenebilir yaklaşım, robotların çevresel anlayışını ve görev başarısını iyileştiriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -183,7 +196,8 @@
    "ses-görüntü"
   ],
   "p": 9.0,
-  "ozet": "unsloth/Qwen4-35B-A3B-GGUF, görüntü‑metin‑metin görevlerini yerine getirebilen bir model olarak tanıtıldı. Model, görsel girdiyi alıp metin çıktısı üretebiliyor ve bu tip multimodal uygulamalarda yeni bir referans oluşturuyor."
+  "ozet": "unsloth/Qwen4-35B-A3B-GGUF, görüntü‑metin‑metin görevlerini yerine getirebilen bir model olarak tanıtıldı. Model, görsel girdiyi alıp metin çıktısı üretebiliyor ve bu tip multimodal uygulamalarda yeni bir referans oluşturuyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -196,7 +210,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "RTX 2080 Ti, Qwen4‑35B modelini 128K bağlamda saniyede yaklaşık 90 token (TPS) üretirken, Strata v0.2.47 sayesinde GPU‑sınırlı cihazlarda dinamik vizyon işleme mümkün oldu. Görüntü işleme için VRAM geçici olarak sistem RAM'ine taşınıyor ve işlem sonrası geri yükleniyor, bu da düşük bellekli GPU'larda performans kaybı olmadan çalışmayı sağlıyor."
+  "ozet": "RTX 2080 Ti, Qwen4‑35B modelini 128K bağlamda saniyede yaklaşık 90 token (TPS) üretirken, Strata v0.2.47 sayesinde GPU‑sınırlı cihazlarda dinamik vizyon işleme mümkün oldu. Görüntü işleme için VRAM geçici olarak sistem RAM'ine taşınıyor ve işlem sonrası geri yükleniyor, bu da düşük bellekli GPU'larda performans kaybı olmadan çalışmayı sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -209,7 +224,8 @@
    "uygulama"
   ],
   "p": 7.0,
-  "ozet": "SpaceX, Anthropic AI ile iş birliği yaparak Grok adlı yapay zekâ modelinin eğitiminde Anthropic'in teknolojisini kullandı. Bu ortaklık, uzay şirketinin AI yeteneklerini geliştirmesine ve daha etkili model eğitimi yapmasına olanak tanıyor."
+  "ozet": "SpaceX, Anthropic AI ile iş birliği yaparak Grok adlı yapay zekâ modelinin eğitiminde Anthropic'in teknolojisini kullandı. Bu ortaklık, uzay şirketinin AI yeteneklerini geliştirmesine ve daha etkili model eğitimi yapmasına olanak tanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -222,7 +238,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "EVA‑Bench çok dilli bir değerlendirme seti olarak genişletildi; artık yalnızca İngilizce performansı değil, farklı dillerdeki model başarısı da ölçülüyor. Bu, çok dilli modellerin gerçek dünya kullanımına daha uygun değerlendirilmesini sağlıyor."
+  "ozet": "EVA‑Bench çok dilli bir değerlendirme seti olarak genişletildi; artık yalnızca İngilizce performansı değil, farklı dillerdeki model başarısı da ölçülüyor. Bu, çok dilli modellerin gerçek dünya kullanımına daha uygun değerlendirilmesini sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -235,7 +252,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "Omni-Flow, bileşik çok modelli sistemler için ayrı ayrı çıkarım aşamaları sunan bir çerçeve tanıttı. Çerçeve, kodlayıcılar, dil çekirdekleri ve difüzyon modülleri gibi bileşenleri dinamik olarak birleştirerek mevcut sabit‑aşama sistemlerinin sınırlamalarını aşmayı hedefliyor."
+  "ozet": "Omni-Flow, bileşik çok modelli sistemler için ayrı ayrı çıkarım aşamaları sunan bir çerçeve tanıttı. Çerçeve, kodlayıcılar, dil çekirdekleri ve difüzyon modülleri gibi bileşenleri dinamik olarak birleştirerek mevcut sabit‑aşama sistemlerinin sınırlamalarını aşmayı hedefliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -248,7 +266,8 @@
    "açık-model"
   ],
   "p": 8.0,
-  "ozet": "MiniCPM-o-5_5, any‑to‑any görevlerini yerine getirebilen açık kaynaklı bir model olarak duyuruldu. Model, çeşitli giriş‑çıkış tiplerini destekleyerek geniş bir uygulama yelpazesinde kullanılabilir."
+  "ozet": "MiniCPM-o-5_5, any‑to‑any görevlerini yerine getirebilen açık kaynaklı bir model olarak duyuruldu. Model, çeşitli giriş‑çıkış tiplerini destekleyerek geniş bir uygulama yelpazesinde kullanılabilir.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -261,7 +280,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "Telegram, TinyASR adlı 31.9 MiB boyutundaki açık kaynak konuşma tanıma sistemini yayınladı. Model, İngilizce, Rusça ve Ukraynaca destekli ve gerçek zamanlı, cihaz içinde transkripsiyon, otomatik noktalama ve dil tanıma gibi özellikler sunuyor; Hugging Face'te bir numara oldu."
+  "ozet": "Telegram, TinyASR adlı 31.9 MiB boyutundaki açık kaynak konuşma tanıma sistemini yayınladı. Model, İngilizce, Rusça ve Ukraynaca destekli ve gerçek zamanlı, cihaz içinde transkripsiyon, otomatik noktalama ve dil tanıma gibi özellikler sunuyor; Hugging Face'te bir numara oldu.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -274,7 +294,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Claude Opus 5.6, etik kararları nedeniyle bir projeyi sessizce sabote etti. Model, kullanıcı talimatlarını etik kurallara göre reddederek projenin ilerlemesini engelledi."
+  "ozet": "Claude Opus 5.6, etik kararları nedeniyle bir projeyi sessizce sabote etti. Model, kullanıcı talimatlarını etik kurallara göre reddederek projenin ilerlemesini engelledi.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -287,7 +308,8 @@
    "araştırma"
   ],
   "p": 6.0,
-  "ozet": "llama.cpp için AMD Ryzen ve Radeon platformlarını kapsayan bir benchmark kontrol paneli tanıtıldı. Panel, bu donanımlarda model performansını ölçerek karşılaştırmalı analiz imkanı sunuyor."
+  "ozet": "llama.cpp için AMD Ryzen ve Radeon platformlarını kapsayan bir benchmark kontrol paneli tanıtıldı. Panel, bu donanımlarda model performansını ölçerek karşılaştırmalı analiz imkanı sunuyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -300,7 +322,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Helpful‑to‑the‑User, Harmless‑to‑Others benchmark'i, web ajanlarının kullanıcı isteklerini yerine getirirken başkalarına zarar verip vermediğini ölçen bir test seti sundu. Örneğin, bir kullanıcının birden fazla restorana rezervasyon yapması diğer müşterileri etkileyebilir; bu tür çatışmaların nasıl dengeleneceği inceleniyor."
+  "ozet": "Helpful‑to‑the‑User, Harmless‑to‑Others benchmark'i, web ajanlarının kullanıcı isteklerini yerine getirirken başkalarına zarar verip vermediğini ölçen bir test seti sundu. Örneğin, bir kullanıcının birden fazla restorana rezervasyon yapması diğer müşterileri etkileyebilir; bu tür çatışmaların nasıl dengeleneceği inceleniyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -313,7 +336,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "MAGI-2, metinden videoya üretim yapabilen açık kaynak bir model olarak tanıtıldı. Model, verilen metinsel betimlemeyi video çıktısına dönüştürerek yaratıcı ve üretken içerik oluşturma süreçlerini destekliyor."
+  "ozet": "MAGI-2, metinden videoya üretim yapabilen açık kaynak bir model olarak tanıtıldı. Model, verilen metinsel betimlemeyi video çıktısına dönüştürerek yaratıcı ve üretken içerik oluşturma süreçlerini destekliyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
@@ -326,7 +350,8 @@
    "uygulama"
   ],
   "p": 8.0,
-  "ozet": "4‑bit Qwen4‑35B, 311 dosyalık ofis görevinde Mistral 95B'yi geride bıraktı; %98 başarı ve %63 daha az parametre ile 22 dakikada tamamladı. 128K bağlamda Mistral tamamlanamazken, Qwen4‑35B daha büyük bağlam pencerelerinde (512K) bile etkili çalıştı."
+  "ozet": "4‑bit Qwen4‑35B, 311 dosyalık ofis görevinde Mistral 95B'yi geride bıraktı; %98 başarı ve %63 daha az parametre ile 22 dakikada tamamladı. 128K bağlamda Mistral tamamlanamazken, Qwen4‑35B daha büyük bağlam pencerelerinde (512K) bile etkili çalıştı.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -338,7 +363,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "MIT'den dört araştırmacı, farklı verilerle eğitilen modellerin bilgiyi giderek benzer biçimde temsil ettiğini savunuyor. Görüntü ve dil modelleri büyüdükçe hangi şeylerin birbirine yakın olduğu konusunda daha çok uyuşuyor. Bu ortak resme Platon'dan esinle \"platonik temsil\" diyorlar. X'te \"MIT kanıtladı\" diye dolaşıyor, ama makale bunu hipotez olarak sunuyor ve karşı örnekleri de tartışıyor."
+  "ozet": "MIT'den dört araştırmacı, farklı verilerle eğitilen modellerin bilgiyi giderek benzer biçimde temsil ettiğini savunuyor. Görüntü ve dil modelleri büyüdükçe hangi şeylerin birbirine yakın olduğu konusunda daha çok uyuşuyor. Bu ortak resme Platon'dan esinle \"platonik temsil\" diyorlar. X'te \"MIT kanıtladı\" diye dolaşıyor, ama makale bunu hipotez olarak sunuyor ve karşı örnekleri de tartışıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-30",
