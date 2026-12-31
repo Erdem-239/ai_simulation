@@ -45,20 +45,30 @@ def kisa_kaynak(n):
 def govde(n):
     return (n.get('ozet') or n.get('note') or '').strip()
 
+def kacirma(gun):
+    """Bülten betiğinin seçtiği 'Bunu kaçırma' konuları; bugüne ait değilse boş."""
+    try: k = json.load(open(os.path.join(os.path.dirname(SRC), 'kacirma.json'), encoding='utf-8'))
+    except Exception: return []
+    return k['konular'] if k.get('gun') == gun else []
+
 def benzer(a, b):
     """Aynı olayı anlatan iki başlık mı? (haftalık bültende tekrar olmasın)"""
     k = lambda s: {w for w in re.findall(r'[\wçğıöşü.-]{3,}', s.lower())}
     x, y = k(a), k(b)
     return bool(x and y) and len(x & y) / min(len(x), len(y)) >= .5
 
-def render(items, gun, secilen=(), hafta=None):
+def render(items, gun, secilen=(), hafta=None, kac=()):
     ana, kisa = items[:MAX_ANA], items[MAX_ANA:]
     e = html.escape
     baslik = 'Haftanın önemlileri — %s' % hafta if hafta else 'AI Gündem — %s' % tr_tarih(gun)
-    ilk = items[0]['title'] if items else (secilen[0].get('ozet') or '') if secilen else ''
+    ilk = kac[0]['baslik'] if kac else items[0]['title'] if items else (secilen[0].get('ozet') or '') if secilen else ''
     konu = '%s: %s' % (baslik, ilk[:70]) if ilk else baslik
     # --- düz metin
-    t = [baslik, '=' * len(baslik), '', 'Bu sayıda', '']
+    t = [baslik, '=' * len(baslik), '']
+    if kac:
+        t += ['BUNU KAÇIRMA', '']
+        for x in kac: t += [x['baslik'], x['neden'], x['kaynak'][0]['url'], '']
+    t += ['Bu sayıda', '']
     t += ['- ' + n['title'] for n in ana]
     if kisa: t.append('ve %d kısa haber' % len(kisa))
     if secilen:
@@ -79,7 +89,9 @@ def render(items, gun, secilen=(), hafta=None):
          '<div style="font:600 12px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a93a6">%s</div>' % ('Haftanın önemlileri' if hafta else 'AI Gündem'),
          '<h1 style="margin:10px 0 4px;font:700 26px/1.2 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h1>' % e(hafta or tr_tarih(gun)),
          '<div style="font:400 14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">%s · %d haber%s</div>' % ('Haftanın öne çıkan yapay zekâ gelişmeleri' if hafta else 'Bugünün öne çıkan yapay zekâ gelişmeleri', len(items), ', %d seçtiğin tweet' % len(secilen) if secilen else ''),
-         '</td></tr><tr><td style="padding:18px 28px 4px">',
+         '</td></tr>' + ('<tr><td style="padding:18px 28px 0"><div style="background:#fff6e6;border:1px solid #f0c987;border-radius:10px;padding:16px 18px 6px"><div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e;margin-bottom:12px">Bunu kaçırma</div>'
+             + ''.join('<h2 style="margin:0 0 4px;font:700 18px/1.3 Georgia,\'Times New Roman\',serif;color:#14171f">%s</h2><p style="%s">%s</p><div style="font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;margin-bottom:14px">%s</div>'
+                       % (e(x['baslik']), css_p, e(x['neden']), ' · '.join('<a href="%s" style="color:#2f5fd0;text-decoration:none">%s</a>' % (e(q['url']), e(q['ad'])) for q in x['kaynak'])) for x in kac) + '</div></td></tr>' if kac else '') + '<tr><td style="padding:18px 28px 4px">',
          '<div style="font:700 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4690e;margin-bottom:10px">Bu sayıda</div><ul style="margin:0;padding-left:20px">']
     for n in ana: h.append('<li style="margin:0 0 7px;font:500 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2230">%s</li>' % e(n['title']))
     if kisa: h.append('<li style="margin:0;font:400 15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b7385">ve %d kısa haber</li>' % len(kisa))
@@ -138,7 +150,7 @@ def main():
     items = oz + [x for x in items if x not in oz][:max(0, MAX_ANA - len(oz))] + [x for x in items if x not in oz][max(0, MAX_ANA - len(oz)):]
     if not items and not secilen:
         print('mail: %s için haber yok, gönderilmedi' % gun); return
-    konu, txt, htm = render(items, gun, secilen, hafta)
+    konu, txt, htm = render(items, gun, secilen, hafta, [] if hafta else kacirma(gun))
     if '--onizleme' in sys.argv:
         out = sys.argv[sys.argv.index('--onizleme') + 1]
         open(out, 'w', encoding='utf-8').write(htm)
