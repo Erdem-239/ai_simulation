@@ -29,11 +29,11 @@ const CZ={
  zayif:()=>c(38,75,25,G)+c(122,75,25,Z)+g(38,73,8,3.2)+g(122,73,8,3.2)+l('M68 75H92M86 67l8 8l-8 8',M,4)+t(38,122,'nötron',Y,13)+t(122,122,'proton',Y,13)+c(80,40,6,E)+l('M80 62V52',M,2),
  karanlik:()=>[[40,40],[120,44],[30,104],[128,108],[80,75],[80,20],[82,132]].map((p,i,A)=>A.slice(i+1).filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<66).map(q=>l('M'+p+'L'+q,'#343a58',7)).join('')).join('')+[[40,40],[120,44],[30,104],[128,108],[80,20],[82,132]].map(p=>c(p[0],p[1],9,'#343a58')).join('')+c(80,75,25,'#1b2038','#5a6286',2)+c(71,73,3.6,'#aab0c6')+c(89,73,3.6,'#aab0c6')};
 const sv=k=>'<svg viewBox="0 0 160 150" aria-hidden="true">'+CZ[k.id]()+'</svg>';
-const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',y:'Gökcisimleri',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
+const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',y:'Yıldızlar ve olaylar',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
 /* içindekiler: [kart, etiket]; yalnız parçalardan oluşanlarda */
 const pne=(p,n,e)=>[['proton',p+' proton']].concat(n?[['notron',n+' nötron']]:[],[['elektron',e+' elektron']]);
 const IC={proton:[['kuark','2 yukarı kuark'],['kuark','1 aşağı kuark'],['gluon','gluonlar']],notron:[['kuark','1 yukarı kuark'],['kuark','2 aşağı kuark'],['gluon','gluonlar']],hidrojen:pne(1,0,1),doteryum:pne(1,1,1),helyum:pne(2,2,2),karbon:pne(6,6,6),silisyum:pne(14,14,14),demir:pne(26,30,26)};
-const nyd=k=>IC[k.id]?[['neyden',IC[k.id].map(x=>x[1]).join(' + ')]]:k.t==='g'?[['neyden','bilinmiyor']]:k.t==='y'&&k.id!=='supernova'?[['neyden',k.kur.split(';')[0].replace(/\.$/,'')]]:[];
+const nyd=k=>IC[k.id]?[['neyden',IC[k.id].map(x=>x[1]).join(' + ')]]:k.t==='g'?[['neyden','bilinmiyor']]:k.t==='y'&&!['supernova','fuzyon'].includes(k.id)?[['neyden',k.kur.split(';')[0].replace(/\.$/,'')]]:[];
 const oz=k=>k.t==='k'||k.t==='y'?[k.yuk,k.kut,k.omr].map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x.slice(i+2)]}):[['yük',k.yuk],['kütle',k.kut],['ömür',k.omr]];
 const dl=A=>'<dl>'+A.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>';
 /* element kimyası: çekirdeğin basamak basamak kuruluşu + elektron katmanları */
@@ -45,7 +45,10 @@ const kim=k=>{const m=KM[k.id];if(!m)return'';const f=m.yol[0],z=m.yol[1];const 
 /* gökcisimleri: basamak çizimleri (90×76) */
 const isin=(x,y,a,b,n,s)=>{let d='';for(let i=0;i<n;i++){const q=i/n*6.283;d+='M'+(x+Math.cos(q)*a).toFixed(1)+' '+(y+Math.sin(q)*a).toFixed(1)+'L'+(x+Math.cos(q)*b).toFixed(1)+' '+(y+Math.sin(q)*b).toFixed(1)}return l(d,s,2.5)};
 const KZ='#ff6a4d',BY='#dbe8ff';
-const EV={bulut:()=>[[30,34,15],[48,28,17],[62,42,14],[42,48,16]].map(q=>c(q[0],q[1],q[2],'rgba(127,178,255,.28)')).join('')+[[24,30],[52,20],[70,40],[36,56],[46,38],[60,54]].map(q=>c(q[0],q[1],1.8,H)).join(''),
+const pr=(x,y)=>c(x,y,9,Z)+t(x,y+5,'+',K,14),nt=(x,y)=>c(x,y,9,G);
+const EV={iter:()=>pr(22,38)+pr(68,38)+l('M38 38H32M35 34l-4 4l4 4M52 38H58M55 34l4 4l-4 4M45 24V52',M,2.5),dot:()=>pr(37,38)+nt(53,38)+c(74,16,4.5,'none',E)+t(74,19.5,'+',E,10)+l('M60 28L68 21',S_,2)+l('M14 60q5 -7 10 0t10 0',S_,2),
+ he3:()=>pr(36,32)+nt(53,32)+pr(45,47)+yay(60,50,84,64,3,5,HE),iki3:()=>pr(13,30)+nt(28,30)+pr(20,44)+pr(62,30)+nt(77,30)+pr(70,44)+l('M36 58H54M42 53l-6 5l6 5M48 53l6 5l-6 5',M,2.5),
+ he4:()=>pr(37,29)+nt(53,29)+nt(37,45)+pr(53,45)+pr(12,62)+pr(78,62),bulut:()=>[[30,34,15],[48,28,17],[62,42,14],[42,48,16]].map(q=>c(q[0],q[1],q[2],'rgba(127,178,255,.28)')).join('')+[[24,30],[52,20],[70,40],[36,56],[46,38],[60,54]].map(q=>c(q[0],q[1],1.8,H)).join(''),
  gunes:()=>c(45,38,15,HE)+isin(45,38,20,27,10,HE),dev:()=>c(45,38,33,'rgba(255,106,77,.35)')+c(45,38,27,KZ)+c(45,38,7,HE),
  ayrim:()=>c(16,38,9,HE)+l('M28 34C42 30 44 18 58 18M28 42C42 46 44 58 58 58',S_,2.5)+c(70,18,6,BY)+c(70,58,5,HE)+isin(70,58,8,15,8,Z),
  sogan:()=>[[33,H],[27,HE],[21,G],[15,Z]].map(q=>c(45,38,q[0],K,q[1],2)).join('')+c(45,38,8,'#e8e4da'),
@@ -57,6 +60,7 @@ const EV={bulut:()=>[[30,34,15],[48,28,17],[62,42,14],[42,48,16]].map(q=>c(q[0],
  cuce:()=>c(45,38,16,'rgba(219,232,255,.22)')+c(45,38,9,BY),
  fener:()=>'<path d="M45 38L24 0H42ZM45 38L66 76H48Z" fill="rgba(143,192,255,.75)"/>'+c(45,38,10,G)+c(45,38,10,'none',Y,1.5)};
 const S_='#8d94ad';
+CZ.fuzyon=()=>c(80,75,40,'rgba(255,209,102,.16)')+isin(80,75,46,66,14,HE)+c(64,75,21,Z)+c(96,75,21,Z)+g(64,73,7,3.4)+g(96,73,7,3.4)+l('M8 75H30M23 68l7 7l-7 7M152 75H130M137 68l-7 7l7 7',M,3.5);
 CZ.yildiz=()=>c(80,75,56,'rgba(255,209,102,.13)')+isin(80,75,43,58,16,HE)+c(80,75,36,HE)+g(80,72,11,4.2);
 CZ.supernova=()=>isin(80,75,30,70,22,Z)+isin(80,75,24,50,16,HE)+c(80,75,26,'#fff3c4')+g(80,73,9);
 CZ.beyazcuce=()=>c(80,75,60,'none','rgba(255,106,77,.35)',7)+c(80,75,44,'none','rgba(127,178,255,.35)',7)+c(80,75,30,'rgba(219,232,255,.2)')+c(80,75,20,BY)+g(80,73,7,3.2);
@@ -73,11 +77,11 @@ const dg=$('dg');
 function ac(id,yaz){const i=KR.findIndex(k=>k.id===id),k=KR[i];if(!k)return;const o=KR[(i+KR.length-1)%KR.length],s=KR[(i+1)%KR.length];dg.className='t-'+k.t;dg.setAttribute('aria-label',k.ad);
  dg.innerHTML='<div class="ay">'+sv(k)+'<div><h2>'+k.ad+'</h2><p class="lk">'+k.lak+'</p>'+dl(oz(k).concat([['doğumu',k.dog],['keşfi',k.kes]].concat(k.t==='k'?[['nerede',k.kur]]:[])))+'</div>'
  +'<div class="tam"><div class="iki"><div><b>Süper gücü</b>'+k.guc+'</div><div><b>Zayıf yanı</b>'+k.zay+'</div></div>'
- +(k.t==='k'?'':'<h3>'+(k.id==='supernova'?'Nedir?':'Neyden oluşur?')+'</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
+ +(k.t==='k'?'':'<h3>'+(['supernova','fuzyon'].includes(k.id)?'Nedir?':'Neyden oluşur?')+'</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
  +kim(k)+evre(k)
  +'<h3>Hikâyesi</h3>'+k.hik.map(x=>'<p>'+x+'</p>').join('')
  +(k.t==='k'||k.t==='y'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>'+(k.t==='e'?'<p style="margin-top:8px">'+(k.id==='hidrojen'?'Güçlü kuvvet protonunun içindeki kuarkları':'Güçlü kuvvet çekirdeğini')+' bir arada tutar, elektromanyetik kuvvet elektronunu çekirdeğe bağlar.</p>':''))
- +'<h3>'+(k.t==='k'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
+ +'<h3>'+(k.t==='k'||k.id==='fuzyon'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
  +'<div class="alt"><button type="button" data-k="'+o.id+'">← '+o.ad+'</button><button type="button" data-k="'+s.id+'">'+s.ad+' →</button><a href="../hikaye/#b'+k.dur+'">Hikâyedeki yeri</a><button type="button" class="kap">Kapat</button></div></div></div>';
  if(!dg.open)dg.showModal();dg.scrollTop=0;if(yaz!==0)history.replaceState(null,'','#'+id)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)ac(b.dataset.k);else if(e.target.closest('.kap')||e.target===dg)dg.close()});
