@@ -46,7 +46,7 @@ function ac(id,yaz){const i=KR.findIndex(k=>k.id===id),k=KR[i];if(!k)return;cons
  +'<div class="tam"><div class="iki"><div><b>Süper gücü</b>'+k.guc+'</div><div><b>Zayıf yanı</b>'+k.zay+'</div></div>'
  +(k.t==='k'?'':'<h3>Neyden oluşur?</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
  +'<h3>Hikâyesi</h3>'+k.hik.map(x=>'<p>'+x+'</p>').join('')
- +(k.t==='k'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>')
+ +(k.t==='k'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>'+(k.t==='e'?'<p style="margin-top:8px">'+(k.id==='hidrojen'?'Güçlü kuvvet protonunun içindeki kuarkları':'Güçlü kuvvet çekirdeğini')+' bir arada tutar, elektromanyetik kuvvet elektronunu çekirdeğe bağlar.</p>':''))
  +'<h3>'+(k.t==='k'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
  +'<div class="alt"><button type="button" data-k="'+o.id+'">← '+o.ad+'</button><button type="button" data-k="'+s.id+'">'+s.ad+' →</button><a href="../hikaye/#b'+k.dur+'">Hikâyedeki yeri</a><button type="button" class="kap">Kapat</button></div></div></div>';
  if(!dg.open)dg.showModal();dg.scrollTop=0;if(yaz!==0)history.replaceState(null,'','#'+id)}
