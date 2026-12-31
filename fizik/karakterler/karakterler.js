@@ -30,16 +30,21 @@ const CZ={
  karanlik:()=>[[40,40],[120,44],[30,104],[128,108],[80,75],[80,20],[82,132]].map((p,i,A)=>A.slice(i+1).filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<66).map(q=>l('M'+p+'L'+q,'#343a58',7)).join('')).join('')+[[40,40],[120,44],[30,104],[128,108],[80,20],[82,132]].map(p=>c(p[0],p[1],9,'#343a58')).join('')+c(80,75,25,'#1b2038','#5a6286',2)+c(71,73,3.6,'#aab0c6')+c(89,73,3.6,'#aab0c6')};
 const sv=k=>'<svg viewBox="0 0 160 150" aria-hidden="true">'+CZ[k.id]()+'</svg>';
 const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
+/* içindekiler: [kart, etiket]; yalnız parçalardan oluşanlarda */
+const pne=(p,n,e)=>[['proton',p+' proton']].concat(n?[['notron',n+' nötron']]:[],[['elektron',e+' elektron']]);
+const IC={proton:[['kuark','2 yukarı kuark'],['kuark','1 aşağı kuark'],['gluon','gluonlar']],notron:[['kuark','1 yukarı kuark'],['kuark','2 aşağı kuark'],['gluon','gluonlar']],hidrojen:pne(1,0,1),doteryum:pne(1,1,1),helyum:pne(2,2,2),karbon:pne(6,6,6),silisyum:pne(14,14,14),demir:pne(26,30,26)};
+const nyd=k=>IC[k.id]?[['neyden',IC[k.id].map(x=>x[1]).join(' + ')]]:k.t==='g'?[['neyden','bilinmiyor']]:[];
 const oz=k=>k.t==='k'?[k.yuk,k.kut,k.omr].map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x.slice(i+2)]}):[['yük',k.yuk],['kütle',k.kut],['ömür',k.omr]];
 const dl=A=>'<dl>'+A.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>';
 let sz='';const say=x=>KR.filter(k=>k.t===x).length;
 function ciz(){$('sz').innerHTML=[['','Hepsi ('+KR.length+')']].concat(Object.keys(TU).map(x=>[x,TU[x]+' ('+say(x)+')'])).map(a=>'<button type="button" data-f="'+a[0]+'" class="'+(a[0]===sz?'on':'')+'" aria-pressed="'+(a[0]===sz)+'">'+a[1]+'</button>').join('');
- $('iz').innerHTML=KR.filter(k=>!sz||k.t===sz).map(k=>'<button type="button" class="kr t-'+k.t+'" data-k="'+k.id+'">'+sv(k)+'<span class="al"><b>'+k.ad+'</b><i>'+k.lak+'</i>'+dl(oz(k)).replace(/dl>/g,'dl>')+'<dl class="pr" style="margin-top:5px"><dt>'+(k.t==='k'?'nerede':'neyden')+'</dt><dd>'+k.kur+'</dd><dt>gücü</dt><dd>'+k.guc+'</dd></dl></span></button>').join('')}
+ $('iz').innerHTML=KR.filter(k=>!sz||k.t===sz).map(k=>'<button type="button" class="kr t-'+k.t+'" data-k="'+k.id+'">'+sv(k)+'<span class="al"><b>'+k.ad+'</b><i>'+k.lak+'</i>'+dl(nyd(k).concat(oz(k)))+'<dl class="pr" style="margin-top:5px">'+(k.t==='k'?'<dt>nerede</dt><dd>'+k.kur+'</dd>':k.t==='p'?'<dt>neyden</dt><dd>parçasız</dd>':'')+'<dt>gücü</dt><dd>'+k.guc+'</dd></dl></span></button>').join('')}
 $('sz').onclick=e=>{const b=e.target.closest('[data-f]');if(b){sz=b.dataset.f;ciz()}};
 const dg=$('dg');
 function ac(id,yaz){const i=KR.findIndex(k=>k.id===id),k=KR[i];if(!k)return;const o=KR[(i+KR.length-1)%KR.length],s=KR[(i+1)%KR.length];dg.className='t-'+k.t;dg.setAttribute('aria-label',k.ad);
- dg.innerHTML='<div class="ay">'+sv(k)+'<div><h2>'+k.ad+'</h2><p class="lk">'+k.lak+'</p>'+dl(oz(k).concat([['doğumu',k.dog],['keşfi',k.kes],[k.t==='k'?'nerede':'neyden oluşur',k.kur]]))+'</div>'
+ dg.innerHTML='<div class="ay">'+sv(k)+'<div><h2>'+k.ad+'</h2><p class="lk">'+k.lak+'</p>'+dl(oz(k).concat([['doğumu',k.dog],['keşfi',k.kes]].concat(k.t==='k'?[['nerede',k.kur]]:[])))+'</div>'
  +'<div class="tam"><div class="iki"><div><b>Süper gücü</b>'+k.guc+'</div><div><b>Zayıf yanı</b>'+k.zay+'</div></div>'
+ +(k.t==='k'?'':'<h3>Neyden oluşur?</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
  +'<h3>Hikâyesi</h3>'+k.hik.map(x=>'<p>'+x+'</p>').join('')
  +(k.t==='k'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>')
  +'<h3>'+(k.t==='k'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
