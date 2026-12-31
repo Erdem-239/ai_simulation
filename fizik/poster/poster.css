@@ -44,3 +44,5 @@ svg text{font-family:Inter,sans-serif}
 @media print{@page{size:297mm 420mm;margin:0}body{background:var(--bg)}.ust,.ipucu{display:none!important}#p{width:1123px;height:1587px;min-height:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .zm sup{font-family:Inter,sans-serif;font-weight:500}
+.ayr{display:table;margin-top:5px;color:var(--h);text-decoration:none;padding:2px 0}.ayr:hover{text-decoration:underline}
+@media print{.ayr{display:none}}

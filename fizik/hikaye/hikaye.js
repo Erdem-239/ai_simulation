@@ -1,0 +1,49 @@
+/* Evrenin hikâyesi: metin.js'teki 7 bölümü çizer; 5. bölümde "sis dağılıyor" simülasyonu */
+(function(){
+const E='#ffb43c',H='#7fb2ff',HE='#ffd166',Z='#ff7a5c',Y='#f3efe4',S='#8d94ad',K='#0d1022';
+const c=(x,y,r,f,s)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="2"':'')+'/>';
+const l=(d,s,w)=>'<path d="'+d+'" fill="none" stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const t=(x,y,a,f,z,an)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(an||'middle')+'" font-size="'+(z||13)+'" font-weight="600" fill="'+(f||Y)+'">'+a+'</text>';
+const q=(x,y,k)=>c(x,y,15,k==='u'?Z:H)+t(x,y+5,k,K,15);
+const kat=[[88,H,'hidrojen'],[73,HE,'helyum'],[58,S,'karbon'],[43,Z,'oksijen'],[29,'#c9b3ff','silisyum'],[15,'#e8e4da','demir']];
+const CZ=[
+ l('M8 90H58C82 90 78 22 104 22H176',Y,3)+l('M58 90H112C134 90 130 66 154 66H176',Y,3)+l('M112 90C130 90 130 132 148 132H156C168 132 164 110 176 110M156 132C168 132 164 154 176 154',E,3)+c(58,90,5,E)+c(112,90,5,E)+c(156,132,5,E)+[[22,'kütleçekim'],[66,'güçlü'],[110,'zayıf'],[154,'elektromanyetik']].map(a=>t(184,a[0]+5,a[1],Y,13,'start')).join(''),
+ [[72,'proton',['u','u','d'],'+1'],[214,'nötron',['u','d','d'],'0']].map(p=>c(p[0],74,54,'none',S)+l('M'+(p[0]-22)+' 60L'+(p[0]+22)+' 60L'+p[0]+' 98Z',S,2)+q(p[0]-22,58,p[2][0])+q(p[0]+22,58,p[2][1])+q(p[0],98,p[2][2])+t(p[0],150,p[1]+', yük '+p[3],Y,15)).join(''),
+ [0,1,2,3].map(i=>c(60,24+i*30,11,E)+t(60,29+i*30,'−',K,17)+(i<3?c(120,24+i*30,11,K,E)+t(120,29+i*30,'+',E,17)+l('M146 '+(24+i*30)+'H176M170 '+(19+i*30)+'l6 5l-6 5',S,2)+l('M196 '+(24+i*30)+'q6 -9 12 0t12 0t12 0',HE,2.5):t(84,119,'eşi yok, kaldı',E,14,'start'))).join('')+t(145,152,'çiftler ışık oldu',S,14),
+ (()=>{let s='';for(let i=0;i<4;i++)s+=c(46+(i%2)*22,52+(i>>1)*22,11.5,i===0||i===3?Z:S);s+=t(57,112,'1 helyum',HE,14);for(let i=0;i<12;i++)s+=c(142+(i%4)*32,40+(i/4|0)*30,11.5,Z);return s+t(190,128,'12 hidrojen',H,14)+t(145,156,'16 parçacık: 14 proton, 2 nötron',S,13)})(),
+ c(74,72,44,'none',S)+c(74,72,13,Z)+t(74,77,'+',K,17)+c(107,43,10,E)+t(107,48,'−',K,16)+[46,72,98].map(y=>l('M150 '+y+'q7 -10 14 0t14 0t14 0t14 0t14 0t14 0H242M236 '+(y-5)+'l6 5l-6 5',HE,2.5)).join('')+t(74,140,'bağlı elektron',Y,14)+t(196,140,'ışık geçiyor',HE,14),
+ kat.map(k=>c(92,92,k[0],K,k[1])).join('')+c(92,92,15,'#e8e4da')+kat.map((k,i)=>c(204,24+i*27,6,k[1])+t(218,29+i*27,k[2],Y,14,'start')).join(''),
+ c(26,84,24,HE)+[[74,5,S],[96,6,HE],[118,7,H],[138,5,Z]].map(p=>c(p[0],84,p[1],p[2])).join('')+l('M162 44V124',S,2).replace('/>',' stroke-dasharray="4 6"/>')+c(198,84,19,'#d9b38c')+c(240,84,14,HE)+c(270,84,9,H)+t(106,120,'taş ve demir',Y,13)+t(228,120,'gaz ve buz',Y,13)+t(162,36,'burada su donar',S,12.5)];
+const kagit=(b,i)=>'<section class="kag"><div class="ust2"><div><h3>'+(i+1)+'. '+b.t+'</h3><p class="pz">'+b.z+'</p></div><button type="button" aria-pressed="false">Gizle, kendimi sınayayım</button></div><ol>'
+ +b.a.map(a=>'<li><span class="gz">'+a[0]+'</span><div><b>'+a[1]+'</b><em class="gz">'+a[2]+'</em></div></li>').join('')+'</ol><div class="alt2"><dl>'+b.s.map(a=>'<dt class="gz">'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl><div><p class="cum gz">'+b.c+'</p><p class="yn"><s>'+b.y[0]+'</s><br><b>Doğrusu:</b> <span class="gz">'+b.y[1]+'</span></p></div></div><div class="pc"><svg viewBox="0 0 '+(i===0?300:290)+' '+(i===5?184:166)+'" aria-hidden="true">'+CZ[i]+'</svg></div></section>';
+const sim='<div class="sim"><canvas aria-label="Işık parçacıkları ve elektronlar"></canvas><div class="lj"><span><i style="background:#fff6c2;height:3px;width:20px;border-radius:2px;vertical-align:middle"></i>ışık</span><span><i style="background:'+E+'"></i>elektron</span><span><i style="background:'+Z+'"></i>çekirdek</span></div><div class="ay"><label for="sic">Evreni soğut: <output id="sicv"></output></label><input id="sic" type="range" min="0" max="2300" step="50" value="0"><div class="dg"><div>Serbest elektron<b id="ser"></b></div><div>Işık çarpmadan gider<b id="yol"></b></div><div>Gökyüzü<b id="gok"></b></div></div><p class="ne" id="ne"></p><small>Basitleştirilmiş çizim. Yüzdeler denge hesabından; gerçekte bağlanma biraz daha geç tamamlandı.</small></div></div>';
+document.getElementById('h').innerHTML='<h1>Evrenin hikâyesi</h1><p class="gir">Posterdeki ilk 7 durağın uzun hâli. Önce hikâyeyi oku, sonra kopya kâğıdını kapatıp kendin anlat. Bir günde bir bölüm yeter.</p>'
+ +EH.map((b,i)=>'<article class="b" id="b'+(i+1)+'"><header><div><p class="zm">'+(i+1)+'. durak: '+b.z+'</p><h2>'+b.t+'</h2><p class="g">'+b.g+'</p></div><div class="ciz"><svg viewBox="0 0 '+(i===0?300:290)+' '+(i===5?184:166)+'" aria-hidden="true">'+CZ[i]+'</svg></div></header>'
+ +'<div class="hk">'+b.h.map((x,j)=>'<h3>'+x[0]+'</h3>'+(x[1][0]==='<'&&x[1][1]==='u'?x[1]:'<p>'+x[1]+'</p>')+(b.sim&&j===4?sim:'')).join('')+'</div>'
+ +(b.tab?'<table><caption>'+b.tab[0]+'</caption>'+b.tab[1].map(r=>'<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>':'')
+ +'<div class="nd"><h3>Akla takılanlar</h3>'+b.n.map(x=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div>'+kagit(b,i)
+ +(b.d.length?'<p class="dl">Simülasyonlu dersi: '+b.d.map(x=>'<a href="../#ders='+x[0]+'">'+x[1]+'</a>').join('')+'</p>':'')+'</article>').join('');
+const nav=document.getElementById('bol');nav.innerHTML=EH.map((b,i)=>'<a href="#b'+(i+1)+'">'+(i+1)+'. '+b.t+'</a>').join('');
+const as=[...nav.children],bs=[...document.querySelectorAll('.b')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=bs.indexOf(e.target);as.forEach((a,j)=>a.classList.toggle('on',j===i));nav.scrollTo({left:as[i].offsetLeft-nav.clientWidth/3,behavior:'smooth'})}}),{rootMargin:'-30% 0px -65% 0px'});bs.forEach(b=>io.observe(b));
+document.querySelectorAll('.kag').forEach(k=>{const b=k.querySelector('button');b.onclick=()=>{const o=k.classList.toggle('bos');b.setAttribute('aria-pressed',o);b.textContent=o?'Göster':'Gizle, kendimi sınayayım';k.querySelectorAll('.gz').forEach(g=>{g.classList.remove('ac');o?g.setAttribute('tabindex',0):g.removeAttribute('tabindex')})};
+ const ac=e=>{const g=e.target.closest('.gz');if(g&&k.classList.contains('bos'))g.classList.toggle('ac')};k.addEventListener('click',ac);k.addEventListener('keydown',e=>{if(e.key==='Enter')ac(e)})});
+if(/^#b\d$/.test(location.hash)){let el=0;const git=()=>{if(!el)document.querySelector(location.hash).scrollIntoView({behavior:'instant'})};['wheel','touchmove','keydown'].forEach(k=>addEventListener(k,()=>el=1,{once:true,passive:true}));git();document.fonts&&document.fonts.ready.then(git);addEventListener('load',git)}
+/* --- sis simülasyonu --- */
+const cv=document.querySelector('.sim canvas'),x=cv.getContext('2d'),$=i=>document.getElementById(i),R=Math.random;let W,HH,T=5000,X=1,P=[],F=[],gor=false,son=0;
+const saha=T=>{const k=8.617e-5*T,A=3.84*6.1e-10*Math.pow(k/510999,1.5)*Math.exp(13.6/k);return(-1+Math.sqrt(1+4*A))/(2*A)};
+const yolu=(T,X)=>1/(.2514*.88*Math.pow(T/2.725,3)*X*6.652e-29)/9.461e15;
+const yv=v=>v<9500?(Math.round(v/100)*100).toLocaleString('tr-TR')+' ışık yılı':v<95e4?Math.round(v/1000)+' bin ışık yılı':Math.round(v/1e5)/10+'';
+function boy(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;if(!w||w===W)return;W=w;HH=cv.clientHeight;cv.width=W*r;cv.height=HH*r;x.setTransform(r,0,0,r,0,0);const n=W<500?20:36;P=[...Array(n)].map((_,i)=>{const kol=W<500?5:9,sat=n/kol,a=R()*6.28;return{x:(i%kol+.5+(R()-.5)*.6)*W/kol,y:((i/kol|0)+.5+(R()-.5)*.6)*HH/sat,ex:R()*W,ey:R()*HH,a,hx:Math.cos(a)*1.1,hy:Math.sin(a)*1.1,f:1-(i*7%n)/n-.5/n}});F=[...Array(W<500?12:20)].map(()=>yeni({}))}
+function yeni(f){f.x=X>.3?R()*W:-R()*W*.3;f.y=R()*HH;f.a=X>.3?R()*6.28:(R()-.5)*.3;f.iz=[];f.s=0;return f}
+function guncel(){X=saha(T);const L=yolu(T,X);$('sicv').textContent=T.toLocaleString('tr-TR')+' derece';$('ser').textContent=X>.995?'hepsi':X<.01?'yüzde birden az':'%'+Math.round(X*100);$('yol').textContent=L<95e4?yv(L):'engelsiz sayılır';$('gok').textContent=X>.7?'yoğun sis':X>.05?'sis dağılıyor':'berrak';
+ $('ne').innerHTML=X>.7?'Elektronlar ortalıkta. Işık birkaç adımda birine çarpıp yön değiştiriyor. Sürgüyü çek, evreni soğut.':X>.05?'Elektronlar birer birer çekirdeğe bağlanıyor. Işığın yolu uzamaya başladı.':'Neredeyse bütün elektronlar bağlandı: <b>ilk atomlar</b>. Işık dümdüz geçiyor: <b>ilk serbest ışık</b>. İkisi aynı olay.'}
+function kare(z){if(!gor)return;const d=Math.min((z-son)/16.7,3)||1;son=z;boy();const sis=Math.min(1,X*1.1);x.fillStyle='rgb('+(13+sis*52|0)+','+(16+sis*28|0)+','+(34-sis*8|0)+')';x.fillRect(0,0,W,HH);
+ for(const p of P){const b=p.f>X;if(b){p.a+=.05*d;const tx=p.x+Math.cos(p.a)*15,ty=p.y+Math.sin(p.a)*15;p.ex+=(tx-p.ex)*.2*d;p.ey+=(ty-p.ey)*.2*d;x.strokeStyle='rgba(170,176,198,.4)';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,15,0,7);x.stroke()}else{p.ex+=p.hx*d;p.ey+=p.hy*d;if(p.ex<4||p.ex>W-4){p.hx*=-1;p.ex=Math.max(4,Math.min(W-4,p.ex))}if(p.ey<4||p.ey>HH-4){p.hy*=-1;p.ey=Math.max(4,Math.min(HH-4,p.ey))}}
+  x.fillStyle=Z;x.beginPath();x.arc(p.x,p.y,6,0,7);x.fill();x.fillStyle=E;x.beginPath();x.arc(p.ex,p.ey,b?3.5:5,0,7);x.fill()}
+ x.lineWidth=2.2;x.lineCap='round';for(const f of F){f.x+=Math.cos(f.a)*3.4*d;f.y+=Math.sin(f.a)*3.4*d;f.s-=d;if(f.s<0)for(const p of P)if(p.f<=X&&Math.hypot(p.ex-f.x,p.ey-f.y)<13){f.a=R()*6.28;f.s=6;break}
+  f.iz.push([f.x,f.y]);if(f.iz.length>16)f.iz.shift();x.strokeStyle='#fff6c2';x.beginPath();f.iz.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();if(f.x>W+50||f.x<-W*.25||f.y<-50||f.y>HH+50)yeni(f)}
+ requestAnimationFrame(kare)}
+$('sic').oninput=e=>{T=5000-e.target.value;guncel()};guncel();
+new IntersectionObserver(e=>{const g=e[0].isIntersecting;if(g&&!gor){gor=true;son=performance.now();requestAnimationFrame(kare)}gor=g}).observe(cv);
+})();
