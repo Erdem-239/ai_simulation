@@ -328,7 +328,8 @@ def konu_grupla(A):
     return sorted(G, key=lambda g: -skor(g))
 
 def kacirma_yaz():
-    """Son iki günün en çok konuşulan en fazla 3 konusunu kacirma.json'a yazar. Gruplama ve hesap sayısı kodda; model yalnız eler ve anlatır."""
+    """Son iki günün en çok konuşulan en fazla 3 konusunu kacirma.json'a yazar. Gruplama, hesap sayısı ve sıralama kodda; model yalnız önem puanı verir ve anlatır."""
+    import math
     yol = os.path.join(os.path.dirname(OUT), 'kacirma.json')
     now = datetime.datetime.now(datetime.timezone.utc)
     sinir = (now - datetime.timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -338,20 +339,24 @@ def kacirma_yaz():
     G = konu_grupla(A)[:16]
     urls = lambda g: list({a['url']: a for a in g}.values())
     lst = '\n\n'.join('KONU %d:\n' % (i + 1) + '\n'.join('- %s: %s' % (a['k'], a['m'][:330].replace('\n', ' ')) for a in sorted(urls(g), key=lambda a: -len(a['m']))[:3]) for i, g in enumerate(G))
-    d = llm('Aşağıda son iki günün en çok konuşulan yapay zekâ konuları var, önem sırasına yakın dizildi. Yapay zekâyı merak eden ama uzman olmayan bir okurun KAÇIRMAMASI gereken 3 konuyu seç. '
-            'Öne al: geleceği, işleri, güvenliği ya da çok insanı etkileyen haberler, büyük şirket duyuruları, tartışma yaratan iddialar. Alma: ders listesi, şaka, küçük araç, dar teknik ayrıntı. '
+    d = llm('Aşağıda son iki günün en çok konuşulan yapay zekâ konuları var, önem sırasına yakın dizildi. HER konuya, yapay zekâyı merak eden ama uzman olmayan bir okur için 0-10 arası önem puanı ver. '
+            '8-10: dünyayı, işleri ya da güvenliği etkileyen olay, büyük şirket haberi, tanınmış birinin geleceğe dair iddiası. 4-7: önemli araştırma ya da büyük model duyurusu. 0-3: ders listesi, tavsiye paylaşımı, şaka, küçük araç, dar teknik ayrıntı. '
             'baslik: en fazla 80 karakter, sade Türkçe, KİM ne yaptı ya da ne dedi açıkça yazsın. '
-            'neden: 2 kısa cümle, en fazla 260 karakter: ne oldu, neden önemli. İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
-            'Yanıt yalnız JSON nesnesi: {"konular":[{"no":1,"baslik":"...","neden":"..."}]}\n\n' + lst)
+            'neden: 2 kısa cümle, en fazla 260 karakter: ne oldu, okur için neden önemli. Paylaşımda yazmayan sonuç ya da risk ekleme. İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
+            'Yanıt yalnız JSON nesnesi: {"konular":[{"no":1,"puan":7,"baslik":"...","neden":"..."}]}\n\n' + lst)
     aday, g_ = [], set()
     for x in d if isinstance(d, list) else []:
         try: n = int(re.search(r'\d+', str(x['no'])).group()); g = G[n - 1]; b, w = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
         except Exception: continue
         if n < 1 or n in g_ or not (b and w): continue
+        try: pn = float(x.get('puan', 0))
+        except Exception: pn = 0
+        if pn < 5: continue
         g_.add(n); u = urls(g); ad = {}
         for a in sorted(u, key=lambda a: (-(a['sec'] or 0), -a['b'])): ad.setdefault(a['k'].lower(), {'url': a['url'], 'ad': a['k']})
-        aday.append({'baslik': b, 'neden': w, 'hesap': len(ad), **({'sec': 1} if any(a['sec'] for a in g) else {}), 'kaynak': list(ad.values())[:4]})
-    aday = aday[:3]
+        aday.append({'_s': pn + 1.5 * min(len(ad) - 1, 3) + (1 if any(a['sec'] for a in g) else 0) + .5 * math.log10(max(a['b'] for a in g) + 1), 'baslik': b, 'neden': w, 'hesap': len(ad), **({'sec': 1} if any(a['sec'] for a in g) else {}), 'kaynak': list(ad.values())[:4]})
+    print('kaçırma puanları:', [(round(a['_s'], 1), a['baslik'][:50]) for a in aday], file=sys.stderr)
+    aday = [{k: v for k, v in a.items() if k != '_s'} for a in sorted(aday, key=lambda a: -a['_s'])[:3]]
     if not aday: print('kaçırma: konu çıkmadı, yanıt:', str(d)[:300], file=sys.stderr); return False
     gun = now.astimezone(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     json.dump({'gun': gun, 'konular': aday}, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
