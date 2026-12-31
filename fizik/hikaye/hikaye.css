@@ -30,3 +30,5 @@ table{border-collapse:collapse;margin:26px 0;width:100%;max-width:680px}caption{
 @media print{.kag .pc{display:block!important;margin-top:auto;background:#0d1022;border-radius:12px;padding:10px 30px;break-inside:avoid}.kag .pc svg{display:block;height:36mm;width:100%}}
 .hk .sim{width:min(1040px,calc(100vw - 40px))}
 .kag .pz{display:none;color:var(--sn);font-size:16px;margin:4px 0 0}
+.gt{overflow-x:auto;margin:30px 0 8px}.gt table{max-width:none;min-width:880px;margin:0;line-height:1.4;font-size:16px}.gt td{padding-right:18px}.gn{color:var(--sn);font-size:15px;margin:0 0 20px;max-width:72ch}
+@media print{.gt,.gn{display:none!important}}
