@@ -325,17 +325,19 @@ def kacirma_yaz():
             'İddiayı kimin söylediğini belirt, kesin bilgi gibi verme; metinde olmayanı UYDURMA. '
             'Yanıt yalnız JSON nesnesi: {"konular":[{"baslik":"...","neden":"...","kodlar":["..."]}]}\n\n' + lst)
     aday = []
+    if isinstance(d, list) and d and not isinstance(d[0], dict): print('kaçırma: beklenmeyen yanıt', str(d)[:200], file=sys.stderr)
     for x in d if isinstance(d, list) else []:
-        try: ks = [kodlar[k] for k in dict.fromkeys(str(k).strip(' []').lower() for k in x['kodlar']) if k in kodlar]; b, n = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
+        try: ks = [kodlar[k] for k in dict.fromkeys(re.findall(r'[a-z0-9]+', str(x['kodlar']).lower())) if k in kodlar]; b, n = str(x['baslik']).strip()[:110], str(x['neden']).strip()[:320]
         except Exception: continue
         if ks and b and n:
             hs = len({a['k'].lower() for a in ks}); sc = any(a['sec'] for a in ks)
             aday.append({'baslik': b, 'neden': n, 'hesap': hs, **({'sec': 1} if sc else {}), 'kaynak': [{'url': a['url'], 'ad': a['k']} for a in ks[:4]]})
     aday = sorted(aday, key=lambda a: -(min(a['hesap'], 4) + 2 * a.get('sec', 0)))[:3]
-    if not aday: return
+    if not aday: print('kaçırma: konu çıkmadı, yanıt:', str(d)[:300], file=sys.stderr); return False
     gun = now.astimezone(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     json.dump({'gun': gun, 'konular': aday}, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('kaçırma: %d konu' % len(aday), file=sys.stderr)
+    return True
 
 def baglanti_metni(t):
     """Tweet bir yazıya bağlantı veriyorsa o sayfanın metninden kısa bir parça döndürür (X içindeki yazılar okunamaz)."""
@@ -468,7 +470,16 @@ def geri_doldur(allv):
             else: g[i][0]['oz_yok'] = True
     print('geri doldurma özeti:', y, '/', len(uygun), file=sys.stderr)
 
+def kacirma_dene():
+    import time
+    for k in range(3):   # ücretsiz modelin dakikalık sınırı: önceki çağrıların üstünden bir dakika geçsin
+        time.sleep(0 if os.environ.get('GUNDEM_MOCK') else 60)
+        try:
+            if kacirma_yaz() is not False: return
+        except Exception as e: print('kaçırma hata', e, file=sys.stderr)
+
 def main():
+    if '--kacirma' in sys.argv: return kacirma_dene()
     dry = '--dry-run' in sys.argv
     if '--girdi' in sys.argv:
         items = json.load(open(sys.argv[sys.argv.index('--girdi') + 1], encoding='utf-8'))
@@ -540,7 +551,5 @@ def main():
     if dry:
         print(json.dumps(new, ensure_ascii=False, indent=1)); return
     json.dump(allv, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    try: kacirma_yaz()
-    except Exception as e: print('kaçırma hata', e, file=sys.stderr)
 
 main()
