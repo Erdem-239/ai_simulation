@@ -29,18 +29,41 @@ const CZ={
  zayif:()=>c(38,75,25,G)+c(122,75,25,Z)+g(38,73,8,3.2)+g(122,73,8,3.2)+l('M68 75H92M86 67l8 8l-8 8',M,4)+t(38,122,'nötron',Y,13)+t(122,122,'proton',Y,13)+c(80,40,6,E)+l('M80 62V52',M,2),
  karanlik:()=>[[40,40],[120,44],[30,104],[128,108],[80,75],[80,20],[82,132]].map((p,i,A)=>A.slice(i+1).filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<66).map(q=>l('M'+p+'L'+q,'#343a58',7)).join('')).join('')+[[40,40],[120,44],[30,104],[128,108],[80,20],[82,132]].map(p=>c(p[0],p[1],9,'#343a58')).join('')+c(80,75,25,'#1b2038','#5a6286',2)+c(71,73,3.6,'#aab0c6')+c(89,73,3.6,'#aab0c6')};
 const sv=k=>'<svg viewBox="0 0 160 150" aria-hidden="true">'+CZ[k.id]()+'</svg>';
-const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
+const TU={p:'Parçacıklar',b:'Proton ve nötron',e:'Elementler',y:'Gökcisimleri',k:'Kuvvetler',g:'Gizemli'},HS={c:'kütleçekim',g:'güçlü',m:'elektromanyetik',z:'zayıf'};
 /* içindekiler: [kart, etiket]; yalnız parçalardan oluşanlarda */
 const pne=(p,n,e)=>[['proton',p+' proton']].concat(n?[['notron',n+' nötron']]:[],[['elektron',e+' elektron']]);
 const IC={proton:[['kuark','2 yukarı kuark'],['kuark','1 aşağı kuark'],['gluon','gluonlar']],notron:[['kuark','1 yukarı kuark'],['kuark','2 aşağı kuark'],['gluon','gluonlar']],hidrojen:pne(1,0,1),doteryum:pne(1,1,1),helyum:pne(2,2,2),karbon:pne(6,6,6),silisyum:pne(14,14,14),demir:pne(26,30,26)};
-const nyd=k=>IC[k.id]?[['neyden',IC[k.id].map(x=>x[1]).join(' + ')]]:k.t==='g'?[['neyden','bilinmiyor']]:[];
-const oz=k=>k.t==='k'?[k.yuk,k.kut,k.omr].map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x.slice(i+2)]}):[['yük',k.yuk],['kütle',k.kut],['ömür',k.omr]];
+const nyd=k=>IC[k.id]?[['neyden',IC[k.id].map(x=>x[1]).join(' + ')]]:k.t==='g'?[['neyden','bilinmiyor']]:k.t==='y'&&k.id!=='supernova'?[['neyden',k.kur.split(';')[0].replace(/\.$/,'')]]:[];
+const oz=k=>k.t==='k'||k.t==='y'?[k.yuk,k.kut,k.omr].map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x.slice(i+2)]}):[['yük',k.yuk],['kütle',k.kut],['ömür',k.omr]];
 const dl=A=>'<dl>'+A.map(a=>'<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>').join('')+'</dl>';
 /* element kimyası: çekirdeğin basamak basamak kuruluşu + elektron katmanları */
 const AD={H:'hidrojen',He:'helyum',Be:'berilyum',C:'karbon',O:'oksijen',Si:'silisyum',S:'kükürt',Ar:'argon',Ca:'kalsiyum',Ti:'titanyum',Cr:'krom',Fe:'demir',Ni:'nikel'};
 const kim=k=>{const m=KM[k.id];if(!m)return'';const r=x=>x>40?4.1:x>25?4.7:x>8?6:9;
  return'<h3>Çekirdeği nasıl kuruldu?</h3><ol class="yl">'+m.yol.map((a,i)=>'<li'+(i===m.yol.length-1?' class="snn"':'')+'><svg viewBox="0 0 76 76" aria-hidden="true">'+cek(38,38,a[1],a[2],r(a[1]+a[2]))+'</svg><b class="nk"><span><sup>'+(a[1]+a[2])+'</sup><sub>'+a[1]+'</sub></span>'+a[0]+'</b><small>'+(k.id==='doteryum'&&i===1?'döteryum':k.id==='helyum'&&i===1?'döteryum':AD[a[0]])+'<br>'+a[1]+' proton<br>'+(a[2]?a[2]+' nötron':'nötron yok')+'</small>'+(a[3]?'<em>'+a[3]+' →</em>':'')+'</li>').join('')+'</ol><p class="kn">'+m.yn+' <span>Simgenin üstündeki sayı proton + nötron, altındaki yalnız proton.</span></p>'
  +'<h3>Elektronları nasıl dizildi?</h3><table class="ek"><thead><tr><th scope="col">Katman</th><th scope="col">Elektron</th><th scope="col">Açılımı</th></tr></thead><tbody>'+m.el.map((a,i)=>'<tr><th scope="row">'+(i+1)+'. katman</th><td><i>'+'<u></u>'.repeat(a[0])+'</i>'+a[0]+'</td><td class="orb">'+a[1]+'</td></tr>').join('')+'</tbody></table><p class="kn">'+m.sn+' <span>s, p, d katmanın içindeki bölümler: s en çok 2, p en çok 6, d en çok 10 elektron alır. Küçük sayı, orada kaç elektron olduğunu söyler.'+(m.yol.length>1&&!['doteryum','helyum'].includes(k.id)?' Yıldızın içi çok sıcak olduğu için elektronlar orada serbesttir; çekirdeğin çevresine ancak uzayda soğuyunca dizilirler.':'')+'</span></p>'};
+/* gökcisimleri: basamak çizimleri (90×76) */
+const isin=(x,y,a,b,n,s)=>{let d='';for(let i=0;i<n;i++){const q=i/n*6.283;d+='M'+(x+Math.cos(q)*a).toFixed(1)+' '+(y+Math.sin(q)*a).toFixed(1)+'L'+(x+Math.cos(q)*b).toFixed(1)+' '+(y+Math.sin(q)*b).toFixed(1)}return l(d,s,2.5)};
+const KZ='#ff6a4d',BY='#dbe8ff';
+const EV={bulut:()=>[[30,34,15],[48,28,17],[62,42,14],[42,48,16]].map(q=>c(q[0],q[1],q[2],'rgba(127,178,255,.28)')).join('')+[[24,30],[52,20],[70,40],[36,56],[46,38],[60,54]].map(q=>c(q[0],q[1],1.8,H)).join(''),
+ gunes:()=>c(45,38,15,HE)+isin(45,38,20,27,10,HE),dev:()=>c(45,38,33,'rgba(255,106,77,.35)')+c(45,38,27,KZ)+c(45,38,7,HE),
+ ayrim:()=>c(16,38,9,HE)+l('M28 34C42 30 44 18 58 18M28 42C42 46 44 58 58 58',S_,2.5)+c(70,18,6,BY)+c(70,58,5,HE)+isin(70,58,8,15,8,Z),
+ sogan:()=>[[33,H],[27,HE],[21,G],[15,Z]].map(q=>c(45,38,q[0],K,q[1],2)).join('')+c(45,38,8,'#e8e4da'),
+ cok:()=>c(45,38,31,'none','#3a4163',1.6)+l('M45 6V24M39 18l6 6l6-6M45 70V52M39 58l6-6l6 6M13 38H31M25 32l6 6l-6 6M77 38H59M65 32l-6 6l6 6',M,3)+c(45,38,6,'#e8e4da'),
+ sek:()=>c(45,38,8,BY)+c(45,38,17,'none',Z,3)+l('M45 18V4M39 10l6-6l6 6M45 58V72M39 66l6 6l6-6M25 38H9M15 32l-6 6l6 6M65 38H81M75 32l6 6l-6 6',HE,3),
+ patla:()=>isin(45,38,10,36,16,Z)+isin(45,38,8,24,12,HE)+c(45,38,9,Y),
+ notron:()=>c(45,38,13,G)+c(45,38,13,'none',Y,1.5)+l('M22 44a25 9 0 0 0 46 0M62 50l6-6l2 8',M,2.5),
+ halka:()=>c(45,38,31,'none','rgba(255,106,77,.7)',4)+c(45,38,23,'none','rgba(127,178,255,.7)',4)+c(45,38,6,BY),
+ cuce:()=>c(45,38,16,'rgba(219,232,255,.22)')+c(45,38,9,BY),
+ fener:()=>'<path d="M45 38L24 0H42ZM45 38L66 76H48Z" fill="rgba(143,192,255,.75)"/>'+c(45,38,10,G)+c(45,38,10,'none',Y,1.5)};
+const S_='#8d94ad';
+CZ.yildiz=()=>c(80,75,56,'rgba(255,209,102,.13)')+isin(80,75,43,58,16,HE)+c(80,75,36,HE)+g(80,72,11,4.2);
+CZ.supernova=()=>isin(80,75,30,70,22,Z)+isin(80,75,24,50,16,HE)+c(80,75,26,'#fff3c4')+g(80,73,9);
+CZ.beyazcuce=()=>c(80,75,60,'none','rgba(255,106,77,.35)',7)+c(80,75,44,'none','rgba(127,178,255,.35)',7)+c(80,75,30,'rgba(219,232,255,.2)')+c(80,75,20,BY)+g(80,73,7,3.2);
+CZ.pulsar=()=>'<path d="M80 75L38 -4H76ZM80 75L122 154H84Z" fill="rgba(143,192,255,.6)"/>'+l('M34 88a48 17 0 0 0 92 0M118 98l8-10l5 12',M,3)+c(80,75,23,G,Y,2)+g(80,73,8,3.4);
+/* enerji çukuru: parçacık başına bağlanma enerjisi (MeV), ters çizilir; yatay eksen parçacık sayısının karekökü */
+const cukur=()=>{const A=[['hidrojen',1,0],['',2,1.11],['helyum',4,7.07],['karbon',12,7.68],['oksijen',16,7.98],['silisyum',28,8.45],['demir',56,8.79],['',120,8.5],['altın',197,7.92],['uranyum',238,7.57]],X=a=>30+(Math.sqrt(a)-1)/14.43*376,Yy=e=>24+Math.pow(e/8.79,3)*150,P=A.map(q=>[X(q[1]),Yy(q[2])]);let d='M'+P[0];for(let i=1;i<P.length;i++){const m=(P[i-1][0]+P[i][0])/2;d+='C'+m+' '+P[i-1][1]+' '+m+' '+P[i][1]+' '+P[i][0]+' '+P[i][1]}
+ return'<h3>Neden hep demire doğru?</h3><svg class="ck" viewBox="0 0 440 222" role="img" aria-label="Enerji çukuru: hidrojen tepede, demir dipte, uranyum öbür yamaçta">'+l(d,'#5a6286',4)+A.map((q,i)=>q[0]?c(P[i][0],P[i][1]-8,q[0]==='demir'?10:7,q[0]==='demir'?HE:i<6?H:Z)+t(P[i][0]+(i===0?46:q[0]==='karbon'?10:q[0]==='uranyum'?-8:q[0]==='altın'?-10:0),P[i][1]+(i===0?-4:q[0]==='uranyum'?-26:q[0]==='karbon'?-24:q[0]==='altın'?22:i===6?28:q[0]==='silisyum'?26:q[0]==='helyum'?26:0),q[0]==='oksijen'?'':q[0],Y,16):'').join('')+t(142,74,'birleşerek iner',H,16)+l('M140 84L166 100M166 100l-10 0M166 100l-4 -9',H,2.5)+t(318,74,'bölünerek iner',Z,16)+l('M296 84L268 100M268 100l10 0M268 100l4 -9',Z,2.5)+'</svg><p class="kn">Çekirdekler, çukurun dibine yuvarlanan toplar gibi <b>en sıkı bağlı oldukları hâle</b> doğru gider. Çeken şey güçlü kuvvettir. Her inişte artan enerji dışarı verilir; yıldızın ışığı budur. Dip demir ve nikel civarıdır, oradan sonra gidecek daha aşağı yer yok.</p><p class="kn">Peki neden kendiliğinden yuvarlanmıyorlar? Protonlar birbirini iter, aralarında bir tümsek vardır. Onu aşmak için çok hızlı çarpışmak gerekir. O hızı, yani sıcaklığı, <b>çekim</b> sağlar: yıldızın merkezini sıkıştırıp milyarlarca dereceye çıkarır. <span>Çizim temsilîdir; sıralama ölçülmüş bağlanma enerjilerine göre.</span></p>'};
+const evre=k=>{if(k.id==='demir')return cukur();const m=window.KS[k.id];return m?'<h3>'+m[0]+'</h3><ol class="yl">'+m[1].map((a,i)=>'<li'+(i===m[1].length-1?' class="snn"':'')+'><svg viewBox="0 0 90 76" aria-hidden="true">'+EV[a[0]]()+'</svg><b style="font:600 16px/1.25 Inter,sans-serif">'+(i+1)+'. '+a[1]+'</b><small>'+a[2]+'</small></li>').join('')+'</ol>':''};
 let sz='';const say=x=>KR.filter(k=>k.t===x).length;
 function ciz(){$('sz').innerHTML=[['','Hepsi ('+KR.length+')']].concat(Object.keys(TU).map(x=>[x,TU[x]+' ('+say(x)+')'])).map(a=>'<button type="button" data-f="'+a[0]+'" class="'+(a[0]===sz?'on':'')+'" aria-pressed="'+(a[0]===sz)+'">'+a[1]+'</button>').join('');
  $('iz').innerHTML=KR.filter(k=>!sz||k.t===sz).map(k=>'<button type="button" class="kr t-'+k.t+'" data-k="'+k.id+'">'+sv(k)+'<span class="al"><b>'+k.ad+'</b><i>'+k.lak+'</i>'+dl(nyd(k).concat(oz(k)))+'<dl class="pr" style="margin-top:5px">'+(k.t==='k'?'<dt>nerede</dt><dd>'+k.kur+'</dd>':k.t==='p'?'<dt>neyden</dt><dd>parçasız</dd>':'')+'<dt>gücü</dt><dd>'+k.guc+'</dd></dl></span></button>').join('')}
@@ -49,10 +72,10 @@ const dg=$('dg');
 function ac(id,yaz){const i=KR.findIndex(k=>k.id===id),k=KR[i];if(!k)return;const o=KR[(i+KR.length-1)%KR.length],s=KR[(i+1)%KR.length];dg.className='t-'+k.t;dg.setAttribute('aria-label',k.ad);
  dg.innerHTML='<div class="ay">'+sv(k)+'<div><h2>'+k.ad+'</h2><p class="lk">'+k.lak+'</p>'+dl(oz(k).concat([['doğumu',k.dog],['keşfi',k.kes]].concat(k.t==='k'?[['nerede',k.kur]]:[])))+'</div>'
  +'<div class="tam"><div class="iki"><div><b>Süper gücü</b>'+k.guc+'</div><div><b>Zayıf yanı</b>'+k.zay+'</div></div>'
- +(k.t==='k'?'':'<h3>Neyden oluşur?</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
- +kim(k)
+ +(k.t==='k'?'':'<h3>'+(k.id==='supernova'?'Nedir?':'Neyden oluşur?')+'</h3>'+(IC[k.id]?'<div class="icn">'+IC[k.id].map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('<span>+</span>')+'</div>':'<p>'+(k.t==='p'?'Parçasız. Bildiğimiz kadarıyla kendisi en küçük parça, içinde başka bir şey yok.':k.kur)+'</p>'))
+ +kim(k)+evre(k)
  +'<h3>Hikâyesi</h3>'+k.hik.map(x=>'<p>'+x+'</p>').join('')
- +(k.t==='k'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>'+(k.t==='e'?'<p style="margin-top:8px">'+(k.id==='hidrojen'?'Güçlü kuvvet protonunun içindeki kuarkları':'Güçlü kuvvet çekirdeğini')+' bir arada tutar, elektromanyetik kuvvet elektronunu çekirdeğe bağlar.</p>':''))
+ +(k.t==='k'||k.t==='y'?'':'<h3>Hangi kuvvetleri hisseder?</h3><div class="his">'+'gmzc'.split('').map(h=>k.his.includes(h)?'<span>'+HS[h]+'</span>':'<span class="yok">'+HS[h]+'</span>').join('')+'</div>'+(k.t==='e'?'<p style="margin-top:8px">'+(k.id==='hidrojen'?'Güçlü kuvvet protonunun içindeki kuarkları':'Güçlü kuvvet çekirdeğini')+' bir arada tutar, elektromanyetik kuvvet elektronunu çekirdeğe bağlar.</p>':''))
  +'<h3>'+(k.t==='k'?'Neyi neye dönüştürür?':'Neye dönüşebilir?')+'</h3><ul class="dn">'+k.don.map(d=>'<li><b>'+d[0]+'</b><span>'+d[1]+'</span></li>').join('')+'</ul>'
  +'<div class="alt"><button type="button" data-k="'+o.id+'">← '+o.ad+'</button><button type="button" data-k="'+s.id+'">'+s.ad+' →</button><a href="../hikaye/#b'+k.dur+'">Hikâyedeki yeri</a><button type="button" class="kap">Kapat</button></div></div></div>';
  if(!dg.open)dg.showModal();dg.scrollTop=0;if(yaz!==0)history.replaceState(null,'','#'+id)}
