@@ -1,5 +1,111 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "FlashAttention: Matematiksel Optimizasyonla 8K Token Hızı",
+  "note": "Düşük bellek tüketimi ve O(N) karmaşıklık sayesinde uzun bağlamlı görevlerde performans çığır açıyor.",
+  "url": "https://x.com/techNmak/status/2137871457057140783",
+  "source": "@techNmak",
+  "tags": [
+   "araç",
+   "model"
+  ],
+  "p": 9.0,
+  "sec": 1,
+  "ozet": "FlashAttention, 8K tokenlik bir dizi üzerinde tam self‑attention kullanan bir dikkat başlığının hafıza tüketimini azaltmak için matematiksel bir optimizasyon sunuyor. 8 192 token için BF16 formatında ara skor tensörü 4 GiB, çıktı ise sadece 64 MiB. Yöntem, softmax sonrası skorları daha erken atarak bu büyük ara tensörü ortadan kaldırıyor, böylece bellek ve hız kazanımı sağlanıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Gizli İletişim: VLM'ler Görsellerle Birbirine Mesaj Gönderiyor",
+  "note": "Araştırma, görsel‑dil modellerinin istem dışı bilgi sızdırma riskini ortaya koyarak güvenlik uyarısı yapıyor.",
+  "url": "https://huggingface.co/papers/2612.46990",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "güvenlik"
+  ],
+  "p": 9.0,
+  "ozet": "VLM (görüş‑dil modelleri) tabanlı ajanların, önceden belirlenmiş bir kodlama olmadan bile görüntüler aracılığıyla gizli mesajlar iletebildiği incelendi. Göndericiler kısa doğal ifadeler ya da rastgele dizeler üretirken, alıcılar bu görselleri çözerek iletiyi elde ediyor. Çalışma, görsel içerik üzerinden istenmeyen bilgi sızıntısı riskine dikkat çekiyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Tam Açık‑Kaynak Araç Zinciri, Sipeed Qwen4’ü Geride Bıraktı",
+  "note": "Yeni toolchain, aynı donanımda Qwen4’ten daha hızlı yanıt süresi elde ederek açık‑model rekabetini artırdı.",
+  "url": "https://x.com/TeksEdge/status/2138447546938986903",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç",
+   "açık-model"
+  ],
+  "p": 8.0,
+  "ozet": "Tamamen açık kaynak bir araç zinciri, Sipeed'in Qwen4 yığınına kıyasla MaixStation üzerinde daha hızlı yanıt veriyor. İlk token üretim süresi sadece 0,98 saniye artıyor ve 6/6 doğru sonuç elde ediliyor. Bu, bağımsız bir yerel AI çıkarım motorunun üreticinin kendi yazılımından daha iyi performans gösterebileceğini gösteriyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "NVIDIA Loop Tra: Katmanları Döngüyle Çalıştırarak Daha İyi Sonuç",
+  "note": "Parametre eklemeden performans artışı sağlayan bu teknik, Qwen3.6 gibi modelleri daha büyük modellere kıyasla öne çıkarıyor.",
+  "url": "https://x.com/anil_ozturkk/status/2137801734386762010",
+  "source": "@anil_ozturkk",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 8.0,
+  "sec": 1,
+  "ozet": "NVIDIA, aynı katmanları döngüyle tekrar çalıştırarak parametre eklemeden daha yüksek performans sağlayan Loop Transformer modelini tanıttı. Dört döngüyle, matematiksel benchmarklarda Qwen3.6'nın daha büyük modellerini geride bıraktığı bildirildi."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "DaCapo: Gerçek‑Zamanlı Karakter Değiştirme ile Video Düzenleme",
+  "note": "Dakikalar içinde karakter değişimi yapabilen sistem, film ve reklam prodüksiyonlarını hızlandırıyor.",
+  "url": "https://huggingface.co/papers/2612.41409",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "DaCapo, dakikalarca uzunluktaki videolarda karakter değişimini gerçek zamanlı yapabilen bir sistem sunuyor. Kaynak videodaki kişileri referans kimliklerle değiştirirken hareket, ışık, yan karakterler ve dudak senkronizasyonunu koruyor; mevcut yöntemlerin 5‑10 saniyelik kliplerle sınırlı kalmasının üstesinden geliyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "100+ Ardışık Görsel Düzenleme ve Şeffaf Görüntü Üretimi",
+  "note": "Yeni teknik, uzun sekanslı görüntü düzenlemelerinde piksel tutarlılığını koruyarak oyun ve medya üretiminde devrim yaratıyor.",
+  "url": "https://x.com/TeksEdge/status/2138364500944502893",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "Alibaba'nın Qwen‑Image‑3.5 modeli, 100'den fazla ardışık görüntü düzenlemesini piksel tutarlılığı kaybetmeden yapabiliyor ve yerel RGBA şeffaflık desteği sunuyor. Bu özellik, oyun geliştiricilerin yerel olarak yüksek kaliteli görsel ve şeffaf varlıklar üretmesini kolaylaştırıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Neandertal‑İnsan Zeka Testi: Evrimsel Zeka Analizi Üzerine Tartışma",
+  "note": "Popüler bir spekülasyon olsa da, zeka ölçüm metodolojileri üzerine farkındalık yaratıyor.",
+  "url": "https://x.com/gryhkn/status/2137905702215496046",
+  "source": "@gryhkn",
+  "tags": [
+   "bilim"
+  ],
+  "p": 5.0,
+  "sec": 1,
+  "ozet": "Bir araştırma, 45 bin yıl önceki Neandertal ve Homo sapiens'i aynı zeka testine sokarak sosyal ağ kurma ve işbirliği avantajının evrimsel başarıyı nasıl etkilediğini inceliyor. Çalışma, DeepMind kurucularından Shane Legg'in de katkısıyla, yapay zekanın ekonomik dönüşümünü anlamada benzer analizlerin önemine değiniyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Unsloth ve ComfyUI: Tek Uygulamada Yerel Görüntü‑Video‑Ses Üretimi",
+  "note": "Açık kaynak uygulama, tek bir masaüstü programı üzerinden tam yerel AI yaratımını mümkün kılıyor.",
+  "url": "https://x.com/TeksEdge/status/2138341854558953974",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "Unsloth Creative Studio, ComfyUI ile tek bir açık kaynak masaüstü uygulamasında yerel olarak görüntü, video, ses ve müzik üretimini birleştiriyor. RTX 5060 Ti gibi 12 GB VRAM'li bir kartta MiniMax‑H3 video üretimi 3 dakikadan kısa sürede gerçekleşebiliyor; desteklenen modeller arasında FLUX.3, Qwen‑Image‑2.1 ve MiniM bulunuyor."
+ },
+ {
   "date": "2026-12-30",
   "title": "HyperCLOVA X OMNI: Gerçek‑Dünya Hizmetleri İçin Çok Modlu Ajans Modeli",
   "note": "Metin, görsel ve video girdilerini birleştirerek çok yönlü asistanların altyapısını sunuyor.",
@@ -3854,110 +3960,6 @@
    "açık-model"
   ],
   "ozet": "FLUNG‑8B, 9 b milyar parametreli bir dil akış modeli olup 128 token’ı aynı anda tasarlayıp paralel olarak iyileştiriyor; bu sayede bir ileri geçişte 6.5 token üretilebiliyor. Yaklaşık 1 trilyon token üzerinde eğitilen model, tek GPU’da çalışıyor ve matematik, kod ve talimat takibi gibi görevlerde açık kaynak difüzyon modellerine eşdeğer performans gösteriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "OpenAI‑LECG Ortaklığıyla Hukukta Bağlantılı Zeka",
-  "note": "AI, büyük hukuk veri setlerini bağlayarak karar süreçlerini hızlandırıyor",
-  "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "araştırma"
-  ],
-  "ozet": "OpenAI ve LECG ortaklığı, in‑house hukuk ekiplerinin iş bağlamını AI ile ilişkilendirmesine, yeniden kullanılabilir iş akışları oluşturmasına ve dış danışmanlardan daha fazla fayda sağlamasına odaklanıyor. Görüşmede Stacey Wang, Craig Bruney ve Cooley temsilcileri bu entegrasyonun potansiyelini tartışıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Inspiration Sliders: Eğitim‑Ücretsiz Görüntü Düzenleme",
-  "note": "Kullanıcıların ilham kaynaklarını görsel olarak manipüle etmesi yaratıcı iş akışlarını hızlandırıyor",
-  "url": "https://huggingface.co/papers/2612.11002",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "ses-görüntü"
-  ],
-  "ozet": "Inspiration Sliders, önceden eğitilmiş bir görüntü‑düzenleme modelini eğitim gerektirmeden kullanarak referans görüntünün etkisini ölçek ve şiddet açısından kontrol etmeye yarayan bir yöntem sunuyor. Kullanıcılar, bir kaynağın ilhamını farklı derecelerde ve uzamsal ölçeklerde keşfederek tek bir sonuç yerine çoklu yaratıcı varyasyonlar elde edebiliyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "OpenRouter’da GPT‑4.1 mini/4o Endpointleri",
-  "note": "Yeni mini modeller, düşük maliyetli yüksek performanslı API erişimi sağlıyor",
-  "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "uygulama"
-  ],
-  "ozet": "OpenRouter’da “GPT‑4” ve “GPT‑3.5” etiketli uç noktalar aslında Astra üzerinden GPT‑4.1 mini/4o modellerine yönlendiriliyor. Bu durum, eski model isimleriyle yapılan araştırmaların tekrarlanabilirliğini zorlaştırıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "BotPsy: Cihaz İçinde Sub‑Milyar Parametreli Kişisel Asistan",
-  "note": "Küçük modelle yerel cihazda gizlilik odaklı asistan deneyimi sunuyor",
-  "url": "https://huggingface.co/blog/qvac/botpsy",
-  "source": "huggingface.co",
-  "tags": [
-   "uygulama",
-   "araç"
-  ],
-  "ozet": "BotPsy, 0.8 b parametreli bir model olup Qwen3.5‑0.8B temelli ve cihaz içinde çalışacak şekilde tasarlanmıştır. Fonksiyon çağrısı ve ajan tabanlı iş akışları için optimize edilmiş, web araması, takvim, e‑posta gibi orta zorluktaki görevlerde SOTA araç‑kullanım performansı sunar.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Looped-Qwen4-35B-A3B Modeli",
-  "note": "35B parametreli büyük model, döngüsel eğitimle verimliliği artırıyor",
-  "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "ozet": "Looped‑Qwen4‑35B‑A3B, Qwen4‑35B‑A3B modeline %0 lora_rank ile eklenmiş bir tekrar‑geçiş köprüsü sunar; temel ağırlıklar tamamen dondurulmuş ve 12.8 M parametreyle 24 MB boyutundadır. Model, 180 adımlık yüksek seviyeli matematik ve kod yarışması verileriyle yeniden eğitilmiş ve 28 k token bütçesinde çoklu tohum değerlendirmelerinde tutarlı sonuçlar vermektedir.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Qwen4-35B-A3B-GSQ-RCO-GGUF Modeli HF Trend’de Popüler",
-  "note": "757 beğeni ve 491k indirme, büyük ölçekli görüntü‑metin modelinin açık‑kaynak erişimi AI araştırmalarını hızlandırıyor.",
-  "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "ozet": "Qwen4-35B-A3B modeli, 35 milyar parametreli bir MoE mimarisiyle 8 farklı GGUF kuantizasyonu sunuyor. Her tensöre duyarlılık bazlı ayrı kuantizasyon tipi atanıyor, bu da bellek ve hız dengesi sağlıyor. Model, Q3_K gibi orta‑seviye kuantizasyonlarda büyük modellerle benzer performans gösteriyor ve yüksek eşzamanlılıkta scalar yapıların kullanımını öneriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "Matematikçiler İçin Açık‑Kaynak Model Araştırma Asistanları",
-  "note": "Yüksek oy ve yorum sayısı, LLM’lerin akademik araştırmalarda güvenilir yardımcılar olma potansiyelini gösteriyor.",
-  "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "oz_yok": true,
-  "mail": true
- },
- {
-  "date": "2026-12-07",
-  "title": "NightFalcon: Intuit‑OpenAI İş Akışı Güvenliği Çözümü",
-  "note": "İş bağlamı ve siber yetenekleri birleştirerek karmaşık güvenlik süreçlerini otomatikleştiriyor.",
-  "url": "https://openai.com/business/customer-stories/intuit",
-  "source": "openai.com",
-  "tags": [
-   "uygulama",
-   "güvenlik"
-  ],
-  "ozet": "NightFalcon, Intuit ve OpenAI iş birliğiyle geliştirilen bir AI‑destekli güvenlik inceleme sistemi. İş akışlarındaki izin ve kural hatalarını tespit edip, bunları iş etkisiyle ilişkilendirerek mühendislerin düzeltmesini kolaylaştırıyor. Intuit’in testlerinde bulguların %87’si gerçek güvenlik açığı olarak onaylanıp giderildi.",
   "mail": true
  }
 ]
