@@ -1,6 +1,163 @@
 [
  {
   "date": "2026-12-31",
+  "title": "Google Gemini 4, tıbbi benchmarklarda lider konumda",
+  "note": "Özel tıbbi ince ayar gerektirmeden yüksek doğruluk ve düşük maliyet sunması, sağlık AI uygulamalarını hızlandırıyor.",
+  "url": "https://x.com/askalphaxiv/status/2138570934550454328",
+  "source": "@askalphaxiv",
+  "tags": [
+   "model",
+   "araştırma"
+  ],
+  "p": 9.0,
+  "ozet": "Google Gemini 4, tıbbi benchmarkların 10/12'sinde en yüksek başarıyı elde etti ve 11.359 görevde ortalama doğrulukta lider oldu. Opus 5.5'e göre API maliyeti 2.6 kat daha düşük, Helium ise aynı doğruluğu 6.1 kat daha düşük maliyetle sağladı. Gerçek vaka çalışmalarında reçete hatalarını tespit etti, ancak bazı hatalar da insan denetimi gerektirdi."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Anthropic, Umber Finch yerine Glistening Summit’ı tanıttı",
+  "note": "Yeni izinsiz veri toplama önleyici sistem, gizlilik ve güvenlik açısından kritik bir adım.",
+  "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+  "source": "Hacker News",
+  "tags": [
+   "güvenlik",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Anthropic, önceki izleme aracı Umber Finch'i yerine Glistening Summit adlı yeni aracı tanıttı."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Multimodal Zeka için Veri Temelleri: Ses‑Görüntü ve Embodied Veri",
+  "note": "Multimodal ön‑eğitim veri setlerinin standartlaştırılması, daha tutarlı modelleri mümkün kılıyor.",
+  "url": "https://huggingface.co/papers/2612.47699",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "araştırma"
+  ],
+  "p": 8.0,
+  "ozet": "Multimodal zeka için ses, görüntü ve beden verilerinin ön‑eğitimde nasıl kullanılacağı inceleniyor; konuşma kayıtları konuşmacıyı tanımlamayabilir, robot hareketleri ise koordinat çerçevesi olmadan belirsiz kalabilir. Çalışma, bu veri tiplerinin hangi bilgileri koruduğunu ve modellerin neyi tahmin ettiğini karşılaştırıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Sosyal medya algoritmalarının viral kararlarını AI ile analiz etme",
+  "note": "Algoritma şeffaflığı ve içerik öneri sistemlerinin anlaşılması için pratik bir araç.",
+  "url": "https://x.com/vibeeval/status/2137916260524384368",
+  "source": "@vibeeval",
+  "tags": [
+   "araç",
+   "uygulama"
+  ],
+  "p": 6.0,
+  "sec": 1,
+  "ozet": "Bir gönderi, Instagram, YouTube, X ve TikTok gibi platformların viral içerikleri nasıl seçtiğini analiz etmek için yapay zekâ kullanımını öneriyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "MAGI-2 (482B) DGX A100 üzerinde gerçek zamanlı video üretimi",
+  "note": "Büyük ölçekli modelin yüksek verimli donanımda çalışması, üretim maliyetlerini düşürebilir.",
+  "url": "https://x.com/mertcobanov/status/2138553041687294159",
+  "source": "@mertcobanov",
+  "tags": [
+   "model",
+   "donanım"
+  ],
+  "p": 8.0,
+  "ozet": "MAGI-2 (482 Milyar parametre) modeli, DGX 4× A100 80 GB sisteminde gerçek zamanlı video üretimi yaptı; 512p çözünürlükte 5 saniyelik bir kare 5 dakika 34 saniyeye, 720p 10 saniyelik bir kare ise 40 dakika 4 saniyeye kadar sürdü."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Claude Sift Beacon Evidence: Yeni veri filtreleme yöntemi",
+  "note": "Claude modelinin veri kalitesini artırması, LLM güvenilirliğini güçlendirebilir.",
+  "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+  "source": "Hacker News",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Claude Sift Beacon Evidence, yeni bir veri filtreleme yöntemi olarak tanıtıldı."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Pixels to Sounds: Yerel Omni‑Modal Anlayışa doğru",
+  "note": "Görsel‑ses entegrasyonu, gerçek zamanlı çoklu modal uygulamaları için kritik bir adım.",
+  "url": "https://huggingface.co/papers/2612.46057",
+  "source": "HF günün makalesi",
+  "tags": [
+   "ses-görüntü",
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "Pixels to Sounds çalışması, yerel omni‑modal anlayışa ulaşmak için piksel‑ses eşleştirmeleri ve çapraz‑modal ilişkilerin tek bir mimaride nasıl modellenebileceğini araştırıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "2027’ye uzaylı zeka tahmini: Süleyman’ın iddiası",
+  "note": "Popüler bir spekülasyon olsa da, yapay zekâ güvenliği ve etik tartışmalarını tetikliyor.",
+  "url": "https://x.com/gryhkn/status/2138155094411448750",
+  "source": "@gryhkn",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 5.0,
+  "sec": 1,
+  "ozet": "Süleyman, 2027’ye kadar yapay zekanın kendi kendini geliştirme döngüsüyle 100 kat daha fazla işlem gücüne ulaşacağını ve bir ‘uzaylı zekâ’ seviyesine çıkacağını iddia ediyor; bu tahminler mevcut model gelişim hızına dayanıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Opus 5.6 ile tarayıcıda hiper‑gerçekçi zombi oyunu üretildi",
+  "note": "Kod üretiminde LLM’lerin yaratıcı ve yüksek performanslı sonuçlar verebilmesi, oyun geliştirmeyi dönüştürebilir.",
+  "url": "https://x.com/DeepTechTR/status/2138548106434105825",
+  "source": "@DeepTechTR",
+  "tags": [
+   "uygulama",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Opus 5.6 kullanılarak tarayıcıda çalışan hiper‑gerçekçi bir zombi nişancı oyunu üretildi; 7 saatlik çalışma sonucunda oyun tamamen kurulum gerektirmeden çalışıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Weight‑Space Programming: Ağırlıkları doğrudan kod gibi düzenleme",
+  "note": "Model güncellemeleri için yeni bir paradigma, ince ayar maliyetlerini düşürebilir.",
+  "url": "https://huggingface.co/papers/2612.46094",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 6.0,
+  "ozet": "Weight‑Space Programming, büyük dil modellerinin sinir ağı ağırlıklarını kod gibi okumasını, düzenlemesini ve yazmasını sağlayan yeni bir derleme yaklaşımını tanıtıyor; süreç kapalı kaynaklı, maliyetli ve garantisiz."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "LLM’ler 15 sayfalık özetle anlatıldı",
+  "note": "Kısa ve anlaşılır açıklama, geniş kitlelerin LLM temellerini öğrenmesini destekliyor.",
+  "url": "https://x.com/codewithimanshu/status/2137802113212420532",
+  "source": "@codewithimanshu",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 5.0,
+  "sec": 1,
+  "ozet": "Large Language Models (LLM’ler), 15 sayfalık bir dokümanda temel kavramları ve çalışma prensipleri özetlenerek açıklanıyor."
+ },
+ {
+  "date": "2026-12-31",
+  "title": "Lineer cebir: AI matematiğinin temeli",
+  "note": "Temel matematik kavramları, LLM ve derin öğrenme algoritmalarının anlaşılmasını kolaylaştırıyor.",
+  "url": "https://x.com/techNmak/status/2137973000616231160",
+  "source": "@techNmak",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 4.0,
+  "sec": 1,
+  "ozet": "Lineer cebir, yapay zekâ matematiğinin temeli olarak gösteriliyor; vektör temsilleri, nokta çarpımı, ağırlıklı toplam ve matris işlemleri gibi kavramların Transformer’ların dikkat mekanizması ve veri boyut indirgeme gibi görevlerdeki rolü anlatılıyor."
+ },
+ {
+  "date": "2026-12-31",
   "title": "FlashAttention: Matematiksel Optimizasyonla 8K Token Hızı",
   "note": "Düşük bellek tüketimi ve O(N) karmaşıklık sayesinde uzun bağlamlı görevlerde performans çığır açıyor.",
   "url": "https://x.com/techNmak/status/2137871457057140783",
@@ -3831,161 +3988,6 @@
    "donanım"
   ],
   "ozet": "QScientist, GPU‑model eşleşmelerine özel kuantizasyon şemaları otomatik keşfederek mevcut en iyi yöntemlerin ötesine geçti. 4 saatlik keşifte RTX PRO 6000’de MACaQ’dan %1.26, NVIDIA H200‑de %1.23 daha yüksek performans sağladı ve doğruluk kaybı olmadan bellek ve işlem gereksinimlerini azalttı.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Qwen4‑35B‑A3B‑abliterated‑GGUF: Yeni Nesil Metin Üretim Modeli",
-  "note": "35 B parametreli model, düşük bellek gereksinimiyle yüksek kaliteli metin üretimini mümkün kılıyor.",
-  "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model"
-  ],
-  "ozet": "Qwen4‑35B‑A3B, 35 b milyar parametreli yeni nesil bir metin üretim modeli; 3 b aktif parametre, hibrit dikkat ve 20 b n‑gram tablosu içeriyor. Refusal (reddetme) oranı %92’den %7’ye düşürülmüş, siber güvenlik görevlerinde %98.01 pass@1 başarısı elde edilmiş.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "SPECTER3: Bilimsel ve Patent Arama İçin Gelişmiş Gömme Vektörleri",
-  "note": "Araştırma keşfi ve patent analizi süreçlerini hızlandırarak inovasyonu destekliyor.",
-  "url": "https://huggingface.co/blog/allenai/specter3",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "uygulama"
-  ],
-  "ozet": "SPECTER3, bilimsel makale ve patent aramaları için geliştirilmiş bir gömme modeli ailesi. Modern LLM tabanlı gömmelerle metinleri vektöre çevirerek ilgili belgelerin bulunmasını iyileştiriyor; SPECTER2’nin 12 milyon indirme başarısını temel alıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Theta: İlk Temel Model Olarak Sinir Ağları",
-  "note": "Temel model yaklaşımı, farklı görevlerde yeniden kullanılabilir bir çekirdek sunarak araştırma verimliliğini artırıyor.",
-  "url": "https://weightspacelabs.ai/theta/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "ozet": "Theta, sinir ağı ağırlıklarını doğrudan metin olarak okuyup düzenleyebilen ilk temel model. GPT‑6 Astra, ağırlıkları iki token/weight oranıyla işleyerek bir araba sürüş politikasını %3.5 oranında değiştirip 0.8 b parametreli bir modelde 1.5 milyon token harcadı.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "VLX‑Decide: Dijital ve Fiziksel Ortamlarda Çok Modlu Ajanlar İçin Tek Model",
-  "note": "Tek bir modelle hem sanal hem gerçek dünya görevlerini birleştirmek, robotik ve AR/VR uygulamalarını hızlandırıyor.",
-  "url": "https://huggingface.co/papers/2612.11416",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "ozet": "VLX‑Decide, dijital ve fiziksel ortamlar için çok modlu ajanların karar verme sürecini tek bir modelde birleştiriyor. 2 B‑27 B parametreli modelleri kendini iyileştirme ile eğiterek soru yanıt doğruluğunu %1,0 ve puan artışını %4,1 artırdı.",
-  "mail": true
- },
- {
-  "date": "2026-12-09",
-  "title": "Trend Model: GensPI/Vidu‑S3 – Görüntüden Videoya Dönüşüm",
-  "note": "Yüksek kaliteli video üretimi, medya ve eğitim içeriklerinde üretim maliyetlerini düşürebilir.",
-  "url": "https://huggingface.co/GensPI/Vidu-S3",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "ozet": "Vidu‑S3, görüntüden videoya dönüşüm sağlayan bir model; Pro ve Mini versiyonları 13 B ve 6 B INT8 refiner’ları paylaşıyor. Prompt Enhancement sayesinde kullanıcı talimatları detaylandırılarak video kalitesi ve kontrolü artırılıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Post-quantum SSH on the Hub ile Kuantum Dirençli Bağlantı",
-  "note": "Kuantum bilgisayarların tehdit ettiği şifreleme protokollerine alternatif sunarak güvenliği artırıyor",
-  "url": "https://huggingface.co/blog/ssh-post-quantum",
-  "source": "huggingface.co",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "ozet": "Hugging Face, 9 Aralık 2026’da SSH host anahtarlarını post‑quantum anahtarlarla değiştiriyor. RSA anahtarları eski istemcilerde SHA‑1 imzası nedeniyle sorun yaşayabilir; yeni anahtarlar kurulduktan sonra eski anahtarlarla bağlantı kesilecek.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "CohereLabs/cohere-transcribe-2.0 Otomatik Konuşma Tanıma Modeli",
-  "note": "Yüksek doğruluk ve düşük gecikme ile ses‑görüntü uygulamalarında devrim yaratabilir",
-  "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-  "source": "HF trend model",
-  "tags": [
-   "ses-görüntü",
-   "model"
-  ],
-  "ozet": "Cohere Transcribe 2, 2 B parametreli açık kaynaklı bir otomatik konuşma tanıma modeli; 14 dili destekliyor, kelime zaman damgaları ve dil tespiti yapıyor. 35 s üzerindeki sesler otomatik bölünerek işleniyor ve Transformers v5.27.0 ile yerel olarak çalıştırılabiliyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Millennium, OpenAI modellerine ve uzmanlığına erişimi genişletiyor",
-  "note": "Kurumsal müşterilerin ChatGPT ve Codex'i daha düşük maliyetle kullanabilmesi inovasyonu hızlandıracak",
-  "url": "https://openai.com/index/millennium-expands-openai-access",
-  "source": "openai.com",
-  "tags": [
-   "model",
-   "uygulama"
-  ],
-  "ozet": "Millennium, OpenAI ile çok yıllı bir anlaşma yaparak ChatGPT ve Codex erişimini çalışanlarına genişletiyor. Şirket, OpenAI mühendisleriyle iş birliğini sürdürerek finansal analiz ve araştırma gibi karmaşık iş akışlarında yapay zekâ kullanmayı hedefliyor. Bu, finans sektörü içinde AI benimsenmesinin artmasına ve daha fazla kurumun OpenAI modellerinden yararlanmasına olanak tanıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Genelci Beyin MRI Foundation Modelleri",
-  "note": "Beyin MRI’da sınıflandırma ve segmentasyon görevlerini tek modelle birleştiriyor",
-  "url": "https://huggingface.co/papers/2612.07385",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "bilim"
-  ],
-  "ozet": "BIG-FOMO, 1 milyar parametreye kadar çıkan 3D vision transformer ailesiyle 2,8 milyon beyin MRI taramasında ön eğitim yapıyor. 30 görevde sınıflandırma ve segmentasyonda mevcut yöntemleri geride bırakarak, sınırlı gözetim ve alan kayması koşullarında da yüksek performans sağlıyor. Modeller Hugging Face üzerinden ücretsiz sunuluyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Neural Deformable Optimizer: Kıyafet Simülasyonu İçin Öğrenen Çözücü",
-  "note": "Kıyafet fiziği simülasyonunda hız ve doğruluk artışı sağlayacak",
-  "url": "https://zhoujingyu.com/nedo/",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "araç"
-  ],
-  "ozet": "Neural Deformable Optimizer (NeDO), 110 bin parametreli öğrenilmiş bir iteratif çözücü olarak kumaş ve deformabl beden simülasyonunda çarpışmasız sonuçlar veriyor. Tamamen denetimsiz eğitilen sistem, geleneksel sayısal çözücülerden iki kat daha düşük hata ve gerçek zamanın altında bir hız sunuyor; 45K üçgenli bir kıyafet üzerinde tek GPU’da çalışıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "Harness Adapters for All, Now!",
-  "note": "Adapter katmanları sayesinde büyük modelleri düşük kaynaklarla özelleştirmek mümkün",
-  "url": "https://huggingface.co/blog/harness-adapters-for-all",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "araç"
-  ],
-  "ozet": "Harness adaptörleri, açık ağırlıklı modellerin belirli araçları (harness) daha verimli kullanmasını sağlayan küçük ağırlık setleridir. Inkling 2 Mini adaptörü, Terminal‑Bench 2.1 testinde temel modelin %56.2'sinden %70.8'e çıkmasını sağladı. Topluluk, bu tarifleri kullanarak kendi adaptörlerini oluşturabiliyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-08",
-  "title": "black-forest-labs/flung-8b Metin Üretim Modeli",
-  "note": "8B parametreli açık model, yüksek kalite metin üretiminde yeni bir seçenek",
-  "url": "https://huggingface.co/black-forest-labs/flung-8b",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "açık-model"
-  ],
-  "ozet": "FLUNG‑8B, 9 b milyar parametreli bir dil akış modeli olup 128 token’ı aynı anda tasarlayıp paralel olarak iyileştiriyor; bu sayede bir ileri geçişte 6.5 token üretilebiliyor. Yaklaşık 1 trilyon token üzerinde eğitilen model, tek GPU’da çalışıyor ve matematik, kod ve talimat takibi gibi görevlerde açık kaynak difüzyon modellerine eşdeğer performans gösteriyor.",
   "mail": true
  }
 ]
