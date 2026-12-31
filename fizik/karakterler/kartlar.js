@@ -102,3 +102,13 @@ window.KR=[
  don:[['bilinmiyor','bir şeye dönüştüğü henüz görülmedi']],
  ip:['Işığa hiç dokunmam.','Galaksilerin iskeletiyim.','Neyden yapıldığımı kimse bilmiyor.']}
 ];
+
+/* Elementlerin kimyası. yol: oluşum basamakları [simge, proton, nötron, bir sonrakine giden işlem]; el: katmanlar [sayı, açılım]; sn: dizilişin sonucu */
+window.KM={
+hidrojen:{yol:[['H',1,0,'']],yn:'Çekirdeği tek bir proton. 380 bin yılda bir elektron yakalayınca atom oldu.',el:[[1,'1s<sup>1</sup>']],sn:'İlk katman 2 elektron alır, hidrojende 1 var. Eksiğini kapatmak için başka atomlarla kolayca bağ kurar.'},
+doteryum:{yol:[['H',1,0,'+ nötron'],['H',1,1,'']],yn:'Bir proton ile bir nötron birleşti.',el:[[1,'1s<sup>1</sup>']],sn:'Elektron dizilişi hidrojenle aynı. Bu yüzden kimyası da neredeyse aynı, yalnız iki kat ağır.'},
+helyum:{yol:[['H',1,0,'+ nötron'],['H',1,1,'+ proton'],['He',2,1,'+ nötron'],['He',2,2,'']],yn:'İlk dakikalardaki yollardan biri. Her basamakta bir parçacık eklendi.',el:[[2,'1s<sup>2</sup>']],sn:'İlk katman dolu. Elektrona ihtiyacı yok, o yüzden kimseyle bağ kurmaz.'},
+karbon:{yol:[['He',2,2,'+ helyum'],['Be',4,4,'+ helyum, dağılmadan'],['C',6,6,'']],yn:'Ortadaki berilyum-8 hemen dağılır. Üçüncü helyum o kısacık anda yetişmek zorunda.',el:[[2,'1s<sup>2</sup>'],[4,'2s<sup>2</sup> 2p<sup>2</sup>']],sn:'Son katmanında 4 elektron var, 8 ister. Dört bağ kurabilmesi bundan.'},
+silisyum:{yol:[['O',8,8,'+ bir oksijen daha'],['Si',14,14,'']],yn:'İki oksijen birleşir: 16 + 16 = 32. Bir helyum (4) dışarı fırlar, 28 kalır.',el:[[2,'1s<sup>2</sup>'],[8,'2s<sup>2</sup> 2p<sup>6</sup>'],[4,'3s<sup>2</sup> 3p<sup>2</sup>']],sn:'Karbon gibi son katmanında 4 elektron var. Bunlar ne çok sıkı ne çok gevşek bağlı: çip yapmaya uygunluğu buradan geliyor.'},
+demir:{yol:[['Si',14,14,'+ helyum'],['S',16,16,'+ helyum'],['Ar',18,18,'+ helyum'],['Ca',20,20,'+ helyum'],['Ti',22,22,'+ helyum'],['Cr',24,24,'+ helyum'],['Fe',26,26,'+ helyum'],['Ni',28,28,'2 proton nötrona döner'],['Fe',26,30,'']],yn:'Her basamakta 2 proton ve 2 nötron eklenir. Son adımda bir şey eklenmez: nikelin 2 protonu nötrona dönüşür.',el:[[2,'1s<sup>2</sup>'],[8,'2s<sup>2</sup> 2p<sup>6</sup>'],[14,'3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>6</sup>'],[2,'4s<sup>2</sup>']],sn:'3d bölümü 10 elektron alabilir, demirde 6 var ve 4\'ü tek başına. Demirin mıknatısa yapışması bu eşsiz elektronlardan geliyor.'}
+};
