@@ -2,45 +2,57 @@
  "gun": "2026-12-31",
  "konular": [
   {
-   "baslik": "Süleyman 2027'de uzaylı zekâ tahmini yaptı",
-   "neden": "Süleyman, 2027’ye kadar insan zekasından çok daha yetenekli bir yapay zekânın ortaya çıkacağını iddia ediyor; bu, iş ve güvenlik açısından büyük etki yaratabilir.",
+   "baslik": "Mustafa Süleyman: 2027 sonunda yapay zekâ her insandan yetenekli olacak",
+   "neden": "2027 için 15 tahmin yayımladı. Biri, kendi şirketini yönetip kendi masrafını karşılayan ajanlar. Bunların yasaklanmasını istediği aktarılıyor.",
    "hesap": 2,
    "sec": 1,
    "kaynak": [
     {
-     "url": "https://x.com/gryhkn/status/2138155094411448750",
-     "ad": "@gryhkn"
-    },
-    {
      "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
      "ad": "@mustafasuleyman"
+    },
+    {
+     "url": "https://x.com/gryhkn/status/2138155094411448750",
+     "ad": "@gryhkn"
     }
    ]
   },
   {
-   "baslik": "Google, Gemini 4 Hydrogen ve Carbon kodlarını bir saldırganın çaldığını doğruladı",
-   "neden": "Google, popüler Gemini 4 modelinin kodlarının çalındığını onayladı; AI güvenliği ve model sahipliği konularında ciddi riskler doğuruyor.",
-   "hesap": 2,
+   "baslik": "Google: Bir saldırgan iki Gemini 4 modelinin kodunu çaldı",
+   "neden": "24-25 Aralık'ta bir test ortamına girilmiş; Hydrogen ve Carbon modellerinin kodu kopyalanmış. Asıl değerli parça olan model ağırlıklarının çalınıp çalınmadığını Google açıklamadı.",
+   "hesap": 3,
    "kaynak": [
     {
-     "url": "https://x.com/Hesamation/status/2138035918241951773",
-     "ad": "@Hesamation"
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+     "ad": "Google"
     },
     {
      "url": "https://x.com/gryhkn/status/2137936054631952654",
      "ad": "@gryhkn"
+    },
+    {
+     "url": "https://x.com/Hesamation/status/2138035918241951773",
+     "ad": "@Hesamation"
     }
    ]
   },
   {
-   "baslik": "Süleyman 2027'de uzaylı zekâ seviyesine ulaşılacağını iddia ediyor",
-   "neden": "Süleyman, 2027'de AI'nın kendi kendini geliştirme döngüsüyle 100 kat işlem gücüne ulaşacağını öne sürüyor; potansiyel küresel etki taşıyor.",
-   "hesap": 1,
+   "baslik": "Farklı yapay zekâlar aynı dünyayı mı görüyor?",
+   "neden": "MIT'li araştırmacılara göre modeller büyüdükçe bilgiyi birbirine benzer biçimde temsil ediyor. \"Kanıtlandı\" diye dolaşıyor, ama makale 2024 tarihli ve bir hipotez.",
+   "hesap": 3,
    "sec": 1,
    "kaynak": [
     {
-     "url": "https://x.com/gryhkn/status/2138155094411448750",
-     "ad": "@gryhkn"
+     "url": "https://arxiv.org/abs/2405.07987",
+     "ad": "Makale"
+    },
+    {
+     "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
+     "ad": "@CrazyShyyt"
+    },
+    {
+     "url": "https://x.com/Avenoxai/status/2137721308616225015",
+     "ad": "@Avenoxai"
     }
    ]
   }

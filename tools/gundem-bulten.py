@@ -335,6 +335,11 @@ def kacirma_yaz():
     sinir = (now - datetime.timedelta(hours=48)).strftime('%Y-%m-%dT%H:%M:%SZ')
     A = [{'url': o['url'], 'k': o['author'], 'm': o.get('uzun') or o['ozet'], 'sec': o.get('sec'), 'b': o.get('likes') or 0} for o in json.load(open(HAM, encoding='utf-8')) if o['created'] >= sinir and o.get('ozet')] if os.path.exists(HAM) else []
     A += [{'url': n['url'], 'k': n['source'], 'm': n['title'] + ': ' + (n.get('ozet') or n.get('note') or ''), 'sec': n.get('sec'), 'b': 100} for n in json.load(open(OUT, encoding='utf-8')) if n['date'] >= sinir[:10]]
+    tek = {}
+    for a in A:   # aynı paylaşım hem tweet hem haber listesinde olabilir: tek kayıtta birleştir
+        e = tek.setdefault(a['url'], a)
+        if e is not a: e.update(m=max(e['m'], a['m'], key=len), sec=e['sec'] or a['sec'], b=max(e['b'], a['b']))
+    A = list(tek.values())
     if len(A) < 5: return
     G = konu_grupla(A)[:16]
     urls = lambda g: list({a['url']: a for a in g}.values())
@@ -355,6 +360,11 @@ def kacirma_yaz():
         g_.add(n); u = urls(g); ad = {}
         for a in sorted(u, key=lambda a: (-(a['sec'] or 0), -a['b'])): ad.setdefault(a['k'].lower(), {'url': a['url'], 'ad': a['k']})
         aday.append({'_s': pn + 1.5 * min(len(ad) - 1, 3) + (1 if any(a['sec'] for a in g) else 0) + .5 * math.log10(max(a['b'] for a in g) + 1), 'baslik': b, 'neden': w, 'hesap': len(ad), **({'sec': 1} if any(a['sec'] for a in g) else {}), 'kaynak': list(ad.values())[:4]})
+    ayri = []
+    kok = lambda b: {w[:6] for w in re.findall(r'\w{4,}', b.lower())}
+    for a in sorted(aday, key=lambda a: -a['_s']):   # iki gruba bölünmüş aynı konu bir kez girsin
+        if not any(len(kok(a['baslik']) & kok(b['baslik'])) >= .5 * min(len(kok(a['baslik'])), len(kok(b['baslik']))) for b in ayri): ayri.append(a)
+    aday = ayri
     print('kaçırma puanları:', [(round(a['_s'], 1), a['baslik'][:50]) for a in aday], file=sys.stderr)
     aday = [{k: v for k, v in a.items() if k != '_s'} for a in sorted(aday, key=lambda a: -a['_s'])[:3]]
     if not aday: print('kaçırma: konu çıkmadı, yanıt:', str(d)[:300], file=sys.stderr); return False
