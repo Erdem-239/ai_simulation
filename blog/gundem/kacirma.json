@@ -1,16 +1,12 @@
 {
- "gun": "2026-12-31",
+ "gun": "2027-01-01",
  "konular": [
   {
-   "baslik": "Mustafa Süleyman: 2027 sonunda yapay zekâ her insandan yetenekli olacak",
-   "neden": "2027 için 15 tahmin yayımladı. Biri, kendi şirketini yönetip kendi masrafını karşılayan ajanlar. Bunların yasaklanmasını istediği aktarılıyor.",
-   "hesap": 2,
+   "baslik": "Süleyman: 2027’ye kadar insan zekasından çok daha yetenekli uzaylı zeka doğacak",
+   "neden": "Gelecek senaryosu, işlem gücü artışı ve otonom AI ajanlarıyla iş dünyasını ve güvenliği etkileyebilir.",
+   "hesap": 1,
    "sec": 1,
    "kaynak": [
-    {
-     "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-     "ad": "@mustafasuleyman"
-    },
     {
      "url": "https://x.com/gryhkn/status/2138155094411448750",
      "ad": "@gryhkn"
@@ -18,41 +14,29 @@
    ]
   },
   {
-   "baslik": "Google: Bir saldırgan iki Gemini 4 modelinin kodunu çaldı",
-   "neden": "24-25 Aralık'ta bir test ortamına girilmiş; Hydrogen ve Carbon modellerinin kodu kopyalanmış. Asıl değerli parça olan model ağırlıklarının çalınıp çalınmadığını Google açıklamadı.",
-   "hesap": 3,
+   "baslik": "MIT ‘Platonik Temsil Hipotezi’: Büyük modeller tek istatistiksel gerçekliğe yöneliyor",
+   "neden": "Model ölçeklendikçe içsel temsillerin birleşmesi, AI güvenilirliği ve genelleme üzerine yeni bir bakış açısı sunuyor.",
+   "hesap": 1,
+   "sec": 1,
    "kaynak": [
     {
-     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-     "ad": "Google"
-    },
-    {
-     "url": "https://x.com/gryhkn/status/2137936054631952654",
-     "ad": "@gryhkn"
-    },
-    {
-     "url": "https://x.com/Hesamation/status/2138035918241951773",
-     "ad": "@Hesamation"
+     "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
+     "ad": "@CrazyShyyt"
     }
    ]
   },
   {
-   "baslik": "Farklı yapay zekâlar aynı dünyayı mı görüyor?",
-   "neden": "MIT'li araştırmacılara göre modeller büyüdükçe bilgiyi birbirine benzer biçimde temsil ediyor. \"Kanıtlandı\" diye dolaşıyor, ama makale 2024 tarihli ve bir hipotez.",
-   "hesap": 3,
-   "sec": 1,
+   "baslik": "MAGI-2 (482B) gerçek zamanlı video üretimi, DGX A100 ve RTX GPU duyurusu",
+   "neden": "Büyük parametreli modelin gerçek zamanlı video üretimi, yüksek performanslı donanım gereksinimleri ve endüstri uygulamaları açısından önemli.",
+   "hesap": 2,
    "kaynak": [
     {
-     "url": "https://arxiv.org/abs/2405.07987",
-     "ad": "Makale"
+     "url": "https://x.com/mertcobanov/status/2138553041687294159",
+     "ad": "@mertcobanov"
     },
     {
-     "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
-     "ad": "@CrazyShyyt"
-    },
-    {
-     "url": "https://x.com/Avenoxai/status/2137721308616225015",
-     "ad": "@Avenoxai"
+     "url": "https://x.com/DeepTechTR/status/2138225093398425696",
+     "ad": "@DeepTechTR"
     }
    ]
   }

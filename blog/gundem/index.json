@@ -1,5 +1,159 @@
 [
  {
+  "date": "2027-01-01",
+  "title": "River-1-Base: 2.66T parametreli açık ağırlıklı model",
+  "note": "2.66 trilyon parametreyle, mevcut en büyük açık‑ağırlıklı LLM’lerden biri ve araştırmacılar için erişilebilir bir temel sunuyor.",
+  "url": "https://river.ai/river-1-base",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ],
+  "p": 9.0,
+  "ozet": "River-1-Base, 2.66 trilyon parametreli açık ağırlıklı bir model olarak tanıtıldı. Model, büyük ölçekli dil işleme görevlerinde kullanılmak üzere tasarlandı ve parametre sayısı, mevcut birçok büyük modelden daha yüksek."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Transformer vs GPT vs BERT – Karşılaştırmalı araştırma",
+  "note": "Üç temel mimarinin güçlü ve zayıf yönleri detaylı incelenerek yeni model tasarımları için rehberlik sağlıyor.",
+  "url": "https://x.com/jithinvraj/status/2138277974332060075",
+  "source": "@jithinvraj",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 8.0,
+  "sec": 1,
+  "ozet": "Transformer, GPT ve BERT modellerinin karşılaştırmalı bir araştırması paylaşıldı. Çalışma, bu üç mimarinin mimari farklılıklarını, performans ölçütlerini ve kullanım alanlarını inceliyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "OpenAI modeli Penrose’un kozmik sansür varsayımına karşı örnek buldu",
+  "note": "Fiziksel teorileri sorgulayan bir LLM çıktısı, yapay zekanın bilimsel hipotezleri test etme potansiyelini gösteriyor.",
+  "url": "https://x.com/askalphaxiv/status/2138771677161066817",
+  "source": "@askalphaxiv",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ],
+  "p": 8.0,
+  "ozet": "OpenAI'nin iç modeli, Roger Penrose'un 57 yıllık kozmik sansür varsayımına karşı bir karşı örnek sundu. 732 sayfalık bir makalede, sadece kütleçekim dalgalarının çıplak bir tekilliği ortaya çıkarabileceği bir senaryo açıklanıyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Hub’da ajanları tamamen değerlendirme yöntemi",
+  "note": "Ajanların yeteneklerini tek bir platformda ölçmek, karşılaştırmalı araştırmayı hızlandırıyor.",
+  "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "Hub platformunda ajanların tamamen değerlendirilmesi için yeni bir yöntem geliştirildi. Bu yöntem, ajanların performansını daha kapsamlı ve objektif ölçümlemeyi hedefliyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Temel model çağında sahne grafikleri yeniden düşünülüyor",
+  "note": "Görsel ilişkileri dünya durumu soyutlamalarına dönüştüren yeni yaklaşım, görsel anlama sistemlerini güçlendiriyor.",
+  "url": "https://huggingface.co/papers/2612.41457",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 6.0,
+  "ozet": "Temel model çağında sahne grafikleri yeniden ele alınıyor. Araştırmacılar, nesneler ve ilişkileri tanımlayan sahne grafiklerini çoklu bakış açıları, zaman içinde değişen sahneler ve eylem planlaması için genişletiyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Grok 5 büyük dil modeli duyuruldu",
+  "note": "Grok 5, önceki sürümden çok daha büyük bir veri seti ve yeni mimariyle performans artışı vaat ediyor.",
+  "url": "https://spacexsi.com/news/grok-5",
+  "source": "Hacker News",
+  "tags": [
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "Grok 5 büyük dil modeli duyuruldu. Model, önceki sürümlerine göre daha büyük bir parametre sayısına ve geliştirilmiş dil anlama yeteneklerine sahip."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "OpenAI modeli Hadwiger–Nelson problemi çözüm önerisi sundu",
+  "note": "76 yıllık renkleme problemi için yapay zekanın yeni bir yaklaşım sunması, matematiksel keşiflerde AI rolünü vurguluyor.",
+  "url": "https://x.com/askalphaxiv/status/2138769457652916361",
+  "source": "@askalphaxiv",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ],
+  "p": 8.0,
+  "ozet": "OpenAI'nin iç modeli, 76 yıllık Hadwiger–Nelson problemini çözüm önerisiyle ele aldı. 248 sayfalık bir kanıt ve Lean formalizasyonu ile sorunun cevabının tam olarak yedi renk olduğu gösterildi."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Phonon TTS 15 dili destekli ses sentezi sistemi",
+  "note": "Çok dilli metin‑konuşma modeli, küresel uygulamalarda erişilebilirliği artırıyor.",
+  "url": "https://huggingface.co/blog/phonon-15-languages",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "ses-görüntü"
+  ],
+  "p": 7.0,
+  "ozet": "Phonon TTS, 15 dili destekleyen yeni bir ses sentezi sistemi olarak piyasaya sürüldü. Sistem, çoklu dilde doğal ve akıcı ses üretimi sağlıyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Görüntü üretimi artık piksel yeniden yapılandırması değil",
+  "note": "Latent jeneratif modellerin amaçlarını yeniden tanımlayarak kalite ve çeşitliliği artırıyor.",
+  "url": "https://huggingface.co/papers/2612.49053",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "ses-görüntü"
+  ],
+  "p": 6.0,
+  "ozet": "Görsel üretim teknikleri, piksel yeniden yapılandırmasından farklı bir yaklaşıma kayıyor. Yeni yöntem, global sahne yapısını kurduktan sonra detayların çeşitli olası varyasyonlarını üretmeye odaklanıyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "\"Good Enough\" yerel çıkarım Mac’lerde",
+  "note": "Mac’lerde yerel LLM çıkarımı için yeni optimizasyonlar, gecikmeyi azaltıp gizliliği artırıyor.",
+  "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+  "source": "Hacker News",
+  "tags": [
+   "araç",
+   "uygulama"
+  ],
+  "p": 7.0,
+  "ozet": "\"Good Enough\" adlı yerel çıkarım çözümü, Mac bilgisayarlarda daha hızlı ve düşük kaynak tüketimli model çalıştırma imkanı sunuyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "The State of LLMs 2026 – 2027 tahminleri",
+  "note": "2026 yılı LLM trendlerinin kapsamlı özeti, gelecek yılın yönünü öngörmek için değerli bir kaynak.",
+  "url": "https://x.com/rasbt/status/2138643560694157364",
+  "source": "@rasbt",
+  "tags": [
+   "araştırma"
+  ],
+  "p": 7.0,
+  "ozet": "\"The State of LLMs 2026\" raporu yayınlandı ve 2027 için beş öngörü sunuldu. Rapor, büyük dil modellerinin gelişim trendlerini ve gelecekteki yönelimlerini inceliyor."
+ },
+ {
+  "date": "2027-01-01",
+  "title": "Harness Adapters for All – Model adaptasyon kitleri",
+  "note": "Farklı görevler için hafif adaptörler sunarak büyük modellerin özelleştirilmesini kolaylaştırıyor.",
+  "url": "https://huggingface.co/blog/harness-adapters-for-all",
+  "source": "huggingface.co",
+  "tags": [
+   "araç",
+   "model"
+  ],
+  "p": 7.0,
+  "ozet": "Harness Adapters for All projesi, model adaptasyon kitlerini geniş bir kullanıcı kitlesine sunmayı amaçlıyor. Bu kitler, farklı görev ve veri setlerine hızlı uyum sağlamak için tasarlandı."
+ },
+ {
   "date": "2026-12-31",
   "title": "Nimbl: 95B Parametreli Model 213 tps ile 16 GB RTX 5070 Ti’da Çalışıyor",
   "note": "Sınırlı RAM ile yüksek performanslı inference, yerel AI dağıtımlarının erişilebilirliğini artırıyor.",
@@ -3826,160 +3980,6 @@
    "ses-görüntü"
   ],
   "ozet": "Qwen4‑35B‑A3B‑abliterated‑UD‑GGUF, reddetme oranını azaltmak için ağırlık setinde hassas değişiklikler yapılarak oluşturulmuş 34.5M parametreli bir çok‑modelli model. Dosya boyutları aynı kalırken, görüntü‑metin‑metin dönüşümleri ve düşük‑refusal performansı sunuyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "Gerçek Zamanlı VLA’lar İçin Dünya Modeli Öngörüsü",
-  "note": "Robotik kontrol ve etkileşimde gecikme sorununu azaltıyor.",
-  "url": "https://huggingface.co/papers/2612.17132",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araştırma",
-   "uygulama"
-  ],
-  "ozet": "WM4VLA, gerçek‑zamanlı robot kontrolü için VLA (vision‑language‑action) politikalarının gecikmesini 4.18 s'den 31.3 ms'e düşüren bir çerçeve sunuyor; dünya modeli, eyleme koşullu dinamikleri tahmin ederek gelecek gözlemi öngörüp VLA’nın planlamasını senkronize ediyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "GPT‑6.2 Astra ile Moleküler Yapı Tahmini",
-  "note": "AI, biyomedikal araştırmalarda uzman seviyesinde sonuçlar üretebiliyor.",
-  "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
-  "source": "openai.com",
-  "tags": [
-   "araştırma",
-   "bilim"
-  ],
-  "ozet": "OpenAI ve Ligo Biosciences, GPT‑6.2 Astra’yı CryoAnalysisBench ile test ederek, modelin cryo‑EM verilerinden moleküler yapı tahmininde uzman sonuçlarına yakın performans gösterdiğini gösterdi; bu, ilaç keşfi sürecini hızlandırma potansiyeli taşıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "ABD Hükümeti ve Frontier AI Laboratuvarları Açık‑Ağırlık Modelleri",
-  "note": "Regülasyon tartışması, AI erişilebilirliğini ve güvenliğini etkileyebilir.",
-  "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "açık-model"
-  ],
-  "oz_yok": true,
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "TokenBrush: Gaussian Avatar Stilizasyonu",
-  "note": "3D avatarların stilizasyonu, oyun ve film prodüksiyonunda yeni yaratıcı akımlar sağlıyor.",
-  "url": "https://huggingface.co/papers/2612.13194",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "ses-görüntü"
-  ],
-  "ozet": "TokenBrush, tek bir geçişte 3D Gaussian avatarları seçilen sanatsal stillere dönüştüren bir feed‑forward model sunuyor; token modülasyonu sayesinde avatarın kimliği korunurken stil öğeleri ayrıştırılıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "ABD’de sınır aşırı AI denetimi için yeni federal yasa taslağı",
-  "note": "Yasa, ileri AI sistemlerinin güvenliğini ve şeffaflığını yasal çerçeveye oturtmayı amaçlıyor.",
-  "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-  "source": "Hacker News",
-  "tags": [
-   "güvenlik",
-   "araştırma"
-  ],
-  "oz_yok": true,
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Google Cloud TPU’larıyla yeni Olmo modeli eğitimi",
-  "note": "TPU‑optimizasyonu, büyük ölçekli dil modellerinin daha verimli eğitilmesini mümkün kılıyor.",
-  "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-  "source": "huggingface.co",
-  "tags": [
-   "donanım",
-   "model"
-  ],
-  "ozet": "Ai2, Google Cloud TPU’larıyla yeni Olmo modelini eğitiyor; önceki Olmo sürümlerinin açık ağırlıkları ve veri setleri sayesinde araştırmacılar modeli yeniden üretebiliyor ve bu iş birliği, büyük ölçekli AI altyapısının taşınabilirliğini gösteriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "OpenAI, AI güvenliği standartları için ortak bir başlangıç noktası önerdi",
-  "note": "Standart önerisi, endüstri çapında sorumlu AI geliştirme ve düzenlemeye yön verebilir.",
-  "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik"
-  ],
-  "ozet": "OpenAI, AI güvenliği için ortak standartlar öneriyor; insan kontrolünü ve özgürlüğü korurken, ticari rekabet, ulusal güvenlik ve süperzeka riskleri arasında denge kurmayı hedefliyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Ideogram-4.6-dev: Görüntü‑görüntü dönüşümünde yeni trend model",
-  "note": "Yüksek beğeni ve indirme sayısı, görsel üretim araçlarının hızla benimsenmesini gösteriyor.",
-  "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "araç"
-  ],
-  "ozet": "Ideogram‑4.6‑dev, 9 Milyar parametreli bir image‑to‑image modeli, adım adım düzenleme imkanı sunuyor; referans görüntülerle birleştirilebiliyor ve tek bir görüntüyü çoklu düzenlemelerle iyileştiriyor. Model, 9 Aralık 2026 itibarıyla Rapidata’nın çok‑adımlı görüntü düzenleme lider tablosunda birinci sırada.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "Looped Language Models: Katmanları tekrar ederek derinlik artırma",
-  "note": "Aynı ağırlıklarla daha derin hesaplama, model kapasitesini maliyet artırmadan genişletiyor.",
-  "url": "https://huggingface.co/papers/2612.13385",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "ozet": "Looped Language Models, katmanları tekrar ederek parametre eklemeden hesaplama derinliği artırıyor; 700 Milyar parametreli bir uzman‑dil modeli HySparse‑2 üzerine ikinci bir geçiş katmanı ekleniyor ve parametre sayısına %0.74 eklemesiyle en düşük doğrulama kaybını sağlıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "DeepSeek, Şanghay’da 250 Milyar Dolar değerlemeli IPO hedefliyor",
-  "note": "Büyük bir Asya AI girişiminin halka arz planı, bölgesel rekabeti ve yatırım akışını artırabilir.",
-  "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "ozet": "DeepSeek, Şanghay’da 250 Milyar $ değerlemeli bir IPO hedefliyor ve 6 Şubat 2027’de başvuru yapmayı planlıyor; şirket, Ocak 2025’teki R1 modeliyle büyük ilgi gördü ve önceki değerlemelerden üç katına çıkmayı amaçlıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "QVAC TranscribePsy2: Çok dilli konuşma tanıma GPU’da",
-  "note": "GPU‑optimizasyonu, düşük maliyetli çok dilli ASR çözümlerinin yaygınlaşmasını sağlayabilir.",
-  "url": "https://huggingface.co/blog/qvac/transcribepsy2",
-  "source": "huggingface.co",
-  "tags": [
-   "ses-görüntü",
-   "model"
-  ],
-  "ozet": "Tether AI Research, TranscribePsy2 adlı iki boyutlu konuşma tanıma modeli yayınladı: 0.6 B parametreli model 25 Avrupa dilinde NVIDIA Parakeet‑TDT‑0.6B‑v3’ten %19‑%17 daha az hata yapıyor; 250 M model ise sekiz dilde bir önceki nesilden %25 daha az hata sağlıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-10",
-  "title": "OpenAI, San Francisco’da konut projelerine 100 Milyon Dolar kredi sağlıyor",
-  "note": "Şirketin konut finansmanına girişi, AI gelirlerini çeşitlendirme ve toplumsal sorumluluk stratejilerini gösteriyor.",
-  "url": "https://openai.com/index/investing-in-san-francisco-housing",
-  "source": "openai.com",
-  "tags": [
-   "uygulama"
-  ],
-  "ozet": "OpenAI, San Francisco’da konut projelerini desteklemek için Housing Accelerator Fund’a 100 Milyon $ kredi sağlıyor; ilk 30 Milyon $ Mercy Housing California’nın Treasure Island’da yaşlılar için uygun fiyatlı konut inşasını finanse edecek.",
   "mail": true
  }
 ]
