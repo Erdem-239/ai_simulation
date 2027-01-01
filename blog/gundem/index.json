@@ -9,7 +9,8 @@
    "model"
   ],
   "p": 9.0,
-  "ozet": "River-1-Base, 2.66 trilyon parametreli açık ağırlıklı bir model olarak tanıtıldı. Model, büyük ölçekli dil işleme görevlerinde kullanılmak üzere tasarlandı ve parametre sayısı, mevcut birçok büyük modelden daha yüksek."
+  "ozet": "River-1-Base, 2.66 trilyon parametreli açık ağırlıklı bir model olarak tanıtıldı. Model, büyük ölçekli dil işleme görevlerinde kullanılmak üzere tasarlandı ve parametre sayısı, mevcut birçok büyük modelden daha yüksek.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -23,7 +24,8 @@
   ],
   "p": 8.0,
   "sec": 1,
-  "ozet": "Transformer, GPT ve BERT modellerinin karşılaştırmalı bir araştırması paylaşıldı. Çalışma, bu üç mimarinin mimari farklılıklarını, performans ölçütlerini ve kullanım alanlarını inceliyor."
+  "ozet": "Transformer, GPT ve BERT modellerinin karşılaştırmalı bir araştırması paylaşıldı. Çalışma, bu üç mimarinin mimari farklılıklarını, performans ölçütlerini ve kullanım alanlarını inceliyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -36,7 +38,8 @@
    "bilim"
   ],
   "p": 8.0,
-  "ozet": "OpenAI'nin iç modeli, Roger Penrose'un 57 yıllık kozmik sansür varsayımına karşı bir karşı örnek sundu. 732 sayfalık bir makalede, sadece kütleçekim dalgalarının çıplak bir tekilliği ortaya çıkarabileceği bir senaryo açıklanıyor."
+  "ozet": "OpenAI'nin iç modeli, Roger Penrose'un 57 yıllık kozmik sansür varsayımına karşı bir karşı örnek sundu. 732 sayfalık bir makalede, sadece kütleçekim dalgalarının çıplak bir tekilliği ortaya çıkarabileceği bir senaryo açıklanıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -49,7 +52,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Hub platformunda ajanların tamamen değerlendirilmesi için yeni bir yöntem geliştirildi. Bu yöntem, ajanların performansını daha kapsamlı ve objektif ölçümlemeyi hedefliyor."
+  "ozet": "Hub platformunda ajanların tamamen değerlendirilmesi için yeni bir yöntem geliştirildi. Bu yöntem, ajanların performansını daha kapsamlı ve objektif ölçümlemeyi hedefliyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -62,7 +66,8 @@
    "ses-görüntü"
   ],
   "p": 6.0,
-  "ozet": "Temel model çağında sahne grafikleri yeniden ele alınıyor. Araştırmacılar, nesneler ve ilişkileri tanımlayan sahne grafiklerini çoklu bakış açıları, zaman içinde değişen sahneler ve eylem planlaması için genişletiyor."
+  "ozet": "Temel model çağında sahne grafikleri yeniden ele alınıyor. Araştırmacılar, nesneler ve ilişkileri tanımlayan sahne grafiklerini çoklu bakış açıları, zaman içinde değişen sahneler ve eylem planlaması için genişletiyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -74,7 +79,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Grok 5 büyük dil modeli duyuruldu. Model, önceki sürümlerine göre daha büyük bir parametre sayısına ve geliştirilmiş dil anlama yeteneklerine sahip."
+  "ozet": "Grok 5 büyük dil modeli duyuruldu. Model, önceki sürümlerine göre daha büyük bir parametre sayısına ve geliştirilmiş dil anlama yeteneklerine sahip.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -87,7 +93,8 @@
    "bilim"
   ],
   "p": 8.0,
-  "ozet": "OpenAI'nin iç modeli, 76 yıllık Hadwiger–Nelson problemini çözüm önerisiyle ele aldı. 248 sayfalık bir kanıt ve Lean formalizasyonu ile sorunun cevabının tam olarak yedi renk olduğu gösterildi."
+  "ozet": "OpenAI'nin iç modeli, 76 yıllık Hadwiger–Nelson problemini çözüm önerisiyle ele aldı. 248 sayfalık bir kanıt ve Lean formalizasyonu ile sorunun cevabının tam olarak yedi renk olduğu gösterildi.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -100,7 +107,8 @@
    "ses-görüntü"
   ],
   "p": 7.0,
-  "ozet": "Phonon TTS, 15 dili destekleyen yeni bir ses sentezi sistemi olarak piyasaya sürüldü. Sistem, çoklu dilde doğal ve akıcı ses üretimi sağlıyor."
+  "ozet": "Phonon TTS, 15 dili destekleyen yeni bir ses sentezi sistemi olarak piyasaya sürüldü. Sistem, çoklu dilde doğal ve akıcı ses üretimi sağlıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -113,7 +121,8 @@
    "ses-görüntü"
   ],
   "p": 6.0,
-  "ozet": "Görsel üretim teknikleri, piksel yeniden yapılandırmasından farklı bir yaklaşıma kayıyor. Yeni yöntem, global sahne yapısını kurduktan sonra detayların çeşitli olası varyasyonlarını üretmeye odaklanıyor."
+  "ozet": "Görsel üretim teknikleri, piksel yeniden yapılandırmasından farklı bir yaklaşıma kayıyor. Yeni yöntem, global sahne yapısını kurduktan sonra detayların çeşitli olası varyasyonlarını üretmeye odaklanıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -126,7 +135,8 @@
    "uygulama"
   ],
   "p": 7.0,
-  "ozet": "\"Good Enough\" adlı yerel çıkarım çözümü, Mac bilgisayarlarda daha hızlı ve düşük kaynak tüketimli model çalıştırma imkanı sunuyor."
+  "ozet": "\"Good Enough\" adlı yerel çıkarım çözümü, Mac bilgisayarlarda daha hızlı ve düşük kaynak tüketimli model çalıştırma imkanı sunuyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -138,7 +148,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "\"The State of LLMs 2026\" raporu yayınlandı ve 2027 için beş öngörü sunuldu. Rapor, büyük dil modellerinin gelişim trendlerini ve gelecekteki yönelimlerini inceliyor."
+  "ozet": "\"The State of LLMs 2026\" raporu yayınlandı ve 2027 için beş öngörü sunuldu. Rapor, büyük dil modellerinin gelişim trendlerini ve gelecekteki yönelimlerini inceliyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
@@ -151,7 +162,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "Harness Adapters for All projesi, model adaptasyon kitlerini geniş bir kullanıcı kitlesine sunmayı amaçlıyor. Bu kitler, farklı görev ve veri setlerine hızlı uyum sağlamak için tasarlandı."
+  "ozet": "Harness Adapters for All projesi, model adaptasyon kitlerini geniş bir kullanıcı kitlesine sunmayı amaçlıyor. Bu kitler, farklı görev ve veri setlerine hızlı uyum sağlamak için tasarlandı.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -163,7 +175,8 @@
    "araç"
   ],
   "p": 9.0,
-  "ozet": "NimbleChonk, MIT lisanslı bir inference motoru, Mistral 5 Nano (95B parametre) modelini 16 GB RTX 5070 Ti ve 32 GB RAM üzerinde çalıştırarak 213 token/saniye (tps) hızına ulaştı. Modelin 51.4 GiB ağırlığı ve 512K bağlam desteği var; spekülatif dekoding olmadan bile 161 tps sağlanıyor. Bu, yerel AI çalıştırmanın maliyet ve performans dengesini yeniden tanımlıyor."
+  "ozet": "NimbleChonk, MIT lisanslı bir inference motoru, Mistral 5 Nano (95B parametre) modelini 16 GB RTX 5070 Ti ve 32 GB RAM üzerinde çalıştırarak 213 token/saniye (tps) hızına ulaştı. Modelin 51.4 GiB ağırlığı ve 512K bağlam desteği var; spekülatif dekoding olmadan bile 161 tps sağlanıyor. Bu, yerel AI çalıştırmanın maliyet ve performans dengesini yeniden tanımlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -175,7 +188,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "R‑DiT, Diffusion modellerinde tekrar eden transformer katmanları kullanan yeni bir yaklaşım sunuyor. Model, örnekleme derinliğini artırmadan kaliteyi yükseltmeyi hedefliyor; bu sayede parametre ve bellek maliyetleri artmadan daha verimli görüntü üretimi mümkün oluyor."
+  "ozet": "R‑DiT, Diffusion modellerinde tekrar eden transformer katmanları kullanan yeni bir yaklaşım sunuyor. Model, örnekleme derinliğini artırmadan kaliteyi yükseltmeyi hedefliyor; bu sayede parametre ve bellek maliyetleri artmadan daha verimli görüntü üretimi mümkün oluyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -187,7 +201,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "SmolSwarm, kendinden öğrenen bir işbirliği yöntemi olarak self‑distilasyon kullanıyor. Küçük ölçekli modeller, birbirlerinin çıktılarından öğrenerek ortak bir performans artışı sağlıyor; bu, dağıtık sistemlerde veri ve hesaplama verimliliğini artırabilir."
+  "ozet": "SmolSwarm, kendinden öğrenen bir işbirliği yöntemi olarak self‑distilasyon kullanıyor. Küçük ölçekli modeller, birbirlerinin çıktılarından öğrenerek ortak bir performans artışı sağlıyor; bu, dağıtık sistemlerde veri ve hesaplama verimliliğini artırabilir.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -199,7 +214,8 @@
    "model"
   ],
   "p": 6.0,
-  "ozet": "Request Your Claude Data, kullanıcıların Claude modelinin çıktıları üzerinde kişiselleştirme talep etmelerini sağlayan bir hizmettir. Kullanıcılar, kendi veri setlerini modele ekleyerek yanıtların daha ilgili ve özelleştirilmiş olmasını isteyebilir."
+  "ozet": "Request Your Claude Data, kullanıcıların Claude modelinin çıktıları üzerinde kişiselleştirme talep etmelerini sağlayan bir hizmettir. Kullanıcılar, kendi veri setlerini modele ekleyerek yanıtların daha ilgili ve özelleştirilmiş olmasını isteyebilir.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -211,7 +227,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Qwen4‑35B kuantizasyon benchmarkı, 137 farklı checkpoint'i değerlendirerek hangi kuantizasyonun en az bilgi kaybı verdiğini gösteriyor. Araç, GGUF, EXL3, MLX ve NVIDIA NVFP4 gibi formatları karşılaştırıyor; bu, donanım sınırlı ortamlarda en verimli model seçimini kolaylaştırıyor."
+  "ozet": "Qwen4‑35B kuantizasyon benchmarkı, 137 farklı checkpoint'i değerlendirerek hangi kuantizasyonun en az bilgi kaybı verdiğini gösteriyor. Araç, GGUF, EXL3, MLX ve NVIDIA NVFP4 gibi formatları karşılaştırıyor; bu, donanım sınırlı ortamlarda en verimli model seçimini kolaylaştırıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -223,7 +240,8 @@
    "uygulama"
   ],
   "p": 7.0,
-  "ozet": "DofiAvatar, gerçek‑zamanlı avatar üretimini düşük maliyetle sunan çok modelli bir çerçeve. Görsel kalite ve hareket kontrolünü korurken, hesaplama gereksinimlerini azaltarak avatarların anlık olarak oyun ve VR gibi uygulamalara entegrasyonunu mümkün kılıyor."
+  "ozet": "DofiAvatar, gerçek‑zamanlı avatar üretimini düşük maliyetle sunan çok modelli bir çerçeve. Görsel kalite ve hareket kontrolünü korurken, hesaplama gereksinimlerini azaltarak avatarların anlık olarak oyun ve VR gibi uygulamalara entegrasyonunu mümkün kılıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -235,7 +253,8 @@
    "donanım"
   ],
   "p": 8.0,
-  "ozet": "İki RTX 5060 Ti (16 GB) kartı, tek bir RTX 5090 (24 GB) ile karşılaştırıldığında aynı 32 GB VRAM'i daha düşük maliyetle (≈%76) sağlıyor. Aynı Qwen4‑35B‑A3B kuantizasyonu ile testlerde 2×5060 Ti 87.1 tps, 5090 ise 210.8 tps üretirken, fiyat‑performans açısından 5060 Ti çiftinin cazibesi vurgulanıyor."
+  "ozet": "İki RTX 5060 Ti (16 GB) kartı, tek bir RTX 5090 (24 GB) ile karşılaştırıldığında aynı 32 GB VRAM'i daha düşük maliyetle (≈%76) sağlıyor. Aynı Qwen4‑35B‑A3B kuantizasyonu ile testlerde 2×5060 Ti 87.1 tps, 5090 ise 210.8 tps üretirken, fiyat‑performans açısından 5060 Ti çiftinin cazibesi vurgulanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -247,7 +266,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "ENCORE, eğitim‑sıfırlı bir few‑step diffusion sampling yöntemi sunuyor. Terminal moment correction ile çok az adımda yüksek kalite örnekler elde ediliyor; bu, geleneksel ODE çözücülerine göre daha hızlı ve ek eğitim gerektirmeyen bir çözüm sağlıyor."
+  "ozet": "ENCORE, eğitim‑sıfırlı bir few‑step diffusion sampling yöntemi sunuyor. Terminal moment correction ile çok az adımda yüksek kalite örnekler elde ediliyor; bu, geleneksel ODE çözücülerine göre daha hızlı ve ek eğitim gerektirmeyen bir çözüm sağlıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -260,7 +280,8 @@
    "araştırma"
   ],
   "p": 9.0,
-  "ozet": "Google Gemini 4, tıbbi benchmarkların 10/12'sinde en yüksek başarıyı elde etti ve 11.359 görevde ortalama doğrulukta lider oldu. Opus 5.5'e göre API maliyeti 2.6 kat daha düşük, Helium ise aynı doğruluğu 6.1 kat daha düşük maliyetle sağladı. Gerçek vaka çalışmalarında reçete hatalarını tespit etti, ancak bazı hatalar da insan denetimi gerektirdi."
+  "ozet": "Google Gemini 4, tıbbi benchmarkların 10/12'sinde en yüksek başarıyı elde etti ve 11.359 görevde ortalama doğrulukta lider oldu. Opus 5.5'e göre API maliyeti 2.6 kat daha düşük, Helium ise aynı doğruluğu 6.1 kat daha düşük maliyetle sağladı. Gerçek vaka çalışmalarında reçete hatalarını tespit etti, ancak bazı hatalar da insan denetimi gerektirdi.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -273,7 +294,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "Anthropic, önceki izleme aracı Umber Finch'i yerine Glistening Summit adlı yeni aracı tanıttı."
+  "ozet": "Anthropic, önceki izleme aracı Umber Finch'i yerine Glistening Summit adlı yeni aracı tanıttı.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -286,7 +308,8 @@
    "araştırma"
   ],
   "p": 8.0,
-  "ozet": "Multimodal zeka için ses, görüntü ve beden verilerinin ön‑eğitimde nasıl kullanılacağı inceleniyor; konuşma kayıtları konuşmacıyı tanımlamayabilir, robot hareketleri ise koordinat çerçevesi olmadan belirsiz kalabilir. Çalışma, bu veri tiplerinin hangi bilgileri koruduğunu ve modellerin neyi tahmin ettiğini karşılaştırıyor."
+  "ozet": "Multimodal zeka için ses, görüntü ve beden verilerinin ön‑eğitimde nasıl kullanılacağı inceleniyor; konuşma kayıtları konuşmacıyı tanımlamayabilir, robot hareketleri ise koordinat çerçevesi olmadan belirsiz kalabilir. Çalışma, bu veri tiplerinin hangi bilgileri koruduğunu ve modellerin neyi tahmin ettiğini karşılaştırıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -300,7 +323,8 @@
   ],
   "p": 6.0,
   "sec": 1,
-  "ozet": "Bir gönderi, Instagram, YouTube, X ve TikTok gibi platformların viral içerikleri nasıl seçtiğini analiz etmek için yapay zekâ kullanımını öneriyor."
+  "ozet": "Bir gönderi, Instagram, YouTube, X ve TikTok gibi platformların viral içerikleri nasıl seçtiğini analiz etmek için yapay zekâ kullanımını öneriyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -313,7 +337,8 @@
    "donanım"
   ],
   "p": 8.0,
-  "ozet": "MAGI-2 (482 Milyar parametre) modeli, DGX 4× A100 80 GB sisteminde gerçek zamanlı video üretimi yaptı; 512p çözünürlükte 5 saniyelik bir kare 5 dakika 34 saniyeye, 720p 10 saniyelik bir kare ise 40 dakika 4 saniyeye kadar sürdü."
+  "ozet": "MAGI-2 (482 Milyar parametre) modeli, DGX 4× A100 80 GB sisteminde gerçek zamanlı video üretimi yaptı; 512p çözünürlükte 5 saniyelik bir kare 5 dakika 34 saniyeye, 720p 10 saniyelik bir kare ise 40 dakika 4 saniyeye kadar sürdü.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -326,7 +351,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "Claude Sift Beacon Evidence, yeni bir veri filtreleme yöntemi olarak tanıtıldı."
+  "ozet": "Claude Sift Beacon Evidence, yeni bir veri filtreleme yöntemi olarak tanıtıldı.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -339,7 +365,8 @@
    "araştırma"
   ],
   "p": 7.0,
-  "ozet": "Pixels to Sounds çalışması, yerel omni‑modal anlayışa ulaşmak için piksel‑ses eşleştirmeleri ve çapraz‑modal ilişkilerin tek bir mimaride nasıl modellenebileceğini araştırıyor."
+  "ozet": "Pixels to Sounds çalışması, yerel omni‑modal anlayışa ulaşmak için piksel‑ses eşleştirmeleri ve çapraz‑modal ilişkilerin tek bir mimaride nasıl modellenebileceğini araştırıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -352,7 +379,8 @@
   ],
   "p": 5.0,
   "sec": 1,
-  "ozet": "Süleyman, 2027’ye kadar yapay zekanın kendi kendini geliştirme döngüsüyle 100 kat daha fazla işlem gücüne ulaşacağını ve bir ‘uzaylı zekâ’ seviyesine çıkacağını iddia ediyor; bu tahminler mevcut model gelişim hızına dayanıyor."
+  "ozet": "Süleyman, 2027’ye kadar yapay zekanın kendi kendini geliştirme döngüsüyle 100 kat daha fazla işlem gücüne ulaşacağını ve bir ‘uzaylı zekâ’ seviyesine çıkacağını iddia ediyor; bu tahminler mevcut model gelişim hızına dayanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -365,7 +393,8 @@
    "model"
   ],
   "p": 7.0,
-  "ozet": "Opus 5.6 kullanılarak tarayıcıda çalışan hiper‑gerçekçi bir zombi nişancı oyunu üretildi; 7 saatlik çalışma sonucunda oyun tamamen kurulum gerektirmeden çalışıyor."
+  "ozet": "Opus 5.6 kullanılarak tarayıcıda çalışan hiper‑gerçekçi bir zombi nişancı oyunu üretildi; 7 saatlik çalışma sonucunda oyun tamamen kurulum gerektirmeden çalışıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -378,7 +407,8 @@
    "model"
   ],
   "p": 6.0,
-  "ozet": "Weight‑Space Programming, büyük dil modellerinin sinir ağı ağırlıklarını kod gibi okumasını, düzenlemesini ve yazmasını sağlayan yeni bir derleme yaklaşımını tanıtıyor; süreç kapalı kaynaklı, maliyetli ve garantisiz."
+  "ozet": "Weight‑Space Programming, büyük dil modellerinin sinir ağı ağırlıklarını kod gibi okumasını, düzenlemesini ve yazmasını sağlayan yeni bir derleme yaklaşımını tanıtıyor; süreç kapalı kaynaklı, maliyetli ve garantisiz.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -391,7 +421,8 @@
   ],
   "p": 5.0,
   "sec": 1,
-  "ozet": "Large Language Models (LLM’ler), 15 sayfalık bir dokümanda temel kavramları ve çalışma prensipleri özetlenerek açıklanıyor."
+  "ozet": "Large Language Models (LLM’ler), 15 sayfalık bir dokümanda temel kavramları ve çalışma prensipleri özetlenerek açıklanıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
@@ -404,7 +435,8 @@
   ],
   "p": 4.0,
   "sec": 1,
-  "ozet": "Lineer cebir, yapay zekâ matematiğinin temeli olarak gösteriliyor; vektör temsilleri, nokta çarpımı, ağırlıklı toplam ve matris işlemleri gibi kavramların Transformer’ların dikkat mekanizması ve veri boyut indirgeme gibi görevlerdeki rolü anlatılıyor."
+  "ozet": "Lineer cebir, yapay zekâ matematiğinin temeli olarak gösteriliyor; vektör temsilleri, nokta çarpımı, ağırlıklı toplam ve matris işlemleri gibi kavramların Transformer’ların dikkat mekanizması ve veri boyut indirgeme gibi görevlerdeki rolü anlatılıyor.",
+  "mail": true
  },
  {
   "date": "2026-12-31",
