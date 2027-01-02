@@ -153,7 +153,8 @@
   "likes": 15523,
   "sec": 1,
   "ozet": "River AI, 2.66 trilyon parametreli River-1-Base modelini sınırlı bütçeyle eğitti ve diğer açık modelleri geride bıraktığını duyuruyor.",
-  "uzun": "River AI, 2026 sonunda 2.66 trilyon parametreli River-1-Base adlı açık ağırlıklı bir modeli duyurdu. Model, 52.8 M aktif parametre ve 1 M bağlam uzunluğuyla test edilen diğer açık modelleri geride bırakıyor. Şirket, 4 kişilik bir ekip ve 60 gün içinde 2.304 NVIDIA GB300 GPU ile yüksek verimlilikte eğittiğini belirtiyor."
+  "uzun": "River AI, 2026 sonunda 2.66 trilyon parametreli River-1-Base adlı açık ağırlıklı bir modeli duyurdu. Model, 52.8 M aktif parametre ve 1 M bağlam uzunluğuyla test edilen diğer açık modelleri geride bırakıyor. Şirket, 4 kişilik bir ekip ve 60 gün içinde 2.304 NVIDIA GB300 GPU ile yüksek verimlilikte eğittiğini belirtiyor.",
+  "mail": 1
  },
  {
   "url": "https://x.com/gryhkn/status/2139052414980198882",
@@ -218,7 +219,8 @@
   "likes": 5345,
   "sec": 1,
   "ozet": "Socratic yöntemiyle öğrenmenin en iyisi olduğunu, sosyal medya ve LLM'lerin odak kaybına neden olduğunu belirtiyor.",
-  "uzun": "Kullanıcı, Socratic yöntemiyle öğrenmenin en etkili olduğunu ve sosyal medya ile büyük dil modellerinin (LLM) dikkatini dağıttığını, öğrenme verimliliğini azalttığını ifade ediyor."
+  "uzun": "Kullanıcı, Socratic yöntemiyle öğrenmenin en etkili olduğunu ve sosyal medya ile büyük dil modellerinin (LLM) dikkatini dağıttığını, öğrenme verimliliğini azalttığını ifade ediyor.",
+  "mail": 1
  },
  {
   "url": "https://x.com/wjsidiss/status/2138930628683092405",
@@ -227,7 +229,8 @@
   "likes": 50,
   "sec": 1,
   "ozet": "Ora Computing'in vLLM için GGUF ve EXL3 CUDA çekirdek eklentisini tanıtan GitHub paylaşımı.",
-  "uzun": "Kullanıcı, Ora Computing tarafından geliştirilen ve vLLM üzerine kurulu bir GGUF ve EXL3 CUDA çekirdek eklentisinin GitHub sayfasını paylaşıyor. Eklenti, CUDA GPU ve C++20 derleyicisi gerektirerek model dosyalarını doğrudan sunmaya ve bellek yönetimini iyileştirmeye olanak tanıyor."
+  "uzun": "Kullanıcı, Ora Computing tarafından geliştirilen ve vLLM üzerine kurulu bir GGUF ve EXL3 CUDA çekirdek eklentisinin GitHub sayfasını paylaşıyor. Eklenti, CUDA GPU ve C++20 derleyicisi gerektirerek model dosyalarını doğrudan sunmaya ve bellek yönetimini iyileştirmeye olanak tanıyor.",
+  "mail": 1
  },
  {
   "url": "https://x.com/TeksEdge/status/2139013799676092911",

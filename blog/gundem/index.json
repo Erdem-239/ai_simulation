@@ -11,7 +11,8 @@
   ],
   "p": 10.0,
   "sec": 1,
-  "ozet": "River AI, 60 gün içinde 4 kişilik bir ekip tarafından 2.304 NVIDIA GB300 GPU kullanılarak 2.66 trilyon parametreli (52.8B aktif, 1M bağlam) açık ağırlık modeli River-1-Base'i eğitti. Model %96 seyrek MoE yapısı ve %57 MFU verimliliğiyle diğer açık modelleri geride bıraktı; düşük bütçeyle yüksek performans hedefi önemli."
+  "ozet": "River AI, 60 gün içinde 4 kişilik bir ekip tarafından 2.304 NVIDIA GB300 GPU kullanılarak 2.66 trilyon parametreli (52.8B aktif, 1M bağlam) açık ağırlık modeli River-1-Base'i eğitti. Model %96 seyrek MoE yapısı ve %57 MFU verimliliğiyle diğer açık modelleri geride bıraktı; düşük bütçeyle yüksek performans hedefi önemli.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -24,7 +25,8 @@
    "açık-model"
   ],
   "p": 9.0,
-  "ozet": "American 206B, Neo ailesinin yeni bir açık ağırlık modeli, 206B toplam parametreye sahip ancak token başına sadece 4.07B aktif parametre kullanıyor ve 65 trilyon token üzerinde eğitildi. 40 katman, 512 routed expert ve %2 aktif parametre oranı ile Qwen4-35B-A3B'den daha verimli; Looped Transformer mimarisiyle düşük hesaplama maliyeti sunması dikkat çekiyor."
+  "ozet": "American 206B, Neo ailesinin yeni bir açık ağırlık modeli, 206B toplam parametreye sahip ancak token başına sadece 4.07B aktif parametre kullanıyor ve 65 trilyon token üzerinde eğitildi. 40 katman, 512 routed expert ve %2 aktif parametre oranı ile Qwen4-35B-A3B'den daha verimli; Looped Transformer mimarisiyle düşük hesaplama maliyeti sunması dikkat çekiyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -37,7 +39,8 @@
    "bilim"
   ],
   "p": 9.0,
-  "ozet": "OpenAI ve Ligo Biosciences, CryoAnalysisBench adlı bir test platformu geliştirerek AI'nın 100 cryo‑EM görevinde moleküler yapı tahminini değerlendirdi. GPT‑6.2 Astra, bazı basit yapılar için uzman sonuçlarıyla eşleşti; bu, AI'nın biyolojik görüntüleme alanındaki potansiyelini gösteriyor."
+  "ozet": "OpenAI ve Ligo Biosciences, CryoAnalysisBench adlı bir test platformu geliştirerek AI'nın 100 cryo‑EM görevinde moleküler yapı tahminini değerlendirdi. GPT‑6.2 Astra, bazı basit yapılar için uzman sonuçlarıyla eşleşti; bu, AI'nın biyolojik görüntüleme alanındaki potansiyelini gösteriyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -50,7 +53,8 @@
    "açık-model"
   ],
   "p": 8.0,
-  "ozet": "River‑1‑Base, 2.66 trilyon parametreli açık‑ağırlık modelinin Hugging Face trend sayfası (riverai-org/River-1-Base) üzerinden erişilebilir olduğunu duyuruyor; metin üretiminde kullanılabilir."
+  "ozet": "River‑1‑Base, 2.66 trilyon parametreli açık‑ağırlık modelinin Hugging Face trend sayfası (riverai-org/River-1-Base) üzerinden erişilebilir olduğunu duyuruyor; metin üretiminde kullanılabilir.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -63,7 +67,8 @@
    "ses-görüntü"
   ],
   "p": 8.0,
-  "ozet": "QVAC TranscribePsy2, çok dilli konuşma tanıma modeli, telefon ve GPU arasında yüksek doğruluk sağlayarak çok dilli ses verilerini daha etkili işleyebiliyor."
+  "ozet": "QVAC TranscribePsy2, çok dilli konuşma tanıma modeli, telefon ve GPU arasında yüksek doğruluk sağlayarak çok dilli ses verilerini daha etkili işleyebiliyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -76,7 +81,8 @@
    "model"
   ],
   "p": 8.0,
-  "ozet": "ABForge, LLM'lerde deneysel akıl yürütme için yeni bir çerçeve sunuyor; doğrulama hedefleri ve kontrollü ablasyon tasarımıyla hangi bileşenlerin sonuçları etkilediğini sistematik olarak test etmeyi amaçlıyor."
+  "ozet": "ABForge, LLM'lerde deneysel akıl yürütme için yeni bir çerçeve sunuyor; doğrulama hedefleri ve kontrollü ablasyon tasarımıyla hangi bileşenlerin sonuçları etkilediğini sistematik olarak test etmeyi amaçlıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -90,7 +96,8 @@
   ],
   "p": 9.0,
   "sec": 1,
-  "ozet": "Ora Computing, vLLM için GGUF ve EXL3 CUDA çekirdek eklentisi (OraLLMCompress) yayınladı; bu eklenti, vLLM'in performansını artırarak daha verimli model çalıştırma imkanı sağlıyor."
+  "ozet": "Ora Computing, vLLM için GGUF ve EXL3 CUDA çekirdek eklentisi (OraLLMCompress) yayınladı; bu eklenti, vLLM'in performansını artırarak daha verimli model çalıştırma imkanı sağlıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -103,7 +110,8 @@
    "donanım"
   ],
   "p": 7.0,
-  "ozet": "Tundra v0.3.1, RTX 30 serisi GPU'lar için yeni bir kuantizasyon formatı (FROST) tanıttı; FROST3.5, UD‑IQ4_XS'den daha az bellek kullanarak daha yüksek kodlama doğruluğu ve 32K‑128K bağlamda yüksek token/saniye (tps) performansı sağlıyor."
+  "ozet": "Tundra v0.3.1, RTX 30 serisi GPU'lar için yeni bir kuantizasyon formatı (FROST) tanıttı; FROST3.5, UD‑IQ4_XS'den daha az bellek kullanarak daha yüksek kodlama doğruluğu ve 32K‑128K bağlamda yüksek token/saniye (tps) performansı sağlıyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -116,7 +124,8 @@
    "araç"
   ],
   "p": 7.0,
-  "ozet": "Agnes‑3.1‑Flash, görüntü‑metin‑metin üretiminde hızlı yanıt veren bir model olarak Hugging Face trend sayfasında (Agnes-AI/Agnes-3.1-Flash) listelendi."
+  "ozet": "Agnes‑3.1‑Flash, görüntü‑metin‑metin üretiminde hızlı yanıt veren bir model olarak Hugging Face trend sayfasında (Agnes-AI/Agnes-3.1-Flash) listelendi.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -128,7 +137,8 @@
    "güvenlik"
   ],
   "p": 8.0,
-  "ozet": "Post‑quantum SSH, kuantum bilgisayarların tehditlerine karşı dayanıklı yeni bir SSH protokolü olarak Hub'da sunuldu; gelecekte güvenli uzaktan erişim için kritik bir adım."
+  "ozet": "Post‑quantum SSH, kuantum bilgisayarların tehditlerine karşı dayanıklı yeni bir SSH protokolü olarak Hub'da sunuldu; gelecekte güvenli uzaktan erişim için kritik bir adım.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -141,7 +151,8 @@
    "uygulama"
   ],
   "p": 8.0,
-  "ozet": "ReconViaGen-Agent, açık‑ağırlık VLM'ler için sahne yeniden yapılandırma yeteneği ekliyor; iç mekan sahnelerini düzenlenebilir program olarak kodlayarak kapalı modellerin geometrik doğruluk avantajını kapatmayı hedefliyor."
+  "ozet": "ReconViaGen-Agent, açık‑ağırlık VLM'ler için sahne yeniden yapılandırma yeteneği ekliyor; iç mekan sahnelerini düzenlenebilir program olarak kodlayarak kapalı modellerin geometrik doğruluk avantajını kapatmayı hedefliyor.",
+  "mail": true
  },
  {
   "date": "2027-01-02",
@@ -154,7 +165,8 @@
    "uygulama"
   ],
   "p": 8.0,
-  "ozet": "It Takes Two, robot hatalarından öğrenen bir yöntem (RoboITT) tanıtıyor; başarısız denemeleri iki noktada tekrar oynatarak proaktif ve reaktif müdahalelerle hataları önleme ve düzeltme stratejileri geliştiriyor."
+  "ozet": "It Takes Two, robot hatalarından öğrenen bir yöntem (RoboITT) tanıtıyor; başarısız denemeleri iki noktada tekrar oynatarak proaktif ve reaktif müdahalelerle hataları önleme ve düzeltme stratejileri geliştiriyor.",
+  "mail": true
  },
  {
   "date": "2027-01-01",
