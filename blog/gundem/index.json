@@ -1,5 +1,162 @@
 [
  {
+  "date": "2027-01-02",
+  "title": "River-1-Base: 2.66T parametreli açık ağırlık modeli",
+  "note": "Açık kaynakta en büyük modellerden biri, performans ve erişilebilirlik açısından sektöre yön veriyor.",
+  "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+  "source": "@river_ai_inc",
+  "tags": [
+   "model",
+   "açık-model"
+  ],
+  "p": 10.0,
+  "sec": 1,
+  "ozet": "River AI, 60 gün içinde 4 kişilik bir ekip tarafından 2.304 NVIDIA GB300 GPU kullanılarak 2.66 trilyon parametreli (52.8B aktif, 1M bağlam) açık ağırlık modeli River-1-Base'i eğitti. Model %96 seyrek MoE yapısı ve %57 MFU verimliliğiyle diğer açık modelleri geride bıraktı; düşük bütçeyle yüksek performans hedefi önemli."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "American 206B: 4.07B aktif parametreli açık ağırlık model",
+  "note": "Düşük aktif parametre sayısı ile yüksek performans, açık model rekabetini yeniden şekillendirebilir.",
+  "url": "https://x.com/TeksEdge/status/2139089284778869090",
+  "source": "@TeksEdge",
+  "tags": [
+   "model",
+   "açık-model"
+  ],
+  "p": 9.0,
+  "ozet": "American 206B, Neo ailesinin yeni bir açık ağırlık modeli, 206B toplam parametreye sahip ancak token başına sadece 4.07B aktif parametre kullanıyor ve 65 trilyon token üzerinde eğitildi. 40 katman, 512 routed expert ve %2 aktif parametre oranı ile Qwen4-35B-A3B'den daha verimli; Looped Transformer mimarisiyle düşük hesaplama maliyeti sunması dikkat çekiyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "OpenAI ve Ligo Biosciences: CryoAnalysisBench ile moleküler yapı tahmini",
+  "note": "AI’nın biyomedikal araştırmalarda uzman seviyesinde sonuçlar üretme potansiyelini gösteriyor.",
+  "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+  "source": "openai.com",
+  "tags": [
+   "araştırma",
+   "bilim"
+  ],
+  "p": 9.0,
+  "ozet": "OpenAI ve Ligo Biosciences, CryoAnalysisBench adlı bir test platformu geliştirerek AI'nın 100 cryo‑EM görevinde moleküler yapı tahminini değerlendirdi. GPT‑6.2 Astra, bazı basit yapılar için uzman sonuçlarıyla eşleşti; bu, AI'nın biyolojik görüntüleme alanındaki potansiyelini gösteriyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "River‑1‑Base: 2.66T parametreli açık‑ağırlık model (HF trend)",
+  "note": "Topluluk tarafından yüksek beğeni alarak açık model trendinin öncüsü konumunda.",
+  "url": "https://huggingface.co/riverai-org/River-1-Base",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "açık-model"
+  ],
+  "p": 8.0,
+  "ozet": "River‑1‑Base, 2.66 trilyon parametreli açık‑ağırlık modelinin Hugging Face trend sayfası (riverai-org/River-1-Base) üzerinden erişilebilir olduğunu duyuruyor; metin üretiminde kullanılabilir."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "QVAC TranscribePsy2: Çok dilli konuşma tanıma modeli",
+  "note": "Telefon ve GPU’da yüksek doğruluk sağlayarak çok dilli ses uygulamalarını güçlendiriyor.",
+  "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+  "source": "huggingface.co",
+  "tags": [
+   "model",
+   "ses-görüntü"
+  ],
+  "p": 8.0,
+  "ozet": "QVAC TranscribePsy2, çok dilli konuşma tanıma modeli, telefon ve GPU arasında yüksek doğruluk sağlayarak çok dilli ses verilerini daha etkili işleyebiliyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "ABForge: LLM’lerde deneysel akıl yürütme için yeni çerçeve",
+  "note": "Doğrulama hedeflerinden kontrollü ablasyon tasarımına geçiş, model açıklanabilirliğini artırıyor.",
+  "url": "https://huggingface.co/papers/2612.49973",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "model"
+  ],
+  "p": 8.0,
+  "ozet": "ABForge, LLM'lerde deneysel akıl yürütme için yeni bir çerçeve sunuyor; doğrulama hedefleri ve kontrollü ablasyon tasarımıyla hangi bileşenlerin sonuçları etkilediğini sistematik olarak test etmeyi amaçlıyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "OraLLMCompress: vLLM için GGUF ve EXL3 CUDA çekirdek eklentisi",
+  "note": "GPU hızlandırmalı büyük dil modelleri için verimlilik artışı sağlayarak dağıtık uygulamaları kolaylaştırıyor.",
+  "url": "https://x.com/wjsidiss/status/2138930628683092405",
+  "source": "@wjsidiss",
+  "tags": [
+   "araç",
+   "donanım"
+  ],
+  "p": 9.0,
+  "sec": 1,
+  "ozet": "Ora Computing, vLLM için GGUF ve EXL3 CUDA çekirdek eklentisi (OraLLMCompress) yayınladı; bu eklenti, vLLM'in performansını artırarak daha verimli model çalıştırma imkanı sağlıyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "Tundra v0.3.1: RTX 30 serisi için yeni kuantizasyon formatı",
+  "note": "Bellek tüketimini azaltırken kodlama performansını artırıyor, geliştiriciler için önemli bir iyileştirme.",
+  "url": "https://x.com/TeksEdge/status/2139172326503596208",
+  "source": "@TeksEdge",
+  "tags": [
+   "araç",
+   "donanım"
+  ],
+  "p": 7.0,
+  "ozet": "Tundra v0.3.1, RTX 30 serisi GPU'lar için yeni bir kuantizasyon formatı (FROST) tanıttı; FROST3.5, UD‑IQ4_XS'den daha az bellek kullanarak daha yüksek kodlama doğruluğu ve 32K‑128K bağlamda yüksek token/saniye (tps) performansı sağlıyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "Agnes‑3.1‑Flash: Görüntü‑metin‑metin üretiminde hızlı model",
+  "note": "Çok modlu üretim için düşük maliyetli ve hızlı bir çözüm sunuyor.",
+  "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+  "source": "HF trend model",
+  "tags": [
+   "model",
+   "araç"
+  ],
+  "p": 7.0,
+  "ozet": "Agnes‑3.1‑Flash, görüntü‑metin‑metin üretiminde hızlı yanıt veren bir model olarak Hugging Face trend sayfasında (Agnes-AI/Agnes-3.1-Flash) listelendi."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "Post‑quantum SSH: Kuantum dirençli SSH protokolü",
+  "note": "Geleceğin güvenlik tehditlerine karşı kritik altyapıyı korumak için yeni bir standart sunuyor.",
+  "url": "https://huggingface.co/blog/ssh-post-quantum",
+  "source": "huggingface.co",
+  "tags": [
+   "güvenlik"
+  ],
+  "p": 8.0,
+  "ozet": "Post‑quantum SSH, kuantum bilgisayarların tehditlerine karşı dayanıklı yeni bir SSH protokolü olarak Hub'da sunuldu; gelecekte güvenli uzaktan erişim için kritik bir adım."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "ReconViaGen-Agent: Açık‑ağırlık VLM’ler için sahne yeniden yapılandırma",
+  "note": "Görsel‑dil modellerinin düzenlenebilir 3D sahneler üretmesi, yaratıcı ve tasarım iş akışlarını dönüştürebilir.",
+  "url": "https://huggingface.co/papers/2612.48539",
+  "source": "HF günün makalesi",
+  "tags": [
+   "model",
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "ReconViaGen-Agent, açık‑ağırlık VLM'ler için sahne yeniden yapılandırma yeteneği ekliyor; iç mekan sahnelerini düzenlenebilir program olarak kodlayarak kapalı modellerin geometrik doğruluk avantajını kapatmayı hedefliyor."
+ },
+ {
+  "date": "2027-01-02",
+  "title": "It Takes Two: Robot hatalarından öğrenen proaktif ve reaktif müdahaleler",
+  "note": "Robotik sistemlerde hata analizi ve otomatik düzeltme mekanizmaları, güvenilirliği yükseltiyor.",
+  "url": "https://huggingface.co/papers/2612.51119",
+  "source": "HF günün makalesi",
+  "tags": [
+   "araştırma",
+   "uygulama"
+  ],
+  "p": 8.0,
+  "ozet": "It Takes Two, robot hatalarından öğrenen bir yöntem (RoboITT) tanıtıyor; başarısız denemeleri iki noktada tekrar oynatarak proaktif ve reaktif müdahalelerle hataları önleme ve düzeltme stratejileri geliştiriyor."
+ },
+ {
   "date": "2027-01-01",
   "title": "River-1-Base: 2.66T parametreli açık ağırlıklı model",
   "note": "2.66 trilyon parametreyle, mevcut en büyük açık‑ağırlıklı LLM’lerden biri ve araştırmacılar için erişilebilir bir temel sunuyor.",
@@ -3859,159 +4016,6 @@
    "araç"
   ],
   "ozet": "SLICE, bağlam‑duyarlı görüntü düzenleme için geliştirilmiş bir yöntem, sadece düzenleme yapılan bölge ve çevresindeki tokenları işleyerek önceden eğitilmiş editörleri yeniden eğitmeden hız kazandırıyor. Seçilen tokenların tahmini hızlarıyla kaynak görüntü arasındaki fark ölçülerek tokenlar seçiliyor; ara ara tüm tokenlar üzerinden yoğun değerlendirme yapılarak sapma düzeltiliyor. Bu yaklaşım, Qwen-Image-Edit ve FLUX.1 Kontext modellerinde H100 GPU üzerinde sırasıyla 2.24 ve 2.35 kat hız artışı sağlarken kaliteyi ko",
-  "mail": true
- },
- {
-  "date": "2026-12-12",
-  "title": "OpenAI, kritik güvenlik açıklarına koordineli yanıt sürecini ölçeklendiriyor",
-  "note": "Kod tabanındaki zafiyetleri hızlı tespit ve düzeltme, AI sistemlerinin güvenilirliğini artırıyor",
-  "url": "https://openai.com/index/vulnerability-response-with-ai",
-  "source": "openai.com",
-  "tags": [
-   "güvenlik"
-  ],
-  "ozet": "OpenAI, Codex ve Daybreak modellerini kullanarak güvenlik açıklarını koordine bir şekilde tespit ve yanıt sürecini ölçeklendiriyor. Araştırmacı Adam Kues, .NET üzerindeki kritik bir güvenlik açığını Codex yardımıyla buldu; OpenAI bu bulguyu alıp ürünler arası risk analizi, etki haritalama ve yama öncesi savunma testleri yapıyor. Bu sayede büyük ölçekli yazılım ekosistemlerinde açıkların hızlıca değerlendirilmesi ve önlenmesi hedefleniyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-12",
-  "title": "Swarms, Solos ve Messageboards: Topluluk AI iletişiminin sınırları nerede?",
-  "note": "Farklı AI etkileşim modellerinin verimliliği ve ölçeklenebilirliği üzerine yeni bir perspektif sunuyor",
-  "url": "https://huggingface.co/blog/training-swarms-part-2",
-  "source": "huggingface.co",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "ozet": "Bu blog serisinin ikinci bölümü, çoklu ajan sistemlerinde iletişimin faydasını ölçmeyi amaçlıyor. Dört küçük ajan, her biri bir sayı tutarak ipuçlarını paylaşarak sıralı bir liste oluşturuyor; bu sayede tek bir ajanın tüm veriye erişemediği bir senaryoda iş birliğinin etkisi inceleniyor. Araştırmacılar, aynı işlem bütçesinde iletişimle daha fazla görev çözülüp çözülmediğini ve aynı kalite hedefinde daha hızlı sonuç alınıp alınmadığını test ediyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-12",
-  "title": "Evolution strategies at scale: LLM ince ayarı için yeni bir yaklaşım",
-  "note": "Reinforcement learning dışındaki yöntemlerle model performansını artırma potansiyeli sunuyor",
-  "url": "https://arxiv.org/abs/2509.24372",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "model"
-  ],
-  "oz_yok": true,
-  "mail": true
- },
- {
-  "date": "2026-12-12",
-  "title": "Steer-S1: Dünya‑eylem modelleri için ölçeklenebilir yönlendirilebilir ön‑eğitim",
-  "note": "Robotik manipülasyonda görev‑seviye akıl yürütme ve hassas eylem kontrolünü birleştiriyor",
-  "url": "https://huggingface.co/papers/2612.15277",
-  "source": "HF günün makalesi",
-  "tags": [
-   "model",
-   "araç"
-  ],
-  "ozet": "Steer‑S1, robotik görevlerde hem görev‑seviyesi hem de hassas eylem kontrolü gerektiren dünya‑eylem modelleri (WAM) ve vizyon‑dil modellerinin (VLM) güçlü yönlerini birleştiriyor. Dış bir VLM kullanarak bir nesneyle ne yapılacağını ve nasıl hareket edileceğini belirten talimatları alıyor, ardından öğrenilmiş eylem önceliklerini verimli bir şekilde uyguluyor. Model, 6.500 saatlik Steer veri kümesiyle ön‑eğitilerek robotik manipülasyon ve yeni görevlerde yüksek performans gösteriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-12",
-  "title": "AI’nın su ve enerji tüketimi: ChatGPT ve Codex sorgularının çevresel etkisi",
-  "note": "Enerji verimliliği ve sürdürülebilir AI geliştirme konularında önemli bir referans çalışması",
-  "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-  "source": "openai.com",
-  "tags": [
-   "araştırma"
-  ],
-  "ozet": "Yeni bir endüstri çalışması, Temmuz 2026'da ChatGPT ve Codex sorgularının veri merkezi düzeyinde tükettiği su ve elektriği ölçerek, doğrudan veri merkezi tüketimi ve enerji üretiminde kullanılan suyu birleştiren ilk raporu sundu. Sonuçlar, bir sorgunun yanıtı için ortalama beş damla su ve düşük enerji tüketimi olduğunu gösteriyor; farklı çalışmaların metodolojileri ve varsayımları nedeniyle önceki tahminlerden farklılık gösteriyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "OpenAI GPT‑6.3 Astra: Yeni Bayrak Modeli",
-  "note": "En büyük ölçekli model, zor görevlerde performans artışı vaat ediyor.",
-  "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-  "source": "openai.com",
-  "tags": [
-   "model"
-  ],
-  "ozet": "OpenAI, GPT‑6.3 Astra modelini tanıttı; kodlama, görsel tasarım ve profesyonel iş akışlarında daha hızlı ve etkili performans sunuyor. Terminal‑Bench 4.1 testinde Gemini 4 Neon ve Claude Fable 5.2'yi geride bırakarak görev başına maliyeti %90 azaltıyor. API hızları %25 artarken, model ses ve hareketi doğrudan algılayarak ses‑video‑aksiyon entegrasyonunu mümkün kılıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "GPT‑6.3 Astra Hakkında Hacker News Tartışması",
-  "note": "Toplulukta yüksek oy ve yorum sayısı, modelin ilgi çektiğini gösteriyor.",
-  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-  "source": "Hacker News",
-  "tags": [
-   "model",
-   "araştırma"
-  ],
-  "oz_yok": true,
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "Ideogram‑4.6‑dev‑Comfy Görüntü‑Üretim Modeli Trend",
-  "note": "Yüksek indirme ve beğeni, görsel AI’da yeni bir standart oluşturuyor.",
-  "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "ozet": "Ideogram‑4.6‑dev‑Comfy, Hugging Face üzerinden erişilebilen bir image‑to‑image modelidir; qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16 LoRA ile kısa promptları detaylı JSON açıklamalara genişletir. Model, non‑commercial lisans altında yıllık geliri 1 M USD altında olan kullanıcılar için ücretsizdir; ticari kullanım ve API hizmetleri ayrı anlaşma gerektirir.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "GoodCodeBench: Kod Bakımını Ölçen Yeni Benchmark",
-  "note": "LLM’lerin gerçek dünya kod bakımı yetenekleri ölçülüyor, uygulama kalitesi artıyor.",
-  "url": "https://huggingface.co/papers/2612.07307",
-  "source": "HF günün makalesi",
-  "tags": [
-   "araç",
-   "uygulama"
-  ],
-  "ozet": "GoodCodeBench, 100 kod‑inceleme görevinden oluşan bir benchmark sunarak büyük dil modellerinin sadece test geçişi değil, bakım kolaylığı ve kod kalitesi açısından da değerlendirilmesini sağlıyor. 24 modelin 2.400 çalışması incelendi; %91,5'i testleri geçse de %48,1'i bakım incelemesinde başarısız oldu, yalnızca %47,5'i üç jüri tarafından tam onay aldı.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "Mozilla, GPT‑6 Cyber ile 146 Firefox Hatası Buldu",
-  "note": "Modelin kod güvenliği testlerinde pratik faydası kanıtlandı.",
-  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-  "source": "openai.com",
-  "tags": [
-   "araştırma",
-   "güvenlik"
-  ],
-  "ozet": "Mozilla, GPT‑6 Cyber ile üç hafta içinde Firefox kodunu tarayarak 146 hata buldu; bunların 17'si yüksek şiddette. Bulunan hatalar, Mozilla’nın güvenlik ekibi tarafından doğrulanıp yamalanarak kullanıcıları korumak için kod tabanına ekleniyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "OpenFace: Açık‑Kaynak AI Model Arşivi",
-  "note": "Model paylaşımını kalıcı ve erişilebilir kılıyor, topluluk iş birliğini artırıyor.",
-  "url": "https://openface.co/",
-  "source": "Hacker News",
-  "tags": [
-   "araştırma",
-   "araç"
-  ],
-  "ozet": "OpenFace, açık‑kaynak AI modelleri ve veri setlerini BitTorrent v2 ve HTTP WebSeed üzerinden merkezi olmayan bir şekilde arşivleyip dağıtıyor; MIT lisanslı, sıfır merkezi depolama ve düşük kopya sayısına sahip arşivleri korumak için gönüllü disk alanı kullanıyor.",
-  "mail": true
- },
- {
-  "date": "2026-12-11",
-  "title": "Qwen4‑35B‑A3B‑abliterated‑UD‑GGUF Çok‑Modelli Model",
-  "note": "Milyonlarca indirme, geniş çaplı görüntü‑metin uygulamalarını destekliyor.",
-  "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-  "source": "HF trend model",
-  "tags": [
-   "model",
-   "ses-görüntü"
-  ],
-  "ozet": "Qwen4‑35B‑A3B‑abliterated‑UD‑GGUF, reddetme oranını azaltmak için ağırlık setinde hassas değişiklikler yapılarak oluşturulmuş 34.5M parametreli bir çok‑modelli model. Dosya boyutları aynı kalırken, görüntü‑metin‑metin dönüşümleri ve düşük‑refusal performansı sunuyor.",
   "mail": true
  }
 ]

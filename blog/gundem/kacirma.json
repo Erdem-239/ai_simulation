@@ -1,42 +1,54 @@
 {
- "gun": "2027-01-01",
+ "gun": "2027-01-02",
  "konular": [
   {
-   "baslik": "Süleyman: 2027’ye kadar insan zekasından çok daha yetenekli uzaylı zeka doğacak",
-   "neden": "Gelecek senaryosu, işlem gücü artışı ve otonom AI ajanlarıyla iş dünyasını ve güvenliği etkileyebilir.",
-   "hesap": 1,
+   "baslik": "River AI, 2.66 trilyon parametreli River-1-Base modelini 60 günde eğitti",
+   "neden": "Model %96 seyrek MoE ve %57 MFU verimliliğiyle mevcut açık modelleri geride bıraktı. Büyük ölçekli dil görevlerinde yeni bir referans olabilir.",
+   "hesap": 3,
    "sec": 1,
    "kaynak": [
     {
-     "url": "https://x.com/gryhkn/status/2138155094411448750",
-     "ad": "@gryhkn"
+     "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+     "ad": "@river_ai_inc"
+    },
+    {
+     "url": "https://huggingface.co/riverai-org/River-1-Base",
+     "ad": "HF trend model"
+    },
+    {
+     "url": "https://river.ai/river-1-base",
+     "ad": "Hacker News"
     }
    ]
   },
   {
-   "baslik": "MIT ‘Platonik Temsil Hipotezi’: Büyük modeller tek istatistiksel gerçekliğe yöneliyor",
-   "neden": "Model ölçeklendikçe içsel temsillerin birleşmesi, AI güvenilirliği ve genelleme üzerine yeni bir bakış açısı sunuyor.",
-   "hesap": 1,
-   "sec": 1,
-   "kaynak": [
-    {
-     "url": "https://x.com/CrazyShyyt/status/2137447786346143967",
-     "ad": "@CrazyShyyt"
-    }
-   ]
-  },
-  {
-   "baslik": "MAGI-2 (482B) gerçek zamanlı video üretimi, DGX A100 ve RTX GPU duyurusu",
-   "neden": "Büyük parametreli modelin gerçek zamanlı video üretimi, yüksek performanslı donanım gereksinimleri ve endüstri uygulamaları açısından önemli.",
+   "baslik": "Anthropic mühendislik lideri Rahul Patil, gizlilik ve anti‑dolandırıcılık hatalarını itiraf etti",
+   "neden": "Şirketin güvenlik ve gizlilik sistemlerinde hatalar ortaya çıktı, kullanıcı güveni ve regülasyon riskleri gündeme geldi.",
    "hesap": 2,
    "kaynak": [
     {
-     "url": "https://x.com/mertcobanov/status/2138553041687294159",
-     "ad": "@mertcobanov"
+     "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+     "ad": "@AnthropicAI"
     },
     {
-     "url": "https://x.com/DeepTechTR/status/2138225093398425696",
-     "ad": "@DeepTechTR"
+     "url": "https://x.com/OzancanOzdemir/status/2138890904647975012",
+     "ad": "@OzancanOzdemir"
+    }
+   ]
+  },
+  {
+   "baslik": "FlashAttention, 8K tokende hafıza tüketimini %98 azaltarak hız kazandırıyor",
+   "neden": "Matematiksel optimizasyon sayesinde büyük bağlamlarda daha düşük GPU bellek kullanımı sağlanıyor. Model eğitimi ve çıkarım maliyetini düşürür.",
+   "hesap": 2,
+   "sec": 1,
+   "kaynak": [
+    {
+     "url": "https://x.com/techNmak/status/2137871457057140783",
+     "ad": "@techNmak"
+    },
+    {
+     "url": "https://x.com/TeksEdge/status/2138741999339458733",
+     "ad": "@TeksEdge"
     }
    ]
   }
